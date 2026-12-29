@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GST Calculator - Free Online GST Calculator | EasyTools</title>
+<meta name="description" content="Calculate GST instantly with our free online GST calculator. Add or remove GST at 5%, 12%, 18% and 28%. Find original amount, GST amount and final price.">
+<meta name="keywords" content="GST calculator, GST calculator India, GST inclusive calculator, GST exclusive calculator, GST percentage calculator">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/gst-calculator.html">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+    line-height: 1.6;
+}
+header {
+    background: #102a56;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+header h1 {
+    font-size: 27px;
+}
+header p {
+    color: #dce8ff;
+    margin-top: 5px;
+}
+nav {
+    background: white;
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+nav a {
+    color: #174ea6;
+    text-decoration: none;
+    font-weight: bold;
+}
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    margin-bottom: 22px;
+}
+h2 {
+    color: #102a56;
+    margin-bottom: 15px;
+}
+h3 {
+    color: #174ea6;
+    margin: 17px 0 8px;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 10px;
+    background: white;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #1765d1;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+button:hover {
+    background: #104da5;
+}
+.result {
+    background: #eaf2ff;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 15px;
+    color: #123d7a;
+    display: none;
+    overflow-wrap: anywhere;
+}
+.result p {
+    margin: 7px 0;
+    font-weight: bold;
+}
+.result strong {
+    font-size: 20px;
+}
+p {
+    margin-bottom: 12px;
+}
+ul {
+    padding-left: 22px;
+    margin-bottom: 12px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+th {
+    background: #eaf2ff;
+    color: #102a56;
+}
+footer {
+    background: #102a56;
+    color: white;
+    text-align: center;
+    padding: 24px 15px;
+    margin-top: 35px;
+}
+footer a {
+    color: #dce8ff;
+    text-decoration: none;
+    margin: 0 8px;
+}
+footer p {
+    margin: 8px 0;
+}
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+    .card {
+        padding: 19px;
+    }
+    th, td {
+        padding: 9px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>EasyTools</h1>
+    <p>Free Online Calculators for Everyone</p>
+</header>
+
+<nav>
+    <a href="index.html">← Back to Home</a>
+</nav>
+
+<div class="container">
+
+<div class="card">
+    <h2>Free GST Calculator</h2>
+    <p>Calculate Goods and Services Tax (GST) easily. Add GST to an amount or remove GST from an inclusive price.</p>
+
+    <label for="mode">Select Calculation Type</label>
+    <select id="mode">
+        <option value="add">Add GST</option>
+        <option value="remove">Remove GST</option>
+    </select>
+
+    <label for="amount">Enter Amount (₹)</label>
+    <input type="number" id="amount" placeholder="Example: 10000" min="0" step="any">
+
+    <label for="rate">Select GST Rate</label>
+    <select id="rate">
+        <option value="5">5%</option>
+        <option value="12">12%</option>
+        <option value="18" selected>18%</option>
+        <option value="28">28%</option>
+    </select>
+
+    <button onclick="calculateGST()">Calculate GST</button>
+
+    <div class="result" id="result" aria-live="polite">
+        <p>Original Amount: <span id="original"></span></p>
+        <p>GST Amount: <span id="gst"></span></p>
+        <p>Final Amount: <strong id="final"></strong></p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>What Is GST?</h2>
+    <p>GST stands for Goods and Services Tax. It is an indirect tax applied to the supply of goods and services in India.</p>
+    <p>GST replaced several indirect taxes and created a unified tax structure across much of the country.</p>
+
+    <h2>Common GST Rates</h2>
+    <table>
+        <tr>
+            <th>GST Rate</th>
+            <th>Example Calculation on ₹1,000</th>
+        </tr>
+        <tr>
+            <td>5%</td>
+            <td>₹50 GST</td>
+        </tr>
+        <tr>
+            <td>12%</td>
+            <td>₹120 GST</td>
+        </tr>
+        <tr>
+            <td>18%</td>
+            <td>₹180 GST</td>
+        </tr>
+        <tr>
+            <td>28%</td>
+            <td>₹280 GST</td>
+        </tr>
+    </table>
+    <p>These are commonly used GST slabs for illustration. The applicable rate depends on the specific goods or services.</p>
+</div>
+
+<div class="card">
+    <h2>GST Calculation Formulas</h2>
+
+    <h3>1. Adding GST</h3>
+    <p>GST Amount = Original Amount × GST Rate ÷ 100</p>
+    <p>Final Amount = Original Amount + GST Amount</p>
+
+    <h3>2. Removing GST</h3>
+    <p>Original Amount = Inclusive Amount × 100 ÷ (100 + GST Rate)</p>
+    <p>GST Amount = Inclusive Amount − Original Amount</p>
+</div>
+
+<div class="card">
+    <h2>GST Calculation Examples</h2>
+
+    <h3>Example 1: Adding 18% GST</h3>
+    <p>Original Amount = ₹1,000</p>
+    <p>GST = ₹1,000 × 18 ÷ 100 = ₹180</p>
+    <p>Final Amount = ₹1,180</p>
+
+    <h3>Example 2: Removing 18% GST</h3>
+    <p>Inclusive Amount = ₹1,180</p>
+    <p>Original Amount = ₹1,180 × 100 ÷ 118 = ₹1,000</p>
+    <p>GST Amount = ₹180</p>
+</div>
+
+<div class="card">
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>1. What is a GST calculator?</h3>
+    <p>A GST calculator helps calculate tax amounts and final prices with or without GST.</p>
+
+    <h3>2. How do I add GST to a price?</h3>
+    <p>Multiply the original amount by the GST rate and divide by 100. Add the GST amount to the original price.</p>
+
+    <h3>3. How do I remove GST from a price?</h3>
+    <p>Divide the GST-inclusive amount by (100 + GST rate), then multiply by 100.</p>
+
+    <h3>4. Is this GST calculator free?</h3>
+    <p>Yes, the EasyTools GST calculator is free to use.</p>
+
+    <h3>5. What GST rates are available?</h3>
+    <p>This calculator includes 5%, 12%, 18% and 28% rates.</p>
+</div>
+
+<div class="card">
+    <h2>About EasyTools</h2>
+    <p>EasyTools provides free and simple online calculators to help users perform everyday calculations quickly. Our goal is to make useful online tools accessible to everyone.</p>
+</div>
+
+</div>
+
+<footer>
+    <p>EasyTools © 2026. All rights reserved.</p>
+    <p>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+    </p>
+    <p>Free Online Calculators for Everyone</p>
+</footer>
+
+<script>
+function calculateGST() {
+    const amount = parseFloat(document.getElementById("amount").value);
+    const rate = parseFloat(document.getElementById("rate").value);
+    const mode = document.getElementById("mode").value;
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid amount greater than zero.");
+        return;
+    }
+
+    let originalAmount;
+    let gstAmount;
+    let finalAmount;
+
+    if (mode === "add") {
+        originalAmount = amount;
+        gstAmount = amount * rate / 100;
+        finalAmount = amount + gstAmount;
+    } else {
+        finalAmount = amount;
+        originalAmount = amount * 100 / (100 + rate);
+        gstAmount = finalAmount - originalAmount;
+    }
+
+    function money(value) {
+        return "₹" + value.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    document.getElementById("original").innerText = money(originalAmount);
+    document.getElementById("gst").innerText = money(gstAmount);
+    document.getElementById("final").innerText = money(finalAmount);
+
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
