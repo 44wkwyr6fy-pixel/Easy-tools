@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Percentage Calculator - Free Online Calculator | EasyTools</title>
+<meta name="description" content="Use our free online percentage calculator to calculate percentages, percentage increase, percentage decrease and find what percent one number is of another.">
+<meta name="keywords" content="percentage calculator, online percentage calculator, percentage increase calculator, percentage decrease calculator">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/percentage-calculator.html">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+    line-height: 1.6;
+}
+header {
+    background: #102a56;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+header h1 {
+    font-size: 27px;
+}
+header p {
+    color: #dce8ff;
+    margin-top: 5px;
+}
+nav {
+    background: white;
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+nav a {
+    color: #174ea6;
+    text-decoration: none;
+    font-weight: bold;
+}
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    margin-bottom: 22px;
+}
+h2 {
+    color: #102a56;
+    margin-bottom: 15px;
+}
+h3 {
+    color: #174ea6;
+    margin: 17px 0 8px;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #1765d1;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+button:hover {
+    background: #104da5;
+}
+.result {
+    background: #eaf2ff;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #123d7a;
+    display: none;
+    overflow-wrap: anywhere;
+}
+p {
+    margin-bottom: 12px;
+}
+ul {
+    padding-left: 22px;
+    margin-bottom: 12px;
+}
+footer {
+    background: #102a56;
+    color: white;
+    text-align: center;
+    padding: 24px 15px;
+    margin-top: 35px;
+}
+footer a {
+    color: #dce8ff;
+    text-decoration: none;
+    margin: 0 8px;
+}
+footer p {
+    margin: 8px 0;
+}
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+    .card {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>EasyTools</h1>
+    <p>Free Online Calculators for Everyone</p>
+</header>
+
+<nav>
+    <a href="index.html">← Back to Home</a>
+</nav>
+
+<div class="container">
+
+<div class="card">
+    <h2>Free Percentage Calculator</h2>
+    <p>Calculate percentages quickly and easily with our free online percentage calculator. Choose the calculation you need below.</p>
+
+    <label for="type">Select Calculation</label>
+    <select id="type" onchange="changeCalculator()">
+        <option value="of">What is X% of Y?</option>
+        <option value="is">X is what percent of Y?</option>
+        <option value="increase">Percentage Increase</option>
+        <option value="decrease">Percentage Decrease</option>
+    </select>
+
+    <div id="fields"></div>
+
+    <button onclick="calculate()">Calculate Percentage</button>
+
+    <div class="result" id="result" aria-live="polite"></div>
+</div>
+
+<div class="card">
+    <h2>What Is a Percentage?</h2>
+    <p>A percentage is a way of expressing a number as a fraction of 100. The word percentage means "per hundred" and is represented by the % symbol.</p>
+    <p>For example, 25% means 25 out of every 100.</p>
+
+    <h2>Percentage Formulas</h2>
+
+    <h3>1. Find X% of Y</h3>
+    <p>Formula: (X ÷ 100) × Y</p>
+
+    <h3>2. Find What Percent X Is of Y</h3>
+    <p>Formula: (X ÷ Y) × 100</p>
+
+    <h3>3. Percentage Increase</h3>
+    <p>Formula: ((New Value − Original Value) ÷ Original Value) × 100</p>
+
+    <h3>4. Percentage Decrease</h3>
+    <p>Formula: ((Original Value − New Value) ÷ Original Value) × 100</p>
+</div>
+
+<div class="card">
+    <h2>Percentage Calculation Examples</h2>
+
+    <h3>Example 1: What is 20% of 500?</h3>
+    <p>(20 ÷ 100) × 500 = 100</p>
+
+    <h3>Example 2: 25 is what percent of 100?</h3>
+    <p>(25 ÷ 100) × 100 = 25%</p>
+
+    <h3>Example 3: Increase from 100 to 120</h3>
+    <p>((120 − 100) ÷ 100) × 100 = 20% increase.</p>
+
+    <h3>Example 4: Decrease from 200 to 150</h3>
+    <p>((200 − 150) ÷ 200) × 100 = 25% decrease.</p>
+</div>
+
+<div class="card">
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>1. How do I calculate a percentage?</h3>
+    <p>Divide the number by the total and multiply by 100 to find its percentage.</p>
+
+    <h3>2. What is 10% of 100?</h3>
+    <p>10% of 100 is 10.</p>
+
+    <h3>3. How do I calculate percentage increase?</h3>
+    <p>Subtract the original value from the new value, divide by the original value and multiply by 100.</p>
+
+    <h3>4. Is this percentage calculator free?</h3>
+    <p>Yes, this EasyTools percentage calculator is free to use.</p>
+</div>
+
+<div class="card">
+    <h2>About EasyTools</h2>
+    <p>EasyTools provides free and simple online calculators to help users perform everyday calculations quickly. Our goal is to make useful online tools accessible to everyone.</p>
+</div>
+
+</div>
+
+<footer>
+    <p>EasyTools © 2026. All rights reserved.</p>
+    <p>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+    </p>
+    <p>Free Online Calculators for Everyone</p>
+</footer>
+
+<script>
+function changeCalculator() {
+    const type = document.getElementById("type").value;
+    const fields = document.getElementById("fields");
+
+    if (type === "of") {
+        fields.innerHTML = `
+            <label for="x">Percentage (X)</label>
+            <input type="number" id="x" placeholder="Enter percentage">
+            <label for="y">Number (Y)</label>
+            <input type="number" id="y" placeholder="Enter number">
+        `;
+    } else if (type === "is") {
+        fields.innerHTML = `
+            <label for="x">Part (X)</label>
+            <input type="number" id="x" placeholder="Enter first number">
+            <label for="y">Total (Y)</label>
+            <input type="number" id="y" placeholder="Enter total">
+        `;
+    } else {
+        fields.innerHTML = `
+            <label for="x">Original Value</label>
+            <input type="number" id="x" placeholder="Enter original value">
+            <label for="y">New Value</label>
+            <input type="number" id="y" placeholder="Enter new value">
+        `;
+    }
+
+    document.getElementById("result").style.display = "none";
+}
+
+function calculate() {
+    const type = document.getElementById("type").value;
+    const x = parseFloat(document.getElementById("x").value);
+    const y = parseFloat(document.getElementById("y").value);
+    const result = document.getElementById("result");
+
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        result.innerText = "Please enter both numbers.";
+        result.style.display = "block";
+        return;
+    }
+
+    let answer;
+
+    if (type === "of") {
+        answer = (x / 100) * y;
+        result.innerText = x + "% of " + y + " = " + answer.toLocaleString("en-IN", {maximumFractionDigits: 6});
+    } else if (type === "is") {
+        if (y === 0) {
+            result.innerText = "Total cannot be zero.";
+            result.style.display = "block";
+            return;
+        }
+        answer = (x / y) * 100;
+        result.innerText = x + " is " + answer.toFixed(2) + "% of " + y;
+    } else if (type === "increase") {
+        if (x === 0) {
+            result.innerText = "Original value cannot be zero.";
+            result.style.display = "block";
+            return;
+        }
+        answer = ((y - x) / Math.abs(x)) * 100;
+        result.innerText = "Percentage change: " + answer.toFixed(2) + "% " + (answer >= 0 ? "increase" : "decrease");
+    } else {
+        if (x === 0) {
+            result.innerText = "Original value cannot be zero.";
+            result.style.display = "block";
+            return;
+        }
+        answer = ((x - y) / Math.abs(x)) * 100;
+        result.innerText = "Percentage change: " + answer.toFixed(2) + "% " + (answer >= 0 ? "decrease" : "increase");
+    }
+
+    result.style.display = "block";
+}
+
+changeCalculator();
+</script>
+
+</body>
+</html>
