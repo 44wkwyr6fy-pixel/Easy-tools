@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bitcoin Profit Calculator - Calculate BTC Profit & Loss | EasyTools</title>
+
+<meta name="description" content="Calculate Bitcoin profit, loss, investment value and return percentage with our free Bitcoin Profit Calculator. Simple and easy to use.">
+
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/bitcoin-calculator.html">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f8ff;
+ color:#172033;
+}
+header{
+ background:white;
+ padding:18px 6%;
+ border-bottom:1px solid #e5eaf3;
+}
+.logo{
+ font-size:25px;
+ font-weight:800;
+ color:#2563eb;
+ text-decoration:none;
+}
+.logo span{color:#172033}
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:30px 18px;
+}
+.calculator,.content{
+ background:white;
+ padding:25px;
+ border:1px solid #e5eaf3;
+ border-radius:14px;
+ margin-bottom:22px;
+}
+h1{font-size:29px}
+h2{font-size:21px}
+p{
+ color:#64748b;
+ line-height:1.7;
+}
+label{
+ display:block;
+ margin:16px 0 7px;
+ font-weight:bold;
+ font-size:14px;
+}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #d8dfeb;
+ border-radius:8px;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:20px;
+ background:#2563eb;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#1d4ed8}
+.result{
+ display:none;
+ background:#eff6ff;
+ padding:17px;
+ border-radius:9px;
+ margin-top:20px;
+ line-height:2;
+ overflow-wrap:anywhere;
+}
+.result strong{color:#1d4ed8}
+.back{
+ display:inline-block;
+ color:#2563eb;
+ text-decoration:none;
+ font-weight:bold;
+ margin-bottom:15px;
+}
+footer{
+ background:#101d35;
+ color:white;
+ text-align:center;
+ padding:25px;
+ font-size:13px;
+}
+footer a{
+ color:white;
+ margin:0 8px;
+ text-decoration:none;
+}
+@media(max-width:600px){
+ h1{font-size:25px}
+ .calculator,.content{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="logo">Easy<span>Tools</span></a>
+</header>
+
+<main class="container">
+
+<a href="index.html" class="back">← Back to Home</a>
+
+<div class="calculator">
+<h1>₿ Bitcoin Profit Calculator</h1>
+
+<p>Calculate your Bitcoin investment profit, loss and return percentage instantly using this free calculator.</p>
+
+<label>Bitcoin Buy Price (USD)</label>
+<input type="number" id="buy" placeholder="Example: 60000" step="any">
+
+<label>Bitcoin Sell Price (USD)</label>
+<input type="number" id="sell" placeholder="Example: 65000" step="any">
+
+<label>Bitcoin Quantity (BTC)</label>
+<input type="number" id="quantity" placeholder="Example: 0.10" step="any">
+
+<button onclick="calculate()">Calculate Bitcoin Profit</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<div class="content">
+<h2>What Is a Bitcoin Profit Calculator?</h2>
+<p>A Bitcoin Profit Calculator helps investors estimate the profit or loss on a Bitcoin investment. You enter your buying price, selling price and Bitcoin quantity to calculate the result.</p>
+
+<h2>How to Calculate Bitcoin Profit?</h2>
+<p>The basic formula is:</p>
+<p><strong>Investment = Buy Price × Bitcoin Quantity</strong></p>
+<p><strong>Sell Value = Sell Price × Bitcoin Quantity</strong></p>
+<p><strong>Profit or Loss = Sell Value − Investment</strong></p>
+
+<h2>Example of Bitcoin Profit Calculation</h2>
+<p>Suppose you buy 0.10 BTC at $60,000 and sell it at $65,000.</p>
+<p>Your investment is $6,000 and your selling value is $6,500. Your estimated profit is $500, before fees and taxes.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is this Bitcoin calculator free?</h3>
+<p>Yes. You can use this Bitcoin Profit Calculator for free.</p>
+
+<h3>2. Can I calculate Bitcoin losses?</h3>
+<p>Yes. If your selling price is lower than your buying price, the calculator will show your loss.</p>
+
+<h3>3. Does this calculator include trading fees?</h3>
+<p>No. The result does not include exchange fees, taxes or other charges.</p>
+
+<h3>4. Does this calculator show live Bitcoin prices?</h3>
+<p>No. You need to enter the buy and sell prices manually.</p>
+
+<h2>About EasyTools</h2>
+<p>EasyTools offers free online calculators designed to make everyday calculations simple and accessible.</p>
+
+<a href="index.html" class="back">Explore More Free Calculators →</a>
+</div>
+
+</main>
+
+<footer>
+<p>EasyTools © 2026. All rights reserved.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+</p>
+</footer>
+
+<script>
+function calculate(){
+ const buy=document.getElementById("buy").value;
+ const sell=document.getElementById("sell").value;
+ const quantity=document.getElementById("quantity").value;
+ const result=document.getElementById("result");
+
+ result.style.display="block";
+
+ if(buy==="" || sell==="" || quantity==="" ||
+ Number(buy)<=0 || Number(sell)<0 || Number(quantity)<=0){
+  result.innerHTML="⚠️ Please enter valid values.";
+  return;
+ }
+
+ const investment=Number(buy)*Number(quantity);
+ const sellValue=Number(sell)*Number(quantity);
+ const profit=sellValue-investment;
+ const percentage=(profit/investment)*100;
+
+ result.innerHTML=
+ "Investment: <strong>$"+investment.toFixed(2)+"</strong><br>"+
+ "Selling Value: <strong>$"+sellValue.toFixed(2)+"</strong><br>"+
+ (profit>=0?"Profit: ":"Loss: ")+
+ "<strong>$"+Math.abs(profit).toFixed(2)+"</strong><br>"+
+ "Return: <strong>"+percentage.toFixed(2)+"%</strong>";
+}
+</script>
+
+</body>
+</html>
