@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BMI Calculator - Check Your Body Mass Index | EasyTools</title>
+<meta name="description" content="Use our free BMI Calculator to calculate your Body Mass Index using your height and weight. Check your BMI category and understand your result.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/bmi-calculator.html">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f8ff;
+ color:#172033;
+}
+header{
+ background:white;
+ padding:18px 6%;
+ border-bottom:1px solid #e5eaf3;
+}
+.logo{
+ font-size:25px;
+ font-weight:800;
+ color:#2563eb;
+ text-decoration:none;
+}
+.logo span{color:#172033}
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:30px 18px;
+}
+.calculator,.content{
+ background:white;
+ padding:25px;
+ border:1px solid #e5eaf3;
+ border-radius:14px;
+ margin-bottom:22px;
+}
+h1{font-size:29px}
+h2{font-size:21px}
+p{
+ color:#64748b;
+ line-height:1.7;
+}
+label{
+ display:block;
+ margin:16px 0 7px;
+ font-weight:bold;
+ font-size:14px;
+}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #d8dfeb;
+ border-radius:8px;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:20px;
+ background:#2563eb;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#1d4ed8}
+.result{
+ display:none;
+ background:#eff6ff;
+ padding:17px;
+ border-radius:9px;
+ margin-top:20px;
+ line-height:2;
+ overflow-wrap:anywhere;
+}
+.result strong{color:#1d4ed8}
+.back{
+ display:inline-block;
+ color:#2563eb;
+ text-decoration:none;
+ font-weight:bold;
+ margin-bottom:15px;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin-top:15px;
+}
+th,td{
+ border:1px solid #e5eaf3;
+ padding:12px;
+ text-align:left;
+ font-size:14px;
+}
+th{background:#eff6ff}
+footer{
+ background:#101d35;
+ color:white;
+ text-align:center;
+ padding:25px;
+ font-size:13px;
+}
+footer a{
+ color:white;
+ margin:0 8px;
+ text-decoration:none;
+}
+@media(max-width:600px){
+ h1{font-size:25px}
+ .calculator,.content{padding:19px}
+ th,td{padding:9px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="logo">Easy<span>Tools</span></a>
+</header>
+
+<main class="container">
+
+<a href="index.html" class="back">← Back to Home</a>
+
+<div class="calculator">
+
+<h1>⚖️ BMI Calculator</h1>
+
+<p>Calculate your Body Mass Index (BMI) using your weight and height. Find out which BMI category you fall into with this free online calculator.</p>
+
+<label>Weight (kg)</label>
+<input type="number" id="weight" placeholder="Example: 60" step="any">
+
+<label>Height (cm)</label>
+<input type="number" id="height" placeholder="Example: 170" step="any">
+
+<button onclick="calculateBMI()">Calculate BMI</button>
+
+<div class="result" id="result" aria-live="polite"></div>
+
+</div>
+
+<div class="content">
+
+<h2>What Is BMI?</h2>
+
+<p>Body Mass Index (BMI) is a measurement that uses a person's weight and height to estimate whether their weight is within a healthy range. It is commonly used as a screening tool to understand weight categories.</p>
+
+<h2>BMI Formula</h2>
+
+<p>The BMI formula is:</p>
+
+<p><strong>BMI = Weight (kg) ÷ Height (m)²</strong></p>
+
+<p>For example, if your weight is 60 kg and your height is 1.70 metres:</p>
+
+<p>BMI = 60 ÷ (1.70 × 1.70) = 20.76</p>
+
+<h2>BMI Categories for Adults</h2>
+
+<table>
+<tr>
+<th>BMI Range</th>
+<th>Category</th>
+</tr>
+<tr>
+<td>Below 18.5</td>
+<td>Underweight</td>
+</tr>
+<tr>
+<td>18.5 – 24.9</td>
+<td>Normal weight</td>
+</tr>
+<tr>
+<td>25 – 29.9</td>
+<td>Overweight</td>
+</tr>
+<tr>
+<td>30 or above</td>
+<td>Obesity</td>
+</tr>
+</table>
+
+<h2>Why Is BMI Important?</h2>
+
+<p>BMI can help adults understand their weight category and identify whether further health assessment may be useful. However, BMI does not directly measure body fat and cannot distinguish muscle from fat.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is this BMI calculator free?</h3>
+<p>Yes. You can use our BMI calculator for free.</p>
+
+<h3>2. What is a normal BMI?</h3>
+<p>For most adults, a BMI between 18.5 and 24.9 is classified as normal weight.</p>
+
+<h3>3. Is BMI accurate for everyone?</h3>
+<p>BMI is a screening tool, not a diagnosis. It may not accurately represent body composition in athletes, pregnant people and some other groups.</p>
+
+<h3>4. Can children use adult BMI categories?</h3>
+<p>No. Children and teenagers need age-specific BMI calculations and growth charts.</p>
+
+<h3>5. Does BMI measure body fat directly?</h3>
+<p>No. BMI uses height and weight. It does not directly measure body fat.</p>
+
+<h2>About EasyTools</h2>
+
+<p>EasyTools provides free online calculators to make everyday calculations simple, quick and accessible.</p>
+
+<a href="index.html" class="back">Explore More Free Calculators →</a>
+
+<p><small>Disclaimer: This calculator provides an estimate for informational purposes only. It is not a medical diagnosis or a substitute for professional medical advice.</small></p>
+
+</div>
+
+</main>
+
+<footer>
+<p>EasyTools © 2026. All rights reserved.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+</p>
+</footer>
+
+<script>
+function calculateBMI(){
+
+ const weight=document.getElementById("weight").value;
+ const height=document.getElementById("height").value;
+ const result=document.getElementById("result");
+
+ result.style.display="block";
+
+ if(weight==="" || height==="" ||
+ Number(weight)<=0 || Number(height)<=0){
+  result.innerHTML="⚠️ Please enter valid weight and height.";
+  return;
+ }
+
+ const w=Number(weight);
+ const h=Number(height)/100;
+
+ if(!Number.isFinite(w) || !Number.isFinite(h) ||
+    w>1000 || h>3){
+  result.innerHTML="⚠️ Please enter realistic values.";
+  return;
+ }
+
+ const bmi=w/(h*h);
+
+ let category="";
+
+ if(bmi<18.5){
+  category="Underweight";
+ }
+ else if(bmi<25){
+  category="Normal weight";
+ }
+ else if(bmi<30){
+  category="Overweight";
+ }
+ else{
+  category="Obesity";
+ }
+
+ result.innerHTML=
+ "Your BMI: <strong>"+bmi.toFixed(2)+"</strong><br>"+
+ "Category: <strong>"+category+"</strong><br>"+
+ "This result is an estimate for adults.";
+}
+</script>
+
+</body>
+</html>
