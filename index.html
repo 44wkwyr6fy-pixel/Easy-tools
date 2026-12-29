@@ -314,21 +314,37 @@ header {
 .tool-simple { background:#f0e9ff; }
 .tool-compound { background:#e5f0ff; }
 .tool-gst { background:#ffe8ed; }
+
 .tool-icon {
     width:49px;
     height:49px;
     border-radius:15px;
     display:grid;
     place-items:center;
-    font-size:23px;
     background:#ffffffb8;
     margin-bottom:17px;
+    color:#263b68;
+}
+.tool-icon svg {
+    width:27px;
+    height:27px;
+    display:block;
+    stroke:currentColor;
 }
 .tool-main .tool-icon {
     width:65px;
     height:65px;
-    font-size:31px;
 }
+.tool-main .tool-icon svg {
+    width:35px;
+    height:35px;
+}
+.tool-bitcoin .tool-icon { color:#d88916; }
+.tool-bmi .tool-icon { color:#15966c; }
+.tool-simple .tool-icon { color:#8054ce; }
+.tool-compound .tool-icon { color:#3478db; }
+.tool-gst .tool-icon { color:#df5572; }
+
 .tool h3 {
     font-size:21px;
     letter-spacing:-.6px;
@@ -555,7 +571,10 @@ footer {
     .main-decoration strong { font-size:21px; }
     .tool h3 { font-size:17px; }
     .tool p { font-size:11px; }
-    .tool-icon { width:40px; height:40px; font-size:19px; }
+    .tool-icon { width:40px; height:40px; }
+    .tool-icon svg { width:23px; height:23px; }
+    .tool-main .tool-icon { width:55px; height:55px; }
+    .tool-main .tool-icon svg { width:31px; height:31px; }
     .tool-link { font-size:11px; }
     .feature-grid { grid-template-columns:1fr; }
     .faq-list { grid-template-columns:1fr; }
@@ -676,7 +695,13 @@ footer {
 
             <a href="percentage-calculator.html" class="tool tool-main" data-name="percentage calculator percent increase decrease">
                 <div>
-                    <div class="tool-icon">％</div>
+                    <div class="tool-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <circle cx="7" cy="7" r="3"/>
+                            <circle cx="17" cy="17" r="3"/>
+                            <path d="M19 5L5 19"/>
+                        </svg>
+                    </div>
                     <h3>Percentage Calculator</h3>
                     <p>
                         Calculate percentages, percentage increase,
@@ -697,7 +722,12 @@ footer {
 
             <a href="bitcoin-calculator.html" class="tool tool-bitcoin" data-name="bitcoin calculator crypto profit loss">
                 <div>
-                    <div class="tool-icon">₿</div>
+                    <div class="tool-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M9 6h4.5a2.5 2.5 0 0 1 0 5H9h5a2.5 2.5 0 0 1 0 5H9M11 4v16M14 4v2M14 18v2"/>
+                        </svg>
+                    </div>
                     <h3>Bitcoin Calculator</h3>
                     <p>Calculate potential Bitcoin profit or loss.</p>
                 </div>
@@ -706,7 +736,12 @@ footer {
 
             <a href="bmi-calculator.html" class="tool tool-bmi" data-name="bmi calculator body mass index health weight">
                 <div>
-                    <div class="tool-icon">♡</div>
+                    <div class="tool-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="5" r="2.5"/>
+                            <path d="M9 21l1-7-3-3 2-3h6l2 3-3 3 1 7M8 13h8"/>
+                        </svg>
+                    </div>
                     <h3>BMI Calculator</h3>
                     <p>Check your body mass index using height and weight.</p>
                 </div>
@@ -715,7 +750,12 @@ footer {
 
             <a href="simple-interest-calculator.html" class="tool tool-simple" data-name="simple interest calculator">
                 <div>
-                    <div class="tool-icon">₹</div>
+                    <div class="tool-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <path d="M8 8h8M12 6v12M8 15h8"/>
+                        </svg>
+                    </div>
                     <h3>Simple Interest</h3>
                     <p>Calculate interest and total amount with ease.</p>
                 </div>
@@ -724,7 +764,13 @@ footer {
 
             <a href="compound-interest-calculator.html" class="tool tool-compound" data-name="compound interest calculator">
                 <div>
-                    <div class="tool-icon">↗</div>
+                    <div class="tool-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 17l6-6 4 3 8-9"/>
+                            <path d="M15 5h6v6"/>
+                            <path d="M3 21h18"/>
+                        </svg>
+                    </div>
                     <h3>Compound Interest</h3>
                     <p>Understand compound growth on your investment.</p>
                 </div>
@@ -733,7 +779,12 @@ footer {
 
             <a href="gst-calculator.html" class="tool tool-gst" data-name="gst calculator goods services tax">
                 <div>
-                    <div class="tool-icon">%</div>
+                    <div class="tool-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/>
+                            <path d="M9 8h6M9 12h2M14 12h1M9 16h6"/>
+                        </svg>
+                    </div>
                     <h3>GST Calculator</h3>
                     <p>Calculate GST amounts and total prices.</p>
                 </div>
