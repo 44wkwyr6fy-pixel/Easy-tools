@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simple Interest Calculator - Free Online Calculator | EasyTools</title>
+<meta name="description" content="Calculate simple interest and total amount instantly with our free online simple interest calculator. Enter principal, interest rate and time.">
+<meta name="keywords" content="simple interest calculator, interest calculator, simple interest formula, total amount calculator">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/simple-interest-calculator.html">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+    line-height: 1.6;
+}
+header {
+    background: #102a56;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+header h1 {
+    font-size: 27px;
+}
+header p {
+    color: #dce8ff;
+    margin-top: 5px;
+}
+nav {
+    background: white;
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+nav a {
+    color: #174ea6;
+    text-decoration: none;
+    font-weight: bold;
+}
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    margin-bottom: 22px;
+}
+h2 {
+    color: #102a56;
+    margin-bottom: 15px;
+}
+h3 {
+    color: #174ea6;
+    margin: 17px 0 8px;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #1765d1;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+button:hover {
+    background: #104da5;
+}
+.result {
+    background: #eaf2ff;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 15px;
+    color: #123d7a;
+    display: none;
+    overflow-wrap: anywhere;
+}
+.result p {
+    margin: 6px 0;
+    font-weight: bold;
+}
+.result strong {
+    font-size: 20px;
+}
+p {
+    margin-bottom: 12px;
+}
+ul {
+    padding-left: 22px;
+    margin-bottom: 12px;
+}
+footer {
+    background: #102a56;
+    color: white;
+    text-align: center;
+    padding: 24px 15px;
+    margin-top: 35px;
+}
+footer a {
+    color: #dce8ff;
+    text-decoration: none;
+    margin: 0 8px;
+}
+footer p {
+    margin: 8px 0;
+}
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+    .card {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>EasyTools</h1>
+    <p>Free Online Calculators for Everyone</p>
+</header>
+
+<nav>
+    <a href="index.html">← Back to Home</a>
+</nav>
+
+<div class="container">
+
+<div class="card">
+    <h2>Free Simple Interest Calculator</h2>
+    <p>Calculate simple interest and the total amount on your investment or loan. Enter the principal amount, annual interest rate and time.</p>
+
+    <label for="principal">Principal Amount (₹)</label>
+    <input type="number" id="principal" placeholder="Example: 10000" min="0" step="any">
+
+    <label for="rate">Annual Interest Rate (%)</label>
+    <input type="number" id="rate" placeholder="Example: 5" min="0" step="any">
+
+    <label for="time">Time (Years)</label>
+    <input type="number" id="time" placeholder="Example: 2" min="0" step="any">
+
+    <button onclick="calculateInterest()">Calculate Simple Interest</button>
+
+    <div class="result" id="result" aria-live="polite">
+        <p>Principal Amount: <span id="pResult"></span></p>
+        <p>Simple Interest: <span id="siResult"></span></p>
+        <p>Total Amount: <strong id="totalResult"></strong></p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>What Is Simple Interest?</h2>
+    <p>Simple interest is the interest calculated only on the original principal amount for a specific period. It does not include interest on previously earned interest.</p>
+    <p>It is commonly used for basic loan and investment calculations.</p>
+
+    <h2>Simple Interest Formula</h2>
+    <p><strong>SI = (P × R × T) ÷ 100</strong></p>
+    <ul>
+        <li><strong>P:</strong> Principal amount</li>
+        <li><strong>R:</strong> Annual interest rate</li>
+        <li><strong>T:</strong> Time in years</li>
+        <li><strong>SI:</strong> Simple interest</li>
+    </ul>
+    <p><strong>Total Amount = Principal + Simple Interest</strong></p>
+</div>
+
+<div class="card">
+    <h2>Simple Interest Calculation Example</h2>
+    <p>Suppose you deposit ₹10,000 at an annual interest rate of 5% for 2 years.</p>
+
+    <h3>Step 1: Apply the Formula</h3>
+    <p>SI = (10,000 × 5 × 2) ÷ 100</p>
+
+    <h3>Step 2: Calculate Interest</h3>
+    <p>Simple Interest = ₹1,000</p>
+
+    <h3>Step 3: Calculate Total Amount</h3>
+    <p>Total Amount = ₹10,000 + ₹1,000 = ₹11,000</p>
+</div>
+
+<div class="card">
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>1. What is the formula for simple interest?</h3>
+    <p>The formula is SI = (P × R × T) ÷ 100.</p>
+
+    <h3>2. Is simple interest calculated on the original amount?</h3>
+    <p>Yes, simple interest is calculated only on the original principal amount.</p>
+
+    <h3>3. What is the difference between simple and compound interest?</h3>
+    <p>Simple interest is calculated on the original principal, while compound interest is calculated on the principal plus accumulated interest.</p>
+
+    <h3>4. Is this calculator free?</h3>
+    <p>Yes, the EasyTools simple interest calculator is free to use.</p>
+
+    <h3>5. Can I calculate interest for months?</h3>
+    <p>Yes. Convert months into years by dividing the number of months by 12 before entering the time.</p>
+</div>
+
+<div class="card">
+    <h2>About EasyTools</h2>
+    <p>EasyTools provides free and simple online calculators to help users perform everyday calculations quickly. Our goal is to make useful online tools accessible to everyone.</p>
+</div>
+
+</div>
+
+<footer>
+    <p>EasyTools © 2026. All rights reserved.</p>
+    <p>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+    </p>
+    <p>Free Online Calculators for Everyone</p>
+</footer>
+
+<script>
+function calculateInterest() {
+    const principal = parseFloat(document.getElementById("principal").value);
+    const rate = parseFloat(document.getElementById("rate").value);
+    const time = parseFloat(document.getElementById("time").value);
+    const result = document.getElementById("result");
+
+    if (
+        !Number.isFinite(principal) ||
+        !Number.isFinite(rate) ||
+        !Number.isFinite(time) ||
+        principal <= 0 ||
+        rate < 0 ||
+        time < 0
+    ) {
+        alert("Please enter a positive principal amount and valid rate and time.");
+        return;
+    }
+
+    const interest = (principal * rate * time) / 100;
+    const total = principal + interest;
+
+    function formatMoney(value) {
+        return "₹" + value.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    document.getElementById("pResult").innerText = formatMoney(principal);
+    document.getElementById("siResult").innerText = formatMoney(interest);
+    document.getElementById("totalResult").innerText = formatMoney(total);
+
+    result.style.display = "block";
+}
+</script>
+
+</body>
+</html>
