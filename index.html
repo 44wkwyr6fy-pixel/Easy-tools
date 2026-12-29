@@ -94,6 +94,8 @@ nav a{
 }
 
 .tool-card{
+ display:block;
+ width:100%;
  background:white;
  border:1px solid #e5eaf3;
  border-radius:14px;
@@ -101,6 +103,9 @@ nav a{
  cursor:pointer;
  transition:.2s;
  text-align:left;
+ font-family:inherit;
+ color:inherit;
+ text-decoration:none;
 }
 
 .tool-card:hover{
@@ -285,58 +290,46 @@ footer a{
 </div>
 
 <div class="tools-grid">
- <button class="tool-card" onclick="showTool('bitcoin')">
+
+<a class="tool-card" href="bitcoin-calculator.html">
   <div class="tool-icon">₿</div>
   <h3>Bitcoin Calculator</h3>
   <p>Calculate Bitcoin profit, loss and return.</p>
- </button>
+</a>
 
- <button class="tool-card" onclick="showTool('bmi')">
+<button class="tool-card" onclick="showTool('bmi')">
   <div class="tool-icon">⚖️</div>
   <h3>BMI Calculator</h3>
   <p>Check your Body Mass Index.</p>
- </button>
+</button>
 
- <button class="tool-card" onclick="showTool('percentage')">
+<button class="tool-card" onclick="showTool('percentage')">
   <div class="tool-icon">📊</div>
   <h3>Percentage Calculator</h3>
   <p>Calculate percentages easily.</p>
- </button>
+</button>
 
- <button class="tool-card" onclick="showTool('simple')">
+<button class="tool-card" onclick="showTool('simple')">
   <div class="tool-icon">💰</div>
   <h3>Simple Interest</h3>
   <p>Calculate simple interest and total amount.</p>
- </button>
+</button>
 
- <button class="tool-card" onclick="showTool('compound')">
+<button class="tool-card" onclick="showTool('compound')">
   <div class="tool-icon">📈</div>
   <h3>Compound Interest</h3>
   <p>Calculate compound interest growth.</p>
- </button>
+</button>
 
- <button class="tool-card" onclick="showTool('gst')">
+<button class="tool-card" onclick="showTool('gst')">
   <div class="tool-icon">🧾</div>
   <h3>GST Calculator</h3>
   <p>Calculate GST amount and final price.</p>
- </button>
+</button>
+
 </div>
 
 <div id="calculator-area">
-
-<div id="bitcoin" class="calculator tool">
- <button class="back" onclick="showTools()">← All Calculators</button>
- <h2>₿ Bitcoin Profit Calculator</h2>
- <p class="subtitle">Calculate your Bitcoin investment returns.</p>
- <label>Buy Price (USD)</label>
- <input id="btcBuy" type="number" step="any" placeholder="60000">
- <label>Sell Price (USD)</label>
- <input id="btcSell" type="number" step="any" placeholder="65000">
- <label>Bitcoin Quantity (BTC)</label>
- <input id="btcQty" type="number" step="any" placeholder="0.10">
- <button class="calculate" onclick="bitcoinCalc()">Calculate Profit</button>
- <div id="btcResult" class="result"></div>
-</div>
 
 <div id="bmi" class="calculator tool">
  <button class="back" onclick="showTools()">← All Calculators</button>
@@ -449,25 +442,6 @@ function displayResult(id,html){
  const r=document.getElementById(id);
  r.style.display="block";
  r.innerHTML=html;
-}
-
-function bitcoinCalc(){
- const b=Number(document.getElementById("btcBuy").value);
- const s=Number(document.getElementById("btcSell").value);
- const q=Number(document.getElementById("btcQty").value);
- if(b<=0||s<=0||q<=0){
-  displayResult("btcResult","⚠️ Please enter valid values.");
-  return;
- }
- const investment=b*q;
- const sell=s*q;
- const profit=sell-investment;
- const pct=(profit/investment)*100;
- displayResult("btcResult",
-  "Investment: $"+investment.toFixed(2)+"<br>"+
-  "Sell Value: $"+sell.toFixed(2)+"<br>"+
-  "Profit/Loss: <strong>$"+profit.toFixed(2)+"</strong><br>"+
-  "Return: "+pct.toFixed(2)+"%");
 }
 
 function bmiCalc(){
