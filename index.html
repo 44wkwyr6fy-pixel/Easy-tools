@@ -7,31 +7,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>EasyTools - Free Online Calculators for Everyday Use</title>
-<meta name="description" content="EasyTools offers free online calculators for BMI, percentage, Bitcoin profit, GST, simple interest and compound interest. Fast, simple and easy to use.">
+<meta name="description" content="Use free online calculators at EasyTools for BMI, percentage, Bitcoin profit, GST, simple interest and compound interest. Simple tools for everyday calculations.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/">
 
+<meta property="og:title" content="EasyTools - Free Online Calculators">
+<meta property="og:description" content="Free online calculators for BMI, percentage, Bitcoin, GST and interest calculations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://44wkwyr6fy-pixel.github.io/Easy-tools/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://44wkwyr6fy-pixel.github.io/Easy-tools/#website",
+      "url": "https://44wkwyr6fy-pixel.github.io/Easy-tools/",
+      "name": "EasyTools",
+      "description": "Free online calculators for everyday calculations.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://44wkwyr6fy-pixel.github.io/Easy-tools/#webpage",
+      "url": "https://44wkwyr6fy-pixel.github.io/Easy-tools/",
+      "name": "EasyTools - Free Online Calculators",
+      "isPartOf": {
+        "@id": "https://44wkwyr6fy-pixel.github.io/Easy-tools/#website"
+      },
+      "description": "Explore free online calculators for percentage, BMI, Bitcoin profit, GST, simple interest and compound interest.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ItemList",
+      "name": "Free Online Calculators",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Percentage Calculator",
+          "url": "https://44wkwyr6fy-pixel.github.io/Easy-tools/percentage-calculator.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bitcoin Calculator",
+          "url": "https://44wkwyr6fy-pixel.github.io/Easy-tools/bitcoin-calculator.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BMI Calculator",
+          "url": "https://44wkwyr6fy-pixel.github.io/Easy-tools/bmi-calculator.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Simple Interest Calculator",
+          "url": "https://44wkwyr6fy-pixel.github.io/Easy-tools/simple-interest-calculator.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Compound Interest Calculator",
+          "url": "https://44wkwyr6fy-pixel.github.io/Easy-tools/compound-interest-calculator.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "GST Calculator",
+          "url": "https://44wkwyr6fy-pixel.github.io/Easy-tools/gst-calculator.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
 <style>
 :root {
-    --bg: #f5f7fb;
-    --white: #ffffff;
-    --navy: #101c35;
-    --blue: #315cf5;
-    --muted: #78839a;
-    --border: #e8ecf3;
+    --bg:#f5f7fb;
+    --white:#ffffff;
+    --navy:#101c35;
+    --blue:#315cf5;
+    --muted:#78839a;
+    --border:#e8ecf3;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     background:var(--bg);
     color:var(--navy);
     line-height:1.6;
 }
 a { text-decoration:none; color:inherit; }
-.container { width:min(1160px, 91%); margin:auto; }
+.container { width:min(1160px,91%); margin:auto; }
 
-/* HEADER */
 header {
     background:rgba(255,255,255,.88);
     border-bottom:1px solid var(--border);
@@ -84,7 +157,6 @@ header {
     font-weight:700;
 }
 
-/* HERO */
 .hero { padding:78px 0 70px; }
 .hero-grid {
     display:grid;
@@ -111,7 +183,7 @@ header {
     border-radius:50%;
 }
 .hero h1 {
-    font-size:clamp(43px, 6vw, 70px);
+    font-size:clamp(43px,6vw,70px);
     line-height:1.04;
     letter-spacing:-3.5px;
     margin:22px 0;
@@ -150,13 +222,8 @@ header {
     font-weight:700;
     font-size:14px;
 }
-.hero-note {
-    margin-top:23px;
-    color:#929caf;
-    font-size:12px;
-}
+.hero-note { margin-top:23px; color:#929caf; font-size:12px; }
 
-/* HERO DASHBOARD */
 .dashboard {
     background:#111e3a;
     border-radius:27px;
@@ -237,7 +304,6 @@ header {
     position:relative;
 }
 
-/* SECTION */
 .section { padding:55px 0 80px; }
 .section-top {
     display:flex;
@@ -259,14 +325,15 @@ header {
     line-height:1.15;
     margin-top:8px;
 }
-.section-desc {
-    color:var(--muted);
-    font-size:14px;
-    max-width:390px;
-}
+.section-desc { color:var(--muted); font-size:14px; max-width:390px; }
 
-/* SEARCH */
 .search-wrap { margin:0 0 27px; }
+.search-label {
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:8px;
+}
 .search-box {
     width:100%;
     border:1px solid var(--border);
@@ -280,7 +347,6 @@ header {
 }
 .search-box:focus { border-color:var(--blue); }
 
-/* BENTO GRID */
 .bento {
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -294,7 +360,7 @@ header {
     flex-direction:column;
     justify-content:space-between;
     min-height:220px;
-    transition:transform .25s, box-shadow .25s;
+    transition:transform .25s,box-shadow .25s;
     overflow:hidden;
     position:relative;
 }
@@ -325,41 +391,18 @@ header {
     margin-bottom:17px;
     color:#263b68;
 }
-.tool-icon svg {
-    width:27px;
-    height:27px;
-    display:block;
-    stroke:currentColor;
-}
-.tool-main .tool-icon {
-    width:65px;
-    height:65px;
-}
-.tool-main .tool-icon svg {
-    width:35px;
-    height:35px;
-}
+.tool-icon svg { width:27px; height:27px; display:block; stroke:currentColor; }
+.tool-main .tool-icon { width:65px; height:65px; }
+.tool-main .tool-icon svg { width:35px; height:35px; }
 .tool-bitcoin .tool-icon { color:#d88916; }
 .tool-bmi .tool-icon { color:#15966c; }
 .tool-simple .tool-icon { color:#8054ce; }
 .tool-compound .tool-icon { color:#3478db; }
 .tool-gst .tool-icon { color:#df5572; }
 
-.tool h3 {
-    font-size:21px;
-    letter-spacing:-.6px;
-    margin-bottom:7px;
-}
-.tool-main h3 {
-    font-size:34px;
-    letter-spacing:-1.2px;
-    max-width:400px;
-}
-.tool p {
-    color:#64718b;
-    font-size:13px;
-    max-width:330px;
-}
+.tool h3 { font-size:21px; letter-spacing:-.6px; margin-bottom:7px; }
+.tool-main h3 { font-size:34px; letter-spacing:-1.2px; max-width:400px; }
+.tool p { color:#64718b; font-size:13px; max-width:330px; }
 .tool-main p { font-size:15px; max-width:390px; }
 .tool-link {
     display:inline-flex;
@@ -385,21 +428,11 @@ header {
     box-shadow:0 15px 35px #315cf51b;
 }
 .main-decoration small { color:#71809c; font-size:10px; }
-.main-decoration strong {
-    display:block;
-    font-size:26px;
-    margin:5px 0;
-}
-.fake-line {
-    height:7px;
-    border-radius:10px;
-    background:#c6d4ff;
-    margin-top:9px;
-}
+.main-decoration strong { display:block; font-size:26px; margin:5px 0; }
+.fake-line { height:7px; border-radius:10px; background:#c6d4ff; margin-top:9px; }
 .fake-line:nth-child(3) { width:70%; }
 .fake-line:nth-child(4) { width:45%; }
 
-/* ABOUT */
 .about { padding:30px 0 85px; }
 .about-panel {
     background:#111e3a;
@@ -417,18 +450,8 @@ header {
     line-height:1.15;
     margin:13px 0;
 }
-.about-panel p {
-    color:#b4c0d7;
-    font-size:14px;
-    max-width:560px;
-    line-height:1.9;
-}
-.about-art {
-    min-height:180px;
-    display:grid;
-    place-items:center;
-    position:relative;
-}
+.about-panel p { color:#b4c0d7; font-size:14px; max-width:560px; line-height:1.9; }
+.about-art { min-height:180px; display:grid; place-items:center; position:relative; }
 .art-circle {
     width:150px;
     height:150px;
@@ -441,10 +464,7 @@ header {
 }
 .art-circle svg { width:80px; height:80px; }
 
-/* FEATURES */
-.features {
-    padding:0 0 85px;
-}
+.features { padding:0 0 85px; }
 .feature-grid {
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -457,14 +477,37 @@ header {
     border-radius:18px;
     padding:24px;
 }
-.feature-icon {
-    font-size:23px;
-    margin-bottom:13px;
-}
+.feature-icon { font-size:23px; margin-bottom:13px; }
 .feature h3 { font-size:16px; margin-bottom:7px; }
 .feature p { color:var(--muted); font-size:13px; }
 
-/* FAQ */
+.how-to { padding:0 0 85px; }
+.how-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:27px;
+}
+.how-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+}
+.step-number {
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:#e9eeff;
+    color:var(--blue);
+    font-weight:850;
+    margin-bottom:15px;
+}
+.how-card h3 { font-size:17px; margin-bottom:8px; }
+.how-card p { color:var(--muted); font-size:13px; }
+
 .faq { padding:0 0 85px; }
 .faq-list {
     margin-top:25px;
@@ -478,23 +521,10 @@ details {
     border-radius:14px;
     padding:18px;
 }
-summary {
-    cursor:pointer;
-    font-size:14px;
-    font-weight:750;
-}
-details p {
-    color:var(--muted);
-    font-size:13px;
-    margin-top:12px;
-}
+summary { cursor:pointer; font-size:14px; font-weight:750; }
+details p { color:var(--muted); font-size:13px; margin-top:12px; }
 
-/* FOOTER */
-footer {
-    background:#101c35;
-    color:white;
-    padding:45px 0 23px;
-}
+footer { background:#101c35; color:white; padding:45px 0 23px; }
 .footer-top {
     display:flex;
     justify-content:space-between;
@@ -523,22 +553,15 @@ footer {
     flex-wrap:wrap;
 }
 
-/* RESPONSIVE */
 @media(max-width:800px) {
     .hero-grid { grid-template-columns:1fr; gap:35px; }
     .hero { padding:55px 0; }
     .dashboard { max-width:550px; }
-    .bento {
-        grid-template-columns:repeat(2,1fr);
-        grid-template-rows:auto;
-    }
-    .tool-main {
-        grid-column:span 2;
-        grid-row:auto;
-        min-height:330px;
-    }
+    .bento { grid-template-columns:repeat(2,1fr); grid-template-rows:auto; }
+    .tool-main { grid-column:span 2; grid-row:auto; min-height:330px; }
     .about-panel { grid-template-columns:1fr; padding:35px; }
     .about-art { display:none; }
+    .how-grid { grid-template-columns:1fr 1fr; }
 }
 @media(max-width:560px) {
     .nav { min-height:66px; }
@@ -555,19 +578,10 @@ footer {
     .section-desc { margin-top:12px; }
     .bento { grid-template-columns:1fr 1fr; gap:11px; }
     .tool { padding:17px; min-height:205px; border-radius:17px; }
-    .tool-main {
-        grid-column:span 2;
-        min-height:330px;
-    }
+    .tool-main { grid-column:span 2; min-height:330px; }
     .tool-main h3 { font-size:28px; }
     .tool-main p { font-size:13px; max-width:280px; }
-    .main-decoration {
-        width:145px;
-        height:120px;
-        right:15px;
-        bottom:15px;
-        padding:12px;
-    }
+    .main-decoration { width:145px; height:120px; right:15px; bottom:15px; padding:12px; }
     .main-decoration strong { font-size:21px; }
     .tool h3 { font-size:17px; }
     .tool p { font-size:11px; }
@@ -576,7 +590,7 @@ footer {
     .tool-main .tool-icon { width:55px; height:55px; }
     .tool-main .tool-icon svg { width:31px; height:31px; }
     .tool-link { font-size:11px; }
-    .feature-grid { grid-template-columns:1fr; }
+    .feature-grid,.how-grid { grid-template-columns:1fr; }
     .faq-list { grid-template-columns:1fr; }
     .about-panel { padding:27px; }
     .footer-top { display:block; }
@@ -599,7 +613,7 @@ footer {
             EasyTools
         </a>
 
-        <nav class="navlinks">
+        <nav class="navlinks" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="#calculators">Tools</a>
             <a href="about.html">About</a>
@@ -614,23 +628,18 @@ footer {
 
 <section class="hero">
     <div class="container hero-grid">
-
         <div>
             <div class="eyebrow"><span class="dot"></span> YOUR EVERYDAY DIGITAL TOOLKIT</div>
-
             <h1>Make numbers<br>work <span>for you.</span></h1>
-
             <p class="hero-copy">
                 Simple online calculators for everyday decisions.
                 Calculate, compare and understand your numbers
                 without complicated steps.
             </p>
-
             <div class="hero-actions">
                 <a href="#calculators" class="primary-btn">Explore calculators ↗</a>
                 <a href="about.html" class="secondary-btn">About EasyTools</a>
             </div>
-
             <p class="hero-note">Free to use · Simple interface · No complicated setup</p>
         </div>
 
@@ -639,12 +648,10 @@ footer {
                 <span class="dash-label">Your calculation workspace</span>
                 <span class="dash-tag">EASYTOOLS</span>
             </div>
-
             <div class="dash-label">A clearer way to calculate</div>
             <div class="dash-number">Think. Calculate. Done.</div>
             <div class="dash-sub">Useful tools for everyday numbers.</div>
-
-            <div class="chart">
+            <div class="chart" aria-hidden="true">
                 <div class="bar" style="height:35%"></div>
                 <div class="bar" style="height:53%"></div>
                 <div class="bar" style="height:43%"></div>
@@ -654,7 +661,6 @@ footer {
                 <div class="bar" style="height:70%"></div>
                 <div class="bar" style="height:96%"></div>
             </div>
-
             <div class="dash-bottom">
                 <div class="dash-stat">
                     <small>Everyday tools</small>
@@ -665,16 +671,13 @@ footer {
                     <strong>Free to use</strong>
                 </div>
             </div>
-
             <div class="dash-caption">A simple workspace for your calculations.</div>
         </div>
-
     </div>
 </section>
 
 <section class="section" id="calculators">
     <div class="container">
-
         <div class="section-top">
             <div>
                 <div class="section-kicker">THE TOOLKIT</div>
@@ -687,8 +690,9 @@ footer {
         </div>
 
         <div class="search-wrap">
+            <label class="search-label" for="toolSearch">Search calculators</label>
             <input type="search" id="toolSearch" class="search-box"
-            placeholder="⌕  Search calculators...">
+            placeholder="Search percentage, BMI, GST and more...">
         </div>
 
         <div class="bento" id="toolGrid">
@@ -703,15 +707,10 @@ footer {
                         </svg>
                     </div>
                     <h3>Percentage Calculator</h3>
-                    <p>
-                        Calculate percentages, percentage increase,
-                        percentage decrease and find what percent
-                        one number is of another.
-                    </p>
+                    <p>Calculate percentages, percentage increase, percentage decrease and find what percent one number is of another.</p>
                     <div class="tool-link">Open calculator <span>↗</span></div>
                 </div>
-
-                <div class="main-decoration">
+                <div class="main-decoration" aria-hidden="true">
                     <small>Quick calculation</small>
                     <strong>25% of 200</strong>
                     <div class="fake-line"></div>
@@ -790,13 +789,39 @@ footer {
                 </div>
                 <div class="tool-link">Calculate GST <span>↗</span></div>
             </a>
-
         </div>
 
-        <p id="noResults" style="display:none;text-align:center;padding:30px;color:#78839a;">
+        <p id="noResults" style="display:none;text-align:center;padding:30px;color:#78839a;" role="status">
             No calculator found. Try another search.
         </p>
+    </div>
+</section>
 
+<section class="how-to">
+    <div class="container">
+        <div class="section-kicker">GETTING STARTED</div>
+        <h2 style="font-size:clamp(29px,4vw,42px);letter-spacing:-1.8px;margin-top:8px;">How to use EasyTools.</h2>
+        <p class="section-desc" style="margin-top:12px;">
+            Follow these simple steps to use an online calculator.
+        </p>
+
+        <div class="how-grid">
+            <div class="how-card">
+                <div class="step-number">01</div>
+                <h3>Choose a calculator</h3>
+                <p>Browse the available tools and select the calculator that matches your calculation.</p>
+            </div>
+            <div class="how-card">
+                <div class="step-number">02</div>
+                <h3>Enter your details</h3>
+                <p>Fill in the required values, such as amount, rate, time, height or weight, depending on the tool.</p>
+            </div>
+            <div class="how-card">
+                <div class="step-number">03</div>
+                <h3>View your result</h3>
+                <p>Use the calculate option to see your result. Review the result before using it for important decisions.</p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -817,7 +842,6 @@ footer {
                     <a href="about.html" class="primary-btn">Discover our story ↗</a>
                 </div>
             </div>
-
             <div class="about-art">
                 <div class="art-circle">
                     <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -833,7 +857,7 @@ footer {
 <section class="features">
     <div class="container">
         <div class="section-kicker">WHY EASYTOOLS</div>
-        <h2 class="section h2" style="padding:0;margin-top:8px;">Built around simplicity.</h2>
+        <h2 style="font-size:clamp(29px,4vw,42px);letter-spacing:-1.8px;margin-top:8px;">Built around simplicity.</h2>
 
         <div class="feature-grid">
             <div class="feature">
@@ -841,13 +865,11 @@ footer {
                 <h3>Simple experience</h3>
                 <p>Easy-to-understand tools with straightforward inputs and results.</p>
             </div>
-
             <div class="feature">
                 <div class="feature-icon">◈</div>
                 <h3>Useful calculations</h3>
                 <p>Explore calculators for finance, percentages, health and more.</p>
             </div>
-
             <div class="feature">
                 <div class="feature-icon">◎</div>
                 <h3>Easy access</h3>
@@ -860,27 +882,47 @@ footer {
 <section class="faq">
     <div class="container">
         <div class="section-kicker">COMMON QUESTIONS</div>
-        <h2 style="font-size:35px;letter-spacing:-1.5px;margin-top:8px;">Frequently asked questions.</h2>
+        <h2 style="font-size:clamp(29px,4vw,38px);letter-spacing:-1.5px;margin-top:8px;">Frequently asked questions.</h2>
 
         <div class="faq-list">
             <details>
                 <summary>Is EasyTools free to use?</summary>
-                <p>Yes. The calculators available on EasyTools are free to use.</p>
+                <p>Yes. The calculators available on EasyTools are free to use through your web browser. You do not need to purchase a subscription to access the available calculator tools.</p>
             </details>
 
             <details>
-                <summary>Which calculators are available?</summary>
-                <p>You can use Bitcoin, BMI, percentage, simple interest, compound interest and GST calculators.</p>
+                <summary>Which calculators are available on EasyTools?</summary>
+                <p>EasyTools currently offers six calculators: Percentage Calculator, Bitcoin Calculator, BMI Calculator, Simple Interest Calculator, Compound Interest Calculator and GST Calculator.</p>
             </details>
 
             <details>
-                <summary>Can I use EasyTools on my phone?</summary>
-                <p>Yes. The website is designed to work on mobile phones, tablets and desktop screens.</p>
+                <summary>How do I calculate a percentage?</summary>
+                <p>Open the Percentage Calculator, choose the calculation type and enter the required numbers. The calculator will display the result based on the values you provide.</p>
+            </details>
+
+            <details>
+                <summary>Can I use EasyTools on my mobile phone?</summary>
+                <p>Yes. EasyTools is designed with a responsive layout so you can access the website using a mobile phone, tablet or desktop browser.</p>
             </details>
 
             <details>
                 <summary>Do I need to install an app?</summary>
-                <p>No. You can open EasyTools directly in your web browser.</p>
+                <p>No. You can open EasyTools directly in a supported web browser. There is no app installation required to use the website.</p>
+            </details>
+
+            <details>
+                <summary>Are calculator results guaranteed to be accurate?</summary>
+                <p>Calculators provide results based on the information entered and their calculation formulas. Always verify important financial, tax or health-related results with an appropriate professional or official source.</p>
+            </details>
+
+            <details>
+                <summary>Can I use the GST Calculator for tax calculations?</summary>
+                <p>The GST Calculator can help estimate GST amounts using the rate and values you enter. For official tax filing or compliance, check the applicable GST rules and consult a qualified tax professional.</p>
+            </details>
+
+            <details>
+                <summary>Does the BMI Calculator provide medical advice?</summary>
+                <p>No. The BMI Calculator provides a general body mass index estimate using height and weight. BMI is only one health indicator and should not replace advice from a healthcare professional.</p>
             </details>
         </div>
     </div>
@@ -892,7 +934,6 @@ footer {
     <div class="container">
         <div class="footer-top">
             <div class="footer-brand">Easy<span>Tools.</span></div>
-
             <div class="footer-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
@@ -901,7 +942,6 @@ footer {
                 <a href="terms.html">Terms</a>
             </div>
         </div>
-
         <div class="footer-bottom">
             <span>© 2026 EasyTools. All rights reserved.</span>
             <span>Simple tools for everyday calculations.</span>
