@@ -7,42 +7,82 @@
 
     <title>Contact Us - EasyTools</title>
     <meta name="description" content="Contact EasyTools for questions, suggestions, feedback, or support.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/contact.html">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             margin: 0;
-            background: #f5f5f5;
-            color: #222;
+            background: #f4f7fb;
+            color: #172033;
+            line-height: 1.6;
         }
 
         header {
-            background: #222;
+            background: #102a56;
             color: white;
-            padding: 20px;
+            padding: 25px 15px;
             text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #dce8ff;
+        }
+
+        nav {
+            background: white;
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav a {
+            color: #174ea6;
+            text-decoration: none;
+            font-weight: bold;
         }
 
         .container {
             max-width: 700px;
-            margin: 40px auto;
+            margin: 35px auto;
             background: white;
             padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
         }
 
-        h1 {
-            margin-top: 0;
+        h2 {
+            color: #102a56;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
         }
 
         input, textarea {
             width: 100%;
-            padding: 12px;
-            margin: 8px 0 18px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
+            padding: 13px;
+            margin: 7px 0 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
         }
 
         textarea {
@@ -51,27 +91,49 @@
         }
 
         button {
-            background: #222;
+            width: 100%;
+            background: #1765d1;
             color: white;
             border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
+            padding: 14px;
+            border-radius: 7px;
             cursor: pointer;
             font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
         }
 
         button:hover {
-            background: #444;
+            background: #104da5;
+        }
+
+        .email {
+            overflow-wrap: anywhere;
         }
 
         footer {
+            background: #102a56;
             text-align: center;
-            padding: 20px;
-            color: #666;
+            padding: 22px 15px;
+            color: white;
+            margin-top: 35px;
         }
 
-        a {
-            color: #222;
+        footer a {
+            color: #dce8ff;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        footer p {
+            margin: 8px 0;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 20px 14px;
+                padding: 22px;
+            }
         }
     </style>
 </head>
@@ -80,8 +142,12 @@
 
 <header>
     <h1>Contact Us</h1>
-    <p>EasyTools</p>
+    <p>EasyTools - We are happy to hear from you</p>
 </header>
+
+<nav>
+    <a href="index.html">← Back to Home</a>
+</nav>
 
 <div class="container">
 
@@ -92,11 +158,17 @@
         related to our tools, feel free to contact us.
     </p>
 
+    <p class="email">
+        Email: <a href="mailto:roshanchauhan844999@gmail.com">
+        roshanchauhan844999@gmail.com</a>
+    </p>
+
     <form action="https://formsubmit.co/roshanchauhan844999@gmail.com"
           method="POST">
 
         <input type="hidden" name="_subject" value="New Message - EasyTools Website">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
 
         <label for="name">Your Name</label>
         <input type="text" id="name" name="name"
@@ -117,7 +189,14 @@
 </div>
 
 <footer>
-    <p>© 2026 EasyTools. All rights reserved.</p>
+    <p>EasyTools © 2026. All rights reserved.</p>
+    <p>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+    </p>
+    <p>Free Online Calculators for Everyone</p>
 </footer>
 
 </body>
