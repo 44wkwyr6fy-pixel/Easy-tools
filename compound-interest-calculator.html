@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Compound Interest Calculator - Free Online Calculator | EasyTools</title>
+<meta name="description" content="Calculate compound interest and total investment value with our free online compound interest calculator. Choose yearly, half-yearly, quarterly or monthly compounding.">
+<meta name="keywords" content="compound interest calculator, compound interest formula, investment calculator, interest calculator">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/compound-interest-calculator.html">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+    line-height: 1.6;
+}
+header {
+    background: #102a56;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+header h1 {
+    font-size: 27px;
+}
+header p {
+    color: #dce8ff;
+    margin-top: 5px;
+}
+nav {
+    background: white;
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+nav a {
+    color: #174ea6;
+    text-decoration: none;
+    font-weight: bold;
+}
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    margin-bottom: 22px;
+}
+h2 {
+    color: #102a56;
+    margin-bottom: 15px;
+}
+h3 {
+    color: #174ea6;
+    margin: 17px 0 8px;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 10px;
+    background: white;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #1765d1;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+button:hover {
+    background: #104da5;
+}
+.result {
+    background: #eaf2ff;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 15px;
+    color: #123d7a;
+    display: none;
+    overflow-wrap: anywhere;
+}
+.result p {
+    margin: 6px 0;
+    font-weight: bold;
+}
+.result strong {
+    font-size: 20px;
+}
+p {
+    margin-bottom: 12px;
+}
+ul {
+    padding-left: 22px;
+    margin-bottom: 12px;
+}
+footer {
+    background: #102a56;
+    color: white;
+    text-align: center;
+    padding: 24px 15px;
+    margin-top: 35px;
+}
+footer a {
+    color: #dce8ff;
+    text-decoration: none;
+    margin: 0 8px;
+}
+footer p {
+    margin: 8px 0;
+}
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+    .card {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>EasyTools</h1>
+    <p>Free Online Calculators for Everyone</p>
+</header>
+
+<nav>
+    <a href="index.html">← Back to Home</a>
+</nav>
+
+<div class="container">
+
+<div class="card">
+    <h2>Free Compound Interest Calculator</h2>
+    <p>Calculate compound interest and the future value of your investment. Enter your principal amount, annual interest rate, time and compounding frequency.</p>
+
+    <label for="principal">Principal Amount (₹)</label>
+    <input type="number" id="principal" placeholder="Example: 10000" min="0" step="any">
+
+    <label for="rate">Annual Interest Rate (%)</label>
+    <input type="number" id="rate" placeholder="Example: 8" min="0" step="any">
+
+    <label for="time">Time (Years)</label>
+    <input type="number" id="time" placeholder="Example: 5" min="0" step="any">
+
+    <label for="frequency">Compounding Frequency</label>
+    <select id="frequency">
+        <option value="1">Yearly</option>
+        <option value="2">Half-Yearly</option>
+        <option value="4">Quarterly</option>
+        <option value="12">Monthly</option>
+    </select>
+
+    <button onclick="calculateCompoundInterest()">Calculate Compound Interest</button>
+
+    <div class="result" id="result" aria-live="polite">
+        <p>Principal Amount: <span id="pResult"></span></p>
+        <p>Compound Interest: <span id="ciResult"></span></p>
+        <p>Total Amount: <strong id="totalResult"></strong></p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>What Is Compound Interest?</h2>
+    <p>Compound interest is interest calculated on the original principal as well as the interest accumulated over previous periods.</p>
+    <p>In simple words, you earn interest on your interest. This can help investments grow over time.</p>
+
+    <h2>Compound Interest Formula</h2>
+    <p><strong>A = P (1 + R/100n)<sup>nt</sup></strong></p>
+
+    <ul>
+        <li><strong>A:</strong> Final amount</li>
+        <li><strong>P:</strong> Principal amount</li>
+        <li><strong>R:</strong> Annual interest rate in percent</li>
+        <li><strong>n:</strong> Compounding periods per year</li>
+        <li><strong>t:</strong> Time in years</li>
+    </ul>
+
+    <p><strong>Compound Interest = A − P</strong></p>
+</div>
+
+<div class="card">
+    <h2>Compound Interest Calculation Example</h2>
+    <p>Suppose you invest ₹10,000 at an annual interest rate of 8% for 5 years, compounded yearly.</p>
+
+    <h3>Step 1: Enter the Values</h3>
+    <p>Principal = ₹10,000</p>
+    <p>Rate = 8%</p>
+    <p>Time = 5 years</p>
+    <p>Frequency = 1 (Yearly)</p>
+
+    <h3>Step 2: Calculate Final Amount</h3>
+    <p>A = 10,000 × (1 + 0.08)<sup>5</sup></p>
+
+    <h3>Step 3: Result</h3>
+    <p>Final Amount = ₹14,693.28 (approximately)</p>
+    <p>Compound Interest = ₹4,693.28 (approximately)</p>
+</div>
+
+<div class="card">
+    <h2>Simple Interest vs Compound Interest</h2>
+
+    <h3>Simple Interest</h3>
+    <p>Interest is calculated only on the original principal amount.</p>
+
+    <h3>Compound Interest</h3>
+    <p>Interest is calculated on the principal amount and previously accumulated interest.</p>
+
+    <p>For the same positive rate and time, compounding more frequently generally produces a higher final amount.</p>
+</div>
+
+<div class="card">
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>1. What is the formula for compound interest?</h3>
+    <p>The formula is A = P (1 + R/100n)<sup>nt</sup>. Compound interest is the final amount minus the principal.</p>
+
+    <h3>2. What is monthly compounding?</h3>
+    <p>Monthly compounding means interest is added to the balance 12 times per year.</p>
+
+    <h3>3. Is compound interest better than simple interest?</h3>
+    <p>At a positive rate over time, compound interest generally produces more interest because it includes interest on previously accumulated interest.</p>
+
+    <h3>4. Is this calculator free?</h3>
+    <p>Yes, the EasyTools compound interest calculator is free to use.</p>
+
+    <h3>5. Does this calculator include additional monthly deposits?</h3>
+    <p>No. This calculator estimates growth on a single initial investment without additional deposits or withdrawals.</p>
+</div>
+
+<div class="card">
+    <h2>About EasyTools</h2>
+    <p>EasyTools provides free and simple online calculators to help users perform everyday calculations quickly. Our goal is to make useful online tools accessible to everyone.</p>
+</div>
+
+</div>
+
+<footer>
+    <p>EasyTools © 2026. All rights reserved.</p>
+    <p>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+    </p>
+    <p>Free Online Calculators for Everyone</p>
+</footer>
+
+<script>
+function calculateCompoundInterest() {
+    const principal = parseFloat(document.getElementById("principal").value);
+    const rate = parseFloat(document.getElementById("rate").value);
+    const time = parseFloat(document.getElementById("time").value);
+    const frequency = parseInt(document.getElementById("frequency").value, 10);
+    const result = document.getElementById("result");
+
+    if (
+        !Number.isFinite(principal) ||
+        !Number.isFinite(rate) ||
+        !Number.isFinite(time) ||
+        principal <= 0 ||
+        rate < 0 ||
+        time < 0
+    ) {
+        alert("Please enter a positive principal amount and valid rate and time.");
+        return;
+    }
+
+    const total = principal * Math.pow(
+        1 + rate / (100 * frequency),
+        frequency * time
+    );
+
+    const interest = total - principal;
+
+    function formatMoney(value) {
+        return "₹" + value.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    document.getElementById("pResult").innerText = formatMoney(principal);
+    document.getElementById("ciResult").innerText = formatMoney(interest);
+    document.getElementById("totalResult").innerText = formatMoney(total);
+
+    result.style.display = "block";
+}
+</script>
+
+</body>
+</html>
