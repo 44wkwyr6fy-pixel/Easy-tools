@@ -1,330 +1,543 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta name="google-site-verification" content="yM0v6jFtabK6FzFU5AdVQsp-IFZacLqilW5q6vbOxQY" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EasyTools - Free Calculators</title>
-<meta name="description" content="EasyTools offers free online calculators and useful tools for everyday calculations.">
-<meta name="robots" content="index, follow"><style>
+
+<title>EasyTools - Free Online Calculators</title>
+<meta name="description" content="Use EasyTools free online calculators for Bitcoin profit, BMI, percentage, interest and GST calculations. Fast, simple and easy to use.">
+<meta name="robots" content="index, follow">
+
+<style>
 *{box-sizing:border-box}
+
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f7fb;
-  color:#172033;
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f5f8ff;
+ color:#172033;
 }
+
 header{
-  background:#111827;
-  color:white;
-  text-align:center;
-  padding:30px 15px;
+ background:#fff;
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #e8edf5;
 }
-header h1{
-  margin:0;
-  font-size:36px;
+
+.logo{
+ font-size:26px;
+ font-weight:800;
+ color:#2563eb;
 }
-header p{
-  margin:8px 0 0;
-  color:#cbd5e1;
+
+.logo span{color:#172033}
+
+nav a{
+ text-decoration:none;
+ color:#475569;
+ margin-left:22px;
+ font-size:14px;
+ font-weight:600;
 }
+
+.hero{
+ background:linear-gradient(135deg,#102a56,#2563eb);
+ color:white;
+ text-align:center;
+ padding:65px 20px 75px;
+}
+
+.hero h1{
+ font-size:38px;
+ margin:0 0 14px;
+}
+
+.hero p{
+ font-size:16px;
+ color:#dbeafe;
+ line-height:1.7;
+ max-width:550px;
+ margin:auto;
+}
+
 .container{
-  max-width:700px;
-  margin:25px auto;
-  padding:0 15px;
+ max-width:1050px;
+ margin:auto;
+ padding:35px 18px;
 }
-.menu{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-bottom:20px;
+
+.section-title{
+ text-align:center;
+ margin-bottom:25px;
 }
-.menu button{
-  padding:14px 8px;
-  border:0;
-  border-radius:10px;
-  background:#2563eb;
-  color:white;
-  font-size:15px;
-  font-weight:bold;
+
+.section-title h2{
+ font-size:26px;
+ margin-bottom:8px;
 }
-.card{
-  background:white;
-  border-radius:16px;
-  padding:22px;
-  margin-bottom:20px;
-  box-shadow:0 4px 15px rgba(0,0,0,.08);
+
+.section-title p{
+ color:#64748b;
+ font-size:14px;
 }
+
+.tools-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+ margin-bottom:35px;
+}
+
+.tool-card{
+ background:white;
+ border:1px solid #e5eaf3;
+ border-radius:14px;
+ padding:20px;
+ cursor:pointer;
+ transition:.2s;
+ text-align:left;
+}
+
+.tool-card:hover{
+ transform:translateY(-4px);
+ border-color:#2563eb;
+ box-shadow:0 8px 25px rgba(37,99,235,.10);
+}
+
+.tool-icon{
+ font-size:27px;
+ margin-bottom:12px;
+}
+
+.tool-card h3{
+ margin:0 0 7px;
+ font-size:17px;
+}
+
+.tool-card p{
+ margin:0;
+ color:#64748b;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.calculator{
+ background:white;
+ border:1px solid #e5eaf3;
+ border-radius:18px;
+ padding:28px;
+ max-width:650px;
+ margin:0 auto 30px;
+ box-shadow:0 8px 30px rgba(15,23,42,.05);
+}
+
 .tool{display:none}
 .tool.active{display:block}
-h2{
-  margin-top:0;
+
+.calculator h2{
+ margin:0 0 8px;
+ font-size:24px;
 }
+
+.subtitle{
+ color:#64748b;
+ font-size:14px;
+ margin-bottom:22px;
+}
+
 label{
-  display:block;
-  margin-top:14px;
-  font-weight:bold;
+ display:block;
+ margin:16px 0 7px;
+ font-size:14px;
+ font-weight:700;
 }
+
 input,select{
-  width:100%;
-  padding:12px;
-  margin-top:6px;
-  border:1px solid #ccd3df;
-  border-radius:9px;
-  font-size:16px;
+ width:100%;
+ padding:14px;
+ border:1px solid #d8dfeb;
+ border-radius:9px;
+ font-size:16px;
+ background:#fff;
+ outline:none;
 }
+
+input:focus,select:focus{
+ border-color:#2563eb;
+ box-shadow:0 0 0 3px rgba(37,99,235,.10);
+}
+
 .calculate{
-  width:100%;
-  padding:13px;
-  margin-top:20px;
-  border:0;
-  border-radius:9px;
-  background:#111827;
-  color:white;
-  font-size:17px;
-  font-weight:bold;
+ width:100%;
+ padding:15px;
+ margin-top:22px;
+ border:0;
+ border-radius:9px;
+ background:#2563eb;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
 }
+
+.calculate:hover{background:#1d4ed8}
+
 .result{
-  display:none;
-  margin-top:18px;
-  padding:15px;
-  background:#eef4ff;
-  border-radius:10px;
-  line-height:1.8;
-  font-weight:bold;
+ display:none;
+ margin-top:20px;
+ padding:17px;
+ background:#eff6ff;
+ border:1px solid #dbeafe;
+ border-radius:10px;
+ line-height:2;
+ font-size:15px;
+ overflow-wrap:anywhere;
 }
+
+.result strong{color:#1d4ed8}
+
+.back{
+ display:block;
+ margin:0 auto 18px;
+ border:0;
+ background:none;
+ color:#2563eb;
+ font-weight:bold;
+ cursor:pointer;
+ font-size:14px;
+}
+
+.info{
+ background:#fff;
+ border:1px solid #e5eaf3;
+ border-radius:14px;
+ padding:24px;
+ margin-top:35px;
+ line-height:1.8;
+}
+
+.info h2{font-size:21px}
+
+.info p{
+ color:#64748b;
+ font-size:14px;
+}
+
 footer{
-  text-align:center;
-  padding:25px;
-  color:#64748b;
+ background:#101d35;
+ color:#cbd5e1;
+ text-align:center;
+ padding:30px 15px;
+ font-size:13px;
+}
+
+footer a{
+ color:#fff;
+ text-decoration:none;
+ margin:0 10px;
+}
+
+@media(max-width:700px){
+ header{padding:16px 18px}
+ .logo{font-size:23px}
+ nav a{margin-left:10px;font-size:12px}
+ .hero{padding:50px 18px}
+ .hero h1{font-size:29px}
+ .tools-grid{grid-template-columns:repeat(2,1fr);gap:11px}
+ .tool-card{padding:15px}
+ .tool-card h3{font-size:15px}
+ .calculator{padding:21px 17px}
+ .section-title h2{font-size:23px}
+}
+
+@media(max-width:380px){
+ nav a{margin-left:6px}
+ .tools-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>EasyTools</h1>
-<p>Simple & Useful Online Calculators</p>
+ <div class="logo">Easy<span>Tools</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#tools">Calculators</a>
+ </nav>
 </header>
-<div class="container">
-<div class="menu">
-<button onclick="showTool('bitcoin')">₿ Bitcoin</button>
-<button onclick="showTool('bmi')">⚖️ BMI</button>
-<button onclick="showTool('percentage')">📊 Percentage</button>
-<button onclick="showTool('simple')">💰 Simple Interest</button>
-<button onclick="showTool('compound')">📈 Compound Interest</button>
-<button onclick="showTool('gst')">🧾 GST</button>
+
+<section class="hero" id="home">
+ <h1>Smart Calculators. Simple Solutions.</h1>
+ <p>Free online calculators for everyday needs. Calculate faster, make better decisions and save your time.</p>
+</section>
+
+<main class="container" id="tools">
+
+<div class="section-title">
+ <h2>Explore Our Free Tools</h2>
+ <p>Choose a calculator to get started.</p>
 </div>
-<!-- BITCOIN -->
-<div id="bitcoin" class="card tool active">
-<h2>₿ Bitcoin Profit Calculator</h2>
-<label>Buy Price (USD)</label>
-<input id="btcBuy" type="number" step="any" placeholder="60000">
-<label>Sell Price (USD)</label>
-<input id="btcSell" type="number" step="any" placeholder="65000">
-<label>Bitcoin Quantity (BTC)</label>
-<input id="btcQty" type="number" step="any" placeholder="0.10">
-<button class="calculate" onclick="bitcoinCalc()">Calculate</button>
-<div id="btcResult" class="result"></div>
+
+<div class="tools-grid">
+ <button class="tool-card" onclick="showTool('bitcoin')">
+  <div class="tool-icon">₿</div>
+  <h3>Bitcoin Calculator</h3>
+  <p>Calculate Bitcoin profit, loss and return.</p>
+ </button>
+
+ <button class="tool-card" onclick="showTool('bmi')">
+  <div class="tool-icon">⚖️</div>
+  <h3>BMI Calculator</h3>
+  <p>Check your Body Mass Index.</p>
+ </button>
+
+ <button class="tool-card" onclick="showTool('percentage')">
+  <div class="tool-icon">📊</div>
+  <h3>Percentage Calculator</h3>
+  <p>Calculate percentages easily.</p>
+ </button>
+
+ <button class="tool-card" onclick="showTool('simple')">
+  <div class="tool-icon">💰</div>
+  <h3>Simple Interest</h3>
+  <p>Calculate simple interest and total amount.</p>
+ </button>
+
+ <button class="tool-card" onclick="showTool('compound')">
+  <div class="tool-icon">📈</div>
+  <h3>Compound Interest</h3>
+  <p>Calculate compound interest growth.</p>
+ </button>
+
+ <button class="tool-card" onclick="showTool('gst')">
+  <div class="tool-icon">🧾</div>
+  <h3>GST Calculator</h3>
+  <p>Calculate GST amount and final price.</p>
+ </button>
 </div>
-<!-- BMI -->
-<div id="bmi" class="card tool">
-<h2>⚖️ BMI Calculator</h2>
-<label>Weight (kg)</label>
-<input id="weight" type="number" step="any" placeholder="60">
-<label>Height (cm)</label>
-<input id="height" type="number" step="any" placeholder="170">
-<button class="calculate" onclick="bmiCalc()">Calculate BMI</button>
-<div id="bmiResult" class="result"></div>
+
+<div id="calculator-area">
+
+<div id="bitcoin" class="calculator tool">
+ <button class="back" onclick="showTools()">← All Calculators</button>
+ <h2>₿ Bitcoin Profit Calculator</h2>
+ <p class="subtitle">Calculate your Bitcoin investment returns.</p>
+ <label>Buy Price (USD)</label>
+ <input id="btcBuy" type="number" step="any" placeholder="60000">
+ <label>Sell Price (USD)</label>
+ <input id="btcSell" type="number" step="any" placeholder="65000">
+ <label>Bitcoin Quantity (BTC)</label>
+ <input id="btcQty" type="number" step="any" placeholder="0.10">
+ <button class="calculate" onclick="bitcoinCalc()">Calculate Profit</button>
+ <div id="btcResult" class="result"></div>
 </div>
-<!-- PERCENTAGE -->
-<div id="percentage" class="card tool">
-<h2>📊 Percentage Calculator</h2>
-<label>Percentage (%)</label>
-<input id="percent" type="number" step="any" placeholder="20">
-<label>Number</label>
-<input id="percentNumber" type="number" step="any" placeholder="500">
-<button class="calculate" onclick="percentageCalc()">Calculate</button>
-<div id="percentageResult" class="result"></div>
+
+<div id="bmi" class="calculator tool">
+ <button class="back" onclick="showTools()">← All Calculators</button>
+ <h2>⚖️ BMI Calculator</h2>
+ <p class="subtitle">Calculate your Body Mass Index.</p>
+ <label>Weight (kg)</label>
+ <input id="weight" type="number" step="any" placeholder="60">
+ <label>Height (cm)</label>
+ <input id="height" type="number" step="any" placeholder="170">
+ <button class="calculate" onclick="bmiCalc()">Calculate BMI</button>
+ <div id="bmiResult" class="result"></div>
 </div>
-<!-- SIMPLE INTEREST -->
-<div id="simple" class="card tool">
-<h2>💰 Simple Interest Calculator</h2>
-<label>Principal Amount (₹)</label>
-<input id="siPrincipal" type="number" step="any" placeholder="10000">
-<label>Interest Rate (% per year)</label>
-<input id="siRate" type="number" step="any" placeholder="10">
-<label>Time (Years)</label>
-<input id="siTime" type="number" step="any" placeholder="2">
-<button class="calculate" onclick="simpleInterestCalc()">Calculate</button>
-<div id="siResult" class="result"></div>
+
+<div id="percentage" class="calculator tool">
+ <button class="back" onclick="showTools()">← All Calculators</button>
+ <h2>📊 Percentage Calculator</h2>
+ <p class="subtitle">Find the percentage of any number.</p>
+ <label>Percentage (%)</label>
+ <input id="percent" type="number" step="any" placeholder="20">
+ <label>Number</label>
+ <input id="percentNumber" type="number" step="any" placeholder="500">
+ <button class="calculate" onclick="percentageCalc()">Calculate</button>
+ <div id="percentageResult" class="result"></div>
 </div>
-<!-- COMPOUND INTEREST -->
-<div id="compound" class="card tool">
-<h2>📈 Compound Interest Calculator</h2>
-<label>Principal Amount (₹)</label>
-<input id="ciPrincipal" type="number" step="any" placeholder="10000">
-<label>Interest Rate (% per year)</label>
-<input id="ciRate" type="number" step="any" placeholder="10">
-<label>Time (Years)</label>
-<input id="ciTime" type="number" step="any" placeholder="2">
-<label>Compounding</label>
-<select id="ciFrequency">
-<option value="1">Yearly</option>
-<option value="2">Half-Yearly</option>
-<option value="4">Quarterly</option>
-<option value="12">Monthly</option>
-</select>
-<button class="calculate" onclick="compoundInterestCalc()">Calculate</button>
-<div id="ciResult" class="result"></div>
+
+<div id="simple" class="calculator tool">
+ <button class="back" onclick="showTools()">← All Calculators</button>
+ <h2>💰 Simple Interest Calculator</h2>
+ <p class="subtitle">Calculate interest on your principal amount.</p>
+ <label>Principal Amount (₹)</label>
+ <input id="siPrincipal" type="number" step="any" placeholder="10000">
+ <label>Interest Rate (% per year)</label>
+ <input id="siRate" type="number" step="any" placeholder="10">
+ <label>Time (Years)</label>
+ <input id="siTime" type="number" step="any" placeholder="2">
+ <button class="calculate" onclick="simpleInterestCalc()">Calculate Interest</button>
+ <div id="siResult" class="result"></div>
 </div>
-<!-- GST -->
-<div id="gst" class="card tool">
-<h2>🧾 GST Calculator</h2>
-<label>Amount (₹)</label>
-<input id="gstAmount" type="number" step="any" placeholder="1000">
-<label>GST Rate (%)</label>
-<input id="gstRate" type="number" step="any" placeholder="18">
-<button class="calculate" onclick="gstCalc()">Calculate GST</button>
-<div id="gstResult" class="result"></div>
+
+<div id="compound" class="calculator tool">
+ <button class="back" onclick="showTools()">← All Calculators</button>
+ <h2>📈 Compound Interest Calculator</h2>
+ <p class="subtitle">Calculate compound interest over time.</p>
+ <label>Principal Amount (₹)</label>
+ <input id="ciPrincipal" type="number" step="any" placeholder="10000">
+ <label>Interest Rate (% per year)</label>
+ <input id="ciRate" type="number" step="any" placeholder="10">
+ <label>Time (Years)</label>
+ <input id="ciTime" type="number" step="any" placeholder="2">
+ <label>Compounding Frequency</label>
+ <select id="ciFrequency">
+  <option value="1">Yearly</option>
+  <option value="2">Half-Yearly</option>
+  <option value="4">Quarterly</option>
+  <option value="12">Monthly</option>
+ </select>
+ <button class="calculate" onclick="compoundInterestCalc()">Calculate Interest</button>
+ <div id="ciResult" class="result"></div>
 </div>
+
+<div id="gst" class="calculator tool">
+ <button class="back" onclick="showTools()">← All Calculators</button>
+ <h2>🧾 GST Calculator</h2>
+ <p class="subtitle">Calculate GST and total amount.</p>
+ <label>Amount (₹)</label>
+ <input id="gstAmount" type="number" step="any" placeholder="1000">
+ <label>GST Rate (%)</label>
+ <input id="gstRate" type="number" step="any" placeholder="18">
+ <button class="calculate" onclick="gstCalc()">Calculate GST</button>
+ <div id="gstResult" class="result"></div>
 </div>
+
+</div>
+
+<div class="info">
+ <h2>About EasyTools</h2>
+ <p>EasyTools provides free and easy-to-use online calculators for everyday calculations. Our goal is to make useful calculation tools accessible to everyone. No complicated steps, just simple results.</p>
+ <p>Use our Bitcoin, BMI, percentage, interest and GST calculators whenever you need them.</p>
+</div>
+
+</main>
+
 <footer>
-EasyTools © 2026
+ <p>EasyTools © 2026. All rights reserved.</p>
+ <p>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+ </p>
+ <p>Free Online Calculators for Everyone</p>
 </footer>
+
 <script>
 function showTool(id){
-document.querySelectorAll(".tool").forEach(function(tool){
-tool.classList.remove("active");
-});
-document.getElementById(id).classList.add("active");
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
+ document.querySelectorAll(".tool").forEach(function(t){
+  t.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+ document.getElementById("calculator-area").scrollIntoView({behavior:"smooth"});
 }
-/* BITCOIN */
+
+function showTools(){
+ document.querySelectorAll(".tool").forEach(function(t){
+  t.classList.remove("active");
+ });
+ document.getElementById("tools").scrollIntoView({behavior:"smooth"});
+}
+
+function displayResult(id,html){
+ const r=document.getElementById(id);
+ r.style.display="block";
+ r.innerHTML=html;
+}
+
 function bitcoinCalc(){
-const buy=Number(document.getElementById("btcBuy").value);
-const sell=Number(document.getElementById("btcSell").value);
-const qty=Number(document.getElementById("btcQty").value);
-const result=document.getElementById("btcResult");
-if(buy<=0 || sell<=0 || qty<=0){
-result.style.display="block";
-result.innerHTML="⚠️ Please enter all Bitcoin values.";
-return;
+ const b=Number(document.getElementById("btcBuy").value);
+ const s=Number(document.getElementById("btcSell").value);
+ const q=Number(document.getElementById("btcQty").value);
+ if(b<=0||s<=0||q<=0){
+  displayResult("btcResult","⚠️ Please enter valid values.");
+  return;
+ }
+ const investment=b*q;
+ const sell=s*q;
+ const profit=sell-investment;
+ const pct=(profit/investment)*100;
+ displayResult("btcResult",
+  "Investment: $"+investment.toFixed(2)+"<br>"+
+  "Sell Value: $"+sell.toFixed(2)+"<br>"+
+  "Profit/Loss: <strong>$"+profit.toFixed(2)+"</strong><br>"+
+  "Return: "+pct.toFixed(2)+"%");
 }
-const investment=buy*qty;
-const sellValue=sell*qty;
-const profit=sellValue-investment;
-const percentage=(profit/investment)*100;
-result.style.display="block";
-result.innerHTML=
-"Investment: $"+investment.toFixed(2)+"<br>"+
-"Sell Value: $"+sellValue.toFixed(2)+"<br>"+
-"Profit/Loss: $"+profit.toFixed(2)+"<br>"+
-"Return: "+percentage.toFixed(2)+"%";
-}
-/* BMI */
+
 function bmiCalc(){
-const weight=Number(document.getElementById("weight").value);
-const height=Number(document.getElementById("height").value);
-const result=document.getElementById("bmiResult");
-if(weight<=0 || height<=0){
-result.style.display="block";
-result.innerHTML="⚠️ Please enter valid weight and height.";
-return;
+ const w=Number(document.getElementById("weight").value);
+ const h=Number(document.getElementById("height").value);
+ if(w<=0||h<=0){
+  displayResult("bmiResult","⚠️ Please enter valid values.");
+  return;
+ }
+ const bmi=w/((h/100)**2);
+ let cat=bmi<18.5?"Underweight":bmi<25?"Normal":bmi<30?"Overweight":"Obesity";
+ displayResult("bmiResult",
+  "Your BMI: <strong>"+bmi.toFixed(2)+"</strong><br>"+
+  "Category: "+cat);
 }
-const heightMeter=height/100;
-const bmi=weight/(heightMeter*heightMeter);
-let category;
-if(bmi<18.5){
-category="Underweight";
-}else if(bmi<25){
-category="Normal";
-}else if(bmi<30){
-category="Overweight";
-}else{
-category="Obesity";
-}
-result.style.display="block";
-result.innerHTML=
-"BMI: "+bmi.toFixed(2)+"<br>"+
-"Category: "+category;
-}
-/* PERCENTAGE */
+
 function percentageCalc(){
-const percent=Number(document.getElementById("percent").value);
-const number=Number(document.getElementById("percentNumber").value);
-const result=document.getElementById("percentageResult");
-if(percent<0 || number<0){
-result.style.display="block";
-result.innerHTML="⚠️ Please enter valid values.";
-return;
+ const p=document.getElementById("percent").value;
+ const n=document.getElementById("percentNumber").value;
+ if(p===""||n===""||Number(p)<0||Number(n)<0){
+  displayResult("percentageResult","⚠️ Please enter valid values.");
+  return;
+ }
+ const ans=Number(p)/100*Number(n);
+ displayResult("percentageResult",
+  p+"% of "+n+" = <strong>"+ans.toFixed(2)+"</strong>");
 }
-const answer=(percent/100)*number;
-result.style.display="block";
-result.innerHTML=
-percent+"% of "+number+" = "+answer.toFixed(2);
-}
-/* SIMPLE INTEREST */
+
 function simpleInterestCalc(){
-const principal=Number(document.getElementById("siPrincipal").value);
-const rate=Number(document.getElementById("siRate").value);
-const time=Number(document.getElementById("siTime").value);
-const result=document.getElementById("siResult");
-if(principal<=0 || rate<0 || time<=0){
-result.style.display="block";
-result.innerHTML="⚠️ Please enter valid values.";
-return;
+ const p=Number(document.getElementById("siPrincipal").value);
+ const r=Number(document.getElementById("siRate").value);
+ const t=Number(document.getElementById("siTime").value);
+ if(p<=0||r<0||t<=0){
+  displayResult("siResult","⚠️ Please enter valid values.");
+  return;
+ }
+ const interest=p*r*t/100;
+ displayResult("siResult",
+  "Simple Interest: <strong>₹"+interest.toFixed(2)+"</strong><br>"+
+  "Total Amount: ₹"+(p+interest).toFixed(2));
 }
-const interest=(principal*rate*time)/100;
-const total=principal+interest;
-result.style.display="block";
-result.innerHTML=
-"Simple Interest: ₹"+interest.toFixed(2)+"<br>"+
-"Total Amount: ₹"+total.toFixed(2);
-}
-/* COMPOUND INTEREST */
+
 function compoundInterestCalc(){
-const principal=Number(document.getElementById("ciPrincipal").value);
-const rate=Number(document.getElementById("ciRate").value);
-const time=Number(document.getElementById("ciTime").value);
-const frequency=Number(document.getElementById("ciFrequency").value);
-const result=document.getElementById("ciResult");
-if(principal<=0 || rate<0 || time<=0){
-result.style.display="block";
-result.innerHTML="⚠️ Please enter valid values.";
-return;
+ const p=Number(document.getElementById("ciPrincipal").value);
+ const r=Number(document.getElementById("ciRate").value);
+ const t=Number(document.getElementById("ciTime").value);
+ const f=Number(document.getElementById("ciFrequency").value);
+ if(p<=0||r<0||t<=0){
+  displayResult("ciResult","⚠️ Please enter valid values.");
+  return;
+ }
+ const amount=p*Math.pow(1+(r/100)/f,f*t);
+ const interest=amount-p;
+ displayResult("ciResult",
+  "Compound Interest: <strong>₹"+interest.toFixed(2)+"</strong><br>"+
+  "Total Amount: ₹"+amount.toFixed(2));
 }
-const amount=
-principal*
-Math.pow(
-1+(rate/100)/frequency,
-frequency*time
-);
-const interest=amount-principal;
-result.style.display="block";
-result.innerHTML=
-"Compound Interest: ₹"+interest.toFixed(2)+"<br>"+
-"Total Amount: ₹"+amount.toFixed(2);
-}
-/* GST */
+
 function gstCalc(){
-const amount=Number(document.getElementById("gstAmount").value);
-const rate=Number(document.getElementById("gstRate").value);
-const result=document.getElementById("gstResult");
-if(amount<0 || rate<0){
-result.style.display="block";
-result.innerHTML="⚠️ Please enter valid values.";
-return;
-}
-const gst=(amount*rate)/100;
-const total=amount+gst;
-result.style.display="block";
-result.innerHTML=
-"GST Amount: ₹"+gst.toFixed(2)+"<br>"+
-"Total Amount: ₹"+total.toFixed(2);
+ const a=document.getElementById("gstAmount").value;
+ const r=document.getElementById("gstRate").value;
+ if(a===""||r===""||Number(a)<0||Number(r)<0){
+  displayResult("gstResult","⚠️ Please enter valid values.");
+  return;
+ }
+ const gst=Number(a)*Number(r)/100;
+ displayResult("gstResult",
+  "GST Amount: <strong>₹"+gst.toFixed(2)+"</strong><br>"+
+  "Total Amount: ₹"+(Number(a)+gst).toFixed(2));
 }
 </script>
+
 </body>
 </html>
