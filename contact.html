@@ -2,198 +2,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Contact Us - EasyTools</title>
-    <meta name="description" content="Contact EasyTools for questions, suggestions, feedback, or support.">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/contact.html">
+<title>Contact Us - EasyTools | Get in Touch</title>
+<meta name="description" content="Contact EasyTools for questions, suggestions, feedback, or support. We would be happy to hear from you.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/contact.html">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f7fb;
-            color: #172033;
-            line-height: 1.6;
-        }
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f7fb;
+    color: #172033;
+    line-height: 1.7;
+}
 
-        header {
-            background: #102a56;
-            color: white;
-            padding: 25px 15px;
-            text-align: center;
-        }
+header {
+    background: #102a56;
+    color: white;
+    padding: 35px 15px;
+    text-align: center;
+}
 
-        header h1 {
-            margin: 0;
-        }
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
 
-        header p {
-            margin-bottom: 0;
-            color: #dce8ff;
-        }
+header p {
+    margin-bottom: 0;
+    color: #dce8ff;
+}
 
-        nav {
-            background: white;
-            padding: 13px;
-            text-align: center;
-            border-bottom: 1px solid #ddd;
-        }
+nav {
+    background: white;
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
 
-        nav a {
-            color: #174ea6;
-            text-decoration: none;
-            font-weight: bold;
-        }
+nav a {
+    color: #174ea6;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        .container {
-            max-width: 700px;
-            margin: 35px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-        }
+.container {
+    max-width: 750px;
+    margin: 35px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
 
-        h2 {
-            color: #102a56;
-        }
+h2 {
+    color: #102a56;
+    font-size: 25px;
+}
 
-        p {
-            margin-bottom: 15px;
-        }
+p {
+    color: #536078;
+    margin-bottom: 16px;
+}
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin-top: 15px;
-        }
+.email {
+    background: #f0f5ff;
+    padding: 15px;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
 
-        input, textarea {
-            width: 100%;
-            padding: 13px;
-            margin: 7px 0 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 16px;
-            font-family: Arial, sans-serif;
-        }
+.email a {
+    color: #1765d1;
+    font-weight: bold;
+}
 
-        textarea {
-            height: 150px;
-            resize: vertical;
-        }
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 18px;
+    color: #263247;
+}
 
-        button {
-            width: 100%;
-            background: #1765d1;
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-            margin-top: 10px;
-        }
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
 
-        button:hover {
-            background: #104da5;
-        }
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #1765d1;
+    box-shadow: 0 0 0 3px rgba(23,101,209,0.1);
+}
 
-        .email {
-            overflow-wrap: anywhere;
-        }
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
 
-        footer {
-            background: #102a56;
-            text-align: center;
-            padding: 22px 15px;
-            color: white;
-            margin-top: 35px;
-        }
+button {
+    width: 100%;
+    background: #1765d1;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+}
 
-        footer a {
-            color: #dce8ff;
-            text-decoration: none;
-            margin: 0 8px;
-        }
+button:hover {
+    background: #104da5;
+}
 
-        footer p {
-            margin: 8px 0;
-        }
+.note {
+    font-size: 13px;
+    color: #778198;
+    margin-top: 15px;
+}
 
-        @media(max-width: 600px) {
-            .container {
-                margin: 20px 14px;
-                padding: 22px;
-            }
-        }
-    </style>
+footer {
+    background: #102a56;
+    text-align: center;
+    padding: 25px 15px;
+    color: white;
+    margin-top: 35px;
+}
+
+footer a {
+    color: #dce8ff;
+    text-decoration: none;
+    margin: 0 8px;
+    font-size: 14px;
+}
+
+footer p {
+    color: #dce8ff;
+    margin: 8px 0;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 20px 13px;
+        padding: 23px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>Contact Us</h1>
-    <p>EasyTools - We are happy to hear from you</p>
+<h1>Contact Us</h1>
+<p>EasyTools - We are happy to hear from you</p>
 </header>
 
 <nav>
-    <a href="index.html">← Back to Home</a>
+<a href="index.html">← Back to Home</a>
 </nav>
 
-<div class="container">
+<main class="container">
 
-    <h2>Get in Touch</h2>
+<h2>Get in Touch</h2>
 
-    <p>
-        If you have any questions, suggestions, feedback, or problems
-        related to our tools, feel free to contact us.
-    </p>
+<p>
+Thank you for visiting EasyTools. We value your feedback and suggestions.
+If you have questions about our calculators, notice an issue, or want to
+suggest an improvement, please feel free to contact us.
+</p>
 
-    <p class="email">
-        Email:
-        <a href="mailto:roshanchauhan844999@gmail.com">
-            roshanchauhan844999@gmail.com
-        </a>
-    </p>
+<p class="email">
+<strong>Email:</strong><br>
+<a href="mailto:roshanchauhan844999@gmail.com">
+roshanchauhan844999@gmail.com
+</a>
+</p>
 
-    <form action="https://formspree.io/f/xwlbyryv" method="POST">
+<h2>Send Us a Message</h2>
 
-        <label for="name">Your Name</label>
-        <input type="text" id="name" name="name"
-               placeholder="Enter your name" required>
+<p>
+Fill out the form below and we will try to respond to your enquiry.
+</p>
 
-        <label for="email">Your Email</label>
-        <input type="email" id="email" name="email"
-               placeholder="Enter your email" required>
+<form action="https://formspree.io/f/xwlbyryv" method="POST">
 
-        <label for="message">Your Message</label>
-        <textarea id="message" name="message"
-                  placeholder="Write your message here..." required></textarea>
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
-        <button type="submit">Send Message</button>
+<label for="name">Your Name</label>
+<input
+type="text"
+id="name"
+name="name"
+placeholder="Enter your name"
+autocomplete="name"
+required>
 
-    </form>
+<label for="email">Your Email</label>
+<input
+type="email"
+id="email"
+name="email"
+placeholder="Enter your email address"
+autocomplete="email"
+required>
 
-</div>
+<label for="message">Your Message</label>
+<textarea
+id="message"
+name="message"
+placeholder="Write your message here..."
+required></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+<p class="note">
+Information submitted through this form will be used to respond to your enquiry.
+Please read our <a href="privacy-policy.html">Privacy Policy</a>.
+</p>
+
+</main>
 
 <footer>
-    <p>EasyTools © 2026. All rights reserved.</p>
-    <p>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-    </p>
-    <p>Free Online Calculators for Everyone</p>
+<p>EasyTools © 2026. All rights reserved.</p>
+
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms &amp; Conditions</a>
+</p>
+
+<p>Free Online Calculators for Everyone</p>
 </footer>
 
 </body>
