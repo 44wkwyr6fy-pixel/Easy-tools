@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calorie Calculator - Daily Calorie Needs | EasyTools</title>
+<meta name="description" content="Calculate your daily calorie needs for weight loss, maintenance or weight gain using our free Calorie Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/calorie-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.6;
+}
+header{
+background:white;
+padding:17px 5%;
+box-shadow:0 2px 12px rgba(0,0,0,.05);
+}
+.header-inner{
+max-width:1050px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-size:25px;
+font-weight:800;
+color:#2563eb;
+text-decoration:none;
+}
+.home-link{
+text-decoration:none;
+color:#334155;
+font-weight:600;
+}
+.container{
+max-width:850px;
+margin:35px auto;
+padding:0 16px;
+}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:32px;margin-bottom:8px}
+.intro p{color:#64748b}
+.calculator{
+background:white;
+padding:27px;
+border-radius:16px;
+box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+.field label{
+display:block;
+font-weight:700;
+margin-bottom:7px;
+font-size:14px;
+}
+.field input,.field select{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+background:white;
+outline:none;
+}
+.field input:focus,.field select:focus{
+border-color:#2563eb;
+}
+.calculate{
+width:100%;
+margin-top:24px;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+}
+.calculate:hover{background:#1d4ed8}
+.result{
+display:none;
+margin-top:25px;
+padding:22px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+border-radius:12px;
+text-align:center;
+}
+.result h2{font-size:20px;color:#1e40af}
+.calorie-number{
+font-size:43px;
+font-weight:800;
+color:#2563eb;
+margin:8px 0;
+}
+.result p{color:#334155}
+.result-details{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px;
+}
+.detail{
+background:white;
+padding:13px;
+border-radius:9px;
+}
+.detail strong{
+display:block;
+font-size:19px;
+color:#1e40af;
+}
+.info{
+background:white;
+margin-top:25px;
+padding:25px;
+border-radius:14px;
+}
+.info h2{font-size:21px;margin-bottom:12px}
+.info p,.info li{color:#475569;margin-bottom:10px}
+.info ul{padding-left:20px}
+footer{
+text-align:center;
+padding:30px 15px;
+color:#64748b;
+font-size:14px;
+}
+footer a{color:#2563eb;text-decoration:none}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.intro h1{font-size:26px}
+.calculator{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<a class="logo" href="index.html">EasyTools</a>
+<a class="home-link" href="index.html">Home</a>
+</div>
+</header>
+
+<main class="container">
+
+<div class="intro">
+<h1>Calorie Calculator</h1>
+<p>Find out how many calories your body needs every day.</p>
+</div>
+
+<section class="calculator">
+
+<div class="grid">
+
+<div class="field">
+<label for="age">Age (years)</label>
+<input type="number" id="age" min="18" max="100" placeholder="e.g. 25">
+</div>
+
+<div class="field">
+<label for="gender">Gender</label>
+<select id="gender">
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+
+<div class="field">
+<label for="weight">Weight (kg)</label>
+<input type="number" id="weight" min="20" max="300" step="0.1" placeholder="e.g. 60">
+</div>
+
+<div class="field">
+<label for="height">Height (cm)</label>
+<input type="number" id="height" min="100" max="250" placeholder="e.g. 170">
+</div>
+
+<div class="field">
+<label for="activity">Activity Level</label>
+<select id="activity">
+<option value="1.2">Sedentary (little or no exercise)</option>
+<option value="1.375">Lightly active (1–3 days/week)</option>
+<option value="1.55">Moderately active (3–5 days/week)</option>
+<option value="1.725">Very active (6–7 days/week)</option>
+<option value="1.9">Extra active (intense training)</option>
+</select>
+</div>
+
+<div class="field">
+<label for="goal">Your Goal</label>
+<select id="goal">
+<option value="maintain">Maintain weight</option>
+<option value="lose">Lose weight</option>
+<option value="gain">Gain weight</option>
+</select>
+</div>
+
+</div>
+
+<button class="calculate" onclick="calculateCalories()">Calculate Calories</button>
+
+<div class="result" id="result">
+<h2>Your Estimated Daily Calories</h2>
+<div class="calorie-number"><span id="calories">0</span></div>
+<p>Calories per day for your selected goal</p>
+
+<div class="result-details">
+<div class="detail">
+<strong id="maintenance">0</strong>
+<small>Maintenance calories</small>
+</div>
+<div class="detail">
+<strong id="bmr">0</strong>
+<small>Basal Metabolic Rate (BMR)</small>
+</div>
+</div>
+
+<p id="goalText" style="margin-top:18px;font-weight:600"></p>
+<p style="margin-top:12px;font-size:13px">
+These values are estimates and may vary between individuals.
+</p>
+</div>
+
+</section>
+
+<section class="info">
+
+<h2>What Are Calories?</h2>
+<p>Calories are units of energy that your body uses for daily activities, exercise, breathing and other essential functions.</p>
+
+<h2>What Is BMR?</h2>
+<p>Basal Metabolic Rate (BMR) estimates the energy your body uses at rest to maintain essential functions.</p>
+
+<h2>What Is TDEE?</h2>
+<p>Total Daily Energy Expenditure (TDEE) estimates the calories you burn in a day, including your physical activity.</p>
+
+<h2>How Does Your Goal Affect Calories?</h2>
+<ul>
+<li><strong>Weight loss:</strong> A moderate calorie deficit may help reduce body weight.</li>
+<li><strong>Weight maintenance:</strong> Eat approximately the calories you burn.</li>
+<li><strong>Weight gain:</strong> A moderate calorie surplus may support gradual weight gain.</li>
+</ul>
+
+<h2>Important Note</h2>
+<p>This calculator uses the Mifflin-St Jeor equation to estimate calorie needs for adults. Actual requirements vary. Avoid extreme calorie restriction. Consult a qualified healthcare professional or registered dietitian for personalized advice, especially if you have a medical condition or are under 18.</p>
+
+</section>
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All Rights Reserved.</p>
+<p>
+<a href="about.html">About</a> |
+<a href="contact.html">Contact</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateCalories(){
+
+const age = Number(document.getElementById("age").value);
+const weight = Number(document.getElementById("weight").value);
+const height = Number(document.getElementById("height").value);
+const gender = document.getElementById("gender").value;
+const activity = Number(document.getElementById("activity").value);
+const goal = document.getElementById("goal").value;
+
+if(!age || !weight || !height ||
+age < 18 || age > 100 ||
+weight < 20 || weight > 300 ||
+height < 100 || height > 250){
+alert("Please enter valid details. This calculator is for adults aged 18 and above.");
+return;
+}
+
+// Mifflin-St Jeor equation
+let bmr;
+
+if(gender === "male"){
+bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+}else{
+bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+}
+
+const maintenance = Math.round(bmr * activity);
+
+let target = maintenance;
+let goalMessage = "";
+
+if(goal === "lose"){
+target = maintenance - 300;
+goalMessage = "Estimated target with a moderate 300-calorie daily deficit.";
+}
+else if(goal === "gain"){
+target = maintenance + 250;
+goalMessage = "Estimated target with a moderate 250-calorie daily surplus.";
+}
+else{
+goalMessage = "Estimated calories to maintain your current weight.";
+}
+
+document.getElementById("calories").textContent = Math.round(target).toLocaleString("en-IN") + " kcal";
+document.getElementById("maintenance").textContent = maintenance.toLocaleString("en-IN") + " kcal";
+document.getElementById("bmr").textContent = Math.round(bmr).toLocaleString("en-IN") + " kcal";
+document.getElementById("goalText").textContent = goalMessage;
+
+document.getElementById("result").style.display = "block";
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+}
+</script>
+
+</body>
+</html>
