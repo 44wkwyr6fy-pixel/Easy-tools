@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Protein Calculator - Daily Protein Requirement | EasyTools</title>
+<meta name="description" content="Calculate your daily protein requirements based on your weight, age, activity level and fitness goal with our free Protein Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/protein-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.6;
+}
+header{
+background:#fff;
+padding:17px 5%;
+box-shadow:0 2px 12px rgba(0,0,0,.05);
+}
+.header-inner{
+max-width:1050px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-size:25px;
+font-weight:800;
+color:#2563eb;
+text-decoration:none;
+}
+.home-link{
+text-decoration:none;
+color:#334155;
+font-weight:600;
+}
+.container{
+max-width:850px;
+margin:35px auto;
+padding:0 16px;
+}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:32px;margin-bottom:8px}
+.intro p{color:#64748b}
+.calculator{
+background:white;
+padding:27px;
+border-radius:16px;
+box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+.field label{
+display:block;
+font-weight:700;
+margin-bottom:7px;
+font-size:14px;
+}
+.field input,.field select{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+background:white;
+outline:none;
+}
+.field input:focus,.field select:focus{
+border-color:#2563eb;
+}
+.calculate{
+width:100%;
+margin-top:24px;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+}
+.calculate:hover{background:#1d4ed8}
+.result{
+display:none;
+margin-top:25px;
+padding:22px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+border-radius:12px;
+text-align:center;
+}
+.result h2{font-size:20px;color:#1e40af}
+.protein-number{
+font-size:43px;
+font-weight:800;
+color:#2563eb;
+margin:8px 0;
+}
+.result p{color:#334155}
+.result-details{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px;
+}
+.detail{
+background:white;
+padding:13px;
+border-radius:9px;
+}
+.detail strong{display:block;font-size:19px;color:#1e40af}
+.info{
+background:white;
+margin-top:25px;
+padding:25px;
+border-radius:14px;
+}
+.info h2{font-size:21px;margin-bottom:12px}
+.info p,.info li{color:#475569;margin-bottom:10px}
+.info ul{padding-left:20px}
+footer{
+text-align:center;
+padding:30px 15px;
+color:#64748b;
+font-size:14px;
+}
+footer a{color:#2563eb;text-decoration:none}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.intro h1{font-size:26px}
+.calculator{padding:20px}
+.result-details{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<a class="logo" href="index.html">EasyTools</a>
+<a class="home-link" href="index.html">Home</a>
+</div>
+</header>
+
+<main class="container">
+
+<div class="intro">
+<h1>Protein Calculator</h1>
+<p>Calculate how much protein your body needs every day.</p>
+</div>
+
+<section class="calculator">
+
+<div class="grid">
+
+<div class="field">
+<label for="age">Age (years)</label>
+<input type="number" id="age" min="15" max="100" placeholder="e.g. 25">
+</div>
+
+<div class="field">
+<label for="weight">Weight (kg)</label>
+<input type="number" id="weight" min="20" max="300" step="0.1" placeholder="e.g. 60">
+</div>
+
+<div class="field">
+<label for="height">Height (cm)</label>
+<input type="number" id="height" min="100" max="250" placeholder="e.g. 170">
+</div>
+
+<div class="field">
+<label for="gender">Gender</label>
+<select id="gender">
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Prefer not to say</option>
+</select>
+</div>
+
+<div class="field">
+<label for="activity">Activity Level</label>
+<select id="activity">
+<option value="1.0">Sedentary (little exercise)</option>
+<option value="1.2">Lightly active (1–2 days/week)</option>
+<option value="1.4">Moderately active (3–5 days/week)</option>
+<option value="1.6">Very active (6–7 days/week)</option>
+<option value="1.8">Extremely active / intense training</option>
+</select>
+</div>
+
+<div class="field">
+<label for="goal">Fitness Goal</label>
+<select id="goal">
+<option value="1.2">General health</option>
+<option value="1.6">Muscle gain</option>
+<option value="1.6">Fat loss (preserve muscle)</option>
+<option value="1.4">Maintain muscle</option>
+</select>
+</div>
+
+</div>
+
+<button class="calculate" onclick="calculateProtein()">Calculate Protein</button>
+
+<div class="result" id="result">
+<h2>Your Daily Protein Requirement</h2>
+<div class="protein-number"><span id="protein">0</span> g</div>
+<p>Estimated protein target per day</p>
+
+<div class="result-details">
+<div class="detail">
+<strong id="perMeal">0 g</strong>
+<small>Per meal (4 meals)</small>
+</div>
+<div class="detail">
+<strong id="range">0–0 g</strong>
+<small>Suggested daily range</small>
+</div>
+</div>
+
+<p style="margin-top:18px;font-size:13px">
+This is an estimate, not a medical prescription.
+</p>
+</div>
+
+</section>
+
+<section class="info">
+<h2>How much protein do you need daily?</h2>
+<p>Protein is an essential nutrient that supports muscle repair, muscle growth and many important body functions.</p>
+
+<h2>General Protein Guidelines</h2>
+<ul>
+<li>General healthy adults: around 0.8–1.0 g per kg body weight.</li>
+<li>Regularly active people: around 1.2–1.6 g per kg.</li>
+<li>Strength training and muscle building: around 1.4–2.0 g per kg.</li>
+<li>Fat loss with resistance training: around 1.6–2.0 g per kg can help preserve muscle.</li>
+</ul>
+
+<h2>Protein-Rich Foods</h2>
+<ul>
+<li>Eggs</li>
+<li>Milk and curd</li>
+<li>Paneer</li>
+<li>Dal and beans</li>
+<li>Soya chunks</li>
+<li>Chicken and fish</li>
+<li>Whey or plant protein</li>
+</ul>
+
+<h2>Important Note</h2>
+<p>This calculator provides a general estimate for healthy adults. Individual needs vary. People with kidney disease or other medical conditions should consult a qualified healthcare professional before changing protein intake. This tool is not a substitute for medical advice.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All Rights Reserved.</p>
+<p>
+<a href="about.html">About</a> |
+<a href="contact.html">Contact</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateProtein(){
+
+const age = Number(document.getElementById("age").value);
+const weight = Number(document.getElementById("weight").value);
+const height = Number(document.getElementById("height").value);
+const activity = Number(document.getElementById("activity").value);
+const goal = Number(document.getElementById("goal").value);
+
+if(!age || !weight || !height ||
+age < 15 || age > 100 ||
+weight < 20 || weight > 300 ||
+height < 100 || height > 250){
+alert("Please enter valid age, weight and height.");
+return;
+}
+
+const bmi = weight / ((height/100)*(height/100));
+
+let proteinFactor = 0.8;
+
+if(goal === 1.2){
+proteinFactor = activity >= 1.4 ? 1.2 : 1.0;
+}
+else if(goal === 1.6){
+proteinFactor = 1.6;
+}
+else if(goal === 1.4){
+proteinFactor = 1.4;
+}
+
+if(activity >= 1.8 && goal !== 1.2){
+proteinFactor = 1.8;
+}
+
+const dailyProtein = Math.round(weight * proteinFactor);
+const lower = Math.round(weight * Math.max(0.8,proteinFactor - 0.2));
+const upper = Math.round(weight * Math.min(2.0,proteinFactor + 0.2));
+const perMeal = Math.round(dailyProtein / 4);
+
+document.getElementById("protein").textContent = dailyProtein;
+document.getElementById("perMeal").textContent = perMeal + " g";
+document.getElementById("range").textContent = lower + "–" + upper + " g";
+
+const result = document.getElementById("result");
+result.style.display = "block";
+
+result.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+</script>
+
+</body>
+</html>
