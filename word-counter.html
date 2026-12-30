@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Word Counter - Count Words and Characters Online | EasyTools</title>
+<meta name="description" content="Free online Word Counter to count words, characters, sentences and paragraphs instantly. Check reading time and writing statistics.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/word-counter.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
+header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
+header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
+.container{max-width:850px;margin:30px auto;padding:0 16px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+h1{font-size:27px;margin-bottom:10px}
+.intro{color:#64748b;margin-bottom:20px}
+textarea{width:100%;min-height:230px;padding:16px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;line-height:1.6;resize:vertical;font-family:Arial,sans-serif}
+textarea:focus{outline:2px solid #93c5fd;border-color:#1769e0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{flex:1;min-width:120px;padding:12px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#1055bd}
+button.secondary{background:#64748b}
+button.secondary:hover{background:#475569}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{background:#eff6ff;padding:17px 10px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#1455b8}
+.stat span{font-size:13px;color:#475569}
+section{background:white;padding:22px;border-radius:13px;margin-top:20px}
+section h2{font-size:21px;margin-bottom:10px}
+section p,section li{color:#475569;margin-bottom:9px}
+section ul{padding-left:20px}
+footer{text-align:center;padding:25px 15px;color:#64748b}
+footer a{color:#1769e0;text-decoration:none;margin:0 7px}
+@media(max-width:550px){
+.card{padding:18px}
+h1{font-size:23px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.actions button{min-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html">EasyTools</a>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h1>Online Word Counter</h1>
+<p class="intro">
+Count words, characters, sentences and paragraphs instantly. Just type or paste your text below.
+</p>
+
+<textarea id="textInput" placeholder="Start typing or paste your text here..." aria-label="Enter text to count"></textarea>
+
+<div class="actions">
+<button class="secondary" onclick="copyText()">Copy Text</button>
+<button class="secondary" onclick="downloadText()">Download Text</button>
+<button onclick="clearText()">Clear Text</button>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<strong id="words">0</strong>
+<span>Words</span>
+</div>
+
+<div class="stat">
+<strong id="characters">0</strong>
+<span>Characters</span>
+</div>
+
+<div class="stat">
+<strong id="noSpaces">0</strong>
+<span>Characters Without Spaces</span>
+</div>
+
+<div class="stat">
+<strong id="sentences">0</strong>
+<span>Sentences</span>
+</div>
+
+<div class="stat">
+<strong id="paragraphs">0</strong>
+<span>Paragraphs</span>
+</div>
+
+<div class="stat">
+<strong id="reading">0 min</strong>
+<span>Reading Time</span>
+</div>
+
+</div>
+</div>
+
+<section>
+<h2>What is a Word Counter?</h2>
+<p>
+A Word Counter is an online tool that counts the number of words and characters in a piece of text. It is useful for students, writers, bloggers, professionals and content creators.
+</p>
+</section>
+
+<section>
+<h2>How to Use the Word Counter</h2>
+<ul>
+<li>Type or paste your text into the text box.</li>
+<li>Word and character counts update automatically.</li>
+<li>Check sentences, paragraphs and estimated reading time.</li>
+<li>Copy your text or download it as a text file.</li>
+</ul>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is this Word Counter free?</h3>
+<p>Yes, this tool is completely free to use.</p>
+
+<h3>2. Does it count characters with spaces?</h3>
+<p>Yes. It shows both total characters and characters without whitespace.</p>
+
+<h3>3. Can I use it for essays and articles?</h3>
+<p>Yes. It is useful for essays, articles, assignments, blogs and social media content.</p>
+
+<h3>4. Is my text uploaded to a server?</h3>
+<p>No. Text counting happens directly in your browser. The tool does not upload your text to our server.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+const textInput = document.getElementById("textInput");
+
+function updateCount(){
+
+const text = textInput.value;
+
+const trimmed = text.trim();
+
+const words = trimmed === "" ? [] : trimmed.split(/\s+/u);
+
+const characters = text.length;
+
+const noSpaces = text.replace(/\s/g,"").length;
+
+const sentences = trimmed === "" ? 0 :
+(trimmed.match(/[.!?]+(?=\s|$)/g) || []).length +
+(/[.!?]$/.test(trimmed) ? 0 : 1);
+
+const paragraphs = trimmed === "" ? 0 :
+trimmed.split(/\n\s*\n/).filter(p => p.trim() !== "").length;
+
+const readingMinutes = Math.ceil(words.length / 200);
+
+document.getElementById("words").textContent =
+words.length.toLocaleString("en-IN");
+
+document.getElementById("characters").textContent =
+characters.toLocaleString("en-IN");
+
+document.getElementById("noSpaces").textContent =
+noSpaces.toLocaleString("en-IN");
+
+document.getElementById("sentences").textContent =
+sentences.toLocaleString("en-IN");
+
+document.getElementById("paragraphs").textContent =
+paragraphs.toLocaleString("en-IN");
+
+document.getElementById("reading").textContent =
+readingMinutes + " min";
+}
+
+function clearText(){
+textInput.value = "";
+updateCount();
+textInput.focus();
+}
+
+function copyText(){
+if(!textInput.value){
+alert("Please enter some text first.");
+return;
+}
+
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(textInput.value)
+.then(() => alert("Text copied successfully!"))
+.catch(() => alert("Unable to copy text. Please copy manually."));
+}else{
+textInput.select();
+try{
+document.execCommand("copy");
+alert("Text copied successfully!");
+}catch(error){
+alert("Unable to copy text. Please copy manually.");
+}
+}
+}
+
+function downloadText(){
+if(!textInput.value){
+alert("Please enter some text first.");
+return;
+}
+
+const blob = new Blob([textInput.value],{type:"text/plain;charset=utf-8"});
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+
+link.href = url;
+link.download = "easytools-text.txt";
+link.click();
+
+setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+textInput.addEventListener("input",updateCount);
+
+updateCount();
+</script>
+
+</body>
+</html>
