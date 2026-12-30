@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Compress PDF Online Free - Reduce PDF Size | EasyTools</title>
+<meta name="description" content="Compress PDF files online for free. Reduce PDF file size with low, medium and high compression options using EasyTools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/compress-pdf.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){gtag('js', new Date());}
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f5f7fb;
+ color:#202938;
+}
+header{
+ background:#fff;
+ padding:18px 6%;
+ box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+.logo{
+ font-size:25px;
+ font-weight:800;
+ color:#2563eb;
+ text-decoration:none;
+}
+nav{margin-top:10px}
+nav a{
+ color:#475569;
+ text-decoration:none;
+ margin-right:16px;
+ font-size:14px;
+}
+.container{
+ max-width:850px;
+ margin:35px auto;
+ padding:0 16px;
+}
+.card{
+ background:#fff;
+ padding:28px;
+ border-radius:16px;
+ box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+h1{
+ text-align:center;
+ font-size:30px;
+ margin:0 0 12px;
+}
+.subtitle{
+ text-align:center;
+ color:#64748b;
+ line-height:1.6;
+ margin-bottom:25px;
+}
+.upload{
+ display:block;
+ border:2px dashed #93b4f5;
+ background:#f5f8ff;
+ border-radius:13px;
+ padding:35px 15px;
+ text-align:center;
+ cursor:pointer;
+}
+.upload:hover{background:#edf3ff}
+.upload-icon{font-size:42px}
+.upload h3{margin:10px 0 6px}
+.upload p{color:#64748b;font-size:14px}
+input[type=file]{display:none}
+button{
+ border:0;
+ border-radius:9px;
+ padding:12px 17px;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:600;
+}
+.primary{background:#2563eb;color:white}
+.primary:hover{background:#1d4ed8}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.file-info{
+ margin-top:22px;
+ padding:15px;
+ background:#eff6ff;
+ border-radius:10px;
+ display:none;
+ line-height:1.7;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+.options{
+ margin-top:25px;
+ display:none;
+}
+.options h3{font-size:18px}
+.option{
+ display:flex;
+ gap:12px;
+ align-items:flex-start;
+ padding:15px;
+ border:1px solid #e2e8f0;
+ border-radius:10px;
+ margin:10px 0;
+ cursor:pointer;
+}
+.option input{margin-top:4px}
+.option strong{display:block;margin-bottom:5px}
+.option small{color:#64748b;line-height:1.5}
+.option:has(input:checked){
+ border-color:#2563eb;
+ background:#f5f8ff;
+}
+.action-btn{
+ width:100%;
+ margin-top:20px;
+ padding:15px;
+ font-size:16px;
+}
+.status{
+ display:none;
+ margin-top:18px;
+ padding:13px;
+ border-radius:9px;
+ background:#eff6ff;
+ color:#1d4ed8;
+ line-height:1.5;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+.status.error{background:#fef2f2;color:#b91c1c}
+.status.success{background:#ecfdf5;color:#047857}
+.result{
+ display:none;
+ margin-top:22px;
+ padding:18px;
+ border-radius:12px;
+ background:#f0fdf4;
+ border:1px solid #bbf7d0;
+}
+.result h3{margin-top:0;color:#047857}
+.result p{font-size:14px;line-height:1.6}
+.download-btn{
+ width:100%;
+ margin-top:10px;
+ background:#059669;
+ color:white;
+ padding:14px;
+}
+.info{
+ margin-top:30px;
+ background:#fff;
+ padding:24px;
+ border-radius:14px;
+ line-height:1.7;
+}
+.info h2{font-size:21px}
+.info h3{font-size:17px;margin-top:20px}
+.info p,.info li{color:#526174;font-size:14px}
+footer{
+ text-align:center;
+ padding:25px 15px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{
+ color:#2563eb;
+ text-decoration:none;
+ margin:0 7px;
+}
+@media(max-width:600px){
+ .card{padding:19px}
+ h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">EasyTools</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main class="container">
+
+<div class="card">
+
+<h1>Compress PDF Online</h1>
+
+<p class="subtitle">
+Reduce your PDF file size with simple compression options.
+Free, easy and browser-based.
+</p>
+
+<label class="upload" for="pdfInput">
+<div class="upload-icon">📄</div>
+<h3>Select PDF File</h3>
+<p>Choose a PDF document from your device</p>
+<button type="button" class="primary">Choose PDF</button>
+<p>Maximum file size: 20 MB</p>
+</label>
+
+<input type="file" id="pdfInput" accept="application/pdf,.pdf">
+
+<div class="file-info" id="fileInfo"></div>
+
+<div class="options" id="options">
+
+<h3>Choose Compression Level</h3>
+
+<label class="option">
+<input type="radio" name="compression" value="low">
+<span>
+<strong>Low Compression</strong>
+<small>Better image quality with a moderate reduction in file size.</small>
+</span>
+</label>
+
+<label class="option">
+<input type="radio" name="compression" value="medium" checked>
+<span>
+<strong>Medium Compression</strong>
+<small>Balanced image quality and smaller file size. Recommended.</small>
+</span>
+</label>
+
+<label class="option">
+<input type="radio" name="compression" value="high">
+<span>
+<strong>High Compression</strong>
+<small>Smaller output file with reduced image resolution and quality.</small>
+</span>
+</label>
+
+<button class="primary action-btn" id="compressBtn">
+Compress PDF
+</button>
+
+</div>
+
+<div class="status" id="status"></div>
+
+<div class="result" id="result">
+<h3>Compression Complete!</h3>
+<p id="resultDetails"></p>
+<button class="download-btn" id="downloadBtn">
+Download Compressed PDF
+</button>
+</div>
+
+</div>
+
+<section class="info">
+
+<h2>How to Compress PDF Online</h2>
+
+<ol>
+<li>Upload your PDF document.</li>
+<li>Select Low, Medium or High compression.</li>
+<li>Click the Compress PDF button.</li>
+<li>Wait for the processing to finish.</li>
+<li>Compare the file sizes and download your compressed PDF.</li>
+</ol>
+
+<h3>Free PDF Compressor</h3>
+<p>
+EasyTools helps you create a smaller PDF document using browser-based processing.
+Choose a compression level according to your quality requirements.
+</p>
+
+<h3>Are my PDF files uploaded?</h3>
+<p>
+Your selected PDF is processed locally in your browser.
+It is not sent to an EasyTools server. Required PDF libraries are loaded from third-party CDNs.
+</p>
+
+<h3>Important Information</h3>
+<p>
+This tool recreates PDF pages as images. Text may no longer be selectable or searchable,
+and interactive forms, links, bookmarks and some document features may not be preserved.
+Compression results depend on the original PDF. Some files may not become smaller.
+</p>
+
+<h3>Frequently Asked Questions</h3>
+
+<h3>1. Is this PDF compressor free?</h3>
+<p>Yes, you can use this tool for free.</p>
+
+<h3>2. Which compression level should I choose?</h3>
+<p>Medium is a good starting option. Choose Low for better quality or High for smaller output.</p>
+
+<h3>3. Will the PDF quality change?</h3>
+<p>Yes. Higher compression can reduce image quality and resolution.</p>
+
+<h3>4. Will every PDF become smaller?</h3>
+<p>No. The result depends on the original PDF. Some files may become larger after processing.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms</a>
+<a href="contact.html">Contact</a>
+</footer>
+
+<script>
+const pdfInput = document.getElementById("pdfInput");
+const fileInfo = document.getElementById("fileInfo");
+const options = document.getElementById("options");
+const compressBtn = document.getElementById("compressBtn");
+const statusBox = document.getElementById("status");
+const result = document.getElementById("result");
+const resultDetails = document.getElementById("resultDetails");
+const downloadBtn = document.getElementById("downloadBtn");
+
+let selectedFile = null;
+let outputUrl = null;
+
+const MAX_SIZE = 20 * 1024 * 1024;
+const MAX_PAGES = 50;
+
+if(window.pdfjsLib){
+ pdfjsLib.GlobalWorkerOptions.workerSrc =
+ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+function formatSize(bytes){
+ if(bytes < 1024) return bytes + " bytes";
+ if(bytes < 1024*1024) return (bytes/1024).toFixed(1)+" KB";
+ return (bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+function showStatus(message,type=""){
+ statusBox.textContent = message;
+ statusBox.className = "status " + type;
+ statusBox.style.display = "block";
+}
+
+function hideStatus(){
+ statusBox.style.display = "none";
+}
+
+function resetResult(){
+ result.style.display = "none";
+ if(outputUrl){
+  URL.revokeObjectURL(outputUrl);
+  outputUrl = null;
+ }
+}
+
+pdfInput.addEventListener("change",async()=>{
+ const file = pdfInput.files[0];
+
+ selectedFile = null;
+ options.style.display = "none";
+ fileInfo.style.display = "none";
+ resetResult();
+ hideStatus();
+
+ if(!file)return;
+
+ const isPdf = file.type === "application/pdf" ||
+               file.name.toLowerCase().endsWith(".pdf");
+
+ if(!isPdf){
+  showStatus("Please select a valid PDF file.","error");
+  pdfInput.value = "";
+  return;
+ }
+
+ if(file.size > MAX_SIZE){
+  showStatus("File size exceeds the 20 MB limit.","error");
+  pdfInput.value = "";
+  return;
+ }
+
+ if(!window.pdfjsLib || !window.jspdf){
+  showStatus("PDF libraries could not load. Please check your internet connection.","error");
+  return;
+ }
+
+ fileInfo.style.display = "block";
+ fileInfo.textContent = "Reading PDF information...";
+
+ try{
+  const bytes = await file.arrayBuffer();
+
+  const pdf = await pdfjsLib.getDocument({
+   data:new Uint8Array(bytes)
+  }).promise;
+
+  const pages = pdf.numPages;
+
+  if(pages > MAX_PAGES){
+   fileInfo.style.display = "none";
+   showStatus("This tool supports PDFs with up to 50 pages. Your PDF has "+pages+" pages.","error");
+   pdf.destroy();
+   pdfInput.value = "";
+   return;
+  }
+
+  selectedFile = file;
+
+  fileInfo.textContent =
+   "File: " + file.name +
+   " | Size: " + formatSize(file.size) +
+   " | Pages: " + pages;
+
+  options.style.display = "block";
+  await pdf.destroy();
+
+ }catch(error){
+  console.error(error);
+  fileInfo.textContent = "Unable to read this PDF.";
+  showStatus("Could not open this PDF. It may be damaged or password-protected.","error");
+  pdfInput.value = "";
+ }
+});
+
+function getSettings(){
+ const choice = document.querySelector('input[name="compression"]:checked').value;
+
+ const settings = {
+  low:{scale:1.5,quality:0.82},
+  medium:{scale:1.15,quality:0.65},
+  high:{scale:0.85,quality:0.45}
+ };
+
+ return settings[choice];
+}
+
+compressBtn.addEventListener("click",async()=>{
+ if(!selectedFile)return;
+
+ if(!window.pdfjsLib || !window.jspdf){
+  showStatus("PDF libraries are unavailable. Please refresh the page.","error");
+  return;
+ }
+
+ compressBtn.disabled = true;
+ compressBtn.textContent = "Compressing PDF...";
+ resetResult();
+
+ let pdf = null;
+
+ try{
+  const settings = getSettings();
+  const bytes = await selectedFile.arrayBuffer();
+
+  pdf = await pdfjsLib.getDocument({
+   data:new Uint8Array(bytes)
+  }).promise;
+
+  const totalPages = pdf.numPages;
+  const {jsPDF} = window.jspdf;
+
+  let outputPdf = null;
+
+  for(let pageNumber=1;pageNumber<=totalPages;pageNumber++){
+
+   showStatus(
+    "Compressing page " + pageNumber + " of " + totalPages + "..."
+   );
+
+   const page = await pdf.getPage(pageNumber);
+
+   const originalViewport = page.getViewport({scale:1});
+   const renderViewport = page.getViewport({
+    scale:settings.scale
+   });
+
+   const canvas = document.createElement("canvas");
+   const context = canvas.getContext("2d");
+
+   canvas.width = Math.ceil(renderViewport.width);
+   canvas.height = Math.ceil(renderViewport.height);
+
+   await page.render({
+    canvasContext:context,
+    viewport:renderViewport
+   }).promise;
+
+   const imageData = canvas.toDataURL(
+    "image/jpeg",
+    settings.quality
+   );
+
+   const pageWidth = originalViewport.width;
+   const pageHeight = originalViewport.height;
+
+   if(!outputPdf){
+    outputPdf = new jsPDF({
+     orientation:pageWidth > pageHeight ? "landscape" : "portrait",
+     unit:"pt",
+     format:[pageWidth,pageHeight],
+     compress:true
+    });
+   }else{
+    outputPdf.addPage(
+     [pageWidth,pageHeight],
+     pageWidth > pageHeight ? "landscape" : "portrait"
+    );
+   }
+
+   outputPdf.addImage(
+    imageData,
+    "JPEG",
+    0,
+    0,
+    pageWidth,
+    pageHeight,
+    undefined,
+    "FAST"
+   );
+
+   canvas.width = 1;
+   canvas.height = 1;
+   page.cleanup();
+  }
+
+  const outputBlob = outputPdf.output("blob");
+
+  const originalSize = selectedFile.size;
+  const newSize = outputBlob.size;
+  const difference = originalSize-newSize;
+  const percentage = (difference/originalSize)*100;
+
+  outputUrl = URL.createObjectURL(outputBlob);
+
+  result.style.display = "block";
+
+  let message =
+   "<strong>Original size:</strong> "+formatSize(originalSize)+
+   "<br><strong>Compressed size:</strong> "+formatSize(newSize)+"<br>";
+
+  if(difference > 0){
+   message +=
+    "<strong>Size reduced:</strong> "+formatSize(difference)+
+    " ("+percentage.toFixed(1)+"%)";
+  }else{
+   message +=
+    "<strong>Result:</strong> The new PDF is "+
+    formatSize(Math.abs(difference))+
+    " larger than the original. Compression did not reduce its size.";
+  }
+
+  resultDetails.innerHTML = message;
+
+  showStatus("PDF processing completed successfully.","success");
+
+ }catch(error){
+  console.error(error);
+  showStatus(
+   "Unable to compress this PDF. It may be damaged, encrypted or too large to process on this device.",
+   "error"
+  );
+ }finally{
+  if(pdf){
+   try{await pdf.destroy();}catch(e){}
+  }
+  compressBtn.disabled = false;
+  compressBtn.textContent = "Compress PDF";
+ }
+});
+
+downloadBtn.addEventListener("click",()=>{
+ if(!outputUrl)return;
+
+ const link = document.createElement("a");
+ link.href = outputUrl;
+ link.download = "easytools-compressed.pdf";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+});
+</script>
+
+</body>
+</html>
