@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Discount Calculator - Calculate Sale Price & Savings | EasyTools</title>
+<meta name="description" content="Calculate discount amount, final sale price and total savings instantly with our free online Discount Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/discount-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){gtag('js', new Date());}
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.6;
+}
+header{
+background:white;
+padding:17px 5%;
+box-shadow:0 2px 12px rgba(0,0,0,.05);
+}
+.header-inner{
+max-width:1050px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-size:25px;
+font-weight:800;
+color:#2563eb;
+text-decoration:none;
+}
+.home-link{
+text-decoration:none;
+color:#334155;
+font-weight:600;
+}
+.container{
+max-width:850px;
+margin:35px auto;
+padding:0 16px;
+}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:32px;margin-bottom:8px}
+.intro p{color:#64748b}
+.calculator{
+background:white;
+padding:27px;
+border-radius:16px;
+box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+.field{margin-bottom:18px}
+.field label{
+display:block;
+font-weight:700;
+margin-bottom:7px;
+font-size:14px;
+}
+.field input,.field select{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+background:white;
+outline:none;
+}
+.field input:focus,.field select:focus{border-color:#2563eb}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+.calculate{
+width:100%;
+margin-top:5px;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+}
+.calculate:hover{background:#1d4ed8}
+.result{
+display:none;
+margin-top:25px;
+padding:22px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+border-radius:12px;
+text-align:center;
+}
+.result h2{font-size:20px;color:#1e40af}
+.final-price{
+font-size:40px;
+font-weight:800;
+color:#2563eb;
+margin:8px 0;
+overflow-wrap:anywhere;
+}
+.result-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px;
+}
+.detail{
+background:white;
+padding:14px;
+border-radius:9px;
+}
+.detail strong{
+display:block;
+font-size:20px;
+color:#1e40af;
+}
+.info{
+background:white;
+margin-top:25px;
+padding:25px;
+border-radius:14px;
+}
+.info h2{font-size:21px;margin-bottom:12px}
+.info p,.info li{color:#475569;margin-bottom:10px}
+.info ul{padding-left:20px}
+footer{
+text-align:center;
+padding:30px 15px;
+color:#64748b;
+font-size:14px;
+}
+footer a{color:#2563eb;text-decoration:none}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.intro h1{font-size:26px}
+.calculator{padding:20px}
+.final-price{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<a class="logo" href="index.html">EasyTools</a>
+<a class="home-link" href="index.html">Home</a>
+</div>
+</header>
+
+<main class="container">
+
+<div class="intro">
+<h1>Discount Calculator</h1>
+<p>Calculate your final sale price and savings instantly.</p>
+</div>
+
+<section class="calculator">
+
+<div class="field">
+<label for="currency">Select Currency</label>
+<select id="currency">
+<option value="₹">Indian Rupee (₹)</option>
+<option value="$">US Dollar ($)</option>
+<option value="€">Euro (€)</option>
+<option value="£">British Pound (£)</option>
+</select>
+</div>
+
+<div class="grid">
+<div class="field">
+<label for="price">Original Price</label>
+<input type="number" id="price" min="0" step="0.01" placeholder="e.g. 2000">
+</div>
+
+<div class="field">
+<label for="discount">Discount (%)</label>
+<input type="number" id="discount" min="0" max="100" step="0.01" placeholder="e.g. 25">
+</div>
+</div>
+
+<div class="field">
+<label for="extra">Additional Discount (%) - Optional</label>
+<input type="number" id="extra" min="0" max="100" step="0.01" placeholder="e.g. 10">
+</div>
+
+<button class="calculate" onclick="calculateDiscount()">Calculate Discount</button>
+
+<div class="result" id="result">
+<h2>Final Price</h2>
+<div class="final-price" id="finalPrice">₹0</div>
+<p>Price after all discounts</p>
+
+<div class="result-grid">
+<div class="detail">
+<strong id="saving">₹0</strong>
+<small>Total Savings</small>
+</div>
+<div class="detail">
+<strong id="discountAmount">₹0</strong>
+<small>First Discount</small>
+</div>
+<div class="detail">
+<strong id="extraAmount">₹0</strong>
+<small>Additional Discount</small>
+</div>
+<div class="detail">
+<strong id="totalPercent">0%</strong>
+<small>Effective Discount</small>
+</div>
+</div>
+
+<p id="summary" style="margin-top:18px;font-weight:600"></p>
+</div>
+
+</section>
+
+<section class="info">
+
+<h2>What Is a Discount Calculator?</h2>
+<p>A discount calculator helps you find the amount saved and the final price after applying a percentage discount.</p>
+
+<h2>How to Calculate a Discount</h2>
+<ul>
+<li>Enter the original product price.</li>
+<li>Enter the discount percentage.</li>
+<li>Optionally enter an additional discount.</li>
+<li>Click Calculate Discount to see your final price.</li>
+</ul>
+
+<h2>Discount Formula</h2>
+<p><strong>Discount Amount = Original Price × Discount Percentage ÷ 100</strong></p>
+<p><strong>Final Price = Original Price − Discount Amount</strong></p>
+<p>When two successive discounts apply, the second discount is calculated on the reduced price, not the original price.</p>
+
+<h2>Example</h2>
+<p>If a product costs ₹2,000 and has a 20% discount, you save ₹400 and pay ₹1,600.</p>
+
+<h2>Important Note</h2>
+<p>This calculator estimates discounts before any applicable taxes, shipping charges or additional fees. Actual checkout prices may differ.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All Rights Reserved.</p>
+<p>
+<a href="about.html">About</a> |
+<a href="contact.html">Contact</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateDiscount(){
+
+const price = Number(document.getElementById("price").value);
+const discount = Number(document.getElementById("discount").value);
+const extraInput = document.getElementById("extra").value.trim();
+const extra = extraInput === "" ? 0 : Number(extraInput);
+const currency = document.getElementById("currency").value;
+
+if(document.getElementById("price").value.trim()==="" ||
+!Number.isFinite(price) || price <= 0){
+alert("Please enter a valid original price greater than zero.");
+return;
+}
+
+if(document.getElementById("discount").value.trim()==="" ||
+!Number.isFinite(discount) || discount < 0 || discount > 100){
+alert("Please enter a discount between 0 and 100.");
+return;
+}
+
+if(!Number.isFinite(extra) || extra < 0 || extra > 100){
+alert("Please enter an additional discount between 0 and 100.");
+return;
+}
+
+const firstDiscount = price * discount / 100;
+const priceAfterFirst = price - firstDiscount;
+
+const extraDiscount = priceAfterFirst * extra / 100;
+const finalPrice = priceAfterFirst - extraDiscount;
+
+const totalSavings = price - finalPrice;
+const effectiveDiscount = (totalSavings / price) * 100;
+
+function formatMoney(value){
+return currency + value.toLocaleString("en-IN",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+}
+
+document.getElementById("finalPrice").textContent =
+formatMoney(finalPrice);
+
+document.getElementById("saving").textContent =
+formatMoney(totalSavings);
+
+document.getElementById("discountAmount").textContent =
+formatMoney(firstDiscount);
+
+document.getElementById("extraAmount").textContent =
+formatMoney(extraDiscount);
+
+document.getElementById("totalPercent").textContent =
+effectiveDiscount.toFixed(2) + "%";
+
+document.getElementById("summary").textContent =
+"You save " + formatMoney(totalSavings) + " on this purchase.";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+
+}
+</script>
+
+</body>
+</html>
