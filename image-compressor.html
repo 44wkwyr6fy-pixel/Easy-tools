@@ -67,9 +67,7 @@ header {
   letter-spacing:-1px;
 }
 
-.logo span {
-  color:var(--blue);
-}
+.logo span {color:var(--blue);}
 
 nav {
   display:flex;
@@ -78,21 +76,14 @@ nav {
   font-weight:600;
 }
 
-nav a {
-  color:#65708b;
-}
-
-nav a:hover {
-  color:var(--blue);
-}
+nav a {color:#65708b;}
+nav a:hover {color:var(--blue);}
 
 .container {
   max-width:1050px;
   width:92%;
   margin:35px auto 55px;
 }
-
-/* HERO */
 
 .hero {
   display:flex;
@@ -170,8 +161,6 @@ nav a:hover {
   color:#c5d3ff;
 }
 
-/* MAIN TOOL */
-
 .tool-card {
   background:white;
   border:1px solid var(--border);
@@ -195,8 +184,6 @@ nav a:hover {
   color:var(--muted);
   font-size:13px;
 }
-
-/* UPLOAD */
 
 .upload-area {
   display:block;
@@ -270,11 +257,7 @@ nav a:hover {
   color:#69738d;
 }
 
-input[type=file] {
-  display:none;
-}
-
-/* SELECTED FILE */
+input[type=file] {display:none;}
 
 .file-info {
   display:flex;
@@ -299,7 +282,55 @@ input[type=file] {
   white-space:nowrap;
 }
 
-/* SETTINGS */
+/* BUTTONS UNDER UPLOAD */
+
+.upload-actions {
+  display:flex;
+  gap:12px;
+  margin-top:18px;
+  margin-bottom:8px;
+}
+
+.btn {
+  border:0;
+  border-radius:11px;
+  padding:14px 20px;
+  font-size:14px;
+  font-weight:750;
+  cursor:pointer;
+  text-align:center;
+  transition:.2s;
+}
+
+.btn:hover {transform:translateY(-2px);}
+
+.btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.btn-primary {
+  flex:1;
+  color:white;
+  background:linear-gradient(100deg,var(--blue),var(--purple));
+  box-shadow:0 5px 16px #4569e830;
+}
+
+.btn-secondary {
+  background:#eef1ff;
+  color:#405fc8;
+}
+
+.btn-download {
+  display:block;
+  width:100%;
+  background:linear-gradient(100deg,#15975a,#087b46);
+  color:white;
+  margin-top:20px;
+  padding:16px;
+  font-size:16px;
+}
 
 .settings {
   margin-top:25px;
@@ -343,9 +374,7 @@ select {
   outline:none;
 }
 
-select:focus {
-  border-color:var(--blue);
-}
+select:focus {border-color:var(--blue);}
 
 .setting small {
   display:block;
@@ -376,57 +405,6 @@ input[type=range] {
   cursor:pointer;
 }
 
-.actions {
-  display:flex;
-  gap:12px;
-  margin-top:23px;
-}
-
-.btn {
-  border:0;
-  border-radius:11px;
-  padding:14px 20px;
-  font-size:14px;
-  font-weight:750;
-  cursor:pointer;
-  text-align:center;
-  transition:.2s;
-}
-
-.btn:hover {
-  transform:translateY(-2px);
-}
-
-.btn:disabled {
-  opacity:.55;
-  cursor:not-allowed;
-  transform:none;
-}
-
-.btn-primary {
-  flex:1;
-  color:white;
-  background:linear-gradient(100deg,var(--blue),var(--purple));
-  box-shadow:0 5px 16px #4569e830;
-}
-
-.btn-secondary {
-  background:#eef1ff;
-  color:#405fc8;
-}
-
-.btn-download {
-  display:block;
-  width:100%;
-  background:linear-gradient(100deg,#15975a,#087b46);
-  color:white;
-  margin-top:20px;
-  padding:16px;
-  font-size:16px;
-}
-
-/* STATUS */
-
 .status {
   padding:13px;
   border-radius:10px;
@@ -446,11 +424,7 @@ input[type=range] {
   color:#16834b;
 }
 
-.hidden {
-  display:none!important;
-}
-
-/* RESULT */
+.hidden {display:none!important;}
 
 .result-card {
   background:white;
@@ -466,9 +440,7 @@ input[type=range] {
   margin-bottom:22px;
 }
 
-.result-title h2 {
-  font-size:23px;
-}
+.result-title h2 {font-size:23px;}
 
 .result-title p {
   color:var(--muted);
@@ -508,9 +480,7 @@ input[type=range] {
   border-color:#d2efdd;
 }
 
-.stat.saved strong {
-  color:var(--green);
-}
+.stat.saved strong {color:var(--green);}
 
 .comparison {
   display:grid;
@@ -557,8 +527,6 @@ input[type=range] {
   font-weight:650;
 }
 
-/* EXTRA CONTENT */
-
 .content-card {
   background:white;
   border:1px solid var(--border);
@@ -578,18 +546,14 @@ input[type=range] {
   font-size:13px;
 }
 
-.info-list li {
-  margin:9px 0;
-}
+.info-list li {margin:9px 0;}
 
 .faq {
   border-top:1px solid var(--border);
   padding:14px 0;
 }
 
-.faq:first-of-type {
-  border-top:0;
-}
+.faq:first-of-type {border-top:0;}
 
 .faq h3 {
   font-size:14px;
@@ -626,117 +590,38 @@ footer {
   font-size:12px;
 }
 
-footer p {
-  margin:5px 0;
-}
+footer p {margin:5px 0;}
 
 footer a {
   margin:0 8px;
   color:#d5def7;
 }
 
-/* MOBILE */
-
 @media(max-width:650px) {
-  header {
-    padding:12px 4%;
-  }
-
-  .logo {
-    font-size:21px;
-  }
-
-  nav {
-    gap:11px;
-    font-size:11px;
-  }
-
-  .container {
-    width:93%;
-    margin:20px auto 35px;
-  }
-
-  .hero {
-    padding:23px 19px;
-    border-radius:17px;
-    align-items:center;
-  }
-
-  .hero h1 {
-    font-size:28px;
-  }
-
-  .hero p {
-    font-size:13px;
-  }
-
-  .mascot {
-    width:83px;
-    height:83px;
-    font-size:48px;
-    border-radius:22px;
-  }
-
-  .tool-card,
-  .result-card,
-  .content-card {
-    padding:19px;
-    border-radius:16px;
-  }
-
-  .upload-area {
-    padding:30px 12px;
-  }
-
-  .upload-area strong {
-    font-size:17px;
-  }
-
-  .settings-grid {
-    grid-template-columns:1fr;
-    gap:12px;
-  }
-
-  .stats {
-    grid-template-columns:1fr 1fr;
-  }
-
-  .stat strong {
-    font-size:17px;
-  }
-
-  .comparison {
-    grid-template-columns:1fr;
-  }
-
-  .preview-box img {
-    height:210px;
-  }
-
-  .actions {
-    flex-direction:column;
-  }
-
-  .actions .btn {
-    width:100%;
-  }
+  header {padding:12px 4%;}
+  .logo {font-size:21px;}
+  nav {gap:11px;font-size:11px;}
+  .container {width:93%;margin:20px auto 35px;}
+  .hero {padding:23px 19px;border-radius:17px;align-items:center;}
+  .hero h1 {font-size:28px;}
+  .hero p {font-size:13px;}
+  .mascot {width:83px;height:83px;font-size:48px;border-radius:22px;}
+  .tool-card,.result-card,.content-card {padding:19px;border-radius:16px;}
+  .upload-area {padding:30px 12px;}
+  .upload-area strong {font-size:17px;}
+  .settings-grid {grid-template-columns:1fr;gap:12px;}
+  .stats {grid-template-columns:1fr 1fr;}
+  .stat strong {font-size:17px;}
+  .comparison {grid-template-columns:1fr;}
+  .preview-box img {height:210px;}
+  .upload-actions {flex-direction:column;}
+  .upload-actions .btn {width:100%;}
 }
 
 @media(max-width:380px) {
-  .mascot {
-    width:65px;
-    height:65px;
-    font-size:39px;
-  }
-
-  .hero h1 {
-    font-size:24px;
-  }
-
-  nav {
-    gap:8px;
-    font-size:10px;
-  }
+  .mascot {width:65px;height:65px;font-size:39px;}
+  .hero h1 {font-size:24px;}
+  nav {gap:8px;font-size:10px;}
 }
 </style>
 </head>
@@ -754,7 +639,6 @@ footer a {
 
 <main class="container">
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-content">
     <span class="tag">✨ FREE ONLINE TOOL</span>
@@ -762,11 +646,9 @@ footer a {
     <p>Make your images smaller without complicated steps. Upload, adjust and download your optimized image in seconds.</p>
     <div class="hero-note">🔒 Free to use • No account required • Browser-based processing</div>
   </div>
-
   <div class="mascot" aria-label="Cute anime-inspired mascot">🌸</div>
 </section>
 
-<!-- MAIN TOOL -->
 <section class="tool-card">
 
   <div class="tool-heading">
@@ -798,7 +680,18 @@ footer a {
     <span>✅</span>
   </div>
 
-  <!-- SETTINGS -->
+  <!-- COMPRESS BUTTON NOW DIRECTLY UNDER UPLOAD -->
+  <div class="upload-actions">
+    <button class="btn btn-primary" id="compressBtn" type="button" disabled>
+      ✨ Compress Image
+    </button>
+    <button class="btn btn-secondary" id="resetBtn" type="button">
+      Reset
+    </button>
+  </div>
+
+  <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+
   <div id="settings" class="settings hidden">
 
     <h3>⚙️ Compression Settings</h3>
@@ -845,18 +738,10 @@ footer a {
       </div>
 
     </div>
-
-    <div class="actions">
-      <button class="btn btn-primary" id="compressBtn" type="button">✨ Compress Image</button>
-      <button class="btn btn-secondary" id="resetBtn" type="button">Reset</button>
-    </div>
-
-    <div id="status" class="status hidden" role="status" aria-live="polite"></div>
   </div>
 
 </section>
 
-<!-- RESULT -->
 <section class="result-card hidden" id="resultCard">
 
   <div class="result-title">
@@ -865,31 +750,25 @@ footer a {
   </div>
 
   <div class="stats">
-
     <div class="stat">
       <small>Original Size</small>
       <strong id="originalSize">-</strong>
     </div>
-
     <div class="stat">
       <small>New Size</small>
       <strong id="compressedSize">-</strong>
     </div>
-
     <div class="stat saved">
       <small>Space Saved</small>
       <strong id="savedSize">-</strong>
     </div>
-
     <div class="stat saved">
       <small>Size Reduction</small>
       <strong id="savedPercent">-</strong>
     </div>
-
   </div>
 
   <div class="comparison">
-
     <div class="preview-box">
       <div class="preview-label">
         <span>Original Image</span>
@@ -906,7 +785,6 @@ footer a {
       <img id="preview" alt="Compressed image preview">
       <div class="preview-size" id="compressedPreviewSize"></div>
     </div>
-
   </div>
 
   <p id="resultMessage" class="result-message"></p>
@@ -917,7 +795,6 @@ footer a {
 
 </section>
 
-<!-- HOW TO -->
 <section class="content-card">
   <h2>How to Compress an Image</h2>
   <ol class="info-list">
@@ -929,7 +806,6 @@ footer a {
   </ol>
 </section>
 
-<!-- FAQ -->
 <section class="content-card">
   <h2>Frequently Asked Questions</h2>
 
@@ -959,7 +835,6 @@ footer a {
   </div>
 </section>
 
-<!-- MORE TOOLS -->
 <section class="content-card">
   <h2>Explore More Free Tools</h2>
   <div class="more-tools">
@@ -1060,7 +935,10 @@ function loadImage(file) {
     fileInfo.classList.remove("hidden");
     settings.classList.remove("hidden");
 
-    showStatus("Image selected successfully. Choose your settings and compress it.", "success");
+    /* Activate button after successful image selection */
+    compressBtn.disabled = false;
+
+    showStatus("Image selected successfully. Tap Compress Image to continue.", "success");
   };
 
   img.onerror = function() {
@@ -1153,7 +1031,6 @@ compressBtn.addEventListener("click", function() {
         return;
       }
 
-      /* Check actual output format */
       const extension =
         blob.type === "image/jpeg" ? "jpg" :
         blob.type === "image/png" ? "png" : "webp";
@@ -1254,7 +1131,7 @@ function resetTool() {
   preview.removeAttribute("src");
   originalPreview.removeAttribute("src");
 
-  compressBtn.disabled = false;
+  compressBtn.disabled = true;
   compressBtn.textContent = "✨ Compress Image";
 }
 
