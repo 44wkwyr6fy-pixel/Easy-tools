@@ -2,12 +2,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="yM0v6jFtabK6FzFU5AdVQsp-IFZacLqilW5q6vbOxQY">
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="yM0v6jFtabK6FzFU5AdVQsp-IFZacLqilW5q6vbOxQY">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>EasyTools - Free Online Tools, Calculators and PDF Tools</title>
-<meta name="description" content="Use free online PDF tools, image compressor, calculators and useful digital tools at EasyTools. Compress PDF, merge PDF, calculate BMI, GST, percentage and more.">
+<meta name="description" content="Use free online PDF tools, image tools, calculators and useful digital tools at EasyTools. Compress PDF, merge PDF, calculate BMI, GST, percentage and more.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/">
 <meta name="theme-color" content="#ffffff">
@@ -64,26 +64,30 @@ gtag('config', 'G-RPQXW31MB6');
 :root{
  --bg:#ffffff;
  --surface:#ffffff;
- --text:#202438;
- --muted:#777f91;
- --border:#eceef3;
- --soft:#f7f8fb;
- --accent:#536dfe;
- --shadow:0 5px 22px rgba(30,40,80,.07);
+ --text:#20202a;
+ --muted:#858592;
+ --border:#eeeeF3;
+ --soft:#f8f8fb;
+ --accent:#7568e8;
+ --shadow:0 8px 25px rgba(40,35,80,.07);
 }
 
 body.dark{
  --bg:#000000;
- --surface:#111111;
- --text:#f5f5f5;
- --muted:#a4a4a4;
+ --surface:#101010;
+ --text:#f7f7f7;
+ --muted:#a5a5ad;
  --border:#292929;
  --soft:#181818;
- --accent:#9aabff;
- --shadow:0 5px 22px rgba(0,0,0,.35);
+ --accent:#aaa0ff;
+ --shadow:0 8px 25px rgba(0,0,0,.4);
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
 
 html{scroll-behavior:smooth}
 
@@ -95,7 +99,10 @@ body{
  transition:background .25s,color .25s;
 }
 
-a{text-decoration:none;color:inherit}
+a{
+ text-decoration:none;
+ color:inherit;
+}
 
 header{
  background:var(--surface);
@@ -111,9 +118,9 @@ header{
 }
 
 .logo{
- font-size:24px;
- font-weight:850;
- letter-spacing:-1px;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:-1.2px;
 }
 
 .logo span{color:var(--accent)}
@@ -143,7 +150,10 @@ nav a:hover{color:var(--accent)}
  border-radius:50%;
  font-size:20px;
  cursor:pointer;
+ transition:.2s;
 }
+
+.theme-toggle:hover{transform:rotate(15deg) scale(1.06)}
 
 .container{
  max-width:1180px;
@@ -154,31 +164,33 @@ nav a:hover{color:var(--accent)}
 /* HERO */
 
 .hero{
- margin:24px auto 30px;
- background:var(--surface);
+ margin:25px auto 30px;
+ padding:30px;
  border:1px solid var(--border);
- border-radius:22px;
- padding:27px;
+ border-radius:25px;
+ background:var(--surface);
+ box-shadow:var(--shadow);
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:20px;
- box-shadow:var(--shadow);
+ overflow:hidden;
 }
 
 .hero-tag{
  display:inline-block;
  color:var(--accent);
  font-size:11px;
- font-weight:800;
- letter-spacing:1px;
+ font-weight:850;
+ letter-spacing:1.5px;
  margin-bottom:8px;
 }
 
 .hero h1{
- font-size:clamp(27px,4vw,39px);
+ font-size:clamp(28px,4vw,40px);
  line-height:1.2;
- margin-bottom:8px;
+ margin-bottom:9px;
+ letter-spacing:-1px;
 }
 
 .hero h1 span{color:var(--accent)}
@@ -188,39 +200,55 @@ nav a:hover{color:var(--accent)}
  font-size:14px;
 }
 
+/* ANIMATED MASCOT */
+
 .mascot{
- width:100px;
- height:100px;
- min-width:100px;
- border-radius:30px;
- background:linear-gradient(145deg,#ffe2ec,#ffc2d9);
+ width:112px;
+ height:112px;
+ min-width:112px;
+ border-radius:32px;
+ background:linear-gradient(145deg,#ffe9f0,#ffc6d9);
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:55px;
- box-shadow:0 9px 18px #e78ba944,inset 0 3px 8px #ffffff;
- transform:rotate(-4deg);
+ font-size:65px;
+ box-shadow:
+  0 10px 22px rgba(225,125,160,.2),
+  inset 0 4px 10px rgba(255,255,255,.9),
+  inset 0 -5px 10px rgba(180,90,120,.08);
+ animation:floatMascot 3s ease-in-out infinite;
+}
+
+@keyframes floatMascot{
+ 0%,100%{transform:translateY(0) rotate(-3deg)}
+ 50%{transform:translateY(-8px) rotate(3deg)}
 }
 
 /* SEARCH */
 
-.search-box{margin-bottom:28px}
+.search-box{margin-bottom:30px}
 
 .search-box input{
  width:100%;
  padding:15px 18px;
  border:1px solid var(--border);
- border-radius:14px;
+ border-radius:15px;
  background:var(--surface);
  color:var(--text);
  font-size:15px;
  outline:none;
+ transition:.2s;
 }
 
-.search-box input:focus{border-color:var(--accent)}
+.search-box input:focus{
+ border-color:var(--accent);
+ box-shadow:0 0 0 3px rgba(117,104,232,.1);
+}
+
+/* SECTIONS */
 
 .section{
- margin:30px 0;
+ margin:34px 0;
  scroll-margin-top:90px;
 }
 
@@ -229,13 +257,21 @@ nav a:hover{color:var(--accent)}
  justify-content:space-between;
  align-items:center;
  gap:10px;
- margin-bottom:16px;
+ margin-bottom:17px;
 }
 
-.section-heading h2{font-size:22px}
-.section-heading p{font-size:12px;color:var(--muted)}
+.section-heading h2{
+ font-size:22px;
+ font-weight:850;
+ letter-spacing:-.4px;
+}
 
-/* APP ICON GRID */
+.section-heading p{
+ font-size:12px;
+ color:var(--muted);
+}
+
+/* APP GRID */
 
 .tool-grid{
  display:grid;
@@ -244,103 +280,106 @@ nav a:hover{color:var(--accent)}
 }
 
 .tool-card{
+ min-width:0;
  display:flex;
  flex-direction:column;
  align-items:center;
  text-align:center;
- padding:12px 7px;
+ padding:13px 7px;
  border:1px solid transparent;
- border-radius:18px;
- transition:.2s ease;
- min-width:0;
+ border-radius:20px;
+ transition:background .2s,border .2s,transform .2s;
 }
 
 .tool-card:hover{
  background:var(--soft);
  border-color:var(--border);
- transform:translateY(-4px);
+ transform:translateY(-5px);
 }
+
+/* PASTEL 3D APP ICONS */
 
 .tool-icon{
  width:88px;
  height:88px;
- border-radius:25px;
+ border-radius:26px;
  display:flex;
  align-items:center;
  justify-content:center;
  font-size:48px;
+ position:relative;
+ border:1px solid rgba(255,255,255,.8);
  box-shadow:
-  0 7px 14px rgba(30,30,60,.10),
-  inset 0 3px 7px rgba(255,255,255,.85),
-  inset 0 -4px 7px rgba(0,0,0,.06);
- border:1px solid rgba(255,255,255,.65);
- transition:.2s;
+  0 8px 15px rgba(30,30,60,.12),
+  inset 0 4px 8px rgba(255,255,255,.9),
+  inset 0 -5px 9px rgba(0,0,0,.07);
+ transition:transform .25s,box-shadow .25s;
 }
 
-.tool-card:hover .tool-icon{transform:scale(1.06)}
+.tool-icon:before{
+ content:"";
+ position:absolute;
+ top:7px;
+ left:12px;
+ width:35%;
+ height:17%;
+ border-radius:50%;
+ background:rgba(255,255,255,.42);
+ filter:blur(5px);
+}
 
-.icon-pink{background:linear-gradient(145deg,#ffe5ee,#ffb7ce)}
-.icon-orange{background:linear-gradient(145deg,#fff0d9,#ffc27c)}
-.icon-blue{background:linear-gradient(145deg,#e1edff,#9bbaff)}
-.icon-green{background:linear-gradient(145deg,#e2ffed,#9ce8bb)}
-.icon-purple{background:linear-gradient(145deg,#f0e7ff,#c5a8ff)}
-.icon-yellow{background:linear-gradient(145deg,#fff8d8,#ffe18a)}
-.icon-mint{background:linear-gradient(145deg,#dcfff6,#8ce1ce)}
-.icon-red{background:linear-gradient(145deg,#ffe3e0,#ffaaa3)}
+.tool-card:hover .tool-icon{
+ transform:translateY(-3px) scale(1.07) rotate(-2deg);
+ box-shadow:
+  0 13px 20px rgba(30,30,60,.15),
+  inset 0 4px 8px rgba(255,255,255,.9),
+  inset 0 -5px 9px rgba(0,0,0,.07);
+}
 
-.tool-info{margin-top:10px}
+.icon-pink{background:linear-gradient(145deg,#ffe8f0,#ffb8d0)}
+.icon-orange{background:linear-gradient(145deg,#fff1dc,#ffc17e)}
+.icon-blue{background:linear-gradient(145deg,#e6efff,#a4c1ff)}
+.icon-green{background:linear-gradient(145deg,#e5ffed,#a2eabd)}
+.icon-purple{background:linear-gradient(145deg,#f2eaff,#c8b0ff)}
+.icon-yellow{background:linear-gradient(145deg,#fff9df,#ffe28c)}
+.icon-mint{background:linear-gradient(145deg,#e0fff7,#91e4d0)}
+.icon-red{background:linear-gradient(145deg,#ffe9e5,#ffaaa0)}
+
+.tool-info{margin-top:11px}
 
 .tool-info h3{
  font-size:13px;
  line-height:1.35;
- font-weight:750;
+ font-weight:800;
 }
 
 .tool-info p{
  color:var(--muted);
  font-size:10px;
- margin-top:3px;
+ margin-top:4px;
  line-height:1.4;
-}
-
-/* COMING SOON */
-
-.coming-card{
- display:flex;
- flex-direction:column;
- align-items:center;
- text-align:center;
- padding:12px 7px;
- border-radius:18px;
- border:1px solid transparent;
- color:var(--muted);
-}
-
-.coming-card:hover{
- background:var(--soft);
- border-color:var(--border);
-}
-
-.coming-card .tool-icon{opacity:.75}
-
-.coming-label{
- font-size:9px;
- margin-top:5px;
- color:var(--muted);
 }
 
 /* ABOUT */
 
 .about-box{
- margin:38px 0;
- padding:25px;
+ margin:40px 0;
+ padding:26px;
  border:1px solid var(--border);
- border-radius:18px;
+ border-radius:20px;
  background:var(--surface);
+ box-shadow:var(--shadow);
 }
 
-.about-box h2{font-size:21px;margin-bottom:8px}
-.about-box p{font-size:13px;color:var(--muted)}
+.about-box h2{
+ font-size:21px;
+ margin-bottom:8px;
+}
+
+.about-box p{
+ font-size:13px;
+ color:var(--muted);
+}
 
 /* FOOTER */
 
@@ -352,7 +391,10 @@ footer{
  text-align:center;
 }
 
-footer p{font-size:12px;margin-bottom:12px}
+footer p{
+ font-size:12px;
+ margin-bottom:12px;
+}
 
 .footer-links{
  display:flex;
@@ -361,6 +403,8 @@ footer p{font-size:12px;margin-bottom:12px}
  gap:18px;
  font-size:12px;
 }
+
+.footer-links a:hover{color:var(--accent)}
 
 /* TABLET */
 
@@ -374,20 +418,45 @@ footer p{font-size:12px;margin-bottom:12px}
 @media(max-width:600px){
  header{padding:10px 4%}
  .logo{font-size:21px}
- .header-right{gap:10px}
- nav{gap:11px;font-size:11px}
+ .header-right{gap:9px}
+ nav{gap:10px;font-size:11px}
  .theme-toggle{width:37px;height:37px;font-size:17px}
  .container{width:93%}
- .hero{margin:14px auto 22px;padding:17px;border-radius:17px}
+
+ .hero{
+  margin:15px auto 23px;
+  padding:18px;
+  border-radius:19px;
+ }
  .hero h1{font-size:25px}
  .hero p{font-size:12px}
- .mascot{width:72px;height:72px;min-width:72px;font-size:40px;border-radius:23px}
- .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 7px}
- .tool-card{padding:8px 3px}
- .tool-icon{width:67px;height:67px;border-radius:20px;font-size:37px}
- .tool-info{margin-top:8px}
+ .mascot{
+  width:76px;
+  height:76px;
+  min-width:76px;
+  border-radius:23px;
+  font-size:43px;
+ }
+
+ .tool-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px 7px;
+ }
+
+ .tool-card{padding:9px 3px}
+
+ .tool-icon{
+  width:68px;
+  height:68px;
+  border-radius:21px;
+  font-size:37px;
+ }
+
+ .tool-info{margin-top:9px}
  .tool-info h3{font-size:11px}
  .tool-info p{font-size:9px}
+
+ .section{margin:28px 0}
  .section-heading h2{font-size:19px}
  .section-heading p{font-size:10px}
  .about-box{padding:18px}
@@ -395,9 +464,9 @@ footer p{font-size:12px;margin-bottom:12px}
 
 @media(max-width:360px){
  nav{gap:7px;font-size:10px}
- .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .tool-icon{width:59px;height:59px;font-size:33px}
+ .tool-icon{width:60px;height:60px;font-size:33px}
  .tool-info h3{font-size:10px}
+ .hero h1{font-size:22px}
 }
 </style>
 </head>
@@ -426,13 +495,13 @@ footer p{font-size:12px;margin-bottom:12px}
   <h1>Make Life <span>Easy</span> with Tools!</h1>
   <p>Your friendly place for free calculators, PDF tools and useful online tools.</p>
  </div>
- <div class="mascot">🐻</div>
+ <div class="mascot" aria-label="Cute teddy mascot">🐻</div>
 </section>
 
 <main id="tools">
 
 <div class="search-box">
- <input type="search" id="toolSearch" placeholder="🔍 Search your tool...">
+ <input type="search" id="toolSearch" placeholder="🔍 Search your tool..." aria-label="Search tools">
 </div>
 
 <!-- CALCULATORS -->
@@ -578,7 +647,7 @@ footer p{font-size:12px;margin-bottom:12px}
    <div class="tool-info"><h3>JPG to PDF</h3><p>Convert images to PDF</p></div>
   </a>
 
-</div>
+ </div>
 </section>
 
 <!-- IMAGE TOOLS -->
@@ -606,7 +675,7 @@ footer p{font-size:12px;margin-bottom:12px}
    <div class="tool-info"><h3>Image Resizer</h3><p>Resize your images</p></div>
   </a>
 
-</div>
+ </div>
 </section>
 
 <!-- TEXT TOOLS -->
@@ -629,7 +698,7 @@ footer p{font-size:12px;margin-bottom:12px}
    <div class="tool-info"><h3>Character Counter</h3><p>Count characters</p></div>
   </a>
 
-</div>
+ </div>
 </section>
 
 <!-- OTHER TOOLS -->
@@ -662,7 +731,7 @@ footer p{font-size:12px;margin-bottom:12px}
    <div class="tool-info"><h3>Coin Flip</h3><p>Flip a virtual coin</p></div>
   </a>
 
-</div>
+ </div>
 </section>
 
 </main>
@@ -717,7 +786,7 @@ themeToggle.addEventListener("click",function(){
 /* SEARCH ALL TOOLS */
 
 const searchInput = document.getElementById("toolSearch");
-const toolCards = document.querySelectorAll(".tool-card, .coming-card");
+const toolCards = document.querySelectorAll(".tool-card");
 
 searchInput.addEventListener("input",function(){
  const value = this.value.toLowerCase().trim();
