@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Age Calculator - Calculate Your Exact Age | EasyTools</title>
+<meta name="description" content="Calculate your exact age in years, months, days, weeks and total days using our free online Age Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/age-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.6;
+}
+header{
+background:white;
+padding:17px 5%;
+box-shadow:0 2px 12px rgba(0,0,0,.05);
+}
+.header-inner{
+max-width:1050px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-size:25px;
+font-weight:800;
+color:#2563eb;
+text-decoration:none;
+}
+.home-link{
+text-decoration:none;
+color:#334155;
+font-weight:600;
+}
+.container{
+max-width:850px;
+margin:35px auto;
+padding:0 16px;
+}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:32px;margin-bottom:8px}
+.intro p{color:#64748b}
+.calculator{
+background:white;
+padding:27px;
+border-radius:16px;
+box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+.field label{
+display:block;
+font-weight:700;
+margin-bottom:8px;
+}
+.field input{
+width:100%;
+padding:14px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+background:white;
+}
+.calculate{
+width:100%;
+margin-top:22px;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+}
+.calculate:hover{background:#1d4ed8}
+.result{
+display:none;
+margin-top:25px;
+padding:22px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+border-radius:12px;
+text-align:center;
+}
+.result h2{font-size:20px;color:#1e40af}
+.age-number{
+font-size:36px;
+font-weight:800;
+color:#2563eb;
+margin:12px 0;
+}
+.result-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:18px;
+}
+.detail{
+background:white;
+padding:14px;
+border-radius:9px;
+}
+.detail strong{
+display:block;
+font-size:21px;
+color:#1e40af;
+}
+.info{
+background:white;
+margin-top:25px;
+padding:25px;
+border-radius:14px;
+}
+.info h2{font-size:21px;margin-bottom:12px}
+.info p,.info li{color:#475569;margin-bottom:10px}
+.info ul{padding-left:20px}
+footer{
+text-align:center;
+padding:30px 15px;
+color:#64748b;
+font-size:14px;
+}
+footer a{color:#2563eb;text-decoration:none}
+@media(max-width:600px){
+.intro h1{font-size:26px}
+.calculator{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<a class="logo" href="index.html">EasyTools</a>
+<a class="home-link" href="index.html">Home</a>
+</div>
+</header>
+
+<main class="container">
+
+<div class="intro">
+<h1>Age Calculator</h1>
+<p>Find your exact age from your date of birth.</p>
+</div>
+
+<section class="calculator">
+
+<div class="field">
+<label for="dob">Enter Your Date of Birth</label>
+<input type="date" id="dob">
+</div>
+
+<button class="calculate" onclick="calculateAge()">Calculate Age</button>
+
+<div class="result" id="result">
+<h2>Your Exact Age</h2>
+<div class="age-number" id="age">0 Years, 0 Months, 0 Days</div>
+
+<div class="result-grid">
+<div class="detail">
+<strong id="totalMonths">0</strong>
+<small>Total Months</small>
+</div>
+<div class="detail">
+<strong id="totalWeeks">0</strong>
+<small>Total Weeks</small>
+</div>
+<div class="detail">
+<strong id="totalDays">0</strong>
+<small>Total Days</small>
+</div>
+<div class="detail">
+<strong id="nextBirthday">0</strong>
+<small>Days Until Next Birthday</small>
+</div>
+</div>
+
+<p id="birthdayMessage" style="margin-top:18px;font-weight:600"></p>
+</div>
+
+</section>
+
+<section class="info">
+
+<h2>What Is an Age Calculator?</h2>
+<p>An age calculator helps you find the exact time between your date of birth and a selected date. It displays your age in years, months and days.</p>
+
+<h2>How to Calculate Your Age</h2>
+<ul>
+<li>Enter your date of birth.</li>
+<li>Click on Calculate Age.</li>
+<li>See your age in years, months and days.</li>
+<li>Check total days, weeks and months lived.</li>
+</ul>
+
+<h2>Why Use an Age Calculator?</h2>
+<p>You can use this tool to calculate your age for personal records, applications, forms, planning birthdays and general information.</p>
+
+<h2>Privacy</h2>
+<p>Your date of birth is processed directly in your browser. It is not uploaded to our server by this calculator.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All Rights Reserved.</p>
+<p>
+<a href="about.html">About</a> |
+<a href="contact.html">Contact</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateAge(){
+
+const dobValue = document.getElementById("dob").value;
+
+if(!dobValue){
+alert("Please select your date of birth.");
+return;
+}
+
+const parts = dobValue.split("-").map(Number);
+const birth = new Date(parts[0],parts[1]-1,parts[2]);
+const today = new Date();
+
+today.setHours(0,0,0,0);
+
+if(birth > today){
+alert("Date of birth cannot be in the future.");
+return;
+}
+
+let years = today.getFullYear() - birth.getFullYear();
+let months = today.getMonth() - birth.getMonth();
+let days = today.getDate() - birth.getDate();
+
+if(days < 0){
+months--;
+const previousMonthDays = new Date(
+today.getFullYear(),
+today.getMonth(),
+0
+).getDate();
+days += previousMonthDays;
+}
+
+if(months < 0){
+years--;
+months += 12;
+}
+
+const totalDays = Math.floor(
+(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()) -
+Date.UTC(birth.getFullYear(),birth.getMonth(),birth.getDate()))
+/86400000
+);
+
+const totalWeeks = Math.floor(totalDays / 7);
+const totalMonthsValue = years * 12 + months;
+
+let nextYear = today.getFullYear();
+let nextBirthdayDate = new Date(
+nextYear,
+birth.getMonth(),
+birth.getDate()
+);
+
+if(nextBirthdayDate <= today){
+nextYear++;
+nextBirthdayDate = new Date(
+nextYear,
+birth.getMonth(),
+birth.getDate()
+);
+}
+
+// Handle February 29 birthdays in non-leap years
+if(birth.getMonth() === 1 && birth.getDate() === 29 &&
+nextBirthdayDate.getMonth() !== 1){
+nextBirthdayDate = new Date(nextYear,2,1);
+}
+
+const daysUntilBirthday = Math.ceil(
+(Date.UTC(nextBirthdayDate.getFullYear(),nextBirthdayDate.getMonth(),nextBirthdayDate.getDate()) -
+Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))
+/86400000
+);
+
+document.getElementById("age").textContent =
+years + " Years, " + months + " Months, " + days + " Days";
+
+document.getElementById("totalMonths").textContent =
+totalMonthsValue.toLocaleString("en-IN");
+
+document.getElementById("totalWeeks").textContent =
+totalWeeks.toLocaleString("en-IN");
+
+document.getElementById("totalDays").textContent =
+totalDays.toLocaleString("en-IN");
+
+document.getElementById("nextBirthday").textContent =
+daysUntilBirthday;
+
+document.getElementById("birthdayMessage").textContent =
+daysUntilBirthday === 0
+? "Happy Birthday! 🎉"
+: "Your next birthday is in " + daysUntilBirthday + " days.";
+
+document.getElementById("result").style.display = "block";
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+}
+</script>
+
+</body>
+</html>
