@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<title>Image Compressor - Compress JPG, PNG & WebP Online | EasyTools</title>
+<meta name="description" content="Compress JPG, PNG and WebP images online for free. Reduce image file size, adjust quality and download compressed images directly in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/image-compressor.html">
+<meta name="theme-color" content="#101b3c">
+
+<style>
+:root {
+  --navy:#101b3c;
+  --blue:#4169e1;
+  --light:#f4f7ff;
+  --text:#202b48;
+  --muted:#73809c;
+  --border:#e7ebf5;
+}
+* {box-sizing:border-box;margin:0;padding:0;}
+body {
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#f7f8fc;
+  color:var(--text);
+  line-height:1.6;
+}
+a {text-decoration:none;color:inherit;}
+header {
+  background:var(--navy);
+  color:white;
+  padding:13px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.logo {font-size:23px;font-weight:850;}
+.logo span {color:#83a8ff;}
+nav {display:flex;gap:18px;font-size:13px;}
+nav a {color:#e1e8ff;}
+.container {max-width:850px;width:92%;margin:30px auto;}
+.hero {
+  background:linear-gradient(120deg,#101b3c,#263e7d);
+  color:white;
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:22px;
+}
+.hero h1 {font-size:clamp(25px,5vw,34px);margin-bottom:7px;}
+.hero p {color:#d2dcfa;font-size:14px;}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 4px 16px #182a5009;
+}
+h2 {font-size:19px;margin-bottom:12px;}
+.upload-area {
+  border:2px dashed #a9bdf5;
+  background:#f6f8ff;
+  border-radius:15px;
+  padding:32px 15px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+.upload-area:hover {background:#edf2ff;border-color:var(--blue);}
+.upload-area .emoji {font-size:42px;display:block;margin-bottom:8px;}
+.upload-area strong {display:block;font-size:16px;}
+.upload-area p {font-size:12px;color:var(--muted);margin-top:5px;}
+input[type=file] {display:none;}
+label {display:block;font-size:13px;font-weight:700;margin-bottom:7px;}
+select,input[type=number] {
+  width:100%;
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:white;
+  color:var(--text);
+  font-size:14px;
+}
+input[type=range] {width:100%;accent-color:var(--blue);}
+.setting {margin-top:18px;}
+.quality-line {
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:7px;
+  font-weight:650;
+}
+.setting small {display:block;color:var(--muted);font-size:11px;margin-top:5px;}
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  background:var(--blue);
+  color:white;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  text-align:center;
+}
+.btn:disabled {opacity:.5;cursor:not-allowed;}
+.btn.secondary {background:#edf2ff;color:#315bd0;}
+.btn.download {background:#16834b;}
+.actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.preview {
+  width:100%;
+  max-height:330px;
+  object-fit:contain;
+  border-radius:12px;
+  background:#f2f4f9;
+  margin-top:12px;
+}
+.hidden {display:none!important;}
+.status {
+  padding:12px;
+  background:#edf2ff;
+  border-radius:10px;
+  margin-top:14px;
+  font-size:13px;
+  color:#3152a1;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:15px;
+}
+.stat {
+  background:#f6f8fc;
+  border-radius:11px;
+  padding:12px;
+}
+.stat small {display:block;color:var(--muted);font-size:11px;}
+.stat strong {font-size:17px;}
+.success {color:#16834b;}
+.error {color:#c03939;}
+.info-list {padding-left:20px;color:#66738d;font-size:13px;}
+.info-list li {margin:7px 0;}
+.faq {border-top:1px solid var(--border);padding:13px 0;}
+.faq h3 {font-size:14px;margin-bottom:5px;}
+.faq p {font-size:13px;color:#68758f;}
+footer {
+  background:var(--navy);
+  color:#d5def7;
+  text-align:center;
+  padding:24px 5%;
+  font-size:12px;
+}
+footer a {margin:0 8px;}
+@media(max-width:600px) {
+  header {padding:10px 4%;}
+  .logo {font-size:20px;}
+  nav {gap:10px;font-size:11px;}
+  .container {margin:18px auto;}
+  .hero {padding:20px;border-radius:16px;}
+  .card {padding:16px;}
+  .upload-area {padding:25px 10px;}
+  .actions .btn {flex:1;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">Easy<span>Tools</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#tools">Tools</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Free Image Compressor</h1>
+  <p>Compress JPG, PNG and WebP images online. Reduce image size and download your optimized image in seconds.</p>
+</section>
+
+<section class="card">
+  <h2>Upload Your Image</h2>
+
+  <label for="imageInput" class="upload-area" id="uploadArea">
+    <span class="emoji">🖼️</span>
+    <strong>Choose an Image</strong>
+    <p>Tap here to select JPG, PNG or WebP (maximum 15 MB)</p>
+  </label>
+
+  <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+
+  <div id="fileInfo" class="status hidden"></div>
+
+  <div id="settings" class="hidden">
+
+    <div class="setting">
+      <label for="outputFormat">Output Format</label>
+      <select id="outputFormat">
+        <option value="image/webp">WebP - Smaller file size</option>
+        <option value="image/jpeg">JPEG - Good compatibility</option>
+        <option value="image/png">PNG - Lossless format</option>
+      </select>
+      <small>PNG is lossless, so the quality slider does not affect PNG output.</small>
+    </div>
+
+    <div class="setting">
+      <div class="quality-line">
+        <label for="quality">Compression Quality</label>
+        <span id="qualityValue">75%</span>
+      </div>
+      <input type="range" id="quality" min="10" max="100" value="75">
+      <small>Lower quality generally creates a smaller file. Adjust to find a good balance.</small>
+    </div>
+
+    <div class="setting">
+      <label for="maxWidth">Maximum Width (pixels)</label>
+      <select id="maxWidth">
+        <option value="0">Original dimensions</option>
+        <option value="1920">1920 px</option>
+        <option value="1600">1600 px</option>
+        <option value="1280">1280 px</option>
+        <option value="1000">1000 px</option>
+        <option value="800">800 px</option>
+      </select>
+      <small>Images wider than the selected size will be resized proportionally.</small>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="compressBtn">Compress Image</button>
+      <button class="btn secondary" id="resetBtn" type="button">Reset</button>
+    </div>
+
+    <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="card hidden" id="resultCard">
+  <h2>Compression Result</h2>
+
+  <img id="preview" class="preview" alt="Compressed image preview">
+
+  <div class="stats">
+    <div class="stat">
+      <small>Original Size</small>
+      <strong id="originalSize">-</strong>
+    </div>
+    <div class="stat">
+      <small>Compressed Size</small>
+      <strong id="compressedSize">-</strong>
+    </div>
+    <div class="stat">
+      <small>Space Saved</small>
+      <strong id="savedSize">-</strong>
+    </div>
+    <div class="stat">
+      <small>Size Reduction</small>
+      <strong id="savedPercent">-</strong>
+    </div>
+  </div>
+
+  <p id="resultMessage" class="status"></p>
+
+  <div class="actions">
+    <a id="downloadBtn" class="btn download" download="easytools-compressed-image.webp">Download Image</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>How to Compress an Image</h2>
+  <ol class="info-list">
+    <li>Select an image from your phone or computer.</li>
+    <li>Choose your preferred output format.</li>
+    <li>Adjust compression quality and image width.</li>
+    <li>Tap Compress Image.</li>
+    <li>Compare the result and download your image.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq">
+    <h3>Is this image compressor free?</h3>
+    <p>Yes. You can use this tool for free without creating an account.</p>
+  </div>
+
+  <div class="faq">
+    <h3>Are my images uploaded to a server?</h3>
+    <p>No. Image processing happens directly in your browser. Your selected image is not sent to our server by this tool.</p>
+  </div>
+
+  <div class="faq">
+    <h3>Which image formats are supported?</h3>
+    <p>You can select JPG, PNG and WebP images and export them as WebP, JPEG or PNG.</p>
+  </div>
+
+  <div class="faq">
+    <h3>Will image quality decrease?</h3>
+    <p>Lossy formats such as JPEG and WebP may reduce image quality depending on the selected setting. PNG output is lossless.</p>
+  </div>
+
+  <div class="faq">
+    <h3>Why is my compressed image larger?</h3>
+    <p>Some images are already optimized. Converting them to another format may sometimes increase their file size.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Explore More Free Tools</h2>
+  <ul class="info-list">
+    <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+    <li><a href="bitcoin-calculator.html">Bitcoin Profit Calculator</a></li>
+    <li><a href="gst-calculator.html">GST Calculator</a></li>
+    <li><a href="index.html">Explore All EasyTools</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 EasyTools. All Rights Reserved.</p>
+  <p>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy-policy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </p>
+</footer>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const uploadArea = document.getElementById("uploadArea");
+const fileInfo = document.getElementById("fileInfo");
+const settings = document.getElementById("settings");
+const quality = document.getElementById("quality");
+const qualityValue = document.getElementById("qualityValue");
+const outputFormat = document.getElementById("outputFormat");
+const maxWidth = document.getElementById("maxWidth");
+const compressBtn = document.getElementById("compressBtn");
+const resetBtn = document.getElementById("resetBtn");
+const statusBox = document.getElementById("status");
+const resultCard = document.getElementById("resultCard");
+const preview = document.getElementById("preview");
+const downloadBtn = document.getElementById("downloadBtn");
+
+let selectedFile = null;
+let originalImage = null;
+let previewUrl = null;
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = "status " + (type || "");
+}
+
+quality.addEventListener("input", function() {
+  qualityValue.textContent = this.value + "%";
+});
+
+imageInput.addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    alert("Please select a JPG, PNG or WebP image.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 15 * 1024 * 1024) {
+    alert("Please select an image smaller than 15 MB.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size === 0) {
+    alert("This image file is empty.");
+    this.value = "";
+    return;
+  }
+
+  selectedFile = file;
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    const img = new Image();
+
+    img.onload = function() {
+      originalImage = img;
+      fileInfo.textContent =
+        "Selected: " + file.name +
+        " | Size: " + formatBytes(file.size) +
+        " | Dimensions: " + img.naturalWidth + " × " + img.naturalHeight;
+
+      fileInfo.classList.remove("hidden");
+      settings.classList.remove("hidden");
+      resultCard.classList.add("hidden");
+      statusBox.classList.add("hidden");
+    };
+
+    img.onerror = function() {
+      alert("Unable to read this image. Please choose another file.");
+      resetTool();
+    };
+
+    img.src = event.target.result;
+  };
+
+  reader.onerror = function() {
+    alert("Unable to read this file.");
+    resetTool();
+  };
+
+  reader.readAsDataURL(file);
+});
+
+compressBtn.addEventListener("click", function() {
+  if (!selectedFile || !originalImage) {
+    showStatus("Please select an image first.", "error");
+    return;
+  }
+
+  compressBtn.disabled = true;
+  compressBtn.textContent = "Compressing...";
+  showStatus("Please wait while your image is being processed.");
+
+  try {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) throw new Error("Canvas is not supported by your browser.");
+
+    let width = originalImage.naturalWidth;
+    let height = originalImage.naturalHeight;
+
+    const limit = Number(maxWidth.value);
+
+    if (limit > 0 && width > limit) {
+      const ratio = limit / width;
+      width = limit;
+      height = Math.round(height * ratio);
+    }
+
+    canvas.width = width;
+    canvas.height = height;
+
+    if (outputFormat.value === "image/jpeg") {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    ctx.drawImage(originalImage, 0, 0, width, height);
+
+    const mimeType = outputFormat.value;
+    const qualityValueNumber = Number(quality.value) / 100;
+
+    canvas.toBlob(function(blob) {
+      compressBtn.disabled = false;
+      compressBtn.textContent = "Compress Image";
+
+      if (!blob) {
+        showStatus("Compression failed. Please try another format.", "error");
+        return;
+      }
+
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(blob);
+
+      preview.src = previewUrl;
+
+      const originalBytes = selectedFile.size;
+      const compressedBytes = blob.size;
+      const difference = originalBytes - compressedBytes;
+      const percentage = (difference / originalBytes) * 100;
+
+      document.getElementById("originalSize").textContent =
+        formatBytes(originalBytes);
+
+      document.getElementById("compressedSize").textContent =
+        formatBytes(compressedBytes);
+
+      document.getElementById("savedSize").textContent =
+        difference > 0 ? formatBytes(difference) : "0 B";
+
+      document.getElementById("savedPercent").textContent =
+        difference > 0 ? percentage.toFixed(1) + "%" : "0%";
+
+      const resultMessage = document.getElementById("resultMessage");
+
+      if (difference > 0) {
+        resultMessage.textContent =
+          "Success! Your image size was reduced by " +
+          percentage.toFixed(1) + "%.";
+        resultMessage.className = "status success";
+      } else if (difference === 0) {
+        resultMessage.textContent =
+          "The output has the same file size as the original.";
+        resultMessage.className = "status";
+      } else {
+        resultMessage.textContent =
+          "The new image is larger than the original. Try another format or smaller dimensions.";
+        resultMessage.className = "status";
+      }
+
+      const extension = mimeType === "image/jpeg" ? "jpg" :
+                        mimeType === "image/png" ? "png" : "webp";
+
+      downloadBtn.href = previewUrl;
+      downloadBtn.download = "easytools-compressed-image." + extension;
+
+      resultCard.classList.remove("hidden");
+      resultCard.scrollIntoView({behavior:"smooth", block:"start"});
+
+      showStatus("Image processing completed.", "success");
+    }, mimeType, qualityValueNumber);
+
+  } catch (error) {
+    compressBtn.disabled = false;
+    compressBtn.textContent = "Compress Image";
+    showStatus(error.message || "Something went wrong.", "error");
+  }
+});
+
+function resetTool() {
+  selectedFile = null;
+  originalImage = null;
+  imageInput.value = "";
+  fileInfo.classList.add("hidden");
+  settings.classList.add("hidden");
+  resultCard.classList.add("hidden");
+  statusBox.classList.add("hidden");
+
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
+
+  preview.removeAttribute("src");
+}
+
+resetBtn.addEventListener("click", resetTool);
+</script>
+
+</body>
+</html>
