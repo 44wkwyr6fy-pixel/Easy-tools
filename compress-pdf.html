@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Compress PDF Online Free - Reduce PDF Size | EasyTools</title>
-<meta name="description" content="Compress PDF files online for free. Reduce PDF file size with low, medium and high compression options using EasyTools.">
+<meta name="description" content="Compress PDF files online for free. Set your target PDF size and reduce file size with adjustable quality using EasyTools.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/compress-pdf.html">
 
-<!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
-function gtag(){gtag('js', new Date());}
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
 gtag('config', 'G-RPQXW31MB6');
 </script>
 
@@ -94,8 +94,9 @@ button{
 .primary{background:#2563eb;color:white}
 .primary:hover{background:#1d4ed8}
 .primary:disabled{opacity:.5;cursor:not-allowed}
+
 .file-info{
- margin-top:22px;
+ margin-top:18px;
  padding:15px;
  background:#eff6ff;
  border-radius:10px;
@@ -104,8 +105,53 @@ button{
  font-size:14px;
  overflow-wrap:anywhere;
 }
+
+.target-box{
+ display:none;
+ margin-top:20px;
+ padding:18px;
+ border:2px solid #93b4f5;
+ background:#f5f8ff;
+ border-radius:12px;
+}
+.target-box h3{
+ margin:0 0 8px;
+ font-size:17px;
+}
+.target-box p{
+ color:#64748b;
+ font-size:13px;
+ line-height:1.5;
+ margin:0 0 13px;
+}
+.target-row{
+ display:flex;
+ gap:10px;
+}
+.target-row input{
+ flex:1;
+ min-width:0;
+ padding:13px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ font-size:16px;
+ background:white;
+}
+.target-row select{
+ width:105px;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ background:white;
+ font-size:15px;
+}
+.target-note{
+ margin-top:10px!important;
+ margin-bottom:0!important;
+}
+
 .options{
- margin-top:25px;
+ margin-top:22px;
  display:none;
 }
 .options h3{font-size:18px}
@@ -128,7 +174,7 @@ button{
 }
 .action-btn{
  width:100%;
- margin-top:20px;
+ margin-top:18px;
  padding:15px;
  font-size:16px;
 }
@@ -154,7 +200,7 @@ button{
  border:1px solid #bbf7d0;
 }
 .result h3{margin-top:0;color:#047857}
-.result p{font-size:14px;line-height:1.6}
+.result p{font-size:14px;line-height:1.8}
 .download-btn{
  width:100%;
  margin-top:10px;
@@ -186,6 +232,8 @@ footer a{
 @media(max-width:600px){
  .card{padding:19px}
  h1{font-size:25px}
+ .target-row{gap:7px}
+ .target-row select{width:90px}
 }
 </style>
 </head>
@@ -208,7 +256,7 @@ footer a{
 <h1>Compress PDF Online</h1>
 
 <p class="subtitle">
-Reduce your PDF file size with simple compression options.
+Reduce your PDF file size with a target size or simple compression options.
 Free, easy and browser-based.
 </p>
 
@@ -224,9 +272,24 @@ Free, easy and browser-based.
 
 <div class="file-info" id="fileInfo"></div>
 
+<div class="target-box" id="targetBox">
+<h3>🎯 Target File Size</h3>
+<p>Enter the approximate size you want your compressed PDF to be.</p>
+
+<div class="target-row">
+<input type="number" id="targetSize" min="1" step="any" placeholder="Enter target size">
+<select id="targetUnit">
+<option value="KB">KB</option>
+<option value="MB">MB</option>
+</select>
+</div>
+
+<p class="target-note">The tool will try different quality settings to get close to your target size. Exact size is not guaranteed.</p>
+</div>
+
 <div class="options" id="options">
 
-<h3>Choose Compression Level</h3>
+<h3>Choose Compression Quality</h3>
 
 <label class="option">
 <input type="radio" name="compression" value="low">
@@ -276,7 +339,7 @@ Download Compressed PDF
 
 <ol>
 <li>Upload your PDF document.</li>
-<li>Select Low, Medium or High compression.</li>
+<li>Enter your target file size or choose a compression level.</li>
 <li>Click the Compress PDF button.</li>
 <li>Wait for the processing to finish.</li>
 <li>Compare the file sizes and download your compressed PDF.</li>
@@ -285,7 +348,7 @@ Download Compressed PDF
 <h3>Free PDF Compressor</h3>
 <p>
 EasyTools helps you create a smaller PDF document using browser-based processing.
-Choose a compression level according to your quality requirements.
+Set a target size or choose a compression quality according to your needs.
 </p>
 
 <h3>Are my PDF files uploaded?</h3>
@@ -306,8 +369,8 @@ Compression results depend on the original PDF. Some files may not become smalle
 <h3>1. Is this PDF compressor free?</h3>
 <p>Yes, you can use this tool for free.</p>
 
-<h3>2. Which compression level should I choose?</h3>
-<p>Medium is a good starting option. Choose Low for better quality or High for smaller output.</p>
+<h3>2. Can I set a target PDF size?</h3>
+<p>Yes. Enter your desired size in KB or MB. The tool will try different compression settings to approach it.</p>
 
 <h3>3. Will the PDF quality change?</h3>
 <p>Yes. Higher compression can reduce image quality and resolution.</p>
@@ -331,6 +394,9 @@ Compression results depend on the original PDF. Some files may not become smalle
 <script>
 const pdfInput = document.getElementById("pdfInput");
 const fileInfo = document.getElementById("fileInfo");
+const targetBox = document.getElementById("targetBox");
+const targetSizeInput = document.getElementById("targetSize");
+const targetUnit = document.getElementById("targetUnit");
 const options = document.getElementById("options");
 const compressBtn = document.getElementById("compressBtn");
 const statusBox = document.getElementById("status");
@@ -373,12 +439,25 @@ function resetResult(){
  }
 }
 
+function getTargetBytes(){
+ const value = Number(targetSizeInput.value);
+
+ if(!targetSizeInput.value.trim()) return null;
+
+ if(!Number.isFinite(value) || value <= 0){
+  throw new Error("Please enter a valid target file size.");
+ }
+
+ return value * (targetUnit.value === "MB" ? 1024*1024 : 1024);
+}
+
 pdfInput.addEventListener("change",async()=>{
  const file = pdfInput.files[0];
 
  selectedFile = null;
  options.style.display = "none";
  fileInfo.style.display = "none";
+ targetBox.style.display = "none";
  resetResult();
  hideStatus();
 
@@ -419,7 +498,7 @@ pdfInput.addEventListener("change",async()=>{
   if(pages > MAX_PAGES){
    fileInfo.style.display = "none";
    showStatus("This tool supports PDFs with up to 50 pages. Your PDF has "+pages+" pages.","error");
-   pdf.destroy();
+   await pdf.destroy();
    pdfInput.value = "";
    return;
   }
@@ -431,7 +510,9 @@ pdfInput.addEventListener("change",async()=>{
    " | Size: " + formatSize(file.size) +
    " | Pages: " + pages;
 
+  targetBox.style.display = "block";
   options.style.display = "block";
+
   await pdf.destroy();
 
  }catch(error){
@@ -454,23 +535,12 @@ function getSettings(){
  return settings[choice];
 }
 
-compressBtn.addEventListener("click",async()=>{
- if(!selectedFile)return;
-
- if(!window.pdfjsLib || !window.jspdf){
-  showStatus("PDF libraries are unavailable. Please refresh the page.","error");
-  return;
- }
-
- compressBtn.disabled = true;
- compressBtn.textContent = "Compressing PDF...";
- resetResult();
+async function createCompressedPDF(file,scale,quality,attempt,totalAttempts){
 
  let pdf = null;
 
  try{
-  const settings = getSettings();
-  const bytes = await selectedFile.arrayBuffer();
+  const bytes = await file.arrayBuffer();
 
   pdf = await pdfjsLib.getDocument({
    data:new Uint8Array(bytes)
@@ -478,24 +548,24 @@ compressBtn.addEventListener("click",async()=>{
 
   const totalPages = pdf.numPages;
   const {jsPDF} = window.jspdf;
-
   let outputPdf = null;
 
   for(let pageNumber=1;pageNumber<=totalPages;pageNumber++){
 
    showStatus(
-    "Compressing page " + pageNumber + " of " + totalPages + "..."
+    "Compression attempt "+attempt+" of "+totalAttempts+
+    " — Processing page "+pageNumber+" of "+totalPages+"..."
    );
 
    const page = await pdf.getPage(pageNumber);
 
    const originalViewport = page.getViewport({scale:1});
-   const renderViewport = page.getViewport({
-    scale:settings.scale
-   });
+   const renderViewport = page.getViewport({scale:scale});
 
    const canvas = document.createElement("canvas");
    const context = canvas.getContext("2d");
+
+   if(!context) throw new Error("Unable to create canvas.");
 
    canvas.width = Math.ceil(renderViewport.width);
    canvas.height = Math.ceil(renderViewport.height);
@@ -505,10 +575,7 @@ compressBtn.addEventListener("click",async()=>{
     viewport:renderViewport
    }).promise;
 
-   const imageData = canvas.toDataURL(
-    "image/jpeg",
-    settings.quality
-   );
+   const imageData = canvas.toDataURL("image/jpeg",quality);
 
    const pageWidth = originalViewport.width;
    const pageHeight = originalViewport.height;
@@ -540,17 +607,105 @@ compressBtn.addEventListener("click",async()=>{
 
    canvas.width = 1;
    canvas.height = 1;
+
    page.cleanup();
   }
 
-  const outputBlob = outputPdf.output("blob");
+  return outputPdf.output("blob");
+
+ }finally{
+  if(pdf){
+   try{await pdf.destroy();}catch(e){}
+  }
+ }
+}
+
+compressBtn.addEventListener("click",async()=>{
+
+ if(!selectedFile)return;
+
+ if(!window.pdfjsLib || !window.jspdf){
+  showStatus("PDF libraries are unavailable. Please refresh the page.","error");
+  return;
+ }
+
+ let targetBytes;
+
+ try{
+  targetBytes = getTargetBytes();
+ }catch(error){
+  showStatus(error.message,"error");
+  targetSizeInput.focus();
+  return;
+ }
+
+ compressBtn.disabled = true;
+ compressBtn.textContent = "Compressing PDF...";
+ resetResult();
+
+ try{
+
+  const base = getSettings();
+
+  let attempts = [
+   {scale:base.scale,quality:base.quality},
+   {scale:base.scale*0.85,quality:Math.max(0.30,base.quality-0.12)},
+   {scale:base.scale*0.70,quality:Math.max(0.25,base.quality-0.22)},
+   {scale:base.scale*0.55,quality:Math.max(0.20,base.quality-0.32)},
+   {scale:base.scale*0.40,quality:0.25}
+  ];
+
+  if(targetBytes === null){
+   attempts = [attempts[0]];
+  }
+
+  let bestBlob = null;
+  let bestDifference = Infinity;
+  let targetReached = false;
+
+  for(let i=0;i<attempts.length;i++){
+
+   const setting = attempts[i];
+
+   const blob = await createCompressedPDF(
+    selectedFile,
+    setting.scale,
+    setting.quality,
+    i+1,
+    attempts.length
+   );
+
+   if(!bestBlob){
+    bestBlob = blob;
+    bestDifference = targetBytes === null
+     ? 0
+     : Math.abs(blob.size-targetBytes);
+   }else if(targetBytes !== null){
+    const difference = Math.abs(blob.size-targetBytes);
+
+    if(difference < bestDifference){
+     bestBlob = blob;
+     bestDifference = difference;
+    }
+   }
+
+   if(targetBytes !== null && blob.size <= targetBytes){
+    bestBlob = blob;
+    targetReached = true;
+    break;
+   }
+
+   if(targetBytes === null) break;
+  }
+
+  if(!bestBlob) throw new Error("Could not create the compressed PDF.");
+
+  outputUrl = URL.createObjectURL(bestBlob);
 
   const originalSize = selectedFile.size;
-  const newSize = outputBlob.size;
+  const newSize = bestBlob.size;
   const difference = originalSize-newSize;
   const percentage = (difference/originalSize)*100;
-
-  outputUrl = URL.createObjectURL(outputBlob);
 
   result.style.display = "block";
 
@@ -569,6 +724,16 @@ compressBtn.addEventListener("click",async()=>{
     " larger than the original. Compression did not reduce its size.";
   }
 
+  if(targetBytes !== null){
+   message += "<br><strong>Target size:</strong> "+formatSize(targetBytes);
+
+   if(targetReached){
+    message += "<br><strong>Target status:</strong> Target reached or better.";
+   }else{
+    message += "<br><strong>Target status:</strong> Exact target could not be reached. This is the closest result from the tested settings.";
+   }
+  }
+
   resultDetails.innerHTML = message;
 
   showStatus("PDF processing completed successfully.","success");
@@ -576,13 +741,10 @@ compressBtn.addEventListener("click",async()=>{
  }catch(error){
   console.error(error);
   showStatus(
-   "Unable to compress this PDF. It may be damaged, encrypted or too large to process on this device.",
+   error.message || "Unable to compress this PDF. It may be damaged, encrypted or too large to process on this device.",
    "error"
   );
  }finally{
-  if(pdf){
-   try{await pdf.destroy();}catch(e){}
-  }
   compressBtn.disabled = false;
   compressBtn.textContent = "Compress PDF";
  }
