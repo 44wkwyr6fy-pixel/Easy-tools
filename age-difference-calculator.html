@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Age Difference Calculator - Compare Two Ages | EasyTools</title>
+<meta name="description" content="Calculate the exact age difference between two people in years, months and days with our free Age Difference Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/age-difference-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
+header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
+header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
+.container{max-width:760px;margin:30px auto;padding:0 16px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+h1{font-size:27px;margin-bottom:10px}
+.intro{color:#64748b;margin-bottom:22px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#1055bd}
+.result{display:none;margin-top:25px;padding:20px;background:#eff6ff;border-radius:12px}
+.result h2{font-size:21px;margin-bottom:15px}
+.main-result{background:#dbeafe;padding:18px;border-radius:10px;text-align:center;margin-bottom:15px}
+.main-result span{display:block;color:#475569;font-size:14px}
+.main-result strong{font-size:27px;color:#1455b8}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #d5e2f2}
+.result-row:last-child{border-bottom:0}
+.result-row strong{text-align:right}
+section{background:white;padding:22px;border-radius:13px;margin-top:20px}
+section h2{font-size:21px;margin-bottom:10px}
+section p,section li{color:#475569;margin-bottom:9px}
+section ul{padding-left:20px}
+footer{text-align:center;padding:25px 15px;color:#64748b}
+footer a{color:#1769e0;text-decoration:none;margin:0 7px}
+@media(max-width:500px){.card{padding:18px}h1{font-size:23px}.result-row{font-size:14px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html">EasyTools</a>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h1>Age Difference Calculator</h1>
+<p class="intro">
+Find the exact age difference between two people using their dates of birth.
+</p>
+
+<label for="date1">Person 1 - Date of Birth</label>
+<input type="date" id="date1">
+
+<label for="date2">Person 2 - Date of Birth</label>
+<input type="date" id="date2">
+
+<button onclick="calculateDifference()">Calculate Age Difference</button>
+
+<div class="result" id="result">
+<h2>Age Difference Result</h2>
+
+<div class="main-result">
+<span>Exact Age Difference</span>
+<strong id="difference">0 years, 0 months, 0 days</strong>
+</div>
+
+<div class="result-row">
+<span>Total Days</span>
+<strong id="days">0</strong>
+</div>
+
+<div class="result-row">
+<span>Total Weeks</span>
+<strong id="weeks">0</strong>
+</div>
+
+<div class="result-row">
+<span>Older Person</span>
+<strong id="older">Person 1</strong>
+</div>
+
+<div class="result-row">
+<span>Younger Person</span>
+<strong id="younger">Person 2</strong>
+</div>
+</div>
+</div>
+
+<section>
+<h2>What is an Age Difference Calculator?</h2>
+<p>
+An Age Difference Calculator helps you find the exact time gap between two dates of birth. It displays the difference in years, months, days, total days and weeks.
+</p>
+</section>
+
+<section>
+<h2>How to Use the Calculator</h2>
+<ul>
+<li>Select the first person's date of birth.</li>
+<li>Select the second person's date of birth.</li>
+<li>Click Calculate Age Difference.</li>
+<li>View the exact age gap and total days.</li>
+</ul>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is this calculator free?</h3>
+<p>Yes, this Age Difference Calculator is free to use.</p>
+
+<h3>2. Can I compare the ages of two people?</h3>
+<p>Yes. Enter both dates of birth to calculate the age difference.</p>
+
+<h3>3. Does it calculate the difference in days?</h3>
+<p>Yes. It displays the total difference in days and weeks as well as years, months and days.</p>
+
+<h3>4. Does it work for leap years?</h3>
+<p>Yes. The calculator uses calendar dates and accounts for leap years.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateDifference(){
+
+const firstValue = document.getElementById("date1").value;
+const secondValue = document.getElementById("date2").value;
+
+if(!firstValue || !secondValue){
+alert("Please select both dates of birth.");
+return;
+}
+
+function parseDate(value){
+const parts = value.split("-").map(Number);
+return new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+}
+
+const first = parseDate(firstValue);
+const second = parseDate(secondValue);
+const today = new Date();
+const todayUTC = Date.UTC(
+today.getFullYear(),
+today.getMonth(),
+today.getDate()
+);
+
+if(first.getTime() > todayUTC || second.getTime() > todayUTC){
+alert("Dates of birth cannot be in the future.");
+return;
+}
+
+let older = first;
+let younger = second;
+let olderName = "Person 1";
+let youngerName = "Person 2";
+
+if(first > second){
+older = second;
+younger = first;
+olderName = "Person 2";
+youngerName = "Person 1";
+}
+
+const totalDays = (younger - older) / 86400000;
+
+let years = younger.getUTCFullYear() - older.getUTCFullYear();
+let months = younger.getUTCMonth() - older.getUTCMonth();
+let days = younger.getUTCDate() - older.getUTCDate();
+
+if(days < 0){
+months--;
+const previousMonth = new Date(Date.UTC(
+younger.getUTCFullYear(),
+younger.getUTCMonth(),
+0
+));
+days += previousMonth.getUTCDate();
+}
+
+if(months < 0){
+years--;
+months += 12;
+}
+
+document.getElementById("difference").textContent =
+years + " years, " + months + " months, " + days + " days";
+
+document.getElementById("days").textContent =
+totalDays.toLocaleString("en-IN");
+
+document.getElementById("weeks").textContent =
+(totalDays / 7).toFixed(2);
+
+document.getElementById("older").textContent = olderName;
+document.getElementById("younger").textContent = youngerName;
+
+document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
