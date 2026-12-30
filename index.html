@@ -43,14 +43,15 @@
     },
     {
       "@type": "ItemList",
-      "name": "Free Online Calculators",
+      "name": "Free Online Calculators and Tools",
       "itemListElement": [
         {"@type":"ListItem","position":1,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/percentage-calculator.html"},
         {"@type":"ListItem","position":2,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/bitcoin-calculator.html"},
         {"@type":"ListItem","position":3,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/bmi-calculator.html"},
         {"@type":"ListItem","position":4,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/simple-interest-calculator.html"},
         {"@type":"ListItem","position":5,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/compound-interest-calculator.html"},
-        {"@type":"ListItem","position":6,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/gst-calculator.html"}
+        {"@type":"ListItem","position":6,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/gst-calculator.html"},
+        {"@type":"ListItem","position":7,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/image-compressor.html"}
       ]
     }
   ]
@@ -452,6 +453,26 @@ nav a:hover {
   color: #79839a;
   padding: 3px 8px;
   border-radius: 20px;
+}
+
+/* ACTIVE IMAGE COMPRESSOR CARD */
+
+.coming-card.active-tool {
+  display: block;
+  cursor: pointer;
+  transition: .22s ease;
+}
+
+.coming-card.active-tool:hover {
+  transform: translateY(-4px);
+  border-color: #b7c9ff;
+  box-shadow: 0 10px 25px #243e7615;
+}
+
+.coming-card.active-tool .coming-label {
+  background: #eaf8ef;
+  color: #16834b;
+  font-weight: 700;
 }
 
 .about-box {
@@ -887,12 +908,15 @@ footer p {
   <section class="extra-section" id="image-tools">
     <h2>🖼️ Image Tools</h2>
     <div class="coming-grid">
-      <div class="coming-card">
+
+      <!-- ACTIVE IMAGE COMPRESSOR -->
+      <a href="image-compressor.html" class="coming-card active-tool">
         <span class="emoji">📸</span>
         <h3>Image Compressor</h3>
-        <p>Compress images easily.</p>
-        <span class="coming-label">Coming Soon</span>
-      </div>
+        <p>Compress JPG, PNG and WebP images online.</p>
+        <span class="coming-label">Use Tool →</span>
+      </a>
+
       <div class="coming-card">
         <span class="emoji">🔄</span>
         <h3>Image Converter</h3>
@@ -985,7 +1009,7 @@ footer p {
 
 <script>
 const searchInput = document.getElementById("toolSearch");
-const toolCards = document.querySelectorAll(".tool-card");
+const toolCards = document.querySelectorAll(".tool-card, .active-tool");
 
 searchInput.addEventListener("input", function () {
   const searchValue = this.value.toLowerCase().trim();
