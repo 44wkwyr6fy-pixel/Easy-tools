@@ -4,72 +4,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QR Code Test - EasyTools</title>
+
+<title>Free QR Code Generator Online | EasyTools</title>
+<meta name="description" content="Generate free QR codes for website URLs, text, phone numbers and email addresses. Customize colors and download QR codes as PNG.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/qr-code-generator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <style>
-body{
-font-family:Arial,sans-serif;
-background:#f4f7fb;
-text-align:center;
-padding:30px 15px;
-}
-.card{
-background:white;
-max-width:400px;
-margin:auto;
-padding:25px;
-border-radius:15px;
-box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-#qrcode{
-margin:25px auto;
-display:flex;
-justify-content:center;
-}
-button{
-background:#1769e0;
-color:white;
-border:0;
-padding:13px 20px;
-border-radius:8px;
-font-size:16px;
-cursor:pointer;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
+header{background:#142b4a;color:white;text-align:center;padding:22px}
+header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
+.container{max-width:760px;margin:30px auto;padding:0 16px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+h1{font-size:27px;margin-bottom:10px}
+.intro{color:#64748b;margin-bottom:20px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+textarea,input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+textarea{min-height:110px;resize:vertical}
+button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#1055bd}
+.download{background:#15945a}
+.download:hover{background:#087743}
+.qr-result{display:none;margin-top:25px;padding:20px;background:#eff6ff;border-radius:12px;text-align:center}
+#qrcode{display:flex;justify-content:center;align-items:center;background:white;padding:15px;border-radius:10px;width:max-content;max-width:100%;margin:15px auto}
+#qrcode img,#qrcode canvas{max-width:100%;height:auto}
+.note{font-size:13px;color:#64748b;margin-top:15px}
+.error{color:#dc2626;font-size:14px;margin-top:10px}
+section{background:white;padding:22px;border-radius:13px;margin-top:20px}
+section h2{font-size:21px;margin-bottom:10px}
+section p,section li{color:#475569;margin-bottom:9px}
+section ul{padding-left:20px}
+footer{text-align:center;padding:25px 15px;color:#64748b}
+footer a{color:#1769e0;text-decoration:none;margin:0 7px}
+.color-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+input[type="color"]{height:48px;padding:5px}
+@media(max-width:500px){.card{padding:18px}h1{font-size:23px}.color-row{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 
+<header>
+<a href="index.html">EasyTools</a>
+</header>
+
+<main class="container">
+
 <div class="card">
-<h1>QR Code Test</h1>
-<p>Scan this QR code to open Example.com</p>
+<h1>Free QR Code Generator</h1>
+<p class="intro">Create QR codes for websites, text, phone numbers and email addresses. Download your QR code as a PNG image.</p>
 
-<div id="qrcode"></div>
+<label for="qrType">Select QR Code Type</label>
+<select id="qrType">
+<option value="text">Text or Website URL</option>
+<option value="phone">Phone Number</option>
+<option value="email">Email Address</option>
+</select>
 
-<button onclick="downloadQR()">Download QR Code</button>
+<label for="qrInput" id="inputLabel">Enter Text or Website URL</label>
+<textarea id="qrInput" placeholder="Enter your text or paste a website URL here..."></textarea>
+
+<div class="color-row">
+<div>
+<label for="foreground">QR Code Color</label>
+<input type="color" id="foreground" value="#000000">
+</div>
+<div>
+<label for="background">Background Color</label>
+<input type="color" id="background" value="#ffffff">
+</div>
 </div>
 
-<script>
-const qrBox = document.getElementById("qrcode");
+<label for="size">QR Code Size</label>
+<select id="size">
+<option value="200">200 × 200</option>
+<option value="300" selected>300 × 300</option>
+<option value="400">400 × 400</option>
+</select>
 
+<button type="button" onclick="generateQR()">Generate QR Code</button>
+<div class="error" id="error" role="alert"></div>
+
+<div class="qr-result" id="result">
+<h2>Your QR Code</h2>
+<div id="qrcode"></div>
+<p class="note">Scan this QR code with your phone camera.</p>
+<button type="button" class="download" onclick="downloadQR()">Download QR Code PNG</button>
+</div>
+</div>
+
+<section>
+<h2>What is a QR Code Generator?</h2>
+<p>A QR Code Generator converts text, website links, phone numbers and email addresses into a scannable QR code.</p>
+</section>
+
+<section>
+<h2>How to Use</h2>
+<ul>
+<li>Select the information type.</li>
+<li>Enter your text, website URL, phone number or email.</li>
+<li>Choose QR code colors and size.</li>
+<li>Click Generate QR Code.</li>
+<li>Download your QR code as a PNG image.</li>
+</ul>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this QR Code Generator free?</h3>
+<p>Yes, it is free to use.</p>
+<h3>Can I create a QR code for a website?</h3>
+<p>Yes. Select Text or Website URL and enter your website address.</p>
+<h3>Can I download my QR code?</h3>
+<p>Yes, you can download it as a PNG image.</p>
+<h3>Does it create dynamic QR codes?</h3>
+<p>No. It creates static QR codes. The encoded information cannot be changed after generation.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+const qrType = document.getElementById("qrType");
+const qrInput = document.getElementById("qrInput");
+const inputLabel = document.getElementById("inputLabel");
+
+qrType.addEventListener("change",function(){
+if(this.value==="phone"){
+inputLabel.textContent="Enter Phone Number";
+qrInput.placeholder="Example: +919876543210";
+}else if(this.value==="email"){
+inputLabel.textContent="Enter Email Address";
+qrInput.placeholder="Example: hello@example.com";
+}else{
+inputLabel.textContent="Enter Text or Website URL";
+qrInput.placeholder="Enter your text or website URL...";
+}
+});
+
+function generateQR(){
+const value=qrInput.value.trim();
+const type=qrType.value;
+const error=document.getElementById("error");
+error.textContent="";
+
+if(!value){
+error.textContent="Please enter some information first.";
+return;
+}
+
+let content=value;
+
+if(type==="phone"){
+const phone=value.replace(/[\s()-]/g,"");
+if(!/^\+?[0-9]{7,15}$/.test(phone)){
+error.textContent="Please enter a valid phone number.";
+return;
+}
+content="tel:"+phone;
+}
+
+if(type==="email"){
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){
+error.textContent="Please enter a valid email address.";
+return;
+}
+content="mailto:"+value;
+}
+
+if(content.length>1500){
+error.textContent="Please enter shorter text (maximum 1500 characters).";
+return;
+}
+
+if(typeof QRCode==="undefined"){
+error.textContent="QR library could not load. Please check your internet connection and refresh.";
+return;
+}
+
+const size=Number(document.getElementById("size").value);
+const foreground=document.getElementById("foreground").value;
+const background=document.getElementById("background").value;
+const qrBox=document.getElementById("qrcode");
+
+qrBox.innerHTML="";
+
+try{
 new QRCode(qrBox,{
-text:"https://example.com",
-width:250,
-height:250,
-colorDark:"#000000",
-colorLight:"#ffffff",
+text:content,
+width:size,
+height:size,
+colorDark:foreground,
+colorLight:background,
 correctLevel:QRCode.CorrectLevel.H
 });
 
+document.getElementById("result").style.display="block";
+}catch(e){
+error.textContent="Unable to generate QR code. Please try again.";
+}
+}
+
 function downloadQR(){
-const canvas = qrBox.querySelector("canvas");
-const img = qrBox.querySelector("img");
+const qrBox=document.getElementById("qrcode");
+const canvas=qrBox.querySelector("canvas");
+const img=qrBox.querySelector("img");
+let dataURL="";
 
-let url = canvas ? canvas.toDataURL("image/png") : img.src;
+if(canvas){
+dataURL=canvas.toDataURL("image/png");
+}else if(img&&img.src){
+dataURL=img.src;
+}else{
+alert("Please generate a QR code first.");
+return;
+}
 
-const link = document.createElement("a");
-link.href = url;
-link.download = "example-qr-code.png";
+const link=document.createElement("a");
+link.href=dataURL;
+link.download="easytools-qr-code.png";
+document.body.appendChild(link);
 link.click();
+link.remove();
 }
 </script>
 
