@@ -2,123 +2,440 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Analytics 4 - EasyTools -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-RPQXW31MB6');
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
 <title>Bitcoin Profit Calculator - Calculate BTC Profit & Loss | EasyTools</title>
-
 <meta name="description" content="Calculate Bitcoin profit, loss, investment value and return percentage with our free Bitcoin Profit Calculator. Simple and easy to use.">
-
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/bitcoin-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
 
 <style>
 *{box-sizing:border-box}
+
+:root{
+ --bg:#f5f7fc;
+ --surface:#ffffff;
+ --text:#172033;
+ --muted:#68758c;
+ --border:#e5eaf3;
+ --primary:#635bff;
+ --primary2:#8b5cf6;
+ --soft:#f0efff;
+ --input:#ffffff;
+ --shadow:0 12px 35px rgba(30,41,80,.07);
+}
+
+body.dark{
+ --bg:#080b12;
+ --surface:#111827;
+ --text:#f1f5f9;
+ --muted:#9aa8bd;
+ --border:#263246;
+ --primary:#928bff;
+ --primary2:#a78bfa;
+ --soft:#201d3c;
+ --input:#0c1422;
+ --shadow:0 12px 35px rgba(0,0,0,.22);
+}
+
+html{scroll-behavior:smooth}
+
 body{
  margin:0;
- font-family:Arial,sans-serif;
- background:#f5f8ff;
- color:#172033;
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:background .25s,color .25s;
 }
+
 header{
- background:white;
- padding:18px 6%;
- border-bottom:1px solid #e5eaf3;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 6%;
+ background:var(--surface);
+ border-bottom:1px solid var(--border);
 }
-.logo{
- font-size:25px;
- font-weight:800;
- color:#2563eb;
- text-decoration:none;
-}
-.logo span{color:#172033}
-.container{
- max-width:850px;
- margin:auto;
- padding:30px 18px;
-}
-.calculator,.content{
- background:white;
- padding:25px;
- border:1px solid #e5eaf3;
- border-radius:14px;
- margin-bottom:22px;
-}
-h1{font-size:29px}
-h2{font-size:21px}
-p{
- color:#64748b;
- line-height:1.7;
-}
-label{
+
+.brand img{
  display:block;
- margin:16px 0 7px;
- font-weight:bold;
- font-size:14px;
+ width:180px;
+ max-width:55vw;
+ height:auto;
 }
-input{
- width:100%;
- padding:14px;
- border:1px solid #d8dfeb;
- border-radius:8px;
- font-size:16px;
-}
-button{
- width:100%;
- padding:15px;
- margin-top:20px;
- background:#2563eb;
- color:white;
- border:0;
- border-radius:8px;
- font-size:16px;
- font-weight:bold;
+
+.theme-btn{
+ border:1px solid var(--border);
+ background:var(--bg);
+ color:var(--text);
+ width:43px;
+ height:43px;
+ border-radius:13px;
+ font-size:19px;
  cursor:pointer;
 }
-button:hover{background:#1d4ed8}
-.result{
- display:none;
- background:#eff6ff;
- padding:17px;
- border-radius:9px;
- margin-top:20px;
- line-height:2;
- overflow-wrap:anywhere;
+
+.container{
+ max-width:1050px;
+ margin:auto;
+ padding:32px 20px 55px;
 }
-.result strong{color:#1d4ed8}
+
 .back{
- display:inline-block;
- color:#2563eb;
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ color:var(--primary);
  text-decoration:none;
- font-weight:bold;
- margin-bottom:15px;
+ font-weight:700;
+ font-size:14px;
+ margin-bottom:23px;
 }
-footer{
- background:#101d35;
- color:white;
+
+.hero{
  text-align:center;
- padding:25px;
+ max-width:720px;
+ margin:10px auto 30px;
+}
+
+.eyebrow{
+ display:inline-block;
+ padding:7px 13px;
+ background:var(--soft);
+ color:var(--primary);
+ border-radius:30px;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:.5px;
+ margin-bottom:12px;
+}
+
+h1{
+ font-size:clamp(29px,5vw,43px);
+ line-height:1.15;
+ letter-spacing:-1.3px;
+ margin:5px 0 13px;
+}
+
+.hero p{
+ color:var(--muted);
+ font-size:16px;
+ line-height:1.7;
+ margin:0;
+}
+
+.calculator{
+ max-width:720px;
+ margin:0 auto 28px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:23px;
+ padding:30px;
+ box-shadow:var(--shadow);
+}
+
+.card-heading{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin-bottom:23px;
+}
+
+.coin-icon{
+ width:49px;
+ height:49px;
+ display:grid;
+ place-items:center;
+ border-radius:16px;
+ background:linear-gradient(135deg,#fff0cf,#ffd36d);
+ color:#a45b00;
+ font-size:27px;
+ font-weight:900;
+ flex-shrink:0;
+}
+
+.card-heading h2{
+ margin:0 0 4px;
+ font-size:20px;
+}
+
+.card-heading p{
+ margin:0;
+ color:var(--muted);
  font-size:13px;
 }
-footer a{
- color:white;
- margin:0 8px;
- text-decoration:none;
- line-height:2.2;
+
+.field-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:19px;
 }
+
+.field.full{grid-column:1/-1}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:750;
+ margin-bottom:9px;
+}
+
+.input-wrap{position:relative}
+
+.input-prefix{
+ position:absolute;
+ left:15px;
+ top:50%;
+ transform:translateY(-50%);
+ color:var(--muted);
+ font-weight:700;
+ pointer-events:none;
+}
+
+input{
+ width:100%;
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:var(--input);
+ color:var(--text);
+ font-size:16px;
+ outline:none;
+ transition:border .2s,box-shadow .2s;
+}
+
+input.money{padding-left:34px}
+
+input:focus{
+ border-color:var(--primary);
+ box-shadow:0 0 0 3px rgba(99,91,255,.13);
+}
+
+input::placeholder{color:#9aa4b5}
+
+.hint{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:7px;
+}
+
+.calculate-btn{
+ width:100%;
+ border:0;
+ padding:16px;
+ margin-top:25px;
+ border-radius:13px;
+ background:linear-gradient(110deg,var(--primary),var(--primary2));
+ color:white;
+ font-size:16px;
+ font-weight:800;
+ cursor:pointer;
+ box-shadow:0 7px 18px rgba(99,91,255,.22);
+ transition:transform .2s,opacity .2s;
+}
+
+.calculate-btn:hover{transform:translateY(-2px)}
+.calculate-btn:active{transform:scale(.99)}
+
+.result{
+ display:none;
+ margin-top:25px;
+ padding:22px;
+ border:1px solid var(--border);
+ border-radius:17px;
+ background:var(--bg);
+}
+
+.result-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+}
+
+.result-top h3{
+ margin:0;
+ font-size:17px;
+}
+
+.result-status{
+ font-size:11px;
+ font-weight:800;
+ padding:6px 10px;
+ border-radius:30px;
+ background:var(--soft);
+ color:var(--primary);
+}
+
+.profit-card{
+ border-radius:14px;
+ padding:19px;
+ background:var(--soft);
+ margin-bottom:17px;
+}
+
+.profit-label{
+ font-size:12px;
+ color:var(--muted);
+ font-weight:700;
+ margin-bottom:7px;
+}
+
+.profit-value{
+ font-size:clamp(27px,5vw,36px);
+ font-weight:850;
+ letter-spacing:-1px;
+ overflow-wrap:anywhere;
+}
+
+.profit-value.positive{color:#16a36a}
+.profit-value.negative{color:#e05252}
+
+.return-value{
+ font-size:13px;
+ font-weight:800;
+ margin-top:7px;
+}
+
+.result-details{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.detail{
+ padding:13px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:11px;
+ min-width:0;
+}
+
+.detail span{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:6px;
+}
+
+.detail strong{
+ display:block;
+ font-size:15px;
+ overflow-wrap:anywhere;
+}
+
+.error{
+ display:none;
+ margin-top:17px;
+ padding:13px 15px;
+ border-radius:11px;
+ color:#dc4545;
+ background:rgba(220,69,69,.09);
+ font-size:13px;
+ font-weight:650;
+}
+
+.content{
+ max-width:850px;
+ margin:0 auto;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:21px;
+ padding:29px;
+ box-shadow:var(--shadow);
+}
+
+.content h2{
+ font-size:21px;
+ margin:26px 0 10px;
+ letter-spacing:-.3px;
+}
+
+.content h2:first-child{margin-top:0}
+
+.content h3{
+ font-size:15px;
+ margin:20px 0 7px;
+}
+
+.content p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+ margin:8px 0 13px;
+}
+
+.formula{
+ padding:15px 17px;
+ background:var(--soft);
+ border-radius:12px;
+ color:var(--text);
+ font-size:14px;
+ line-height:2;
+ margin:13px 0;
+}
+
+.disclaimer{
+ padding:14px 16px;
+ background:var(--bg);
+ border:1px solid var(--border);
+ border-radius:12px;
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.7;
+ margin-top:22px;
+}
+
+footer{
+ background:#101827;
+ color:#fff;
+ text-align:center;
+ padding:28px 15px;
+ margin-top:20px;
+}
+
+footer p{
+ color:#b8c3d5;
+ font-size:13px;
+ line-height:1.8;
+}
+
+footer a{
+ display:inline-block;
+ color:#e2e8f0;
+ margin:4px 9px;
+ text-decoration:none;
+ font-size:13px;
+}
+
 footer a:hover{text-decoration:underline}
+
 @media(max-width:600px){
- h1{font-size:25px}
- .calculator,.content{padding:19px}
+ header{padding:12px 5%}
+ .brand img{width:155px}
+ .container{padding:23px 14px 40px}
+ .calculator{padding:21px 17px;border-radius:19px}
+ .field-grid{grid-template-columns:1fr;gap:15px}
+ .field.full{grid-column:auto}
+ .content{padding:21px 18px}
+ .result{padding:16px}
+ .result-details{gap:8px}
+ .detail{padding:11px}
+ .detail strong{font-size:13px}
 }
 </style>
 </head>
@@ -126,106 +443,255 @@ footer a:hover{text-decoration:underline}
 <body>
 
 <header>
-<a href="index.html" class="logo">Easy<span>Tools</span></a>
+ <a href="index.html" class="brand" aria-label="EasyTools Home">
+  <img src="logo.svg" alt="EasyTools - Free Online Tools">
+ </a>
+ <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
 </header>
 
 <main class="container">
 
 <a href="index.html" class="back">← Back to Home</a>
 
-<div class="calculator">
-<h1>₿ Bitcoin Profit Calculator</h1>
+<section class="hero">
+ <span class="eyebrow">FREE FINANCIAL CALCULATOR</span>
+ <h1>₿ Bitcoin Profit Calculator</h1>
+ <p>Calculate your Bitcoin investment profit, loss and return percentage instantly. Enter your buy price, sell price and BTC quantity to see your results.</p>
+</section>
 
-<p>Calculate your Bitcoin investment profit, loss and return percentage instantly using this free calculator.</p>
+<section class="calculator">
 
-<label>Bitcoin Buy Price (USD)</label>
-<input type="number" id="buy" placeholder="Example: 60000" step="any">
+ <div class="card-heading">
+  <div class="coin-icon">₿</div>
+  <div>
+   <h2>Calculate Your BTC Returns</h2>
+   <p>Enter your Bitcoin investment details below.</p>
+  </div>
+ </div>
 
-<label>Bitcoin Sell Price (USD)</label>
-<input type="number" id="sell" placeholder="Example: 65000" step="any">
+ <form id="bitcoinForm">
 
-<label>Bitcoin Quantity (BTC)</label>
-<input type="number" id="quantity" placeholder="Example: 0.10" step="any">
+  <div class="field-grid">
 
-<button onclick="calculate()">Calculate Bitcoin Profit</button>
+   <div class="field">
+    <label for="buy">Bitcoin Buy Price (USD)</label>
+    <div class="input-wrap">
+     <span class="input-prefix">$</span>
+     <input class="money" type="number" id="buy" placeholder="60000" min="0" step="any" inputmode="decimal" required>
+    </div>
+    <span class="hint">Price at which you purchased BTC</span>
+   </div>
 
-<div class="result" id="result"></div>
-</div>
+   <div class="field">
+    <label for="sell">Bitcoin Sell Price (USD)</label>
+    <div class="input-wrap">
+     <span class="input-prefix">$</span>
+     <input class="money" type="number" id="sell" placeholder="65000" min="0" step="any" inputmode="decimal" required>
+    </div>
+    <span class="hint">Price at which you sell BTC</span>
+   </div>
 
-<div class="content">
-<h2>What Is a Bitcoin Profit Calculator?</h2>
-<p>A Bitcoin Profit Calculator helps investors estimate the profit or loss on a Bitcoin investment. You enter your buying price, selling price and Bitcoin quantity to calculate the result.</p>
+   <div class="field full">
+    <label for="quantity">Bitcoin Quantity (BTC)</label>
+    <input type="number" id="quantity" placeholder="0.10" min="0" step="any" inputmode="decimal" required>
+    <span class="hint">Enter the amount of Bitcoin you own</span>
+   </div>
 
-<h2>How to Calculate Bitcoin Profit?</h2>
-<p>The basic formula is:</p>
-<p><strong>Investment = Buy Price × Bitcoin Quantity</strong></p>
-<p><strong>Sell Value = Sell Price × Bitcoin Quantity</strong></p>
-<p><strong>Profit or Loss = Sell Value − Investment</strong></p>
+  </div>
 
-<h2>Example of Bitcoin Profit Calculation</h2>
-<p>Suppose you buy 0.10 BTC at $60,000 and sell it at $65,000.</p>
-<p>Your investment is $6,000 and your selling value is $6,500. Your estimated profit is $500, before fees and taxes.</p>
+  <button class="calculate-btn" type="submit">Calculate Bitcoin Profit →</button>
 
-<h2>Frequently Asked Questions</h2>
+ </form>
 
-<h3>1. Is this Bitcoin calculator free?</h3>
-<p>Yes. You can use this Bitcoin Profit Calculator for free.</p>
+ <div class="error" id="error" role="alert"></div>
 
-<h3>2. Can I calculate Bitcoin losses?</h3>
-<p>Yes. If your selling price is lower than your buying price, the calculator will show your loss.</p>
+ <div class="result" id="result" aria-live="polite">
 
-<h3>3. Does this calculator include trading fees?</h3>
-<p>No. The result does not include exchange fees, taxes or other charges.</p>
+  <div class="result-top">
+   <h3>Your Investment Result</h3>
+   <span class="result-status" id="status">CALCULATED</span>
+  </div>
 
-<h3>4. Does this calculator show live Bitcoin prices?</h3>
-<p>No. You need to enter the buy and sell prices manually.</p>
+  <div class="profit-card">
+   <div class="profit-label">Estimated Profit / Loss</div>
+   <div class="profit-value" id="profitValue">$0.00</div>
+   <div class="return-value" id="returnValue">Return: 0.00%</div>
+  </div>
 
-<h2>About EasyTools</h2>
-<p>EasyTools offers free online calculators designed to make everyday calculations simple and accessible.</p>
+  <div class="result-details">
+   <div class="detail">
+    <span>Total Investment</span>
+    <strong id="investmentValue">$0.00</strong>
+   </div>
+   <div class="detail">
+    <span>Selling Value</span>
+    <strong id="sellingValue">$0.00</strong>
+   </div>
+   <div class="detail">
+    <span>Buy Price</span>
+    <strong id="buyValue">$0.00</strong>
+   </div>
+   <div class="detail">
+    <span>Sell Price</span>
+    <strong id="sellValue">$0.00</strong>
+   </div>
+  </div>
 
-<a href="index.html" class="back">Explore More Free Calculators →</a>
-</div>
+ </div>
+
+</section>
+
+<section class="content">
+
+ <h2>What Is a Bitcoin Profit Calculator?</h2>
+ <p>A Bitcoin Profit Calculator helps investors estimate the profit or loss on a Bitcoin investment. You enter your buying price, selling price and Bitcoin quantity to calculate your investment value and return percentage.</p>
+
+ <h2>How to Calculate Bitcoin Profit?</h2>
+ <p>The basic formula used by this calculator is:</p>
+
+ <div class="formula">
+  <strong>Investment = Buy Price × Bitcoin Quantity</strong><br>
+  <strong>Sell Value = Sell Price × Bitcoin Quantity</strong><br>
+  <strong>Profit or Loss = Sell Value − Investment</strong><br>
+  <strong>Return (%) = (Profit or Loss ÷ Investment) × 100</strong>
+ </div>
+
+ <h2>Example of Bitcoin Profit Calculation</h2>
+ <p>Suppose you buy 0.10 BTC at $60,000 and sell it at $65,000.</p>
+ <p>Your investment is $6,000 and your selling value is $6,500. Your estimated profit is $500, before fees and taxes.</p>
+
+ <h2>Frequently Asked Questions</h2>
+
+ <h3>1. Is this Bitcoin calculator free?</h3>
+ <p>Yes. You can use this Bitcoin Profit Calculator for free.</p>
+
+ <h3>2. Can I calculate Bitcoin losses?</h3>
+ <p>Yes. If your selling price is lower than your buying price, the calculator will show your loss.</p>
+
+ <h3>3. Does this calculator include trading fees?</h3>
+ <p>No. The result does not include exchange fees, taxes or other charges.</p>
+
+ <h3>4. Does this calculator show live Bitcoin prices?</h3>
+ <p>No. You need to enter the buy and sell prices manually.</p>
+
+ <h2>About EasyTools</h2>
+ <p>EasyTools offers free online calculators and useful tools designed to make everyday calculations simple and accessible.</p>
+
+ <div class="disclaimer">
+  <strong>Disclaimer:</strong> This calculator is for educational and informational purposes only. Results are estimates based on the values you enter and do not include trading fees, taxes or other charges. It does not provide investment advice.
+ </div>
+
+ <br>
+ <a href="index.html" class="back">Explore More Free Calculators →</a>
+
+</section>
 
 </main>
 
 <footer>
-<p>EasyTools © 2026. All rights reserved.</p>
-<p>
-<a href="index.html">Home</a>
-<a href="about.html">About Us</a>
-<a href="contact.html">Contact</a>
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="terms.html">Terms &amp; Conditions</a>
-</p>
+ <p>EasyTools © 2026. All rights reserved.</p>
+ <p>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms &amp; Conditions</a>
+ </p>
 </footer>
 
 <script>
-function calculate(){
- const buy=document.getElementById("buy").value;
- const sell=document.getElementById("sell").value;
- const quantity=document.getElementById("quantity").value;
- const result=document.getElementById("result");
+// Theme preference shared with other EasyTools pages
+const themeToggle = document.getElementById("themeToggle");
 
- result.style.display="block";
+function applyTheme(theme){
+ document.body.classList.toggle("dark", theme === "dark");
+ themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+}
 
- if(buy==="" || sell==="" || quantity==="" ||
- Number(buy)<=0 || Number(sell)<0 || Number(quantity)<=0){
-  result.innerHTML="⚠️ Please enter valid values.";
+const savedTheme = localStorage.getItem("easytools-theme") || "light";
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", function(){
+ const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+ localStorage.setItem("easytools-theme", newTheme);
+ applyTheme(newTheme);
+});
+
+// Bitcoin Profit Calculator
+const form = document.getElementById("bitcoinForm");
+const result = document.getElementById("result");
+const error = document.getElementById("error");
+
+const usd = new Intl.NumberFormat("en-US", {
+ style:"currency",
+ currency:"USD",
+ minimumFractionDigits:2,
+ maximumFractionDigits:2
+});
+
+function calculateBitcoin(){
+ const buy = Number(document.getElementById("buy").value);
+ const sell = Number(document.getElementById("sell").value);
+ const quantity = Number(document.getElementById("quantity").value);
+
+ result.style.display = "none";
+ error.style.display = "none";
+
+ if(
+  document.getElementById("buy").value.trim() === "" ||
+  document.getElementById("sell").value.trim() === "" ||
+  document.getElementById("quantity").value.trim() === "" ||
+  !Number.isFinite(buy) ||
+  !Number.isFinite(sell) ||
+  !Number.isFinite(quantity) ||
+  buy <= 0 ||
+  sell <= 0 ||
+  quantity <= 0
+ ){
+  error.textContent = "Please enter valid values. All prices and Bitcoin quantity must be greater than zero.";
+  error.style.display = "block";
   return;
  }
 
- const investment=Number(buy)*Number(quantity);
- const sellValue=Number(sell)*Number(quantity);
- const profit=sellValue-investment;
- const percentage=(profit/investment)*100;
+ const investment = buy * quantity;
+ const sellValue = sell * quantity;
+ const profit = sellValue - investment;
+ const percentage = (profit / investment) * 100;
 
- result.innerHTML=
- "Investment: <strong>$"+investment.toFixed(2)+"</strong><br>"+
- "Selling Value: <strong>$"+sellValue.toFixed(2)+"</strong><br>"+
- (profit>=0?"Profit: ":"Loss: ")+
- "<strong>$"+Math.abs(profit).toFixed(2)+"</strong><br>"+
- "Return: <strong>"+percentage.toFixed(2)+"%</strong>";
+ if(
+  !Number.isFinite(investment) ||
+  !Number.isFinite(sellValue) ||
+  !Number.isFinite(profit) ||
+  !Number.isFinite(percentage)
+ ){
+  error.textContent = "These values are too large to calculate. Please enter smaller values.";
+  error.style.display = "block";
+  return;
+ }
+
+ const profitValue = document.getElementById("profitValue");
+ const returnValue = document.getElementById("returnValue");
+ const status = document.getElementById("status");
+
+ profitValue.textContent = (profit < 0 ? "-" : "+") + usd.format(Math.abs(profit));
+ profitValue.className = "profit-value " + (profit > 0 ? "positive" : profit < 0 ? "negative" : "");
+
+ returnValue.textContent = "Return: " + (percentage > 0 ? "+" : "") + percentage.toFixed(2) + "%";
+
+ status.textContent = profit > 0 ? "PROFIT" : profit < 0 ? "LOSS" : "BREAK EVEN";
+
+ document.getElementById("investmentValue").textContent = usd.format(investment);
+ document.getElementById("sellingValue").textContent = usd.format(sellValue);
+ document.getElementById("buyValue").textContent = usd.format(buy);
+ document.getElementById("sellValue").textContent = usd.format(sell);
+
+ result.style.display = "block";
 }
+
+form.addEventListener("submit", function(event){
+ event.preventDefault();
+ calculateBitcoin();
+});
 </script>
 
 </body>
