@@ -141,7 +141,7 @@ select:focus,.target-row input:focus {border-color:var(--blue);}
 .target-setting p {font-size:12px;color:var(--muted);margin-bottom:12px;}
 .target-row {display:grid;grid-template-columns:1fr 110px;gap:10px;}
 .target-help {font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
-.upload-actions {display:flex;gap:12px;margin-top:18px;margin-bottom:8px;}
+.upload-actions {display:flex;gap:12px;margin-top:12px;margin-bottom:8px;}
 .btn {
   border:0;border-radius:11px;padding:14px 20px;font-size:14px;
   font-weight:750;cursor:pointer;text-align:center;transition:.2s;
@@ -291,10 +291,18 @@ footer a {margin:0 8px;color:#d5def7;}
 
   <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
 
-  <!-- TARGET SIZE IS NOW ALWAYS VISIBLE -->
+  <div id="fileInfo" class="file-info hidden">
+    <div>
+      <div class="file-name" id="fileName">Image selected</div>
+      <div class="file-size" id="fileDetails"></div>
+    </div>
+    <span>✅</span>
+  </div>
+
+  <!-- TARGET SIZE IS DIRECTLY ABOVE COMPRESS BUTTON -->
   <div class="target-setting">
     <h3>🎯 Set Your Target File Size</h3>
-    <p>Choose your preferred output size before selecting an image.</p>
+    <p>Choose your preferred output size in KB or MB.</p>
     <div class="target-row">
       <input type="number" id="targetSize" min="1" max="15360"
              value="250" step="any" placeholder="Enter size">
@@ -306,14 +314,6 @@ footer a {margin:0 8px;color:#d5def7;}
     <div class="target-help">
       Example: 100 KB, 250 KB, 500 KB or 1 MB. The compressor will try to reach your target size.
     </div>
-  </div>
-
-  <div id="fileInfo" class="file-info hidden">
-    <div>
-      <div class="file-name" id="fileName">Image selected</div>
-      <div class="file-size" id="fileDetails"></div>
-    </div>
-    <span>✅</span>
   </div>
 
   <div class="upload-actions">
