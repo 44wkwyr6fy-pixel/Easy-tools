@@ -25,69 +25,30 @@ gtag('js', new Date());
 gtag('config', 'G-RPQXW31MB6');
 </script>
 
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@graph":[
-  {
-   "@type":"WebSite",
-   "name":"EasyTools",
-   "url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/"
-  },
-  {
-   "@type":"WebPage",
-   "name":"EasyTools - Free Online Tools",
-   "url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/",
-   "description":"Free online calculators, PDF tools and image tools."
-  },
-  {
-   "@type":"ItemList",
-   "name":"Free Online Tools",
-   "itemListElement":[
-    {"@type":"ListItem","position":1,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/percentage-calculator.html"},
-    {"@type":"ListItem","position":2,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/bitcoin-calculator.html"},
-    {"@type":"ListItem","position":3,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/bmi-calculator.html"},
-    {"@type":"ListItem","position":4,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/simple-interest-calculator.html"},
-    {"@type":"ListItem","position":5,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/compound-interest-calculator.html"},
-    {"@type":"ListItem","position":6,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/gst-calculator.html"},
-    {"@type":"ListItem","position":7,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/compress-pdf.html"},
-    {"@type":"ListItem","position":8,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/merge-pdf.html"},
-    {"@type":"ListItem","position":9,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/split-pdf.html"},
-    {"@type":"ListItem","position":10,"url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/image-compressor.html"}
-   ]
-  }
- ]
-}
-</script>
-
 <style>
 :root{
  --bg:#ffffff;
  --surface:#ffffff;
- --text:#20202a;
- --muted:#858592;
- --border:#eeeeF3;
- --soft:#f8f8fb;
- --accent:#7568e8;
- --shadow:0 8px 25px rgba(40,35,80,.07);
+ --text:#11152d;
+ --muted:#777d91;
+ --border:#e9eaf0;
+ --soft:#f6f7fb;
+ --accent:#1558ed;
+ --shadow:0 5px 18px rgba(20,35,80,.08);
 }
 
 body.dark{
  --bg:#000000;
  --surface:#101010;
- --text:#f7f7f7;
- --muted:#a5a5ad;
+ --text:#ffffff;
+ --muted:#aaaaaa;
  --border:#292929;
  --soft:#181818;
- --accent:#aaa0ff;
- --shadow:0 8px 25px rgba(0,0,0,.4);
+ --accent:#82a5ff;
+ --shadow:0 5px 18px rgba(0,0,0,.4);
 }
 
-*{
- box-sizing:border-box;
- margin:0;
- padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 html{scroll-behavior:smooth}
 
@@ -95,161 +56,373 @@ body{
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  background:var(--bg);
  color:var(--text);
- line-height:1.6;
+ line-height:1.5;
  transition:background .25s,color .25s;
 }
 
-a{
- text-decoration:none;
- color:inherit;
-}
+a{text-decoration:none;color:inherit}
+
+button,input{font:inherit}
+
+/* HEADER */
 
 header{
- background:var(--surface);
- border-bottom:1px solid var(--border);
- padding:12px 5%;
+ width:94%;
+ max-width:1450px;
+ margin:12px auto;
+ padding:10px 18px;
  display:flex;
  justify-content:space-between;
  align-items:center;
- gap:12px;
+ gap:15px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:50px;
+ box-shadow:var(--shadow);
  position:sticky;
- top:0;
+ top:10px;
  z-index:100;
 }
 
 .logo{
- font-size:25px;
- font-weight:900;
- letter-spacing:-1.2px;
-}
-
-.logo span{color:var(--accent)}
-
-.header-right{
  display:flex;
  align-items:center;
- gap:18px;
+ gap:10px;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:-1px;
+ white-space:nowrap;
 }
+
+.logo-icon{
+ width:42px;
+ height:42px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ color:white;
+ background:linear-gradient(145deg,#3985ff,#0744d7);
+ box-shadow:inset 0 3px 5px #ffffff77,0 4px 9px #1757df55;
+ font-size:23px;
+}
+
+.logo span{color:#1558ed}
+body.dark .logo span{color:#91aaff}
 
 nav{
  display:flex;
- gap:19px;
- font-size:13px;
- font-weight:650;
+ align-items:center;
+ gap:24px;
 }
 
-nav a{color:var(--muted)}
+nav a{
+ font-size:14px;
+ font-weight:750;
+ color:var(--text);
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+
 nav a:hover{color:var(--accent)}
 
 .theme-toggle{
  border:1px solid var(--border);
  background:var(--soft);
  color:var(--text);
- width:42px;
- height:42px;
- border-radius:50%;
- font-size:20px;
+ border-radius:30px;
+ padding:6px;
+ display:flex;
+ align-items:center;
+ gap:5px;
  cursor:pointer;
- transition:.2s;
 }
 
-.theme-toggle:hover{transform:rotate(15deg) scale(1.06)}
+.theme-toggle span{
+ width:34px;
+ height:34px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ font-size:18px;
+}
 
-.container{
- max-width:1180px;
- width:92%;
+.theme-toggle .active{
+ background:#1558ed;
+ color:white;
+ box-shadow:0 2px 7px #1558ed55;
+}
+
+/* PAGE */
+
+.page{
+ width:95%;
+ max-width:1450px;
  margin:auto;
 }
 
 /* HERO */
 
 .hero{
- margin:25px auto 30px;
- padding:30px;
- border:1px solid var(--border);
- border-radius:25px;
  background:var(--surface);
- box-shadow:var(--shadow);
+ border:1px solid var(--border);
+ border-radius:30px;
+ padding:35px 4%;
+ min-height:285px;
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:20px;
+ gap:25px;
+ box-shadow:var(--shadow);
  overflow:hidden;
+ position:relative;
+ margin:20px 0;
 }
+
+.hero-content{max-width:590px;z-index:2}
 
 .hero-tag{
  display:inline-block;
- color:var(--accent);
- font-size:11px;
+ padding:7px 15px;
+ border-radius:30px;
+ background:#e9f0ff;
+ color:#174dcc;
+ font-size:12px;
  font-weight:850;
- letter-spacing:1.5px;
- margin-bottom:8px;
+ margin-bottom:17px;
+}
+
+body.dark .hero-tag{
+ background:#192748;
+ color:#a9c2ff;
 }
 
 .hero h1{
- font-size:clamp(28px,4vw,40px);
- line-height:1.2;
- margin-bottom:9px;
- letter-spacing:-1px;
+ font-size:clamp(30px,4.2vw,53px);
+ line-height:1.12;
+ letter-spacing:-1.5px;
+ font-weight:900;
+ margin-bottom:12px;
 }
 
-.hero h1 span{color:var(--accent)}
+.hero h1 span{color:#1558ed}
+body.dark .hero h1 span{color:#91aaff}
 
 .hero p{
  color:var(--muted);
- font-size:14px;
+ font-size:16px;
+ max-width:480px;
+ margin-bottom:18px;
 }
 
-/* ANIMATED MASCOT */
-
-.mascot{
- width:112px;
- height:112px;
- min-width:112px;
- border-radius:32px;
- background:linear-gradient(145deg,#ffe9f0,#ffc6d9);
- display:flex;
+.explore-btn{
+ display:inline-flex;
  align-items:center;
- justify-content:center;
- font-size:65px;
- box-shadow:
-  0 10px 22px rgba(225,125,160,.2),
-  inset 0 4px 10px rgba(255,255,255,.9),
-  inset 0 -5px 10px rgba(180,90,120,.08);
- animation:floatMascot 3s ease-in-out infinite;
-}
-
-@keyframes floatMascot{
- 0%,100%{transform:translateY(0) rotate(-3deg)}
- 50%{transform:translateY(-8px) rotate(3deg)}
-}
-
-/* SEARCH */
-
-.search-box{margin-bottom:30px}
-
-.search-box input{
- width:100%;
- padding:15px 18px;
- border:1px solid var(--border);
- border-radius:15px;
- background:var(--surface);
- color:var(--text);
- font-size:15px;
- outline:none;
+ gap:12px;
+ background:linear-gradient(135deg,#3482ff,#0747dc);
+ color:white;
+ padding:12px 23px;
+ border-radius:30px;
+ font-size:14px;
+ font-weight:800;
+ box-shadow:0 5px 12px #1558ed44;
  transition:.2s;
 }
 
-.search-box input:focus{
- border-color:var(--accent);
- box-shadow:0 0 0 3px rgba(117,104,232,.1);
+.explore-btn:hover{transform:translateY(-3px)}
+
+.hero-art{
+ width:310px;
+ height:230px;
+ min-width:240px;
+ display:grid;
+ place-items:center;
+ position:relative;
 }
 
-/* SECTIONS */
+.hero-circle{
+ position:absolute;
+ width:220px;
+ height:220px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#83c8ff,#1764e9);
+ box-shadow:inset 0 5px 12px #ffffff99,0 12px 30px #1764e944;
+}
+
+.pdf-mascot{
+ position:relative;
+ width:155px;
+ height:185px;
+ background:linear-gradient(145deg,#fffaff,#f0eaff);
+ border-radius:24px 24px 30px 30px;
+ border:5px solid #d9d5f4;
+ transform:rotate(7deg);
+ box-shadow:0 12px 25px #152c7144,inset 0 4px 9px white;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ animation:mascotFloat 3s ease-in-out infinite;
+}
+
+.pdf-mascot:after{
+ content:"";
+ position:absolute;
+ right:-3px;
+ top:-3px;
+ border-left:34px solid transparent;
+ border-bottom:34px solid #d9d1ee;
+}
+
+.pdf-label{
+ background:#f04455;
+ color:white;
+ padding:5px 17px;
+ border-radius:10px;
+ font-weight:950;
+ font-size:23px;
+ border:3px solid #ff9ca4;
+ box-shadow:0 4px 7px #a72a3855;
+}
+
+.mascot-face{
+ font-size:35px;
+ color:#1a234c;
+ letter-spacing:3px;
+}
+
+.mascot-cheeks{
+ color:#ff8eae;
+ font-size:18px;
+ letter-spacing:30px;
+}
+
+@keyframes mascotFloat{
+ 0%,100%{transform:translateY(0) rotate(7deg)}
+ 50%{transform:translateY(-9px) rotate(3deg)}
+}
+
+.sparkle{
+ position:absolute;
+ color:#ffcf34;
+ font-size:35px;
+ text-shadow:0 3px 5px #bd8c2144;
+}
+
+.sparkle.one{top:15px;right:20px}
+.sparkle.two{bottom:20px;left:10px;font-size:24px}
+
+/* MAIN LAYOUT */
+
+.layout{
+ display:grid;
+ grid-template-columns:225px minmax(0,1fr);
+ gap:17px;
+ align-items:start;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:24px;
+ padding:17px 13px;
+ box-shadow:var(--shadow);
+ position:sticky;
+ top:95px;
+}
+
+.sidebar h2{
+ font-size:19px;
+ margin:0 0 14px 8px;
+}
+
+.category-link{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:12px 10px;
+ border-radius:15px;
+ margin-bottom:5px;
+ font-size:14px;
+ font-weight:700;
+ color:var(--text);
+ transition:.2s;
+}
+
+.category-link:hover,
+.category-link.active{
+ background:#e8f0ff;
+ color:#124fd9;
+}
+
+body.dark .category-link:hover,
+body.dark .category-link.active{
+ background:#192747;
+ color:#a9c2ff;
+}
+
+.cat-icon{
+ width:32px;
+ height:32px;
+ display:grid;
+ place-items:center;
+ border-radius:10px;
+ font-size:20px;
+}
+
+/* MAIN CONTENT */
+
+.main-content{min-width:0}
+
+.search-box{
+ display:flex;
+ align-items:center;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:40px;
+ padding:5px 7px 5px 17px;
+ box-shadow:var(--shadow);
+ margin-bottom:16px;
+}
+
+.search-symbol{
+ font-size:21px;
+ color:var(--muted);
+}
+
+.search-box input{
+ width:100%;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:var(--text);
+ padding:10px;
+ font-size:14px;
+}
+
+.search-box button{
+ border:0;
+ border-radius:30px;
+ background:#1558ed;
+ color:white;
+ padding:10px 17px;
+ cursor:pointer;
+ font-size:18px;
+}
+
+/* TOOL SECTIONS */
 
 .section{
- margin:34px 0;
- scroll-margin-top:90px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:23px;
+ padding:16px;
+ box-shadow:var(--shadow);
+ margin-bottom:15px;
+ scroll-margin-top:100px;
 }
 
 .section-heading{
@@ -257,128 +430,148 @@ nav a:hover{color:var(--accent)}
  justify-content:space-between;
  align-items:center;
  gap:10px;
- margin-bottom:17px;
+ margin-bottom:13px;
+}
+
+.heading-left{
+ display:flex;
+ align-items:center;
+ gap:9px;
+}
+
+.heading-icon{
+ width:32px;
+ height:32px;
+ border-radius:10px;
+ display:grid;
+ place-items:center;
+ font-size:21px;
 }
 
 .section-heading h2{
- font-size:22px;
+ font-size:20px;
  font-weight:850;
- letter-spacing:-.4px;
+ letter-spacing:-.5px;
 }
 
-.section-heading p{
+.view-all{
+ color:var(--accent);
  font-size:12px;
- color:var(--muted);
+ font-weight:800;
+ white-space:nowrap;
 }
 
-/* APP GRID */
+/* APP ICONS */
 
 .tool-grid{
  display:grid;
- grid-template-columns:repeat(5,minmax(0,1fr));
- gap:22px 15px;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:12px;
 }
 
 .tool-card{
- min-width:0;
  display:flex;
  flex-direction:column;
  align-items:center;
  text-align:center;
- padding:13px 7px;
- border:1px solid transparent;
- border-radius:20px;
- transition:background .2s,border .2s,transform .2s;
+ min-width:0;
+ padding:5px 3px;
+ border-radius:17px;
+ transition:.2s;
 }
 
 .tool-card:hover{
  background:var(--soft);
- border-color:var(--border);
- transform:translateY(-5px);
+ transform:translateY(-4px);
 }
 
-/* PASTEL 3D APP ICONS */
-
 .tool-icon{
- width:88px;
- height:88px;
- border-radius:26px;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:48px;
- position:relative;
- border:1px solid rgba(255,255,255,.8);
+ width:100%;
+ max-width:105px;
+ aspect-ratio:1;
+ border-radius:25px;
+ display:grid;
+ place-items:center;
+ font-size:clamp(30px,4vw,49px);
+ border:2px solid #ffffffaa;
  box-shadow:
-  0 8px 15px rgba(30,30,60,.12),
-  inset 0 4px 8px rgba(255,255,255,.9),
-  inset 0 -5px 9px rgba(0,0,0,.07);
- transition:transform .25s,box-shadow .25s;
+  0 6px 12px rgba(20,30,70,.13),
+  inset 0 4px 8px #ffffffbb,
+  inset 0 -5px 8px #0000000c;
+ position:relative;
+ overflow:hidden;
 }
 
 .tool-icon:before{
  content:"";
  position:absolute;
- top:7px;
- left:12px;
- width:35%;
+ width:55%;
  height:17%;
+ top:7px;
+ left:12%;
  border-radius:50%;
- background:rgba(255,255,255,.42);
+ background:#ffffff55;
  filter:blur(5px);
 }
 
-.tool-card:hover .tool-icon{
- transform:translateY(-3px) scale(1.07) rotate(-2deg);
- box-shadow:
-  0 13px 20px rgba(30,30,60,.15),
-  inset 0 4px 8px rgba(255,255,255,.9),
-  inset 0 -5px 9px rgba(0,0,0,.07);
-}
+.tool-card:hover .tool-icon{transform:scale(1.04)}
 
-.icon-pink{background:linear-gradient(145deg,#ffe8f0,#ffb8d0)}
-.icon-orange{background:linear-gradient(145deg,#fff1dc,#ffc17e)}
-.icon-blue{background:linear-gradient(145deg,#e6efff,#a4c1ff)}
-.icon-green{background:linear-gradient(145deg,#e5ffed,#a2eabd)}
-.icon-purple{background:linear-gradient(145deg,#f2eaff,#c8b0ff)}
-.icon-yellow{background:linear-gradient(145deg,#fff9df,#ffe28c)}
-.icon-mint{background:linear-gradient(145deg,#e0fff7,#91e4d0)}
-.icon-red{background:linear-gradient(145deg,#ffe9e5,#ffaaa0)}
+.pink{background:linear-gradient(145deg,#ffe2ee,#ff9fc5)}
+.orange{background:linear-gradient(145deg,#fff0c9,#ffb34c)}
+.blue{background:linear-gradient(145deg,#d8eeff,#6eafff)}
+.green{background:linear-gradient(145deg,#d8ffe8,#62dca0)}
+.purple{background:linear-gradient(145deg,#f0ddff,#b88bff)}
+.yellow{background:linear-gradient(145deg,#fff7c9,#ffd44d)}
+.mint{background:linear-gradient(145deg,#d6fff6,#63dcca)}
+.red{background:linear-gradient(145deg,#ffe0e0,#ff888f)}
 
-.tool-info{margin-top:11px}
-
-.tool-info h3{
- font-size:13px;
- line-height:1.35;
+.tool-name{
+ margin-top:7px;
+ font-size:11px;
  font-weight:800;
+ line-height:1.25;
 }
 
-.tool-info p{
+.tool-desc{
+ font-size:9px;
  color:var(--muted);
- font-size:10px;
- margin-top:4px;
- line-height:1.4;
+ margin-top:3px;
 }
 
-/* ABOUT */
+/* WELCOME */
 
-.about-box{
- margin:40px 0;
- padding:26px;
- border:1px solid var(--border);
- border-radius:20px;
+.welcome{
+ margin:22px 0;
  background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:23px;
+ padding:20px 24px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
  box-shadow:var(--shadow);
 }
 
-.about-box h2{
+.welcome h2{
  font-size:21px;
- margin-bottom:8px;
+ margin-bottom:5px;
 }
 
-.about-box p{
- font-size:13px;
+.welcome p{
  color:var(--muted);
+ font-size:12px;
+ max-width:800px;
+}
+
+.welcome-rocket{
+ font-size:65px;
+ animation:rocketFloat 3s ease-in-out infinite;
+}
+
+@keyframes rocketFloat{
+ 0%,100%{transform:translateY(0) rotate(-5deg)}
+ 50%{transform:translateY(-7px) rotate(5deg)}
 }
 
 /* FOOTER */
@@ -386,87 +579,161 @@ nav a:hover{color:var(--accent)}
 footer{
  background:var(--surface);
  border-top:1px solid var(--border);
- color:var(--muted);
- padding:28px 5%;
+ margin-top:25px;
+ padding:25px 15px;
  text-align:center;
+ color:var(--muted);
 }
 
-footer p{
- font-size:12px;
- margin-bottom:12px;
-}
+footer p{font-size:12px;margin-bottom:12px}
 
 .footer-links{
  display:flex;
- justify-content:center;
  flex-wrap:wrap;
+ justify-content:center;
  gap:18px;
  font-size:12px;
 }
 
 .footer-links a:hover{color:var(--accent)}
 
+/* SEARCH EMPTY */
+
+.no-results{
+ display:none;
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+}
+
 /* TABLET */
 
-@media(max-width:850px){
+@media(max-width:1050px){
+ .layout{grid-template-columns:185px minmax(0,1fr)}
  .tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .tool-icon{width:78px;height:78px;font-size:43px}
+ .hero-art{width:240px}
 }
 
 /* MOBILE */
 
-@media(max-width:600px){
- header{padding:10px 4%}
- .logo{font-size:21px}
- .header-right{gap:9px}
- nav{gap:10px;font-size:11px}
- .theme-toggle{width:37px;height:37px;font-size:17px}
- .container{width:93%}
+@media(max-width:650px){
+ header{
+  width:96%;
+  padding:8px 10px;
+  gap:7px;
+  top:5px;
+  margin:7px auto;
+ }
+
+ .logo{font-size:19px;gap:6px}
+ .logo-icon{width:34px;height:34px;font-size:19px;border-radius:11px}
+
+ nav{gap:9px}
+ nav a{font-size:0;gap:0}
+ nav a span{font-size:17px}
+
+ .theme-toggle{padding:4px;gap:2px}
+ .theme-toggle span{width:27px;height:27px;font-size:15px}
+
+ .page{width:94%}
 
  .hero{
-  margin:15px auto 23px;
-  padding:18px;
-  border-radius:19px;
+  padding:20px 16px;
+  min-height:195px;
+  border-radius:22px;
+  margin:13px 0;
+  gap:5px;
  }
- .hero h1{font-size:25px}
- .hero p{font-size:12px}
- .mascot{
-  width:76px;
-  height:76px;
-  min-width:76px;
-  border-radius:23px;
-  font-size:43px;
+
+ .hero-tag{font-size:9px;padding:5px 9px;margin-bottom:10px}
+ .hero h1{font-size:27px;letter-spacing:-.8px}
+ .hero p{font-size:11px;margin-bottom:12px}
+ .explore-btn{font-size:11px;padding:9px 14px}
+
+ .hero-art{width:120px;height:150px;min-width:110px}
+ .hero-circle{width:120px;height:120px}
+ .pdf-mascot{width:91px;height:115px;border-width:3px;border-radius:15px;gap:6px}
+ .pdf-label{font-size:14px;padding:3px 9px;border-width:2px}
+ .mascot-face{font-size:23px}
+ .mascot-cheeks{font-size:10px;letter-spacing:15px}
+ .sparkle{font-size:22px}
+
+ .layout{display:block}
+
+ .sidebar{
+  position:static;
+  padding:11px;
+  border-radius:17px;
+  margin-bottom:13px;
+  overflow:hidden;
  }
+
+ .sidebar h2{font-size:15px;margin:0 0 8px 5px}
+
+ .category-list{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding-bottom:3px;
+ }
+
+ .category-link{
+  flex:0 0 auto;
+  margin:0;
+  padding:7px 10px;
+  font-size:11px;
+  border-radius:12px;
+  gap:5px;
+ }
+
+ .cat-icon{width:23px;height:23px;font-size:15px}
+
+ .search-box{margin-bottom:12px;padding:4px 5px 4px 12px}
+ .search-box input{font-size:12px;padding:8px}
+ .search-box button{padding:8px 12px;font-size:15px}
+
+ .section{
+  padding:12px 9px;
+  border-radius:18px;
+  margin-bottom:12px;
+ }
+
+ .section-heading{margin-bottom:9px}
+ .section-heading h2{font-size:16px}
+ .heading-icon{width:27px;height:27px;font-size:18px}
+ .view-all{font-size:10px}
 
  .tool-grid{
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px 7px;
+  gap:10px 4px;
  }
 
- .tool-card{padding:9px 3px}
+ .tool-card{padding:4px 2px}
 
  .tool-icon{
-  width:68px;
-  height:68px;
-  border-radius:21px;
-  font-size:37px;
+  width:100%;
+  max-width:83px;
+  border-radius:20px;
+  font-size:38px;
  }
 
- .tool-info{margin-top:9px}
- .tool-info h3{font-size:11px}
- .tool-info p{font-size:9px}
+ .tool-name{font-size:10px;margin-top:6px}
+ .tool-desc{font-size:8px}
 
- .section{margin:28px 0}
- .section-heading h2{font-size:19px}
- .section-heading p{font-size:10px}
- .about-box{padding:18px}
+ .welcome{padding:15px;border-radius:18px;gap:8px}
+ .welcome h2{font-size:16px}
+ .welcome p{font-size:10px}
+ .welcome-rocket{font-size:43px}
+ .footer-links{gap:12px}
 }
 
-@media(max-width:360px){
- nav{gap:7px;font-size:10px}
- .tool-icon{width:60px;height:60px;font-size:33px}
- .tool-info h3{font-size:10px}
- .hero h1{font-size:22px}
+@media(max-width:370px){
+ .hero h1{font-size:23px}
+ .hero-art{min-width:90px;width:95px}
+ .hero-circle{width:100px;height:100px}
+ .pdf-mascot{width:78px;height:100px}
+ .tool-icon{max-width:72px}
+ .tool-name{font-size:9px}
 }
 </style>
 </head>
@@ -474,177 +741,240 @@ footer p{
 <body>
 
 <header>
- <a href="index.html" class="logo">Easy<span>Tools</span></a>
+ <a href="index.html" class="logo">
+  <span class="logo-icon">⚡</span>
+  <span>EasyTools</span>
+ </a>
 
- <div class="header-right">
-  <nav>
-   <a href="index.html">Home</a>
-   <a href="#tools">Tools</a>
-   <a href="about.html">About</a>
-   <a href="contact.html">Contact</a>
-  </nav>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
- </div>
+ <nav>
+  <a href="index.html"><span>⌂</span> Home</a>
+  <a href="#tools"><span>▦</span> Tools</a>
+  <a href="about.html"><span>●</span> About</a>
+  <a href="contact.html"><span>✉</span> Contact</a>
+ </nav>
+
+ <button class="theme-toggle" id="themeToggle" aria-label="Change theme">
+  <span id="lightButton" class="active">☀️</span>
+  <span id="darkButton">🌙</span>
+ </button>
 </header>
 
-<div class="container">
+<div class="page">
 
 <section class="hero">
- <div>
-  <span class="hero-tag">✦ SIMPLE • FREE • USEFUL</span>
-  <h1>Make Life <span>Easy</span> with Tools!</h1>
-  <p>Your friendly place for free calculators, PDF tools and useful online tools.</p>
+ <div class="hero-content">
+  <span class="hero-tag">⭐ SIMPLE • FREE • USEFUL</span>
+  <h1>Make Life <span>Easy</span><br>with EasyTools!</h1>
+  <p>Your friendly place for free calculators and useful online tools.</p>
+  <a href="#tools" class="explore-btn">Explore Tools <span>➜</span></a>
  </div>
- <div class="mascot" aria-label="Cute teddy mascot">🐻</div>
+
+ <div class="hero-art">
+  <div class="hero-circle"></div>
+  <div class="pdf-mascot">
+   <div class="pdf-label">PDF</div>
+   <div class="mascot-face">● ᴗ ●</div>
+   <div class="mascot-cheeks">● ●</div>
+  </div>
+  <span class="sparkle one">★</span>
+  <span class="sparkle two">✦</span>
+ </div>
 </section>
 
-<main id="tools">
+<div class="layout">
+
+<aside class="sidebar">
+ <h2>▦ Categories</h2>
+
+ <div class="category-list">
+  <a class="category-link active" href="#calculators">
+   <span class="cat-icon">🧮</span> Calculators
+  </a>
+  <a class="category-link" href="#pdf-tools">
+   <span class="cat-icon">📕</span> PDF Tools
+  </a>
+  <a class="category-link" href="#image-tools">
+   <span class="cat-icon">🖼️</span> Image Tools
+  </a>
+  <a class="category-link" href="#text-tools">
+   <span class="cat-icon">✍️</span> Text Tools
+  </a>
+  <a class="category-link" href="#other-tools">
+   <span class="cat-icon">✨</span> Other Tools
+  </a>
+ </div>
+</aside>
+
+<main class="main-content" id="tools">
 
 <div class="search-box">
- <input type="search" id="toolSearch" placeholder="🔍 Search your tool..." aria-label="Search tools">
+ <span class="search-symbol">⌕</span>
+ <input type="search" id="toolSearch" placeholder="Search your tool..." aria-label="Search tools">
+ <button type="button" aria-label="Search">⌕</button>
 </div>
 
-<!-- CALCULATORS -->
+<!-- POPULAR CALCULATORS -->
 
 <section class="section" id="calculators">
  <div class="section-heading">
-  <h2>🧮 Calculators</h2>
-  <p>Everyday calculations</p>
+  <div class="heading-left">
+   <span class="heading-icon">🧮</span>
+   <h2>Popular Calculators</h2>
+  </div>
+  <a href="#all-calculators" class="view-all">View All ➜</a>
+ </div>
+
+ <div class="tool-grid" id="popular-grid">
+
+  <a href="percentage-calculator.html" class="tool-card">
+   <div class="tool-icon pink">💯</div>
+   <div class="tool-name">Percentage</div>
+  </a>
+
+  <a href="bitcoin-calculator.html" class="tool-card">
+   <div class="tool-icon orange">₿</div>
+   <div class="tool-name">Bitcoin Profit</div>
+  </a>
+
+  <a href="bmi-calculator.html" class="tool-card">
+   <div class="tool-icon blue">⚖️</div>
+   <div class="tool-name">BMI Calculator</div>
+  </a>
+
+  <a href="simple-interest-calculator.html" class="tool-card">
+   <div class="tool-icon green">🪙</div>
+   <div class="tool-name">Simple Interest</div>
+  </a>
+
+  <a href="compound-interest-calculator.html" class="tool-card">
+   <div class="tool-icon purple">📈</div>
+   <div class="tool-name">Compound Interest</div>
+  </a>
+
+  <a href="gst-calculator.html" class="tool-card">
+   <div class="tool-icon yellow">🧾</div>
+   <div class="tool-name">GST Calculator</div>
+  </a>
+
+ </div>
+</section>
+
+<!-- ALL CALCULATORS -->
+
+<section class="section" id="all-calculators">
+ <div class="section-heading">
+  <div class="heading-left">
+   <span class="heading-icon">🧮</span>
+   <h2>More Calculators</h2>
+  </div>
  </div>
 
  <div class="tool-grid">
 
-  <a href="percentage-calculator.html" class="tool-card">
-   <div class="tool-icon icon-pink">💯</div>
-   <div class="tool-info"><h3>Percentage</h3><p>Calculate percentages</p></div>
-  </a>
-
-  <a href="bitcoin-calculator.html" class="tool-card">
-   <div class="tool-icon icon-orange">₿</div>
-   <div class="tool-info"><h3>Bitcoin Profit</h3><p>Calculate BTC profit</p></div>
-  </a>
-
-  <a href="bmi-calculator.html" class="tool-card">
-   <div class="tool-icon icon-blue">⚖️</div>
-   <div class="tool-info"><h3>BMI Calculator</h3><p>Check body mass</p></div>
-  </a>
-
-  <a href="simple-interest-calculator.html" class="tool-card">
-   <div class="tool-icon icon-green">💰</div>
-   <div class="tool-info"><h3>Simple Interest</h3><p>Calculate interest</p></div>
-  </a>
-
-  <a href="compound-interest-calculator.html" class="tool-card">
-   <div class="tool-icon icon-purple">📈</div>
-   <div class="tool-info"><h3>Compound Interest</h3><p>Calculate growth</p></div>
-  </a>
-
-  <a href="gst-calculator.html" class="tool-card">
-   <div class="tool-icon icon-yellow">🧾</div>
-   <div class="tool-info"><h3>GST Calculator</h3><p>Calculate GST</p></div>
-  </a>
-
   <a href="loan-emi-calculator.html" class="tool-card">
-   <div class="tool-icon icon-mint">🏦</div>
-   <div class="tool-info"><h3>Loan EMI</h3><p>Calculate monthly EMI</p></div>
+   <div class="tool-icon mint">🏦</div>
+   <div class="tool-name">Loan EMI</div>
   </a>
 
   <a href="sip-calculator.html" class="tool-card">
-   <div class="tool-icon icon-purple">🌱</div>
-   <div class="tool-info"><h3>SIP Calculator</h3><p>Estimate SIP returns</p></div>
+   <div class="tool-icon purple">🌱</div>
+   <div class="tool-name">SIP Calculator</div>
   </a>
 
   <a href="discount-calculator.html" class="tool-card">
-   <div class="tool-icon icon-pink">🏷️</div>
-   <div class="tool-info"><h3>Discount</h3><p>Calculate discounts</p></div>
+   <div class="tool-icon pink">🏷️</div>
+   <div class="tool-name">Discount</div>
   </a>
 
   <a href="age-calculator.html" class="tool-card">
-   <div class="tool-icon icon-orange">🎂</div>
-   <div class="tool-info"><h3>Age Calculator</h3><p>Calculate your age</p></div>
+   <div class="tool-icon orange">🎂</div>
+   <div class="tool-name">Age Calculator</div>
   </a>
 
   <a href="protein-calculator.html" class="tool-card">
-   <div class="tool-icon icon-green">🥗</div>
-   <div class="tool-info"><h3>Protein Calculator</h3><p>Estimate protein needs</p></div>
+   <div class="tool-icon green">🥗</div>
+   <div class="tool-name">Protein Calculator</div>
   </a>
 
   <a href="calorie-calculator.html" class="tool-card">
-   <div class="tool-icon icon-yellow">🍎</div>
-   <div class="tool-info"><h3>Calorie Calculator</h3><p>Estimate daily calories</p></div>
+   <div class="tool-icon yellow">🍎</div>
+   <div class="tool-name">Calorie Calculator</div>
   </a>
 
   <a href="water-intake-calculator.html" class="tool-card">
-   <div class="tool-icon icon-blue">💧</div>
-   <div class="tool-info"><h3>Water Intake</h3><p>Daily water estimate</p></div>
+   <div class="tool-icon blue">💧</div>
+   <div class="tool-name">Water Intake</div>
   </a>
 
   <a href="ideal-weight-calculator.html" class="tool-card">
-   <div class="tool-icon icon-mint">🧍</div>
-   <div class="tool-info"><h3>Ideal Weight</h3><p>Estimate weight range</p></div>
+   <div class="tool-icon mint">🧍</div>
+   <div class="tool-name">Ideal Weight</div>
   </a>
 
   <a href="unit-converter.html" class="tool-card">
-   <div class="tool-icon icon-purple">📏</div>
-   <div class="tool-info"><h3>Unit Converter</h3><p>Convert measurements</p></div>
+   <div class="tool-icon purple">📏</div>
+   <div class="tool-name">Unit Converter</div>
   </a>
 
   <a href="fuel-cost-calculator.html" class="tool-card">
-   <div class="tool-icon icon-orange">⛽</div>
-   <div class="tool-info"><h3>Fuel Cost</h3><p>Calculate trip fuel cost</p></div>
+   <div class="tool-icon orange">⛽</div>
+   <div class="tool-name">Fuel Cost</div>
   </a>
 
   <a href="age-difference-calculator.html" class="tool-card">
-   <div class="tool-icon icon-pink">👥</div>
-   <div class="tool-info"><h3>Age Difference</h3><p>Compare two ages</p></div>
+   <div class="tool-icon pink">👥</div>
+   <div class="tool-name">Age Difference</div>
   </a>
 
   <a href="time-calculator.html" class="tool-card">
-   <div class="tool-icon icon-blue">⏰</div>
-   <div class="tool-info"><h3>Time Calculator</h3><p>Add or subtract time</p></div>
+   <div class="tool-icon blue">⏰</div>
+   <div class="tool-name">Time Calculator</div>
   </a>
 
-</div>
+ </div>
 </section>
 
 <!-- PDF TOOLS -->
 
 <section class="section" id="pdf-tools">
  <div class="section-heading">
-  <h2>📄 PDF Tools</h2>
-  <p>Free PDF utilities</p>
+  <div class="heading-left">
+   <span class="heading-icon">📕</span>
+   <h2>PDF Tools</h2>
+  </div>
+  <a href="#pdf-tools" class="view-all">View All ➜</a>
  </div>
 
  <div class="tool-grid">
 
   <a href="compress-pdf.html" class="tool-card">
-   <div class="tool-icon icon-red">🗜️</div>
-   <div class="tool-info"><h3>Compress PDF</h3><p>Reduce PDF size</p></div>
+   <div class="tool-icon purple">🗜️</div>
+   <div class="tool-name">Compress PDF</div>
   </a>
 
   <a href="merge-pdf.html" class="tool-card">
-   <div class="tool-icon icon-pink">📚</div>
-   <div class="tool-info"><h3>Merge PDF</h3><p>Combine PDF files</p></div>
+   <div class="tool-icon pink">📚</div>
+   <div class="tool-name">Merge PDF</div>
   </a>
 
   <a href="split-pdf.html" class="tool-card">
-   <div class="tool-icon icon-orange">✂️</div>
-   <div class="tool-info"><h3>Split PDF</h3><p>Split PDF pages</p></div>
+   <div class="tool-icon green">✂️</div>
+   <div class="tool-name">Split PDF</div>
   </a>
 
   <a href="pdf-to-jpg.html" class="tool-card">
-   <div class="tool-icon icon-blue">🖼️</div>
-   <div class="tool-info"><h3>PDF to JPG</h3><p>Convert pages to images</p></div>
+   <div class="tool-icon blue">🖼️</div>
+   <div class="tool-name">PDF to JPG</div>
   </a>
 
   <a href="pdf-to-word.html" class="tool-card">
-   <div class="tool-icon icon-blue">📝</div>
-   <div class="tool-info"><h3>PDF to Word</h3><p>Extract PDF text</p></div>
+   <div class="tool-icon yellow">📝</div>
+   <div class="tool-name">PDF to Word</div>
   </a>
 
   <a href="jpg-to-pdf.html" class="tool-card">
-   <div class="tool-icon icon-purple">📄</div>
-   <div class="tool-info"><h3>JPG to PDF</h3><p>Convert images to PDF</p></div>
+   <div class="tool-icon purple">📄</div>
+   <div class="tool-name">JPG to PDF</div>
   </a>
 
  </div>
@@ -654,25 +984,28 @@ footer p{
 
 <section class="section" id="image-tools">
  <div class="section-heading">
-  <h2>🖼️ Image Tools</h2>
-  <p>Work with images</p>
+  <div class="heading-left">
+   <span class="heading-icon">🖼️</span>
+   <h2>Image Tools</h2>
+  </div>
+  <a href="#image-tools" class="view-all">View All ➜</a>
  </div>
 
  <div class="tool-grid">
 
   <a href="image-compressor.html" class="tool-card">
-   <div class="tool-icon icon-pink">📸</div>
-   <div class="tool-info"><h3>Image Compressor</h3><p>Reduce image size</p></div>
+   <div class="tool-icon blue">📸</div>
+   <div class="tool-name">Image Compressor</div>
   </a>
 
   <a href="image-converter.html" class="tool-card">
-   <div class="tool-icon icon-purple">🎨</div>
-   <div class="tool-info"><h3>Image Converter</h3><p>Convert image formats</p></div>
+   <div class="tool-icon mint">🔄</div>
+   <div class="tool-name">Image Converter</div>
   </a>
 
   <a href="image-resizer.html" class="tool-card">
-   <div class="tool-icon icon-green">📐</div>
-   <div class="tool-info"><h3>Image Resizer</h3><p>Resize your images</p></div>
+   <div class="tool-icon purple">📐</div>
+   <div class="tool-name">Image Resizer</div>
   </a>
 
  </div>
@@ -682,20 +1015,22 @@ footer p{
 
 <section class="section" id="text-tools">
  <div class="section-heading">
-  <h2>✍️ Text Tools</h2>
-  <p>Useful writing utilities</p>
+  <div class="heading-left">
+   <span class="heading-icon">✍️</span>
+   <h2>Text Tools</h2>
+  </div>
  </div>
 
  <div class="tool-grid">
 
   <a href="word-counter.html" class="tool-card">
-   <div class="tool-icon icon-yellow">📖</div>
-   <div class="tool-info"><h3>Word Counter</h3><p>Count words and text</p></div>
+   <div class="tool-icon yellow">📖</div>
+   <div class="tool-name">Word Counter</div>
   </a>
 
   <a href="character-counter.html" class="tool-card">
-   <div class="tool-icon icon-mint">🔤</div>
-   <div class="tool-info"><h3>Character Counter</h3><p>Count characters</p></div>
+   <div class="tool-icon mint">🔤</div>
+   <div class="tool-name">Character Counter</div>
   </a>
 
  </div>
@@ -705,44 +1040,55 @@ footer p{
 
 <section class="section" id="other-tools">
  <div class="section-heading">
-  <h2>✨ Other Tools</h2>
-  <p>More useful utilities</p>
+  <div class="heading-left">
+   <span class="heading-icon">✨</span>
+   <h2>Other Tools</h2>
+  </div>
  </div>
 
  <div class="tool-grid">
 
   <a href="qr-code-generator.html" class="tool-card">
-   <div class="tool-icon icon-purple">▦</div>
-   <div class="tool-info"><h3>QR Generator</h3><p>Create QR codes</p></div>
+   <div class="tool-icon purple">▦</div>
+   <div class="tool-name">QR Generator</div>
   </a>
 
   <a href="password-generator.html" class="tool-card">
-   <div class="tool-icon icon-blue">🔐</div>
-   <div class="tool-info"><h3>Password Generator</h3><p>Create secure passwords</p></div>
+   <div class="tool-icon blue">🔐</div>
+   <div class="tool-name">Password Generator</div>
   </a>
 
   <a href="random-number-generator.html" class="tool-card">
-   <div class="tool-icon icon-orange">🎲</div>
-   <div class="tool-info"><h3>Random Number</h3><p>Generate numbers</p></div>
+   <div class="tool-icon orange">🎲</div>
+   <div class="tool-name">Random Number</div>
   </a>
 
   <a href="coin-flip-simulator.html" class="tool-card">
-   <div class="tool-icon icon-yellow">🪙</div>
-   <div class="tool-info"><h3>Coin Flip</h3><p>Flip a virtual coin</p></div>
+   <div class="tool-icon yellow">🪙</div>
+   <div class="tool-name">Coin Flip</div>
   </a>
 
  </div>
 </section>
 
-</main>
+<div class="no-results" id="noResults">
+ <h3>No tools found</h3>
+ <p>Try another search term.</p>
+</div>
 
-<section class="about-box">
- <h2>Welcome to EasyTools</h2>
- <p>
- EasyTools is a simple and user-friendly platform offering free online
- calculators, PDF utilities, image tools and text tools. Our goal is to
- make everyday tasks easier, faster and accessible to everyone.
- </p>
+</main>
+</div>
+
+<section class="welcome">
+ <div>
+  <h2>⭐ Welcome to EasyTools</h2>
+  <p>
+   EasyTools is a simple and user-friendly platform offering free online
+   calculators, PDF utilities, image tools and text tools. Our goal is to
+   make everyday tasks easier, faster and accessible to everyone.
+  </p>
+ </div>
+ <div class="welcome-rocket">🚀</div>
 </section>
 
 </div>
@@ -759,41 +1105,74 @@ footer p{
 </footer>
 
 <script>
-/* LIGHT AND DARK MODE */
+/* THEME */
 
 const themeToggle = document.getElementById("themeToggle");
-const savedTheme = localStorage.getItem("easytools-theme");
+const lightButton = document.getElementById("lightButton");
+const darkButton = document.getElementById("darkButton");
 
-if(savedTheme === "dark"){
- document.body.classList.add("dark");
- themeToggle.textContent = "☀️";
-}else{
- themeToggle.textContent = "🌙";
-}
+function setTheme(theme){
+ document.body.classList.toggle("dark",theme==="dark");
 
-themeToggle.addEventListener("click",function(){
- document.body.classList.toggle("dark");
-
- const isDark = document.body.classList.contains("dark");
-
- themeToggle.textContent = isDark ? "☀️" : "🌙";
- localStorage.setItem("easytools-theme",isDark ? "dark" : "light");
+ lightButton.classList.toggle("active",theme==="light");
+ darkButton.classList.toggle("active",theme==="dark");
 
  document.querySelector('meta[name="theme-color"]').content =
- isDark ? "#000000" : "#ffffff";
+ theme==="dark" ? "#000000" : "#ffffff";
+
+ localStorage.setItem("easytools-theme",theme);
+}
+
+const savedTheme = localStorage.getItem("easytools-theme") || "light";
+setTheme(savedTheme);
+
+lightButton.addEventListener("click",function(){
+ setTheme("light");
 });
 
-/* SEARCH ALL TOOLS */
+darkButton.addEventListener("click",function(){
+ setTheme("dark");
+});
+
+/* SEARCH */
 
 const searchInput = document.getElementById("toolSearch");
 const toolCards = document.querySelectorAll(".tool-card");
+const sections = document.querySelectorAll(".section");
+const noResults = document.getElementById("noResults");
 
 searchInput.addEventListener("input",function(){
  const value = this.value.toLowerCase().trim();
+ let visibleCount = 0;
 
  toolCards.forEach(function(card){
   const matches = card.innerText.toLowerCase().includes(value);
   card.style.display = matches ? "" : "none";
+
+  if(matches) visibleCount++;
+ });
+
+ sections.forEach(function(section){
+  const visibleCards = section.querySelectorAll(
+   ".tool-card:not([style*='display: none'])"
+  );
+
+  section.style.display = visibleCards.length ? "" : "none";
+ });
+
+ noResults.style.display = visibleCount ? "none" : "block";
+});
+
+/* SIDEBAR ACTIVE CATEGORY */
+
+const categoryLinks = document.querySelectorAll(".category-link");
+
+categoryLinks.forEach(function(link){
+ link.addEventListener("click",function(){
+  categoryLinks.forEach(function(item){
+   item.classList.remove("active");
+  });
+  this.classList.add("active");
  });
 });
 </script>
