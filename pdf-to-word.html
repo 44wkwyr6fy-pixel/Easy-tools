@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDF to Word Converter Online Free | EasyTools</title>
+<meta name="description" content="Convert PDF files to editable Word documents online for free. Extract text from PDF and download as DOCX using EasyTools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/pdf-to-word.html">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f5f7fb;
+ color:#202938;
+}
+header{
+ background:#fff;
+ padding:18px 6%;
+ box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+.logo{
+ font-size:25px;
+ font-weight:800;
+ color:#2563eb;
+ text-decoration:none;
+}
+nav{margin-top:10px}
+nav a{
+ color:#475569;
+ text-decoration:none;
+ margin-right:16px;
+ font-size:14px;
+}
+.container{
+ max-width:850px;
+ margin:35px auto;
+ padding:0 16px;
+}
+.card{
+ background:#fff;
+ padding:28px;
+ border-radius:16px;
+ box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+h1{
+ text-align:center;
+ font-size:30px;
+ margin:0 0 12px;
+}
+.subtitle{
+ text-align:center;
+ color:#64748b;
+ line-height:1.6;
+ margin-bottom:25px;
+}
+.upload{
+ display:block;
+ border:2px dashed #93b4f5;
+ background:#f5f8ff;
+ border-radius:13px;
+ padding:35px 15px;
+ text-align:center;
+ cursor:pointer;
+}
+.upload:hover{background:#edf3ff}
+.upload-icon{font-size:42px}
+.upload h3{margin:10px 0 6px}
+.upload p{color:#64748b;font-size:14px}
+input[type=file]{display:none}
+button{
+ border:0;
+ border-radius:9px;
+ padding:12px 17px;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:600;
+}
+.primary{background:#2563eb;color:white}
+.primary:hover{background:#1d4ed8}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.file-info{
+ margin-top:22px;
+ padding:15px;
+ background:#eff6ff;
+ border-radius:10px;
+ display:none;
+ line-height:1.7;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+.action-btn{
+ width:100%;
+ margin-top:20px;
+ padding:15px;
+ font-size:16px;
+ display:none;
+}
+.status{
+ display:none;
+ margin-top:18px;
+ padding:13px;
+ border-radius:9px;
+ background:#eff6ff;
+ color:#1d4ed8;
+ line-height:1.5;
+ font-size:14px;
+}
+.status.error{background:#fef2f2;color:#b91c1c}
+.status.success{background:#ecfdf5;color:#047857}
+.result{
+ display:none;
+ margin-top:20px;
+ padding:17px;
+ background:#f0fdf4;
+ border:1px solid #bbf7d0;
+ border-radius:10px;
+}
+.result h3{color:#047857;margin-top:0}
+.result p{font-size:14px;line-height:1.6}
+.download-btn{
+ width:100%;
+ background:#059669;
+ color:white;
+ padding:14px;
+ margin-top:8px;
+}
+.info{
+ margin-top:30px;
+ background:#fff;
+ padding:24px;
+ border-radius:14px;
+ line-height:1.7;
+}
+.info h2{font-size:21px}
+.info h3{font-size:17px;margin-top:20px}
+.info p,.info li{color:#526174;font-size:14px}
+footer{
+ text-align:center;
+ padding:25px 15px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{
+ color:#2563eb;
+ text-decoration:none;
+ margin:0 7px;
+}
+@media(max-width:600px){
+ .card{padding:19px}
+ h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">EasyTools</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main class="container">
+
+<div class="card">
+
+<h1>PDF to Word Converter</h1>
+
+<p class="subtitle">
+Convert your PDF documents into editable Word files for free.
+</p>
+
+<label class="upload" for="pdfInput">
+<div class="upload-icon">📄</div>
+<h3>Select PDF File</h3>
+<p>Choose a PDF document from your device</p>
+<button type="button" class="primary">Choose PDF</button>
+<p>Maximum file size: 20 MB</p>
+</label>
+
+<input type="file" id="pdfInput" accept="application/pdf,.pdf">
+
+<div class="file-info" id="fileInfo"></div>
+
+<button class="primary action-btn" id="convertBtn">
+Convert to Word
+</button>
+
+<div class="status" id="status"></div>
+
+<div class="result" id="result">
+<h3>Conversion Complete!</h3>
+<p id="resultDetails"></p>
+<button class="download-btn" id="downloadBtn">
+Download Word Document
+</button>
+</div>
+
+</div>
+
+<section class="info">
+
+<h2>How to Convert PDF to Word</h2>
+
+<ol>
+<li>Upload your PDF document.</li>
+<li>Click the Convert to Word button.</li>
+<li>Wait for text extraction to finish.</li>
+<li>Download your editable Word document.</li>
+</ol>
+
+<h3>Free Online PDF to Word Converter</h3>
+<p>
+EasyTools extracts text from PDF documents and converts it into an editable Word file.
+Open the downloaded DOCX file in Microsoft Word or compatible applications.
+</p>
+
+<h3>Are my PDF files uploaded?</h3>
+<p>
+Your PDF is processed locally in your browser. It is not sent to an EasyTools server.
+Required processing libraries are loaded from third-party CDNs.
+</p>
+
+<h3>Important Information</h3>
+<p>
+This tool extracts selectable text from PDF files. It does not perform OCR on scanned documents.
+Original formatting, images, tables, columns and fonts may not be preserved exactly.
+</p>
+
+<h3>Frequently Asked Questions</h3>
+
+<h3>1. Is this PDF to Word converter free?</h3>
+<p>Yes, you can use this tool for free.</p>
+
+<h3>2. Can I edit the converted Word file?</h3>
+<p>Yes. The downloaded DOCX document can be edited in Microsoft Word and compatible applications.</p>
+
+<h3>3. Does it support scanned PDFs?</h3>
+<p>No. Scanned PDFs that contain only images need OCR processing.</p>
+
+<h3>4. Will the original PDF formatting remain the same?</h3>
+<p>Not necessarily. Text is extracted and arranged into paragraphs. Complex formatting may change.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms</a>
+<a href="contact.html">Contact</a>
+</footer>
+
+<script>
+const pdfInput = document.getElementById("pdfInput");
+const fileInfo = document.getElementById("fileInfo");
+const convertBtn = document.getElementById("convertBtn");
+const statusBox = document.getElementById("status");
+const result = document.getElementById("result");
+const resultDetails = document.getElementById("resultDetails");
+const downloadBtn = document.getElementById("downloadBtn");
+
+let selectedFile = null;
+let outputUrl = null;
+
+const MAX_SIZE = 20 * 1024 * 1024;
+const MAX_PAGES = 100;
+
+if(window.pdfjsLib){
+ pdfjsLib.GlobalWorkerOptions.workerSrc =
+ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+function showStatus(message,type=""){
+ statusBox.textContent = message;
+ statusBox.className = "status " + type;
+ statusBox.style.display = "block";
+}
+
+function hideStatus(){
+ statusBox.style.display = "none";
+}
+
+function resetResult(){
+ result.style.display = "none";
+
+ if(outputUrl){
+  URL.revokeObjectURL(outputUrl);
+  outputUrl = null;
+ }
+}
+
+function formatSize(bytes){
+ return (bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+pdfInput.addEventListener("change",()=>{
+ const file = pdfInput.files[0];
+
+ selectedFile = null;
+ fileInfo.style.display = "none";
+ convertBtn.style.display = "none";
+
+ resetResult();
+ hideStatus();
+
+ if(!file)return;
+
+ const isPdf = file.type === "application/pdf" ||
+               file.name.toLowerCase().endsWith(".pdf");
+
+ if(!isPdf){
+  showStatus("Please select a valid PDF file.","error");
+  pdfInput.value = "";
+  return;
+ }
+
+ if(file.size > MAX_SIZE){
+  showStatus("File size exceeds the 20 MB limit.","error");
+  pdfInput.value = "";
+  return;
+ }
+
+ if(!window.pdfjsLib || !window.docx){
+  showStatus("Required libraries could not load. Check your internet connection and refresh the page.","error");
+  return;
+ }
+
+ selectedFile = file;
+
+ fileInfo.style.display = "block";
+ fileInfo.textContent =
+ "Selected file: "+file.name+
+ " | Size: "+formatSize(file.size);
+
+ convertBtn.style.display = "block";
+});
+
+convertBtn.addEventListener("click",async()=>{
+
+ if(!selectedFile)return;
+
+ if(!window.pdfjsLib || !window.docx){
+  showStatus("Required libraries are unavailable. Refresh the page and try again.","error");
+  return;
+ }
+
+ convertBtn.disabled = true;
+ convertBtn.textContent = "Converting PDF...";
+
+ resetResult();
+
+ let pdf = null;
+
+ try{
+
+  const bytes = await selectedFile.arrayBuffer();
+
+  pdf = await pdfjsLib.getDocument({
+   data:new Uint8Array(bytes)
+  }).promise;
+
+  const totalPages = pdf.numPages;
+
+  if(totalPages > MAX_PAGES){
+   throw new Error("This tool supports up to 100 PDF pages.");
+  }
+
+  const paragraphs = [];
+  let extractedCharacters = 0;
+
+  for(let pageNumber=1;pageNumber<=totalPages;pageNumber++){
+
+   showStatus(
+    "Extracting text from page "+pageNumber+
+    " of "+totalPages+"..."
+   );
+
+   const page = await pdf.getPage(pageNumber);
+   const textContent = await page.getTextContent();
+
+   const items = textContent.items.filter(item=>
+    item.str && item.str.trim()
+   );
+
+   if(items.length === 0){
+    paragraphs.push(
+     new docx.Paragraph({
+      children:[
+       new docx.TextRun({
+        text:"No selectable text found on this page.",
+        italics:true,
+        color:"777777"
+       })
+      ],
+      spacing:{after:200}
+     })
+    );
+   }else{
+
+    const rows = [];
+
+    items.forEach(item=>{
+
+     const x = item.transform ? item.transform[4] : 0;
+     const y = item.transform ? item.transform[5] : 0;
+
+     let row = rows.find(r=>Math.abs(r.y-y)<3);
+
+     if(!row){
+      row = {y:y,items:[]};
+      rows.push(row);
+     }
+
+     row.items.push({
+      x:x,
+      text:item.str
+     });
+
+    });
+
+    rows.sort((a,b)=>b.y-a.y);
+
+    rows.forEach(row=>{
+
+     row.items.sort((a,b)=>a.x-b.x);
+
+     let line = "";
+     let previousX = null;
+
+     row.items.forEach(item=>{
+
+      const value = item.text.trim();
+
+      if(!value)return;
+
+      if(line && previousX !== null && item.x-previousX>3){
+       line += " ";
+      }
+
+      line += value;
+      previousX = item.x + value.length*4;
+
+     });
+
+     line = line.trim();
+
+     if(line){
+      extractedCharacters += line.length;
+
+      paragraphs.push(
+       new docx.Paragraph({
+        children:[
+         new docx.TextRun({
+          text:line,
+          size:22
+         })
+        ],
+        spacing:{after:120}
+       })
+      );
+     }
+
+    });
+   }
+
+   paragraphs.push(
+    new docx.Paragraph({
+     children:[
+      new docx.TextRun({
+       text:" "
+      })
+     ],
+     pageBreakBefore: pageNumber < totalPages
+    })
+   );
+
+   page.cleanup();
+  }
+
+  if(extractedCharacters === 0){
+   throw new Error("No selectable text found. This may be a scanned PDF.");
+  }
+
+  showStatus("Creating your Word document...");
+
+  const wordDocument = new docx.Document({
+   sections:[{
+    properties:{},
+    children:paragraphs
+   }]
+  });
+
+  const blob = await docx.Packer.toBlob(wordDocument);
+
+  outputUrl = URL.createObjectURL(blob);
+
+  result.style.display = "block";
+
+  resultDetails.textContent =
+   "Successfully extracted text from "+totalPages+
+   " PDF page(s). Word document size: "+formatSize(blob.size);
+
+  showStatus("Your Word document is ready to download.","success");
+
+ }catch(error){
+
+  console.error(error);
+
+  showStatus(
+   error.message || "Unable to convert this PDF. Please try another file.",
+   "error"
+  );
+
+ }finally{
+
+  if(pdf){
+   try{
+    await pdf.destroy();
+   }catch(e){}
+  }
+
+  convertBtn.disabled = false;
+  convertBtn.textContent = "Convert to Word";
+ }
+});
+
+downloadBtn.addEventListener("click",()=>{
+
+ if(!outputUrl)return;
+
+ const link = document.createElement("a");
+
+ link.href = outputUrl;
+ link.download = "easytools-converted.docx";
+
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+});
+</script>
+
+</body>
+</html>
