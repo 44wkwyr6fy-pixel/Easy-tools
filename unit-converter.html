@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Unit Converter - Length, Weight & Temperature | EasyTools</title>
+<meta name="description" content="Convert length, weight and temperature units instantly with our free online Unit Converter. Simple, fast and accurate conversions.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/unit-converter.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){gtag('js', new Date());}
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.6;
+}
+header{
+background:white;
+padding:17px 5%;
+box-shadow:0 2px 12px rgba(0,0,0,.05);
+}
+.header-inner{
+max-width:1050px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-size:25px;
+font-weight:800;
+color:#2563eb;
+text-decoration:none;
+}
+.home-link{
+text-decoration:none;
+color:#334155;
+font-weight:600;
+}
+.container{
+max-width:850px;
+margin:35px auto;
+padding:0 16px;
+}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:32px;margin-bottom:8px}
+.intro p{color:#64748b}
+.converter{
+background:white;
+padding:27px;
+border-radius:16px;
+box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+.field{margin-bottom:18px}
+.field label{
+display:block;
+font-weight:700;
+margin-bottom:7px;
+font-size:14px;
+}
+.field input,.field select{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+background:white;
+outline:none;
+}
+.field input:focus,.field select:focus{
+border-color:#2563eb;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+.swap{
+display:block;
+margin:0 auto 18px;
+padding:10px 20px;
+border:1px solid #bfdbfe;
+border-radius:8px;
+background:#eff6ff;
+color:#2563eb;
+font-size:15px;
+font-weight:700;
+cursor:pointer;
+}
+.result{
+margin-top:22px;
+padding:20px;
+border-radius:12px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+text-align:center;
+}
+.result h2{font-size:18px;color:#1e40af}
+.result-number{
+font-size:32px;
+font-weight:800;
+color:#2563eb;
+margin-top:8px;
+overflow-wrap:anywhere;
+}
+.result small{color:#64748b}
+.info{
+background:white;
+margin-top:25px;
+padding:25px;
+border-radius:14px;
+}
+.info h2{font-size:21px;margin-bottom:12px}
+.info p,.info li{color:#475569;margin-bottom:10px}
+.info ul{padding-left:20px}
+footer{
+text-align:center;
+padding:30px 15px;
+color:#64748b;
+font-size:14px;
+}
+footer a{color:#2563eb;text-decoration:none}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.intro h1{font-size:26px}
+.converter{padding:20px}
+.result-number{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<a class="logo" href="index.html">EasyTools</a>
+<a class="home-link" href="index.html">Home</a>
+</div>
+</header>
+
+<main class="container">
+
+<div class="intro">
+<h1>Unit Converter</h1>
+<p>Convert length, weight and temperature units instantly.</p>
+</div>
+
+<section class="converter">
+
+<div class="field">
+<label for="category">Select Conversion Category</label>
+<select id="category" onchange="updateUnits()">
+<option value="length">Length</option>
+<option value="weight">Weight</option>
+<option value="temperature">Temperature</option>
+</select>
+</div>
+
+<div class="field">
+<label for="amount">Enter Value</label>
+<input type="number" id="amount" placeholder="Enter a number" step="any" oninput="convert()">
+</div>
+
+<div class="grid">
+
+<div class="field">
+<label for="fromUnit">From</label>
+<select id="fromUnit" onchange="convert()"></select>
+</div>
+
+<div class="field">
+<label for="toUnit">To</label>
+<select id="toUnit" onchange="convert()"></select>
+</div>
+
+</div>
+
+<button class="swap" onclick="swapUnits()">⇄ Swap Units</button>
+
+<div class="result">
+<h2>Conversion Result</h2>
+<div class="result-number" id="result">0</div>
+<small id="formula">Enter a value to convert.</small>
+</div>
+
+</section>
+
+<section class="info">
+
+<h2>What Is a Unit Converter?</h2>
+<p>A unit converter helps you convert measurements from one unit to another quickly and accurately.</p>
+
+<h2>Supported Conversions</h2>
+<ul>
+<li><strong>Length:</strong> Millimetres, centimetres, metres, kilometres, inches, feet, yards and miles.</li>
+<li><strong>Weight:</strong> Milligrams, grams, kilograms, pounds and ounces.</li>
+<li><strong>Temperature:</strong> Celsius, Fahrenheit and Kelvin.</li>
+</ul>
+
+<h2>How to Use This Tool</h2>
+<ul>
+<li>Select a conversion category.</li>
+<li>Enter the value you want to convert.</li>
+<li>Select the original and target units.</li>
+<li>See your result instantly.</li>
+</ul>
+
+<h2>Privacy</h2>
+<p>All conversions are performed directly in your browser. Your entered values are not uploaded to our server.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All Rights Reserved.</p>
+<p>
+<a href="about.html">About</a> |
+<a href="contact.html">Contact</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+
+const units = {
+
+length:{
+"Millimetre (mm)":0.001,
+"Centimetre (cm)":0.01,
+"Metre (m)":1,
+"Kilometre (km)":1000,
+"Inch (in)":0.0254,
+"Foot (ft)":0.3048,
+"Yard (yd)":0.9144,
+"Mile (mi)":1609.344
+},
+
+weight:{
+"Milligram (mg)":0.001,
+"Gram (g)":1,
+"Kilogram (kg)":1000,
+"Pound (lb)":453.59237,
+"Ounce (oz)":28.349523125
+},
+
+temperature:{
+"Celsius (°C)":"C",
+"Fahrenheit (°F)":"F",
+"Kelvin (K)":"K"
+}
+
+};
+
+function updateUnits(){
+
+const category = document.getElementById("category").value;
+const from = document.getElementById("fromUnit");
+const to = document.getElementById("toUnit");
+
+from.innerHTML="";
+to.innerHTML="";
+
+Object.keys(units[category]).forEach((unit,index)=>{
+
+const option1 = document.createElement("option");
+option1.value=unit;
+option1.textContent=unit;
+
+const option2 = document.createElement("option");
+option2.value=unit;
+option2.textContent=unit;
+
+from.appendChild(option1);
+to.appendChild(option2);
+
+});
+
+if(category==="length"){
+to.selectedIndex=2;
+}else if(category==="weight"){
+to.selectedIndex=2;
+}else{
+to.selectedIndex=1;
+}
+
+convert();
+
+}
+
+function convert(){
+
+const amount = Number(document.getElementById("amount").value);
+const category = document.getElementById("category").value;
+const from = document.getElementById("fromUnit").value;
+const to = document.getElementById("toUnit").value;
+
+if(document.getElementById("amount").value.trim()===""){
+document.getElementById("result").textContent="0";
+document.getElementById("formula").textContent="Enter a value to convert.";
+return;
+}
+
+if(!Number.isFinite(amount)){
+document.getElementById("result").textContent="Invalid value";
+return;
+}
+
+let answer;
+
+if(category==="temperature"){
+
+let celsius;
+
+if(units.temperature[from]==="C"){
+celsius=amount;
+}else if(units.temperature[from]==="F"){
+celsius=(amount-32)*5/9;
+}else{
+celsius=amount-273.15;
+}
+
+if(units.temperature[to]==="C"){
+answer=celsius;
+}else if(units.temperature[to]==="F"){
+answer=(celsius*9/5)+32;
+}else{
+answer=celsius+273.15;
+}
+
+}else{
+
+const baseValue=amount*units[category][from];
+answer=baseValue/units[category][to];
+
+}
+
+if(!Number.isFinite(answer)){
+document.getElementById("result").textContent="Invalid conversion";
+return;
+}
+
+const formatted=Number(answer.toPrecision(10)).toLocaleString("en-US",{
+maximumFractionDigits:8
+});
+
+document.getElementById("result").textContent=formatted+" "+to;
+document.getElementById("formula").textContent=
+amount+" "+from+" = "+formatted+" "+to;
+
+}
+
+function swapUnits(){
+
+const from=document.getElementById("fromUnit");
+const to=document.getElementById("toUnit");
+
+const oldFrom=from.value;
+from.value=to.value;
+to.value=oldFrom;
+
+convert();
+
+}
+
+updateUnits();
+
+</script>
+
+</body>
+</html>
