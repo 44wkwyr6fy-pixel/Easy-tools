@@ -49,7 +49,6 @@ body.dark{
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -61,7 +60,6 @@ body{
 }
 
 a{text-decoration:none;color:inherit}
-
 button,input{font:inherit}
 
 /* HEADER */
@@ -317,60 +315,149 @@ body.dark .hero h1 span{color:#91aaff}
 
 .layout{
  display:grid;
- grid-template-columns:225px minmax(0,1fr);
+ grid-template-columns:260px minmax(0,1fr);
  gap:17px;
  align-items:start;
 }
 
-/* SIDEBAR */
+/* LIQUID GLASS CATEGORIES */
 
 .sidebar{
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:24px;
- padding:17px 13px;
- box-shadow:var(--shadow);
+ background:rgba(255,255,255,.48);
+ border:1px solid rgba(255,255,255,.85);
+ border-radius:27px;
+ padding:20px 15px;
+ box-shadow:
+  0 12px 35px rgba(35,75,150,.10),
+  inset 0 1px 2px rgba(255,255,255,.95),
+  inset 0 -1px 2px rgba(100,140,220,.08);
+ backdrop-filter:blur(25px) saturate(180%);
+ -webkit-backdrop-filter:blur(25px) saturate(180%);
  position:sticky;
  top:95px;
+ overflow:hidden;
+}
+
+body.dark .sidebar{
+ background:rgba(25,25,28,.62);
+ border:1px solid rgba(255,255,255,.15);
+ box-shadow:
+  0 12px 35px rgba(0,0,0,.45),
+  inset 0 1px 2px rgba(255,255,255,.13);
 }
 
 .sidebar h2{
- font-size:19px;
- margin:0 0 14px 8px;
+ font-size:22px;
+ font-weight:900;
+ letter-spacing:-.6px;
+ margin:0 0 19px 8px;
+}
+
+.category-list{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
 }
 
 .category-link{
  display:flex;
  align-items:center;
- gap:11px;
- padding:12px 10px;
- border-radius:15px;
- margin-bottom:5px;
- font-size:14px;
- font-weight:700;
+ gap:14px;
+ padding:12px 11px;
+ border-radius:19px;
+ font-size:16px;
+ font-weight:800;
  color:var(--text);
- transition:.2s;
+ border:1px solid transparent;
+ transition:all .25s ease;
+ position:relative;
+ overflow:hidden;
 }
 
 .category-link:hover,
 .category-link.active{
- background:#e8f0ff;
- color:#124fd9;
+ background:rgba(105,155,255,.13);
+ border-color:rgba(110,160,255,.28);
+ color:var(--accent);
+ box-shadow:
+  0 5px 16px rgba(50,100,220,.08),
+  inset 0 1px 2px rgba(255,255,255,.8);
 }
 
 body.dark .category-link:hover,
 body.dark .category-link.active{
- background:#192747;
+ background:rgba(100,145,255,.16);
+ border-color:rgba(150,180,255,.22);
  color:#a9c2ff;
+ box-shadow:inset 0 1px 2px rgba(255,255,255,.12);
 }
 
 .cat-icon{
- width:32px;
- height:32px;
+ width:53px;
+ height:53px;
+ min-width:53px;
  display:grid;
  place-items:center;
- border-radius:10px;
- font-size:20px;
+ border-radius:17px;
+ font-size:29px;
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(
+  145deg,
+  rgba(255,255,255,.88),
+  rgba(210,225,255,.30)
+ );
+ border:1px solid rgba(255,255,255,.95);
+ box-shadow:
+  0 7px 16px rgba(50,80,150,.13),
+  inset 0 2px 4px rgba(255,255,255,.95),
+  inset 0 -2px 5px rgba(100,130,200,.10);
+ backdrop-filter:blur(16px) saturate(190%);
+ -webkit-backdrop-filter:blur(16px) saturate(190%);
+ transition:transform .25s ease;
+}
+
+.cat-icon:before{
+ content:"";
+ position:absolute;
+ top:4px;
+ left:12%;
+ width:65%;
+ height:35%;
+ border-radius:50%;
+ background:rgba(255,255,255,.72);
+ filter:blur(8px);
+ pointer-events:none;
+}
+
+.cat-icon:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ background:linear-gradient(
+  135deg,
+  rgba(255,255,255,.35),
+  transparent 48%,
+  rgba(120,160,255,.08)
+ );
+ pointer-events:none;
+}
+
+body.dark .cat-icon{
+ background:linear-gradient(
+  145deg,
+  rgba(110,130,170,.28),
+  rgba(35,40,55,.35)
+ );
+ border-color:rgba(255,255,255,.19);
+ box-shadow:
+  0 7px 16px rgba(0,0,0,.35),
+  inset 0 2px 4px rgba(255,255,255,.18);
+}
+
+.category-link:hover .cat-icon{
+ transform:scale(1.08) translateY(-2px);
 }
 
 /* MAIN CONTENT */
@@ -461,7 +548,7 @@ body.dark .category-link.active{
  white-space:nowrap;
 }
 
-/* APP ICONS */
+/* TOOL ICONS */
 
 .tool-grid{
  display:grid;
@@ -609,7 +696,7 @@ footer p{font-size:12px;margin-bottom:12px}
 /* TABLET */
 
 @media(max-width:1050px){
- .layout{grid-template-columns:185px minmax(0,1fr)}
+ .layout{grid-template-columns:220px minmax(0,1fr)}
  .tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .hero-art{width:240px}
 }
@@ -617,6 +704,7 @@ footer p{font-size:12px;margin-bottom:12px}
 /* MOBILE */
 
 @media(max-width:650px){
+
  header{
   width:96%;
   padding:8px 10px;
@@ -662,31 +750,48 @@ footer p{font-size:12px;margin-bottom:12px}
 
  .sidebar{
   position:static;
-  padding:11px;
-  border-radius:17px;
-  margin-bottom:13px;
+  padding:14px;
+  border-radius:21px;
+  margin-bottom:14px;
   overflow:hidden;
  }
 
- .sidebar h2{font-size:15px;margin:0 0 8px 5px}
+ .sidebar h2{
+  font-size:20px;
+  margin:0 0 12px 5px;
+ }
 
  .category-list{
   display:flex;
-  gap:7px;
+  flex-direction:row;
+  gap:12px;
   overflow-x:auto;
-  padding-bottom:3px;
+  padding:4px 2px 10px;
+  scrollbar-width:none;
  }
+
+ .category-list::-webkit-scrollbar{display:none}
 
  .category-link{
-  flex:0 0 auto;
+  flex:0 0 112px;
+  min-height:105px;
+  flex-direction:column;
+  justify-content:center;
+  gap:7px;
+  padding:9px 5px;
   margin:0;
-  padding:7px 10px;
-  font-size:11px;
-  border-radius:12px;
-  gap:5px;
+  font-size:12px;
+  border-radius:19px;
+  text-align:center;
  }
 
- .cat-icon{width:23px;height:23px;font-size:15px}
+ .cat-icon{
+  width:57px;
+  height:57px;
+  min-width:57px;
+  border-radius:19px;
+  font-size:31px;
+ }
 
  .search-box{margin-bottom:12px;padding:4px 5px 4px 12px}
  .search-box input{font-size:12px;padding:8px}
@@ -787,21 +892,32 @@ footer p{font-size:12px;margin-bottom:12px}
  <h2>▦ Categories</h2>
 
  <div class="category-list">
+
   <a class="category-link active" href="#calculators">
-   <span class="cat-icon">🧮</span> Calculators
+   <span class="cat-icon">🧮</span>
+   <span>Calculators</span>
   </a>
+
   <a class="category-link" href="#pdf-tools">
-   <span class="cat-icon">📕</span> PDF Tools
+   <span class="cat-icon">📕</span>
+   <span>PDF Tools</span>
   </a>
+
   <a class="category-link" href="#image-tools">
-   <span class="cat-icon">🖼️</span> Image Tools
+   <span class="cat-icon">🖼️</span>
+   <span>Image Tools</span>
   </a>
+
   <a class="category-link" href="#text-tools">
-   <span class="cat-icon">✍️</span> Text Tools
+   <span class="cat-icon">✍️</span>
+   <span>Text Tools</span>
   </a>
+
   <a class="category-link" href="#other-tools">
-   <span class="cat-icon">✨</span> Other Tools
+   <span class="cat-icon">✨</span>
+   <span>Other Tools</span>
   </a>
+
  </div>
 </aside>
 
@@ -824,7 +940,7 @@ footer p{font-size:12px;margin-bottom:12px}
   <a href="#all-calculators" class="view-all">View All ➜</a>
  </div>
 
- <div class="tool-grid" id="popular-grid">
+ <div class="tool-grid">
 
   <a href="percentage-calculator.html" class="tool-card">
    <div class="tool-icon pink">💯</div>
@@ -859,7 +975,7 @@ footer p{font-size:12px;margin-bottom:12px}
  </div>
 </section>
 
-<!-- ALL CALCULATORS -->
+<!-- MORE CALCULATORS -->
 
 <section class="section" id="all-calculators">
  <div class="section-heading">
@@ -1107,7 +1223,6 @@ footer p{font-size:12px;margin-bottom:12px}
 <script>
 /* THEME */
 
-const themeToggle = document.getElementById("themeToggle");
 const lightButton = document.getElementById("lightButton");
 const darkButton = document.getElementById("darkButton");
 
@@ -1118,7 +1233,7 @@ function setTheme(theme){
  darkButton.classList.toggle("active",theme==="dark");
 
  document.querySelector('meta[name="theme-color"]').content =
- theme==="dark" ? "#000000" : "#ffffff";
+  theme==="dark" ? "#000000" : "#ffffff";
 
  localStorage.setItem("easytools-theme",theme);
 }
@@ -1153,17 +1268,22 @@ searchInput.addEventListener("input",function(){
  });
 
  sections.forEach(function(section){
-  const visibleCards = section.querySelectorAll(
-   ".tool-card:not([style*='display: none'])"
-  );
+  const cards = section.querySelectorAll(".tool-card");
+  let visibleCards = 0;
 
-  section.style.display = visibleCards.length ? "" : "none";
+  cards.forEach(function(card){
+   if(card.style.display !== "none"){
+    visibleCards++;
+   }
+  });
+
+  section.style.display = visibleCards ? "" : "none";
  });
 
  noResults.style.display = visibleCount ? "none" : "block";
 });
 
-/* SIDEBAR ACTIVE CATEGORY */
+/* CATEGORY ACTIVE STATE */
 
 const categoryLinks = document.querySelectorAll(".category-link");
 
@@ -1172,6 +1292,7 @@ categoryLinks.forEach(function(link){
   categoryLinks.forEach(function(item){
    item.classList.remove("active");
   });
+
   this.classList.add("active");
  });
 });
