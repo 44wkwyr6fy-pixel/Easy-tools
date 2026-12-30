@@ -117,31 +117,23 @@ input[type=file] {display:none;}
 }
 .file-name {font-weight:750;overflow-wrap:anywhere;}
 .file-size {color:var(--muted);white-space:nowrap;}
-.setting {
-  background:#fafbff;border:1px solid var(--border);
-  border-radius:13px;padding:16px;
-}
-.setting label {
-  display:block;font-size:13px;font-weight:750;margin-bottom:9px;
-}
-select,.target-row input {
-  width:100%;padding:12px;border:1px solid #dfe3ef;
-  border-radius:9px;background:white;color:var(--text);
-  font-size:14px;outline:none;
-}
-select:focus,.target-row input:focus {border-color:var(--blue);}
-.setting small {
-  display:block;color:var(--muted);font-size:11px;margin-top:8px;
-}
 .target-setting {
-  margin-top:18px;border:1px solid #dce3ff;
-  background:#f7f8ff;border-radius:15px;padding:18px;
+  margin-top:18px;border:2px solid #4569e8;
+  background:#f0f3ff;border-radius:15px;padding:18px;
 }
 .target-setting h3 {font-size:17px;margin-bottom:5px;color:var(--navy);}
 .target-setting p {font-size:12px;color:var(--muted);margin-bottom:12px;}
 .target-row {display:grid;grid-template-columns:1fr 110px;gap:10px;}
+.target-row input {
+  width:100%;padding:12px;border:1px solid #dfe3ef;
+  border-radius:9px;background:white;color:var(--text);font-size:16px;
+}
+.target-row select {
+  width:100%;padding:12px;border:1px solid #dfe3ef;
+  border-radius:9px;background:white;color:var(--text);font-size:14px;
+}
 .target-help {font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
-.upload-actions {display:flex;gap:12px;margin-top:18px;margin-bottom:8px;}
+.upload-actions {display:flex;gap:12px;margin-top:14px;margin-bottom:8px;}
 .btn {
   border:0;border-radius:11px;padding:14px 20px;font-size:14px;
   font-weight:750;cursor:pointer;text-align:center;transition:.2s;
@@ -160,6 +152,21 @@ select:focus,.target-row input:focus {border-color:var(--blue);}
 .settings {margin-top:25px;border-top:1px solid var(--border);padding-top:24px;}
 .settings h3 {font-size:18px;margin-bottom:17px;}
 .settings-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.setting {
+  background:#fafbff;border:1px solid var(--border);
+  border-radius:13px;padding:16px;
+}
+.setting label {
+  display:block;font-size:13px;font-weight:750;margin-bottom:9px;
+}
+.setting select {
+  width:100%;padding:12px;border:1px solid #dfe3ef;
+  border-radius:9px;background:white;color:var(--text);
+  font-size:14px;outline:none;
+}
+.setting small {
+  display:block;color:var(--muted);font-size:11px;margin-top:8px;
+}
 .quality-line {
   display:flex;justify-content:space-between;align-items:center;
   font-size:13px;font-weight:750;margin-bottom:10px;
@@ -291,7 +298,16 @@ footer a {margin:0 8px;color:#d5def7;}
 
   <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
 
-  <!-- TARGET SIZE: DIRECTLY AFTER UPLOAD AREA -->
+  <!-- SELECTED IMAGE DETAILS -->
+  <div id="fileInfo" class="file-info hidden">
+    <div>
+      <div class="file-name" id="fileName">Image selected</div>
+      <div class="file-size" id="fileDetails"></div>
+    </div>
+    <span>✅</span>
+  </div>
+
+  <!-- TARGET SIZE: RIGHT ABOVE COMPRESS BUTTON -->
   <div class="target-setting">
     <h3>🎯 Set Your Target File Size</h3>
     <p>Choose your preferred output size in KB or MB.</p>
@@ -308,16 +324,7 @@ footer a {margin:0 8px;color:#d5def7;}
     </div>
   </div>
 
-  <!-- SELECTED FILE INFORMATION -->
-  <div id="fileInfo" class="file-info hidden">
-    <div>
-      <div class="file-name" id="fileName">Image selected</div>
-      <div class="file-size" id="fileDetails"></div>
-    </div>
-    <span>✅</span>
-  </div>
-
-  <!-- COMPRESS BUTTON DIRECTLY BELOW TARGET AND FILE INFO -->
+  <!-- BUTTONS DIRECTLY AFTER TARGET SIZE -->
   <div class="upload-actions">
     <button class="btn btn-primary" id="compressBtn" type="button" disabled>✨ Compress Image</button>
     <button class="btn btn-secondary" id="resetBtn" type="button">Reset</button>
@@ -538,7 +545,7 @@ function loadImage(file) {
     fileInfo.classList.remove("hidden");
     settings.classList.remove("hidden");
     compressBtn.disabled = false;
-    showStatus("Image selected successfully. Your target size is ready. Tap Compress Image.", "success");
+    showStatus("Image selected successfully. Set your target size and tap Compress Image.", "success");
   };
   img.onerror = function() {
     alert("Unable to read this image. Please choose another file.");
