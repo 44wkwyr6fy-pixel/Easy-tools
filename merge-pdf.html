@@ -31,18 +31,17 @@ nav a{color:#475569;text-decoration:none;margin-right:16px;font-size:14px}
 .card{background:#fff;padding:28px;border-radius:16px;box-shadow:0 5px 25px rgba(0,0,0,.06)}
 h1{text-align:center;font-size:30px;margin:0 0 12px}
 .subtitle{text-align:center;color:#64748b;line-height:1.6;margin-bottom:25px}
-.upload{display:block;border:2px dashed #93b4f5;background:#f5f8ff;border-radius:13px;padding:35px 15px;text-align:center;cursor:pointer}
-.upload:hover{background:#edf3ff}
+.upload{border:2px dashed #93b4f5;background:#f5f8ff;border-radius:13px;padding:35px 15px;text-align:center}
 .upload-icon{font-size:42px}
 .upload h3{margin:10px 0 6px}
 .upload p{color:#64748b;font-size:14px}
-input[type=file]{display:none}
-button,.download-btn{border:0;border-radius:9px;padding:11px 17px;cursor:pointer;font-size:14px;font-weight:600}
+button,.download-btn{border:0;border-radius:9px;padding:12px 17px;cursor:pointer;font-size:14px;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
 .primary{background:#2563eb;color:white}
-.primary:hover{background:#1d4ed8}
 .secondary{background:#e8efff;color:#1d4ed8}
 .danger{background:#fee2e2;color:#b91c1c}
-button:disabled{opacity:.5;cursor:not-allowed}
+.choose-btn{margin-top:8px;padding:14px 22px;font-size:15px}
+.file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .file-section{margin-top:25px}
 .file-section h3{font-size:17px}
 .file-item{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #e2e8f0;border-radius:10px;margin:10px 0;background:#fff}
@@ -57,9 +56,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .status.error{background:#fef2f2;color:#b91c1c}
 .status.success{background:#ecfdf5;color:#047857}
 .merge-btn{width:100%;margin-top:22px;padding:15px;font-size:16px}
-.download-area{display:none;margin-top:18px;text-align:center;padding:18px;background:#ecfdf5;border-radius:12px}
-.download-area p{color:#047857;font-size:14px;line-height:1.5}
-.download-btn{display:inline-block;background:#047857;color:white;text-decoration:none;padding:14px 22px;font-size:15px}
+.download-area{display:none;margin-top:18px;text-align:center;padding:20px;background:#ecfdf5;border-radius:12px}
+.download-area p{color:#047857;font-size:14px;line-height:1.6}
+.download-btn{display:inline-block;background:#047857;color:white;text-decoration:none;padding:14px 20px;font-size:15px}
 .download-btn:hover{background:#065f46}
 .info{margin-top:30px;background:#fff;padding:24px;border-radius:14px;line-height:1.7}
 .info h2{font-size:21px}
@@ -89,26 +88,26 @@ h1{font-size:25px}
 </header>
 
 <main class="container">
-
 <div class="card">
 
 <h1>Merge PDF Files</h1>
 <p class="subtitle">Combine multiple PDF files into one document for free. Arrange your files in the order you want before merging them.</p>
 
-<label class="upload" for="pdfInput">
+<div class="upload">
 <div class="upload-icon">📄</div>
 <h3>Select PDF Files</h3>
-<p>Tap here to upload multiple PDF files</p>
-<button type="button" class="primary">Choose PDF Files</button>
+<p>Choose two or more PDF documents from your device.</p>
+<button type="button" class="primary choose-btn" id="chooseBtn">Choose PDF Files</button>
 <p>Maximum 10 files · 20 MB per file</p>
-</label>
+</div>
 
-<input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple>
+<input class="file-input" type="file" id="pdfInput" accept=".pdf,application/pdf" multiple>
 
 <div class="file-section" id="fileSection" style="display:none">
 <h3>Selected PDF Files (<span id="fileCount">0</span>/10)</h3>
-<p style="font-size:13px;color:#64748b">Use the arrows to change the order of your documents.</p>
+<p style="font-size:13px;color:#64748b">Use arrows to change the order.</p>
 <div id="fileList"></div>
+
 <div class="controls">
 <button class="secondary" id="addMoreBtn">+ Add More PDFs</button>
 <button class="danger" id="clearBtn">Clear All</button>
@@ -120,7 +119,8 @@ h1{font-size:25px}
 <button class="primary merge-btn" id="mergeBtn" disabled>Merge PDF Files</button>
 
 <div class="download-area" id="downloadArea">
-<p><strong>Your PDF has been merged successfully!</strong><br>Tap below to open your merged PDF. On iPhone, use the Share button and choose Save to Files.</p>
+<p><strong>Your merged PDF is ready!</strong><br>
+Tap the green button to open your PDF. On iPhone, tap Share and select Save to Files.</p>
 <a class="download-btn" id="downloadBtn" href="#" target="_blank" rel="noopener">📥 Open / Download Merged PDF</a>
 </div>
 
@@ -129,30 +129,29 @@ h1{font-size:25px}
 <section class="info">
 <h2>How to Merge PDF Files Online</h2>
 <ol>
-<li>Select two or more PDF files from your device.</li>
-<li>Arrange the files using the up and down arrows.</li>
-<li>Remove any file you do not want to include.</li>
-<li>Click the Merge PDF Files button.</li>
-<li>Tap Open / Download Merged PDF to save your document.</li>
+<li>Select two or more PDF files.</li>
+<li>Arrange the files using the arrows.</li>
+<li>Remove unwanted files if needed.</li>
+<li>Click Merge PDF Files.</li>
+<li>Open your merged PDF and save it to your device.</li>
 </ol>
 
 <h3>Free Online PDF Merger</h3>
-<p>EasyTools helps you combine multiple PDF documents into one file. You can arrange the order of your PDFs before merging them. The tool works directly in your browser.</p>
+<p>EasyTools helps you combine multiple PDF documents into one file. Arrange the order of your PDFs before merging. The tool works directly in your browser.</p>
 
 <h3>Are my PDF files uploaded?</h3>
 <p>Your selected PDF documents are processed locally in your browser. They are not sent to an EasyTools server. The PDF library is loaded from a third-party CDN.</p>
 
 <h3>Frequently Asked Questions</h3>
 <h3>1. Is this PDF merger free?</h3>
-<p>Yes. You can merge PDF files online for free using EasyTools.</p>
+<p>Yes. You can merge PDF files online for free.</p>
 <h3>2. How many PDFs can I merge?</h3>
 <p>You can select up to 10 PDF files, with a maximum size of 20 MB per file.</p>
-<h3>3. Can I change the order of PDF files?</h3>
-<p>Yes. Use the up and down buttons to arrange the files before merging.</p>
+<h3>3. Can I change the order?</h3>
+<p>Yes. Use the up and down buttons to arrange files.</p>
 <h3>4. Do I need to install software?</h3>
-<p>No. You can use this tool directly in a modern web browser.</p>
+<p>No. You can use this tool in a modern web browser.</p>
 </section>
-
 </main>
 
 <footer>
@@ -165,7 +164,11 @@ h1{font-size:25px}
 </footer>
 
 <script>
+(function(){
+
 const pdfInput=document.getElementById("pdfInput");
+const chooseBtn=document.getElementById("chooseBtn");
+const addMoreBtn=document.getElementById("addMoreBtn");
 const fileList=document.getElementById("fileList");
 const fileSection=document.getElementById("fileSection");
 const fileCount=document.getElementById("fileCount");
@@ -175,18 +178,15 @@ const downloadArea=document.getElementById("downloadArea");
 const downloadBtn=document.getElementById("downloadBtn");
 
 let selectedFiles=[];
-let mergedPdfUrl=null;
+let mergedBlob=null;
+let mergedUrl=null;
 
 const MAX_FILES=10;
 const MAX_SIZE=20*1024*1024;
 
-function formatSize(bytes){
-return (bytes/(1024*1024)).toFixed(2)+" MB";
-}
-
-function showStatus(message,type=""){
+function showStatus(message,type){
 statusBox.textContent=message;
-statusBox.className="status "+type;
+statusBox.className="status "+(type||"");
 statusBox.style.display="block";
 }
 
@@ -195,12 +195,28 @@ statusBox.style.display="none";
 }
 
 function clearDownload(){
-if(mergedPdfUrl){
-URL.revokeObjectURL(mergedPdfUrl);
-mergedPdfUrl=null;
+if(mergedUrl){
+URL.revokeObjectURL(mergedUrl);
+mergedUrl=null;
 }
+mergedBlob=null;
 downloadBtn.removeAttribute("href");
 downloadArea.style.display="none";
+}
+
+function openFilePicker(){
+try{
+pdfInput.click();
+}catch(error){
+showStatus("Unable to open file picker. Please try Safari again.","error");
+}
+}
+
+chooseBtn.addEventListener("click",openFilePicker);
+addMoreBtn.addEventListener("click",openFilePicker);
+
+function formatSize(bytes){
+return (bytes/(1024*1024)).toFixed(2)+" MB";
 }
 
 function renderFiles(){
@@ -236,9 +252,11 @@ up.className="secondary";
 up.textContent="↑";
 up.disabled=index===0;
 up.addEventListener("click",()=>{
+if(index>0){
 [selectedFiles[index-1],selectedFiles[index]]=[selectedFiles[index],selectedFiles[index-1]];
 clearDownload();
 renderFiles();
+}
 });
 
 const down=document.createElement("button");
@@ -246,9 +264,11 @@ down.className="secondary";
 down.textContent="↓";
 down.disabled=index===selectedFiles.length-1;
 down.addEventListener("click",()=>{
+if(index<selectedFiles.length-1){
 [selectedFiles[index+1],selectedFiles[index]]=[selectedFiles[index],selectedFiles[index+1]];
 clearDownload();
 renderFiles();
+}
 });
 
 const remove=document.createElement("button");
@@ -280,9 +300,7 @@ function addFiles(files){
 hideStatus();
 clearDownload();
 
-const incoming=Array.from(files);
-
-for(const file of incoming){
+for(const file of Array.from(files)){
 if(selectedFiles.length>=MAX_FILES){
 showStatus("Maximum 10 PDF files are allowed.","error");
 break;
@@ -291,12 +309,17 @@ break;
 const isPdf=file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf");
 
 if(!isPdf){
-showStatus(file.name+" is not a PDF file. Please select PDF files only.","error");
+showStatus(file.name+" is not a PDF file.","error");
+continue;
+}
+
+if(file.size===0){
+showStatus(file.name+" is empty.","error");
 continue;
 }
 
 if(file.size>MAX_SIZE){
-showStatus(file.name+" exceeds the 20 MB file size limit.","error");
+showStatus(file.name+" exceeds the 20 MB limit.","error");
 continue;
 }
 
@@ -308,15 +331,13 @@ selectedFiles.push(file);
 }
 
 renderFiles();
-pdfInput.value="";
 }
 
-pdfInput.addEventListener("change",()=>{
-addFiles(pdfInput.files);
-});
-
-document.getElementById("addMoreBtn").addEventListener("click",()=>{
-pdfInput.click();
+pdfInput.addEventListener("change",function(){
+if(this.files&&this.files.length){
+addFiles(this.files);
+}
+this.value="";
 });
 
 document.getElementById("clearBtn").addEventListener("click",()=>{
@@ -333,7 +354,7 @@ return;
 }
 
 if(typeof PDFLib==="undefined"){
-showStatus("PDF library could not load. Please check your internet connection and try again.","error");
+showStatus("PDF library could not load. Check your internet connection and reload the page.","error");
 return;
 }
 
@@ -357,24 +378,25 @@ pages.forEach(page=>mergedPdf.addPage(page));
 
 const mergedBytes=await mergedPdf.save();
 
-const blob=new Blob([mergedBytes],{type:"application/pdf"});
-mergedPdfUrl=URL.createObjectURL(blob);
+mergedBlob=new Blob([mergedBytes],{type:"application/pdf"});
+mergedUrl=URL.createObjectURL(mergedBlob);
 
-downloadBtn.href=mergedPdfUrl;
+downloadBtn.href=mergedUrl;
 downloadBtn.download="easytools-merged.pdf";
 downloadArea.style.display="block";
 
-showStatus("Success! Your merged PDF is ready. Tap the green download button below.","success");
+showStatus("PDF merged successfully. Tap the green button to open or save it.","success");
 
 }catch(error){
 console.error(error);
-showStatus("Unable to merge these PDFs. One of the files may be damaged, password-protected or unsupported. Please try another PDF.","error");
+showStatus("Unable to merge. A PDF may be damaged or password-protected. Please try other files.","error");
 }finally{
 mergeBtn.disabled=selectedFiles.length<2;
 mergeBtn.textContent="Merge PDF Files";
 }
 });
 
+})();
 </script>
 
 </body>
