@@ -17,6 +17,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://44wkwyr6fy-pixel.github.io/Easy-tools/">
 
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -92,16 +94,12 @@ header{
  white-space:nowrap;
 }
 
-.logo-icon{
- width:42px;
- height:42px;
- border-radius:14px;
- display:grid;
- place-items:center;
- color:white;
- background:linear-gradient(145deg,#3985ff,#0744d7);
- box-shadow:inset 0 3px 5px #ffffff77,0 4px 9px #1757df55;
- font-size:23px;
+.logo-image{
+ width:46px;
+ height:46px;
+ object-fit:contain;
+ display:block;
+ flex-shrink:0;
 }
 
 .logo span{color:#1558ed}
@@ -736,7 +734,7 @@ footer p{font-size:12px;margin-bottom:12px}
  }
 
  .logo{font-size:19px;gap:6px}
- .logo-icon{width:34px;height:34px;font-size:19px;border-radius:11px}
+ .logo-image{width:38px;height:38px}
 
  nav{gap:9px}
  nav a{font-size:0;gap:0}
@@ -870,7 +868,7 @@ footer p{font-size:12px;margin-bottom:12px}
 
 <header>
  <a href="index.html" class="logo">
-  <span class="logo-icon">⚡</span>
+  <img src="logo.svg" alt="EasyTools Logo" class="logo-image">
   <span>EasyTools</span>
  </a>
 
