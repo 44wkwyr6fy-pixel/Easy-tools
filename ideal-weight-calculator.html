@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ideal Weight Calculator - Healthy Weight Range | EasyTools</title>
+<meta name="description" content="Calculate your estimated healthy weight range based on your height, age and gender using our free Ideal Weight Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/ideal-weight-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){gtag('js', new Date());}
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.6;
+}
+header{
+background:white;
+padding:17px 5%;
+box-shadow:0 2px 12px rgba(0,0,0,.05);
+}
+.header-inner{
+max-width:1050px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-size:25px;
+font-weight:800;
+color:#2563eb;
+text-decoration:none;
+}
+.home-link{
+text-decoration:none;
+color:#334155;
+font-weight:600;
+}
+.container{
+max-width:850px;
+margin:35px auto;
+padding:0 16px;
+}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:32px;margin-bottom:8px}
+.intro p{color:#64748b}
+.calculator{
+background:white;
+padding:27px;
+border-radius:16px;
+box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+.field label{
+display:block;
+font-weight:700;
+margin-bottom:7px;
+font-size:14px;
+}
+.field input,.field select{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+background:white;
+outline:none;
+}
+.field input:focus,.field select:focus{border-color:#2563eb}
+.calculate{
+width:100%;
+margin-top:24px;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+}
+.calculate:hover{background:#1d4ed8}
+.result{
+display:none;
+margin-top:25px;
+padding:22px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+border-radius:12px;
+text-align:center;
+}
+.result h2{font-size:20px;color:#1e40af}
+.weight-number{
+font-size:35px;
+font-weight:800;
+color:#2563eb;
+margin:12px 0;
+}
+.result-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px;
+}
+.detail{
+background:white;
+padding:14px;
+border-radius:9px;
+}
+.detail strong{
+display:block;
+font-size:20px;
+color:#1e40af;
+}
+.info{
+background:white;
+margin-top:25px;
+padding:25px;
+border-radius:14px;
+}
+.info h2{font-size:21px;margin-bottom:12px}
+.info p,.info li{color:#475569;margin-bottom:10px}
+.info ul{padding-left:20px}
+footer{
+text-align:center;
+padding:30px 15px;
+color:#64748b;
+font-size:14px;
+}
+footer a{color:#2563eb;text-decoration:none}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.intro h1{font-size:26px}
+.calculator{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<a class="logo" href="index.html">EasyTools</a>
+<a class="home-link" href="index.html">Home</a>
+</div>
+</header>
+
+<main class="container">
+
+<div class="intro">
+<h1>Ideal Weight Calculator</h1>
+<p>Find an estimated healthy weight range for your height.</p>
+</div>
+
+<section class="calculator">
+
+<div class="grid">
+
+<div class="field">
+<label for="height">Height (cm)</label>
+<input type="number" id="height" min="100" max="250" step="0.1" placeholder="e.g. 170">
+</div>
+
+<div class="field">
+<label for="age">Age (years)</label>
+<input type="number" id="age" min="18" max="100" placeholder="e.g. 25">
+</div>
+
+<div class="field">
+<label for="gender">Gender</label>
+<select id="gender">
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Prefer not to say</option>
+</select>
+</div>
+
+<div class="field">
+<label for="currentWeight">Current Weight (kg) - Optional</label>
+<input type="number" id="currentWeight" min="20" max="300" step="0.1" placeholder="e.g. 65">
+</div>
+
+</div>
+
+<button class="calculate" onclick="calculateWeight()">Calculate Healthy Weight</button>
+
+<div class="result" id="result">
+
+<h2>Estimated Healthy Weight Range</h2>
+<div class="weight-number" id="range">0–0 kg</div>
+<p>Based on the adult BMI reference range of 18.5–24.9</p>
+
+<div class="result-grid">
+<div class="detail">
+<strong id="lower">0 kg</strong>
+<small>Lower Reference Weight</small>
+</div>
+<div class="detail">
+<strong id="upper">0 kg</strong>
+<small>Upper Reference Weight</small>
+</div>
+<div class="detail">
+<strong id="bmi">0</strong>
+<small>Reference BMI Range</small>
+</div>
+<div class="detail">
+<strong id="comparison">-</strong>
+<small>Current Weight Comparison</small>
+</div>
+</div>
+
+<p id="message" style="margin-top:18px;font-weight:600"></p>
+</div>
+
+</section>
+
+<section class="info">
+
+<h2>What Is an Ideal Weight?</h2>
+<p>Ideal weight is a general estimate of a weight range associated with better health. It is not one fixed number for everyone.</p>
+
+<h2>How Is This Calculator Working?</h2>
+<p>This calculator uses the adult Body Mass Index (BMI) reference range of 18.5 to 24.9.</p>
+<p>Formula: Weight = BMI × Height² (height in metres).</p>
+
+<h2>Why Does Healthy Weight Matter?</h2>
+<ul>
+<li>Maintaining a healthy weight can support overall wellbeing.</li>
+<li>Regular physical activity supports fitness and strength.</li>
+<li>A balanced diet helps provide essential nutrients.</li>
+<li>Sleep and consistent habits are also important.</li>
+</ul>
+
+<h2>Important Health Information</h2>
+<p>This calculator is designed for adults aged 18 and above. BMI is a screening measure, not a diagnosis. It does not directly measure body fat or distinguish muscle from fat. Healthy weight can vary with body composition, age and individual health. Athletes, pregnant people and those with specific medical conditions may need a different assessment. Consult a qualified healthcare professional for personalized guidance.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All Rights Reserved.</p>
+<p>
+<a href="about.html">About</a> |
+<a href="contact.html">Contact</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateWeight(){
+
+const height = Number(document.getElementById("height").value);
+const age = Number(document.getElementById("age").value);
+const currentWeight = Number(document.getElementById("currentWeight").value);
+
+if(!height || height < 100 || height > 250){
+alert("Please enter a valid height between 100 and 250 cm.");
+return;
+}
+
+if(!age || age < 18 || age > 100){
+alert("Please enter a valid age between 18 and 100 years.");
+return;
+}
+
+if(currentWeight && (currentWeight < 20 || currentWeight > 300)){
+alert("Please enter a valid current weight or leave it blank.");
+return;
+}
+
+const heightM = height / 100;
+const heightSquared = heightM * heightM;
+
+const lowerWeight = 18.5 * heightSquared;
+const upperWeight = 24.9 * heightSquared;
+
+document.getElementById("range").textContent =
+lowerWeight.toFixed(1) + " – " + upperWeight.toFixed(1) + " kg";
+
+document.getElementById("lower").textContent =
+lowerWeight.toFixed(1) + " kg";
+
+document.getElementById("upper").textContent =
+upperWeight.toFixed(1) + " kg";
+
+document.getElementById("bmi").textContent = "18.5 – 24.9";
+
+let comparison = "Not entered";
+let message = "This is a general reference range, not a personal target.";
+
+if(currentWeight){
+const currentBMI = currentWeight / heightSquared;
+
+if(currentBMI < 18.5){
+comparison = "Below range";
+message = "Your entered weight is below the adult BMI reference range.";
+}else if(currentBMI <= 24.9){
+comparison = "Within range";
+message = "Your entered weight is within the adult BMI reference range.";
+}else{
+comparison = "Above range";
+message = "Your entered weight is above the adult BMI reference range.";
+}
+}
+
+document.getElementById("comparison").textContent = comparison;
+document.getElementById("message").textContent = message;
+
+document.getElementById("result").style.display = "block";
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+}
+</script>
+
+</body>
+</html>
