@@ -141,7 +141,10 @@ nav a:hover {
   color: var(--navy);
 }
 
+/* FIXED UPLOAD BOX */
 .upload-box {
+  display: block;
+  width: 100%;
   border: 2px dashed #b9c9ef;
   background: #f8faff;
   border-radius: 16px;
@@ -601,209 +604,210 @@ footer p {
 
 <section class="main-card">
 
-  <h2 class="section-title">📷 Upload Your Image</h2>
+<h2 class="section-title">📷 Upload Your Image</h2>
 
-  <label class="upload-box" id="uploadBox" for="imageInput">
-    <div class="upload-icon">🖼️</div>
-    <h3>Drop your image here</h3>
-    <p>or click below to browse your device</p>
-    <span class="browse-text">Choose Image</span>
-    <p style="margin-top:10px">JPG, PNG and WebP · Maximum 15 MB</p>
-  </label>
+<label class="upload-box" id="uploadBox" for="imageInput">
+  <div class="upload-icon">🖼️</div>
+  <h3>Drop your image here</h3>
+  <p>or click below to browse your device</p>
+  <span class="browse-text">Choose Image</span>
+  <p style="margin-top:10px">JPG, PNG and WebP · Maximum 15 MB</p>
+</label>
 
-  <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
 
-  <div class="file-info" id="fileInfo">
-    <strong id="fileName"></strong>
-    <span id="fileDetails"></span>
-  </div>
+<div class="file-info" id="fileInfo">
+  <strong id="fileName"></strong>
+  <span id="fileDetails"></span>
+</div>
 
-  <div class="settings">
-    <h2 class="section-title">⚙️ Resize Settings</h2>
+<div class="settings">
 
-    <div class="setting-grid">
+<h2 class="section-title">⚙️ Resize Settings</h2>
 
-      <div class="field">
-        <label for="widthInput">Width (pixels)</label>
-        <input type="number" id="widthInput" min="1" max="12000" placeholder="Enter width">
-      </div>
+<div class="setting-grid">
 
-      <div class="field">
-        <label for="heightInput">Height (pixels)</label>
-        <input type="number" id="heightInput" min="1" max="12000" placeholder="Enter height">
-      </div>
+<div class="field">
+<label for="widthInput">Width (pixels)</label>
+<input type="number" id="widthInput" min="1" max="12000" placeholder="Enter width">
+</div>
 
-      <div class="field">
-        <label for="scaleInput">Resize Percentage</label>
-        <select id="scaleInput">
-          <option value="100">100% - Original</option>
-          <option value="75">75%</option>
-          <option value="50">50%</option>
-          <option value="25">25%</option>
-          <option value="10">10%</option>
-        </select>
-      </div>
+<div class="field">
+<label for="heightInput">Height (pixels)</label>
+<input type="number" id="heightInput" min="1" max="12000" placeholder="Enter height">
+</div>
 
-      <div class="field">
-        <label for="formatInput">Output Format</label>
-        <select id="formatInput">
-          <option value="image/jpeg">JPG</option>
-          <option value="image/png">PNG</option>
-          <option value="image/webp">WebP</option>
-        </select>
-      </div>
+<div class="field">
+<label for="scaleInput">Resize Percentage</label>
+<select id="scaleInput">
+<option value="100">100% - Original</option>
+<option value="75">75%</option>
+<option value="50">50%</option>
+<option value="25">25%</option>
+<option value="10">10%</option>
+</select>
+</div>
 
-    </div>
+<div class="field">
+<label for="formatInput">Output Format</label>
+<select id="formatInput">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP</option>
+</select>
+</div>
 
-    <label class="lock-row">
-      <input type="checkbox" id="aspectLock" checked>
-      Maintain aspect ratio
-    </label>
+</div>
 
-    <div class="preset-row">
-      <button type="button" class="preset" data-width="1920" data-height="1080">Full HD</button>
-      <button type="button" class="preset" data-width="1280" data-height="720">HD</button>
-      <button type="button" class="preset" data-width="1080" data-height="1080">Square</button>
-      <button type="button" class="preset" data-width="1080" data-height="1350">Instagram Portrait</button>
-    </div>
+<label class="lock-row">
+<input type="checkbox" id="aspectLock" checked>
+Maintain aspect ratio
+</label>
 
-    <p class="note">Tip: Keep aspect ratio enabled to avoid stretching your image.</p>
+<div class="preset-row">
+<button type="button" class="preset" data-width="1920" data-height="1080">Full HD</button>
+<button type="button" class="preset" data-width="1280" data-height="720">HD</button>
+<button type="button" class="preset" data-width="1080" data-height="1080">Square</button>
+<button type="button" class="preset" data-width="1080" data-height="1350">Instagram Portrait</button>
+</div>
 
-    <div class="actions">
-      <button class="primary-btn" id="resizeBtn" disabled>Resize Image</button>
-      <button class="secondary-btn" id="resetBtn" type="button">Reset</button>
-    </div>
-  </div>
+<p class="note">Tip: Keep aspect ratio enabled to avoid stretching your image.</p>
 
-  <div class="result" id="result">
+<div class="actions">
+<button class="primary-btn" id="resizeBtn" disabled>Resize Image</button>
+<button class="secondary-btn" id="resetBtn" type="button">Reset</button>
+</div>
 
-    <h2 class="section-title">✨ Your Resized Image</h2>
+</div>
 
-    <div class="result-grid">
-      <div class="preview-card">
-        <h4>Original Image</h4>
-        <img id="originalPreview" alt="Original image preview">
-        <p class="preview-meta" id="originalMeta"></p>
-      </div>
+<div class="result" id="result">
 
-      <div class="preview-card">
-        <h4>Resized Image</h4>
-        <img id="resizedPreview" alt="Resized image preview">
-        <p class="preview-meta" id="resizedMeta"></p>
-      </div>
-    </div>
+<h2 class="section-title">✨ Your Resized Image</h2>
 
-    <div class="stats">
-      <div class="stat">
-        <strong id="oldSize">-</strong>
-        <span>Original Size</span>
-      </div>
-      <div class="stat">
-        <strong id="newSize">-</strong>
-        <span>New Size</span>
-      </div>
-      <div class="stat">
-        <strong id="dimensions">-</strong>
-        <span>New Dimensions</span>
-      </div>
-    </div>
+<div class="result-grid">
+<div class="preview-card">
+<h4>Original Image</h4>
+<img id="originalPreview" alt="Original image preview">
+<p class="preview-meta" id="originalMeta"></p>
+</div>
 
-    <div class="success-msg" id="successMsg">
-      Your image has been resized successfully!
-    </div>
+<div class="preview-card">
+<h4>Resized Image</h4>
+<img id="resizedPreview" alt="Resized image preview">
+<p class="preview-meta" id="resizedMeta"></p>
+</div>
+</div>
 
-    <button class="download-btn" id="downloadBtn">
-      ⬇ Download Resized Image
-    </button>
+<div class="stats">
+<div class="stat">
+<strong id="oldSize">-</strong>
+<span>Original Size</span>
+</div>
+<div class="stat">
+<strong id="newSize">-</strong>
+<span>New Size</span>
+</div>
+<div class="stat">
+<strong id="dimensions">-</strong>
+<span>New Dimensions</span>
+</div>
+</div>
 
-    <p class="note">Image processing happens directly in your browser. Your image is not uploaded to our server.</p>
+<div class="success-msg" id="successMsg">
+Your image has been resized successfully!
+</div>
 
-  </div>
+<button class="download-btn" id="downloadBtn">
+⬇ Download Resized Image
+</button>
 
+<p class="note">Image processing happens directly in your browser. Your image is not uploaded to our server.</p>
+
+</div>
 </section>
 
 <section class="content-section">
-  <h2>How to Resize an Image Online?</h2>
-  <p>Resize your photos easily with EasyTools. Follow these simple steps:</p>
+<h2>How to Resize an Image Online?</h2>
+<p>Resize your photos easily with EasyTools. Follow these simple steps:</p>
 
-  <div class="steps">
-    <div class="step">
-      <strong>01 · Upload</strong>
-      <p>Select a JPG, PNG or WebP image from your device.</p>
-    </div>
-    <div class="step">
-      <strong>02 · Customize</strong>
-      <p>Enter your preferred width and height or choose a preset.</p>
-    </div>
-    <div class="step">
-      <strong>03 · Download</strong>
-      <p>Resize your image and download the new file.</p>
-    </div>
-  </div>
+<div class="steps">
+<div class="step">
+<strong>01 · Upload</strong>
+<p>Select a JPG, PNG or WebP image from your device.</p>
+</div>
+<div class="step">
+<strong>02 · Customize</strong>
+<p>Enter your preferred width and height or choose a preset.</p>
+</div>
+<div class="step">
+<strong>03 · Download</strong>
+<p>Resize your image and download the new file.</p>
+</div>
+</div>
 </section>
 
 <section class="content-section">
-  <h2>Why Use EasyTools Image Resizer?</h2>
-  <ul>
-    <li>Free image resizing without registration.</li>
-    <li>Custom width and height in pixels.</li>
-    <li>Maintain the original image aspect ratio.</li>
-    <li>Export images in JPG, PNG and WebP formats.</li>
-    <li>Works on mobile phones, tablets and computers.</li>
-    <li>Images are processed locally in your browser.</li>
-  </ul>
+<h2>Why Use EasyTools Image Resizer?</h2>
+<ul>
+<li>Free image resizing without registration.</li>
+<li>Custom width and height in pixels.</li>
+<li>Maintain the original image aspect ratio.</li>
+<li>Export images in JPG, PNG and WebP formats.</li>
+<li>Works on mobile phones, tablets and computers.</li>
+<li>Images are processed locally in your browser.</li>
+</ul>
 </section>
 
 <section class="content-section">
-  <h2>Frequently Asked Questions</h2>
+<h2>Frequently Asked Questions</h2>
 
-  <div class="faq-item">
-    <h3>Is this image resizer free?</h3>
-    <p>Yes. You can resize images for free without creating an account.</p>
-  </div>
+<div class="faq-item">
+<h3>Is this image resizer free?</h3>
+<p>Yes. You can resize images for free without creating an account.</p>
+</div>
 
-  <div class="faq-item">
-    <h3>Which image formats are supported?</h3>
-    <p>You can upload JPG, PNG and WebP images and export them in supported formats.</p>
-  </div>
+<div class="faq-item">
+<h3>Which image formats are supported?</h3>
+<p>You can upload JPG, PNG and WebP images and export them in supported formats.</p>
+</div>
 
-  <div class="faq-item">
-    <h3>Will resizing reduce image quality?</h3>
-    <p>Changing image dimensions can affect detail. Enlarging a small image may make it look blurry. JPG and WebP output can also affect quality.</p>
-  </div>
+<div class="faq-item">
+<h3>Will resizing reduce image quality?</h3>
+<p>Changing image dimensions can affect detail. Enlarging a small image may make it look blurry. JPG and WebP output can also affect quality.</p>
+</div>
 
-  <div class="faq-item">
-    <h3>Are my images uploaded to a server?</h3>
-    <p>No. Image processing happens directly in your browser. The image is not sent to our server.</p>
-  </div>
+<div class="faq-item">
+<h3>Are my images uploaded to a server?</h3>
+<p>No. Image processing happens directly in your browser. The image is not sent to our server.</p>
+</div>
 
-  <div class="faq-item">
-    <h3>Can I resize images on my phone?</h3>
-    <p>Yes. This tool works on supported mobile browsers as well as desktop browsers.</p>
-  </div>
+<div class="faq-item">
+<h3>Can I resize images on my phone?</h3>
+<p>Yes. This tool works on supported mobile browsers as well as desktop browsers.</p>
+</div>
 </section>
 
 <section class="content-section">
-  <h2>Explore More Free Tools</h2>
-  <div class="related-links">
-    <a href="image-compressor.html">Image Compressor →</a>
-    <a href="percentage-calculator.html">Percentage Calculator →</a>
-    <a href="bmi-calculator.html">BMI Calculator →</a>
-    <a href="bitcoin-calculator.html">Bitcoin Calculator →</a>
-  </div>
+<h2>Explore More Free Tools</h2>
+<div class="related-links">
+<a href="image-compressor.html">Image Compressor →</a>
+<a href="percentage-calculator.html">Percentage Calculator →</a>
+<a href="bmi-calculator.html">BMI Calculator →</a>
+<a href="bitcoin-calculator.html">Bitcoin Calculator →</a>
+</div>
 </section>
 
 </main>
 
 <footer>
-  <p>© 2026 EasyTools. All Rights Reserved.</p>
-  <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms.html">Terms & Conditions</a>
-  </div>
+<p>© 2026 EasyTools. All Rights Reserved.</p>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact Us</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+</div>
 </footer>
 
 <script>
@@ -1067,8 +1071,7 @@ resizeBtn.addEventListener("click", function() {
     document.getElementById("successMsg").style.display = "block";
     result.style.display = "block";
 
-    downloadBtn.textContent =
-      "⬇ Download Resized Image";
+    downloadBtn.textContent = "⬇ Download Resized Image";
 
     result.scrollIntoView({ behavior: "smooth", block: "start" });
 
