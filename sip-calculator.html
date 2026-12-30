@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SIP Calculator - Calculate Mutual Fund Returns | EasyTools</title>
+<meta name="description" content="Use our free SIP Calculator to estimate your mutual fund investment value, total invested amount and expected returns based on monthly investment and annual return.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/sip-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
+header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
+header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
+.container{max-width:760px;margin:30px auto;padding:0 16px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+h1{font-size:27px;margin-bottom:10px}
+.intro{color:#64748b;margin-bottom:22px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#1055bd}
+.result{display:none;margin-top:25px;padding:20px;background:#eff6ff;border-radius:12px}
+.result h2{font-size:21px;margin-bottom:15px}
+.main-result{background:#dbeafe;padding:18px;border-radius:10px;text-align:center;margin-bottom:15px}
+.main-result span{display:block;color:#475569;font-size:14px}
+.main-result strong{font-size:30px;color:#1455b8}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #d5e2f2}
+.result-row:last-child{border-bottom:0}
+.result-row strong{text-align:right}
+.note{font-size:13px;color:#64748b;margin-top:15px}
+section{background:white;padding:22px;border-radius:13px;margin-top:20px}
+section h2{font-size:21px;margin-bottom:10px}
+section p,section li{color:#475569;margin-bottom:9px}
+section ul{padding-left:20px}
+footer{text-align:center;padding:25px 15px;color:#64748b}
+footer a{color:#1769e0;text-decoration:none;margin:0 7px}
+@media(max-width:500px){.card{padding:18px}h1{font-size:23px}.result-row{font-size:14px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html">EasyTools</a>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h1>SIP Calculator</h1>
+<p class="intro">
+Estimate the future value of your monthly mutual fund investments with our free SIP Calculator.
+</p>
+
+<label for="currency">Currency</label>
+<select id="currency">
+<option value="₹">Indian Rupee (₹)</option>
+<option value="$">US Dollar ($)</option>
+<option value="€">Euro (€)</option>
+<option value="£">British Pound (£)</option>
+</select>
+
+<label for="monthly">Monthly Investment</label>
+<input type="number" id="monthly" placeholder="Example: 5000" min="1" step="any">
+
+<label for="rate">Expected Annual Return (%)</label>
+<input type="number" id="rate" placeholder="Example: 12" min="0" step="any">
+
+<label for="years">Investment Period (Years)</label>
+<input type="number" id="years" placeholder="Example: 10" min="1" max="100" step="any">
+
+<button onclick="calculateSIP()">Calculate SIP Returns</button>
+
+<div class="result" id="result">
+<h2>Your SIP Investment Summary</h2>
+
+<div class="main-result">
+<span>Estimated Future Value</span>
+<strong id="future">₹0</strong>
+</div>
+
+<div class="result-row">
+<span>Total Invested Amount</span>
+<strong id="invested">₹0</strong>
+</div>
+
+<div class="result-row">
+<span>Estimated Returns</span>
+<strong id="returns">₹0</strong>
+</div>
+
+<div class="result-row">
+<span>Investment Duration</span>
+<strong id="duration">0 years</strong>
+</div>
+
+<p class="note">
+This is an illustrative estimate, not a guaranteed return. Actual mutual fund returns depend on market performance, expenses and investment conditions.
+</p>
+</div>
+</div>
+
+<section>
+<h2>What is SIP?</h2>
+<p>
+SIP stands for Systematic Investment Plan. It allows investors to invest a fixed amount regularly, usually every month, in a mutual fund scheme.
+</p>
+</section>
+
+<section>
+<h2>How to Use the SIP Calculator</h2>
+<ul>
+<li>Enter your monthly investment amount.</li>
+<li>Enter an assumed annual rate of return.</li>
+<li>Choose your investment duration in years.</li>
+<li>Click Calculate SIP Returns.</li>
+<li>View your estimated investment value and returns.</li>
+</ul>
+</section>
+
+<section>
+<h2>SIP Calculator Formula</h2>
+<p>
+For monthly investments made at the end of each month:
+</p>
+<p>
+FV = P × [((1 + i)<sup>n</sup> − 1) ÷ i] × (1 + i)
+</p>
+<p>
+P = Monthly investment, i = Monthly rate of return, n = Total number of monthly investments.
+</p>
+<p>
+When the assumed return is zero, the future value equals the total amount invested.
+</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is this SIP Calculator free?</h3>
+<p>Yes, this calculator is free to use.</p>
+
+<h3>2. Are SIP returns guaranteed?</h3>
+<p>No. Mutual fund returns are market-linked and are not guaranteed.</p>
+
+<h3>3. Can I change the expected return?</h3>
+<p>Yes. You can enter different assumed annual return rates to compare estimates.</p>
+
+<h3>4. Does this calculator include taxes and fees?</h3>
+<p>No. The estimate does not include taxes, exit loads or fund expenses.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateSIP(){
+
+const monthly = Number(document.getElementById("monthly").value);
+const annualRate = Number(document.getElementById("rate").value);
+const years = Number(document.getElementById("years").value);
+const currency = document.getElementById("currency").value;
+
+if(!Number.isFinite(monthly) || monthly <= 0){
+alert("Please enter a valid monthly investment.");
+return;
+}
+
+if(!Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100){
+alert("Please enter an annual return between 0 and 100%.");
+return;
+}
+
+if(!Number.isFinite(years) || years <= 0 || years > 100){
+alert("Please enter an investment period between 1 and 100 years.");
+return;
+}
+
+const months = Math.round(years * 12);
+const monthlyRate = Math.pow(1 + annualRate / 100, 1/12) - 1;
+
+let futureValue;
+
+if(monthlyRate === 0){
+futureValue = monthly * months;
+}else{
+futureValue = monthly *
+((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
+(1 + monthlyRate);
+}
+
+const totalInvested = monthly * months;
+const estimatedReturns = futureValue - totalInvested;
+
+const formatter = new Intl.NumberFormat("en-IN",{
+maximumFractionDigits:2,
+minimumFractionDigits:2
+});
+
+function money(value){
+return currency + formatter.format(value);
+}
+
+document.getElementById("future").textContent = money(futureValue);
+document.getElementById("invested").textContent = money(totalInvested);
+document.getElementById("returns").textContent = money(estimatedReturns);
+document.getElementById("duration").textContent =
+years + (years === 1 ? " year" : " years");
+
+document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
