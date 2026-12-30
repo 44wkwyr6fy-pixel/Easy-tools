@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Time Calculator - Add and Subtract Time | EasyTools</title>
+<meta name="description" content="Use our free Time Calculator to add or subtract hours, minutes and seconds. Calculate total time quickly and easily.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/time-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
+header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
+header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
+.container{max-width:760px;margin:30px auto;padding:0 16px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+h1{font-size:27px;margin-bottom:10px}
+.intro{color:#64748b;margin-bottom:22px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#1055bd}
+.result{display:none;margin-top:25px;padding:20px;background:#eff6ff;border-radius:12px}
+.result h2{font-size:21px;margin-bottom:15px}
+.main-result{background:#dbeafe;padding:18px;border-radius:10px;text-align:center;margin-bottom:15px}
+.main-result span{display:block;color:#475569;font-size:14px}
+.main-result strong{font-size:30px;color:#1455b8}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #d5e2f2}
+.result-row:last-child{border-bottom:0}
+.result-row strong{text-align:right}
+.note{font-size:13px;color:#64748b;margin-top:15px}
+section{background:white;padding:22px;border-radius:13px;margin-top:20px}
+section h2{font-size:21px;margin-bottom:10px}
+section p,section li{color:#475569;margin-bottom:9px}
+section ul{padding-left:20px}
+footer{text-align:center;padding:25px 15px;color:#64748b}
+footer a{color:#1769e0;text-decoration:none;margin:0 7px}
+@media(max-width:500px){.card{padding:18px}h1{font-size:23px}.result-row{font-size:14px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html">EasyTools</a>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h1>Time Calculator</h1>
+<p class="intro">
+Add or subtract hours, minutes and seconds with our free Time Calculator.
+</p>
+
+<label for="operation">Calculation Type</label>
+<select id="operation">
+<option value="add">Add Time</option>
+<option value="subtract">Subtract Time</option>
+</select>
+
+<h2 style="margin-top:22px">First Time</h2>
+
+<label for="h1">Hours</label>
+<input type="number" id="h1" placeholder="Enter hours" min="0" step="1" value="0">
+
+<label for="m1">Minutes</label>
+<input type="number" id="m1" placeholder="Enter minutes" min="0" max="59" step="1" value="0">
+
+<label for="s1">Seconds</label>
+<input type="number" id="s1" placeholder="Enter seconds" min="0" max="59" step="1" value="0">
+
+<h2 style="margin-top:22px">Second Time</h2>
+
+<label for="h2">Hours</label>
+<input type="number" id="h2" placeholder="Enter hours" min="0" step="1" value="0">
+
+<label for="m2">Minutes</label>
+<input type="number" id="m2" placeholder="Enter minutes" min="0" max="59" step="1" value="0">
+
+<label for="s2">Seconds</label>
+<input type="number" id="s2" placeholder="Enter seconds" min="0" max="59" step="1" value="0">
+
+<button onclick="calculateTime()">Calculate Time</button>
+
+<div class="result" id="result">
+<h2>Calculation Result</h2>
+
+<div class="main-result">
+<span>Result</span>
+<strong id="formatted">00:00:00</strong>
+</div>
+
+<div class="result-row">
+<span>Total Hours</span>
+<strong id="totalHours">0</strong>
+</div>
+
+<div class="result-row">
+<span>Total Minutes</span>
+<strong id="totalMinutes">0</strong>
+</div>
+
+<div class="result-row">
+<span>Total Seconds</span>
+<strong id="totalSeconds">0</strong>
+</div>
+
+<p class="note" id="note"></p>
+</div>
+</div>
+
+<section>
+<h2>What is a Time Calculator?</h2>
+<p>
+A Time Calculator helps you add or subtract different time durations. It is useful for work hours, study schedules, travel planning and everyday calculations.
+</p>
+</section>
+
+<section>
+<h2>How to Use the Time Calculator</h2>
+<ul>
+<li>Select Add Time or Subtract Time.</li>
+<li>Enter the first time in hours, minutes and seconds.</li>
+<li>Enter the second time.</li>
+<li>Click Calculate Time.</li>
+<li>View the result in hours, minutes and seconds.</li>
+</ul>
+</section>
+
+<section>
+<h2>Time Calculation Rules</h2>
+<p>
+1 hour = 60 minutes
+</p>
+<p>
+1 minute = 60 seconds
+</p>
+<p>
+1 hour = 3,600 seconds
+</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is this Time Calculator free?</h3>
+<p>Yes, it is completely free to use.</p>
+
+<h3>2. Can I subtract time?</h3>
+<p>Yes, choose Subtract Time to calculate the difference between two durations.</p>
+
+<h3>3. Can the result exceed 24 hours?</h3>
+<p>Yes. The calculator displays total hours without limiting the result to a 24-hour clock.</p>
+
+<h3>4. Does it support seconds?</h3>
+<p>Yes, you can calculate hours, minutes and seconds.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateTime(){
+
+const ids = ["h1","m1","s1","h2","m2","s2"];
+const values = {};
+
+for(const id of ids){
+const field = document.getElementById(id);
+const value = Number(field.value);
+
+if(field.value.trim() === "" || !Number.isFinite(value) || value < 0 || !Number.isInteger(value)){
+alert("Please enter valid non-negative whole numbers.");
+return;
+}
+
+values[id] = value;
+}
+
+if(values.m1 > 59 || values.m2 > 59 || values.s1 > 59 || values.s2 > 59){
+alert("Minutes and seconds must be between 0 and 59.");
+return;
+}
+
+const firstTotal =
+values.h1 * 3600 + values.m1 * 60 + values.s1;
+
+const secondTotal =
+values.h2 * 3600 + values.m2 * 60 + values.s2;
+
+const operation = document.getElementById("operation").value;
+
+let result;
+
+if(operation === "add"){
+result = firstTotal + secondTotal;
+}else{
+result = firstTotal - secondTotal;
+}
+
+const sign = result < 0 ? "-" : "";
+const absolute = Math.abs(result);
+
+const hours = Math.floor(absolute / 3600);
+const minutes = Math.floor((absolute % 3600) / 60);
+const seconds = absolute % 60;
+
+const formatted =
+sign +
+String(hours).padStart(2,"0") + ":" +
+String(minutes).padStart(2,"0") + ":" +
+String(seconds).padStart(2,"0");
+
+document.getElementById("formatted").textContent = formatted;
+document.getElementById("totalHours").textContent =
+sign + (absolute / 3600).toFixed(4);
+document.getElementById("totalMinutes").textContent =
+sign + (absolute / 60).toFixed(2);
+document.getElementById("totalSeconds").textContent =
+result.toLocaleString("en-IN");
+
+document.getElementById("note").textContent =
+result < 0 ? "The result is negative because the second duration is greater than the first." : "Calculation completed successfully.";
+
+document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
