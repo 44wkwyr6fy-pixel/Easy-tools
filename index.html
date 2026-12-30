@@ -472,7 +472,7 @@ body.dark .cat-icon{
  border-radius:40px;
  padding:5px 7px 5px 17px;
  box-shadow:var(--shadow);
- margin-bottom:16px;
+ margin-bottom:10px;
 }
 
 .search-symbol{
@@ -497,7 +497,29 @@ body.dark .cat-icon{
  color:white;
  padding:10px 17px;
  cursor:pointer;
- font-size:18px;
+ font-size:13px;
+ font-weight:800;
+ transition:.2s;
+}
+
+.search-box button:hover{
+ background:#0744c9;
+ transform:scale(1.03);
+}
+
+.search-info{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin:0 8px 15px;
+ color:var(--muted);
+ font-size:12px;
+ font-weight:700;
+}
+
+.search-info strong{
+ color:var(--accent);
 }
 
 /* TOOL SECTIONS */
@@ -793,9 +815,10 @@ footer p{font-size:12px;margin-bottom:12px}
   font-size:31px;
  }
 
- .search-box{margin-bottom:12px;padding:4px 5px 4px 12px}
+ .search-box{margin-bottom:8px;padding:4px 5px 4px 12px}
  .search-box input{font-size:12px;padding:8px}
- .search-box button{padding:8px 12px;font-size:15px}
+ .search-box button{padding:8px 12px;font-size:12px}
+ .search-info{font-size:10px;margin:0 5px 12px}
 
  .section{
   padding:12px 9px;
@@ -926,7 +949,12 @@ footer p{font-size:12px;margin-bottom:12px}
 <div class="search-box">
  <span class="search-symbol">⌕</span>
  <input type="search" id="toolSearch" placeholder="Search your tool..." aria-label="Search tools">
- <button type="button" aria-label="Search">⌕</button>
+ <button type="button" id="searchButton">Search</button>
+</div>
+
+<div class="search-info">
+ <span id="toolCount">33 tools available</span>
+ <span id="searchStatus">Explore all tools</span>
 </div>
 
 <!-- POPULAR CALCULATORS -->
@@ -1249,38 +1277,80 @@ darkButton.addEventListener("click",function(){
  setTheme("dark");
 });
 
-/* SEARCH */
+/* SEARCH AND TOOL COUNTER */
 
 const searchInput = document.getElementById("toolSearch");
+const searchButton = document.getElementById("searchButton");
 const toolCards = document.querySelectorAll(".tool-card");
 const sections = document.querySelectorAll(".section");
 const noResults = document.getElementById("noResults");
+const toolCount = document.getElementById("toolCount");
+const searchStatus = document.getElementById("searchStatus");
 
-searchInput.addEventListener("input",function(){
- const value = this.value.toLowerCase().trim();
+const totalTools = toolCards.length;
+
+function searchTools(){
+
+ const value = searchInput.value.toLowerCase().trim();
  let visibleCount = 0;
 
  toolCards.forEach(function(card){
-  const matches = card.innerText.toLowerCase().includes(value);
+
+  const cardText = card.innerText.toLowerCase();
+  const matches = cardText.includes(value);
+
   card.style.display = matches ? "" : "none";
 
-  if(matches) visibleCount++;
+  if(matches){
+   visibleCount++;
+  }
  });
 
  sections.forEach(function(section){
+
   const cards = section.querySelectorAll(".tool-card");
   let visibleCards = 0;
 
   cards.forEach(function(card){
+
    if(card.style.display !== "none"){
     visibleCards++;
    }
   });
 
-  section.style.display = visibleCards ? "" : "none";
+  section.style.display = visibleCards > 0 ? "" : "none";
  });
 
- noResults.style.display = visibleCount ? "none" : "block";
+ noResults.style.display = visibleCount > 0 ? "none" : "block";
+
+ if(value === ""){
+  toolCount.textContent = totalTools + " tools available";
+  searchStatus.textContent = "Explore all tools";
+ }else{
+  toolCount.textContent = visibleCount + " tools found";
+  searchStatus.textContent = 'Results for "' + value + '"';
+ }
+}
+
+/* LIVE SEARCH */
+
+searchInput.addEventListener("input",searchTools);
+
+/* SEARCH BUTTON */
+
+searchButton.addEventListener("click",function(){
+ searchTools();
+ searchInput.focus();
+});
+
+/* ENTER KEY SEARCH */
+
+searchInput.addEventListener("keydown",function(event){
+ if(event.key === "Enter"){
+  event.preventDefault();
+  searchTools();
+  searchInput.blur();
+ }
 });
 
 /* CATEGORY ACTIVE STATE */
@@ -1288,7 +1358,9 @@ searchInput.addEventListener("input",function(){
 const categoryLinks = document.querySelectorAll(".category-link");
 
 categoryLinks.forEach(function(link){
+
  link.addEventListener("click",function(){
+
   categoryLinks.forEach(function(item){
    item.classList.remove("active");
   });
@@ -1296,6 +1368,10 @@ categoryLinks.forEach(function(link){
   this.classList.add("active");
  });
 });
+
+/* INITIAL TOOL COUNT */
+
+toolCount.textContent = totalTools + " tools available";
 </script>
 
 </body>
