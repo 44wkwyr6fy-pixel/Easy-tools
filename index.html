@@ -763,7 +763,6 @@ footer p {
 
   <div class="tool-grid" id="calculatorGrid">
 
-    <!-- PERCENTAGE -->
     <a href="percentage-calculator.html" class="tool-card">
       <div class="tool-icon icon-pink">
         <svg viewBox="0 0 60 60">
@@ -783,7 +782,6 @@ footer p {
       <span class="tool-arrow">›</span>
     </a>
 
-    <!-- BITCOIN -->
     <a href="bitcoin-calculator.html" class="tool-card">
       <div class="tool-icon icon-orange">
         <svg viewBox="0 0 60 60">
@@ -802,7 +800,6 @@ footer p {
       <span class="tool-arrow">›</span>
     </a>
 
-    <!-- BMI -->
     <a href="bmi-calculator.html" class="tool-card">
       <div class="tool-icon icon-blue">
         <svg viewBox="0 0 60 60">
@@ -821,7 +818,6 @@ footer p {
       <span class="tool-arrow">›</span>
     </a>
 
-    <!-- SIMPLE INTEREST -->
     <a href="simple-interest-calculator.html" class="tool-card">
       <div class="tool-icon icon-green">
         <svg viewBox="0 0 60 60">
@@ -839,7 +835,6 @@ footer p {
       <span class="tool-arrow">›</span>
     </a>
 
-    <!-- COMPOUND INTEREST -->
     <a href="compound-interest-calculator.html" class="tool-card">
       <div class="tool-icon icon-purple">
         <svg viewBox="0 0 60 60">
@@ -858,7 +853,6 @@ footer p {
       <span class="tool-arrow">›</span>
     </a>
 
-    <!-- GST -->
     <a href="gst-calculator.html" class="tool-card">
       <div class="tool-icon icon-yellow">
         <svg viewBox="0 0 60 60">
@@ -909,7 +903,6 @@ footer p {
     <h2>🖼️ Image Tools</h2>
     <div class="coming-grid">
 
-      <!-- ACTIVE IMAGE COMPRESSOR -->
       <a href="image-compressor.html" class="coming-card active-tool">
         <span class="emoji">📸</span>
         <h3>Image Compressor</h3>
@@ -1008,17 +1001,26 @@ footer p {
 </footer>
 
 <script>
+/* SEARCH ALL TOOL CARDS */
+
 const searchInput = document.getElementById("toolSearch");
-const toolCards = document.querySelectorAll(".tool-card, .active-tool");
+const toolCards = document.querySelectorAll(".tool-card, .coming-card");
 
 searchInput.addEventListener("input", function () {
   const searchValue = this.value.toLowerCase().trim();
 
   toolCards.forEach(function(card) {
     const cardText = card.innerText.toLowerCase();
-    card.style.display = cardText.includes(searchValue) ? "flex" : "none";
+
+    if (cardText.includes(searchValue)) {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
   });
 });
+
+/* SIDEBAR ACTIVE CATEGORY */
 
 const categoryLinks = document.querySelectorAll(".sidebar a");
 
@@ -1027,6 +1029,7 @@ categoryLinks.forEach(function(link) {
     categoryLinks.forEach(function(item) {
       item.classList.remove("active");
     });
+
     this.classList.add("active");
   });
 });
