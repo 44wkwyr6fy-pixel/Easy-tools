@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Split PDF Online Free - Extract PDF Pages | EasyTools</title>
+<meta name="description" content="Split PDF files online for free. Extract selected pages from a PDF and download them as a separate PDF document using EasyTools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/split-pdf.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f5f7fb;
+ color:#202938;
+}
+header{
+ background:#fff;
+ padding:18px 6%;
+ box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+.logo{
+ font-size:25px;
+ font-weight:800;
+ color:#2563eb;
+ text-decoration:none;
+}
+nav{margin-top:10px}
+nav a{
+ color:#475569;
+ text-decoration:none;
+ margin-right:16px;
+ font-size:14px;
+}
+.container{
+ max-width:850px;
+ margin:35px auto;
+ padding:0 16px;
+}
+.card{
+ background:#fff;
+ padding:28px;
+ border-radius:16px;
+ box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+h1{
+ text-align:center;
+ font-size:30px;
+ margin:0 0 12px;
+}
+.subtitle{
+ text-align:center;
+ color:#64748b;
+ line-height:1.6;
+ margin-bottom:25px;
+}
+.upload{
+ display:block;
+ border:2px dashed #93b4f5;
+ background:#f5f8ff;
+ border-radius:13px;
+ padding:35px 15px;
+ text-align:center;
+ cursor:pointer;
+}
+.upload:hover{background:#edf3ff}
+.upload-icon{font-size:42px}
+.upload h3{margin:10px 0 6px}
+.upload p{color:#64748b;font-size:14px}
+input[type=file]{display:none}
+button{
+ border:0;
+ border-radius:9px;
+ padding:12px 17px;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:600;
+}
+.primary{background:#2563eb;color:white}
+.primary:hover{background:#1d4ed8}
+.secondary{background:#e8efff;color:#1d4ed8}
+button:disabled{opacity:.5;cursor:not-allowed}
+.file-info{
+ margin-top:22px;
+ padding:15px;
+ background:#eff6ff;
+ border-radius:10px;
+ display:none;
+ line-height:1.6;
+ font-size:14px;
+}
+.extract-section{margin-top:24px;display:none}
+.extract-section h3{font-size:18px}
+.extract-section p{font-size:14px;color:#64748b;line-height:1.6}
+input[type=text]{
+ width:100%;
+ padding:14px;
+ border:1px solid #cbd5e1;
+ border-radius:9px;
+ font-size:15px;
+ margin:8px 0 12px;
+}
+.hint{
+ font-size:12px!important;
+ color:#64748b;
+}
+.action-btn{width:100%;margin-top:15px;padding:15px;font-size:16px}
+.status{
+ display:none;
+ margin-top:18px;
+ padding:13px;
+ border-radius:9px;
+ background:#eff6ff;
+ color:#1d4ed8;
+ line-height:1.5;
+ font-size:14px;
+}
+.status.error{background:#fef2f2;color:#b91c1c}
+.status.success{background:#ecfdf5;color:#047857}
+.info{
+ margin-top:30px;
+ background:#fff;
+ padding:24px;
+ border-radius:14px;
+ line-height:1.7;
+}
+.info h2{font-size:21px}
+.info h3{font-size:17px;margin-top:20px}
+.info p,.info li{color:#526174;font-size:14px}
+footer{
+ text-align:center;
+ padding:25px 15px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{
+ color:#2563eb;
+ text-decoration:none;
+ margin:0 7px;
+}
+@media(max-width:600px){
+ .card{padding:19px}
+ h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">EasyTools</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main class="container">
+
+<div class="card">
+
+<h1>Split PDF Online</h1>
+
+<p class="subtitle">
+Extract selected pages from your PDF and save them as a separate PDF document for free.
+</p>
+
+<label class="upload" for="pdfInput">
+<div class="upload-icon">📄</div>
+<h3>Select PDF File</h3>
+<p>Choose a PDF document from your device</p>
+<button type="button" class="primary">Choose PDF</button>
+<p>Maximum file size: 20 MB</p>
+</label>
+
+<input type="file" id="pdfInput" accept="application/pdf,.pdf">
+
+<div class="file-info" id="fileInfo"></div>
+
+<div class="extract-section" id="extractSection">
+
+<h3>Select Pages to Extract</h3>
+
+<p>
+Enter the page numbers or page ranges you want to extract.
+</p>
+
+<label for="pageInput"><strong>Page numbers</strong></label>
+
+<input
+type="text"
+id="pageInput"
+placeholder="Example: 1-3, 5, 8"
+autocomplete="off"
+>
+
+<p class="hint">
+Example: Enter 1-3, 5, 8 to extract pages 1, 2, 3, 5 and 8.
+Page numbers must be within the total number of pages.
+</p>
+
+<button class="secondary" id="allPagesBtn">
+Select All Pages
+</button>
+
+<button class="primary action-btn" id="splitBtn">
+Split PDF & Download
+</button>
+
+</div>
+
+<div class="status" id="status"></div>
+
+</div>
+
+<section class="info">
+
+<h2>How to Split PDF Files Online</h2>
+
+<ol>
+<li>Upload your PDF document.</li>
+<li>Check the total number of pages.</li>
+<li>Enter the page numbers or ranges you want to extract.</li>
+<li>Click the Split PDF button.</li>
+<li>Download your new PDF document.</li>
+</ol>
+
+<h3>Free PDF Page Extractor</h3>
+
+<p>
+EasyTools makes it simple to extract selected pages from a PDF.
+Choose individual pages or page ranges and create a separate PDF file.
+</p>
+
+<h3>Are my PDF files uploaded?</h3>
+
+<p>
+Your PDF is processed locally in your browser. It is not sent to an EasyTools server.
+The PDF processing library is loaded from a third-party CDN.
+</p>
+
+<h3>Frequently Asked Questions</h3>
+
+<h3>1. Is this PDF splitter free?</h3>
+<p>Yes, you can split PDF files for free using EasyTools.</p>
+
+<h3>2. Can I extract specific pages?</h3>
+<p>Yes. Enter individual page numbers or ranges such as 1-3, 5, 8.</p>
+
+<h3>3. Can I extract multiple page ranges?</h3>
+<p>Yes. You can enter multiple page numbers and ranges separated by commas.</p>
+
+<h3>4. Do I need to install software?</h3>
+<p>No. This tool works directly in your browser.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms</a>
+<a href="contact.html">Contact</a>
+</footer>
+
+<script>
+const pdfInput = document.getElementById("pdfInput");
+const fileInfo = document.getElementById("fileInfo");
+const extractSection = document.getElementById("extractSection");
+const pageInput = document.getElementById("pageInput");
+const splitBtn = document.getElementById("splitBtn");
+const statusBox = document.getElementById("status");
+
+let selectedFile = null;
+let totalPages = 0;
+
+function showStatus(message,type=""){
+ statusBox.textContent = message;
+ statusBox.className = "status " + type;
+ statusBox.style.display = "block";
+}
+
+function hideStatus(){
+ statusBox.style.display = "none";
+}
+
+function formatSize(bytes){
+ return (bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+pdfInput.addEventListener("change",async()=>{
+ const file = pdfInput.files[0];
+
+ selectedFile = null;
+ totalPages = 0;
+ extractSection.style.display = "none";
+ fileInfo.style.display = "none";
+ hideStatus();
+
+ if(!file)return;
+
+ const isPdf = file.type === "application/pdf" ||
+               file.name.toLowerCase().endsWith(".pdf");
+
+ if(!isPdf){
+  showStatus("Please select a valid PDF file.","error");
+  pdfInput.value = "";
+  return;
+ }
+
+ if(file.size > 20*1024*1024){
+  showStatus("File size exceeds the 20 MB limit.","error");
+  pdfInput.value = "";
+  return;
+ }
+
+ if(typeof PDFLib === "undefined"){
+  showStatus("PDF library could not load. Please check your internet connection.","error");
+  return;
+ }
+
+ selectedFile = file;
+ fileInfo.style.display = "block";
+ fileInfo.textContent = "Reading PDF document...";
+
+ try{
+  const bytes = await file.arrayBuffer();
+  const pdf = await PDFLib.PDFDocument.load(bytes);
+  totalPages = pdf.getPageCount();
+
+  fileInfo.textContent =
+   "File: " + file.name +
+   " | Size: " + formatSize(file.size) +
+   " | Total pages: " + totalPages;
+
+  pageInput.value = "";
+  extractSection.style.display = "block";
+
+ }catch(error){
+  console.error(error);
+  selectedFile = null;
+  fileInfo.textContent = "Unable to read this PDF. It may be damaged or password-protected.";
+  showStatus("Could not open this PDF. Please select another file.","error");
+ }
+});
+
+document.getElementById("allPagesBtn").addEventListener("click",()=>{
+ if(totalPages > 0){
+  pageInput.value = "1-" + totalPages;
+  hideStatus();
+ }
+});
+
+function parsePages(input,maxPages){
+ const parts = input.split(",");
+ const pages = [];
+ const seen = new Set();
+
+ if(!input.trim())throw new Error("Please enter page numbers.");
+
+ for(const part of parts){
+  const value = part.trim();
+
+  if(!value)throw new Error("Please check your page range.");
+
+  const match = value.match(/^(\d+)\s*(?:-\s*(\d+))?$/);
+
+  if(!match)throw new Error("Invalid format. Use a format like 1-3, 5, 8.");
+
+  const start = Number(match[1]);
+  const end = match[2] ? Number(match[2]) : start;
+
+  if(start < 1 || end < 1 || start > maxPages || end > maxPages){
+   throw new Error("Page numbers must be between 1 and " + maxPages + ".");
+  }
+
+  if(start > end){
+   throw new Error("Please enter page ranges in ascending order, such as 2-5.");
+  }
+
+  for(let page=start;page<=end;page++){
+   if(!seen.has(page)){
+    seen.add(page);
+    pages.push(page-1);
+   }
+  }
+ }
+
+ return pages;
+}
+
+splitBtn.addEventListener("click",async()=>{
+ if(!selectedFile || !totalPages){
+  showStatus("Please upload a PDF file first.","error");
+  return;
+ }
+
+ let pageIndices;
+
+ try{
+  pageIndices = parsePages(pageInput.value,totalPages);
+ }catch(error){
+  showStatus(error.message,"error");
+  return;
+ }
+
+ if(!pageIndices.length){
+  showStatus("Please select at least one page.","error");
+  return;
+ }
+
+ if(typeof PDFLib === "undefined"){
+  showStatus("PDF library is unavailable. Please refresh and try again.","error");
+  return;
+ }
+
+ splitBtn.disabled = true;
+ splitBtn.textContent = "Processing PDF...";
+
+ try{
+  showStatus("Extracting selected pages...");
+
+  const bytes = await selectedFile.arrayBuffer();
+  const sourcePdf = await PDFLib.PDFDocument.load(bytes);
+
+  const newPdf = await PDFLib.PDFDocument.create();
+
+  const copiedPages = await newPdf.copyPages(sourcePdf,pageIndices);
+
+  copiedPages.forEach(page=>{
+   newPdf.addPage(page);
+  });
+
+  const pdfBytes = await newPdf.save();
+
+  const blob = new Blob([pdfBytes],{
+   type:"application/pdf"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "easytools-split-pages.pdf";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  showStatus(
+   "Success! Your PDF with " + pageIndices.length +
+   " selected page(s) has been downloaded.",
+   "success"
+  );
+
+ }catch(error){
+  console.error(error);
+  showStatus(
+   "Unable to split this PDF. It may be damaged, encrypted or unsupported.",
+   "error"
+  );
+ }finally{
+  splitBtn.disabled = false;
+  splitBtn.textContent = "Split PDF & Download";
+ }
+});
+</script>
+
+</body>
+</html>
