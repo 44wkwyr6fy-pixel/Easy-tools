@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loan EMI Calculator - Calculate Monthly EMI | EasyTools</title>
+<meta name="description" content="Calculate your monthly loan EMI, total interest and total repayment with our free Loan EMI Calculator. Simple, fast and easy to use.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/loan-emi-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+color:#172033;
+line-height:1.6;
+}
+header{
+background:#142b4a;
+color:white;
+padding:22px 16px;
+text-align:center;
+}
+header a{
+color:white;
+text-decoration:none;
+font-size:25px;
+font-weight:bold;
+}
+.container{
+max-width:760px;
+margin:30px auto;
+padding:0 16px;
+}
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+h1{
+font-size:27px;
+margin-bottom:10px;
+}
+.intro{
+color:#64748b;
+margin-bottom:22px;
+}
+label{
+display:block;
+font-weight:bold;
+margin:15px 0 7px;
+}
+input,select{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+background:white;
+}
+button{
+width:100%;
+padding:14px;
+margin-top:20px;
+border:0;
+border-radius:9px;
+background:#1769e0;
+color:white;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#1055bd}
+.result{
+display:none;
+margin-top:25px;
+padding:20px;
+background:#eff6ff;
+border-radius:12px;
+}
+.result h2{
+font-size:21px;
+margin-bottom:15px;
+}
+.main-result{
+background:#dbeafe;
+padding:18px;
+border-radius:10px;
+text-align:center;
+margin-bottom:15px;
+}
+.main-result span{
+display:block;
+color:#475569;
+font-size:14px;
+}
+.main-result strong{
+font-size:30px;
+color:#1455b8;
+}
+.result-row{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:11px 0;
+border-bottom:1px solid #d5e2f2;
+}
+.result-row:last-child{border-bottom:0}
+.result-row strong{text-align:right}
+.note{
+font-size:13px;
+color:#64748b;
+margin-top:15px;
+}
+section{
+background:white;
+padding:22px;
+border-radius:13px;
+margin-top:20px;
+}
+section h2{font-size:21px;margin-bottom:10px}
+section p,section li{color:#475569;margin-bottom:9px}
+section ul{padding-left:20px}
+footer{
+text-align:center;
+padding:25px 15px;
+color:#64748b;
+}
+footer a{
+color:#1769e0;
+text-decoration:none;
+margin:0 7px;
+}
+@media(max-width:500px){
+.card{padding:18px}
+h1{font-size:23px}
+.result-row{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html">EasyTools</a>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h1>Loan EMI Calculator</h1>
+<p class="intro">
+Calculate your monthly loan EMI, total interest and total repayment instantly.
+</p>
+
+<label for="currency">Currency</label>
+<select id="currency">
+<option value="₹">Indian Rupee (₹)</option>
+<option value="$">US Dollar ($)</option>
+<option value="€">Euro (€)</option>
+<option value="£">British Pound (£)</option>
+</select>
+
+<label for="amount">Loan Amount</label>
+<input type="number" id="amount" placeholder="Enter loan amount" min="1" step="any">
+
+<label for="rate">Annual Interest Rate (%)</label>
+<input type="number" id="rate" placeholder="Example: 8.5" min="0" step="any">
+
+<label for="years">Loan Tenure (Years)</label>
+<input type="number" id="years" placeholder="Enter years" min="0" step="any">
+
+<label for="months">Additional Months (Optional)</label>
+<input type="number" id="months" placeholder="Example: 6" min="0" max="11" step="1" value="0">
+
+<button onclick="calculateEMI()">Calculate EMI</button>
+
+<div class="result" id="result">
+<h2>Your Loan Summary</h2>
+
+<div class="main-result">
+<span>Monthly EMI</span>
+<strong id="emi">₹0</strong>
+</div>
+
+<div class="result-row">
+<span>Loan Amount</span>
+<strong id="principal">₹0</strong>
+</div>
+
+<div class="result-row">
+<span>Total Interest</span>
+<strong id="interest">₹0</strong>
+</div>
+
+<div class="result-row">
+<span>Total Repayment</span>
+<strong id="total">₹0</strong>
+</div>
+
+<div class="result-row">
+<span>Loan Tenure</span>
+<strong id="duration">0 months</strong>
+</div>
+
+<p class="note">
+This is an estimate. Actual EMI may vary depending on lender terms, fees and repayment conditions.
+</p>
+</div>
+
+</div>
+
+<section>
+<h2>What is Loan EMI?</h2>
+<p>
+EMI stands for Equated Monthly Instalment. It is the fixed amount a borrower generally pays every month to repay a loan over an agreed period.
+</p>
+</section>
+
+<section>
+<h2>How to Use the Loan EMI Calculator</h2>
+<ul>
+<li>Enter the total loan amount.</li>
+<li>Enter the annual interest rate.</li>
+<li>Choose the loan tenure in years and additional months.</li>
+<li>Click Calculate EMI.</li>
+<li>View your monthly EMI, total interest and total repayment.</li>
+</ul>
+</section>
+
+<section>
+<h2>Loan EMI Formula</h2>
+<p>
+EMI = P × R × (1 + R)<sup>N</sup> ÷ [(1 + R)<sup>N</sup> − 1]
+</p>
+<p>
+P = Principal loan amount, R = Monthly interest rate, and N = Total number of monthly instalments.
+</p>
+<p>
+For a zero-interest loan, EMI is calculated by dividing the principal amount by the number of months.
+</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is this Loan EMI Calculator free?</h3>
+<p>Yes, you can use this calculator for free.</p>
+
+<h3>2. Does it calculate total interest?</h3>
+<p>Yes, it displays estimated total interest and total repayment.</p>
+
+<h3>3. Can I calculate a home loan or personal loan EMI?</h3>
+<p>Yes. You can use it for home loans, personal loans, car loans and other standard reducing-balance loans.</p>
+
+<h3>4. Is the result guaranteed by a bank?</h3>
+<p>No. This is an estimate. Your lender may use different terms, fees or calculation methods.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateEMI(){
+
+const amount = Number(document.getElementById("amount").value);
+const annualRate = Number(document.getElementById("rate").value);
+const years = Number(document.getElementById("years").value);
+const extraMonths = Number(document.getElementById("months").value);
+const currency = document.getElementById("currency").value;
+
+if(!Number.isFinite(amount) || amount <= 0){
+alert("Please enter a valid loan amount.");
+return;
+}
+
+if(!Number.isFinite(annualRate) || annualRate < 0){
+alert("Please enter a valid interest rate.");
+return;
+}
+
+if(!Number.isFinite(years) || years < 0 ||
+!Number.isInteger(extraMonths) || extraMonths < 0 ||
+extraMonths > 11){
+alert("Please enter a valid loan tenure.");
+return;
+}
+
+const totalMonths = Math.round(years * 12) + extraMonths;
+
+if(totalMonths <= 0 || totalMonths > 600){
+alert("Loan tenure must be between 1 and 600 months.");
+return;
+}
+
+const monthlyRate = annualRate / 12 / 100;
+
+let emi;
+
+if(monthlyRate === 0){
+emi = amount / totalMonths;
+}else{
+const factor = Math.pow(1 + monthlyRate, totalMonths);
+emi = amount * monthlyRate * factor / (factor - 1);
+}
+
+const totalPayment = emi * totalMonths;
+const totalInterest = totalPayment - amount;
+
+const formatter = new Intl.NumberFormat("en-IN",{
+maximumFractionDigits:2,
+minimumFractionDigits:2
+});
+
+function money(value){
+return currency + formatter.format(value);
+}
+
+document.getElementById("emi").textContent = money(emi);
+document.getElementById("principal").textContent = money(amount);
+document.getElementById("interest").textContent = money(totalInterest);
+document.getElementById("total").textContent = money(totalPayment);
+document.getElementById("duration").textContent =
+totalMonths + (totalMonths === 1 ? " month" : " months");
+
+document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
