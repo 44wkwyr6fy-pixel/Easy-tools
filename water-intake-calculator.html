@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Water Intake Calculator - Daily Water Needs | EasyTools</title>
+<meta name="description" content="Calculate your estimated daily water intake based on body weight, activity level and climate with our free Water Intake Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/water-intake-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.6;
+}
+header{
+background:white;
+padding:17px 5%;
+box-shadow:0 2px 12px rgba(0,0,0,.05);
+}
+.header-inner{
+max-width:1050px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-size:25px;
+font-weight:800;
+color:#2563eb;
+text-decoration:none;
+}
+.home-link{
+text-decoration:none;
+color:#334155;
+font-weight:600;
+}
+.container{
+max-width:850px;
+margin:35px auto;
+padding:0 16px;
+}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:32px;margin-bottom:8px}
+.intro p{color:#64748b}
+.calculator{
+background:white;
+padding:27px;
+border-radius:16px;
+box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+.field label{
+display:block;
+font-weight:700;
+margin-bottom:7px;
+font-size:14px;
+}
+.field input,.field select{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+background:white;
+outline:none;
+}
+.field input:focus,.field select:focus{border-color:#2563eb}
+.calculate{
+width:100%;
+margin-top:24px;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+}
+.calculate:hover{background:#1d4ed8}
+.result{
+display:none;
+margin-top:25px;
+padding:22px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+border-radius:12px;
+text-align:center;
+}
+.result h2{font-size:20px;color:#1e40af}
+.water-number{
+font-size:43px;
+font-weight:800;
+color:#2563eb;
+margin:8px 0;
+}
+.result p{color:#334155}
+.result-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px;
+}
+.detail{
+background:white;
+padding:14px;
+border-radius:9px;
+}
+.detail strong{
+display:block;
+font-size:20px;
+color:#1e40af;
+}
+.info{
+background:white;
+margin-top:25px;
+padding:25px;
+border-radius:14px;
+}
+.info h2{font-size:21px;margin-bottom:12px}
+.info p,.info li{color:#475569;margin-bottom:10px}
+.info ul{padding-left:20px}
+footer{
+text-align:center;
+padding:30px 15px;
+color:#64748b;
+font-size:14px;
+}
+footer a{color:#2563eb;text-decoration:none}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.intro h1{font-size:26px}
+.calculator{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<a class="logo" href="index.html">EasyTools</a>
+<a class="home-link" href="index.html">Home</a>
+</div>
+</header>
+
+<main class="container">
+
+<div class="intro">
+<h1>Water Intake Calculator</h1>
+<p>Estimate how much water you may need every day.</p>
+</div>
+
+<section class="calculator">
+
+<div class="grid">
+
+<div class="field">
+<label for="weight">Body Weight (kg)</label>
+<input type="number" id="weight" min="20" max="300" step="0.1" placeholder="e.g. 60">
+</div>
+
+<div class="field">
+<label for="activity">Daily Activity Level</label>
+<select id="activity">
+<option value="0">Low activity</option>
+<option value="300">Moderate activity</option>
+<option value="500">High activity / exercise</option>
+</select>
+</div>
+
+<div class="field">
+<label for="climate">Climate</label>
+<select id="climate">
+<option value="0">Cool / Normal</option>
+<option value="250">Warm</option>
+<option value="500">Hot</option>
+</select>
+</div>
+
+<div class="field">
+<label for="unit">Display Unit</label>
+<select id="unit">
+<option value="ml">Millilitres (ml)</option>
+<option value="litres">Litres (L)</option>
+</select>
+</div>
+
+</div>
+
+<button class="calculate" onclick="calculateWater()">Calculate Water Intake</button>
+
+<div class="result" id="result">
+<h2>Your Estimated Daily Water Intake</h2>
+<div class="water-number" id="water">0 L</div>
+<p>Estimated daily fluid target</p>
+
+<div class="result-grid">
+<div class="detail">
+<strong id="glasses">0</strong>
+<small>250 ml Glasses</small>
+</div>
+<div class="detail">
+<strong id="bottles">0</strong>
+<small>1 L Bottles</small>
+</div>
+</div>
+
+<p style="margin-top:18px;font-size:13px">
+This is a general estimate, not a medical prescription.
+</p>
+</div>
+
+</section>
+
+<section class="info">
+
+<h2>Why Is Drinking Water Important?</h2>
+<p>Water helps regulate body temperature, transport nutrients, support digestion and maintain normal body functions.</p>
+
+<h2>How Does This Calculator Work?</h2>
+<ul>
+<li>It estimates a baseline amount using body weight.</li>
+<li>It adds an allowance for selected activity level.</li>
+<li>It adds an allowance for warmer climates.</li>
+<li>It converts the estimated amount into glasses and bottles.</li>
+</ul>
+
+<h2>Tips to Stay Hydrated</h2>
+<ul>
+<li>Drink water regularly throughout the day.</li>
+<li>Drink more when sweating or exercising.</li>
+<li>Include water-rich fruits and vegetables in your diet.</li>
+<li>Pay attention to thirst and urine colour.</li>
+</ul>
+
+<h2>Important Health Information</h2>
+<p>This calculator uses a simplified estimate of 30–35 ml per kg of body weight, with additional amounts for activity and hot weather. Actual fluid needs vary with diet, health, medications and environment. Food and other beverages also contribute to fluid intake. People with kidney, heart or liver conditions, or those advised to restrict fluids, should follow their healthcare professional's guidance. Do not force excessive water intake.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All Rights Reserved.</p>
+<p>
+<a href="about.html">About</a> |
+<a href="contact.html">Contact</a> |
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+function calculateWater(){
+
+const weight = Number(document.getElementById("weight").value);
+const activity = Number(document.getElementById("activity").value);
+const climate = Number(document.getElementById("climate").value);
+const unit = document.getElementById("unit").value;
+
+if(!weight || weight < 20 || weight > 300){
+alert("Please enter a valid body weight between 20 and 300 kg.");
+return;
+}
+
+// Estimate a baseline range using 30–35 ml/kg.
+// Use the midpoint for a simple illustrative estimate.
+const baseWater = weight * 32.5;
+const totalWater = Math.round(baseWater + activity + climate);
+
+const glasses = (totalWater / 250).toFixed(1);
+const bottles = (totalWater / 1000).toFixed(2);
+
+if(unit === "litres"){
+document.getElementById("water").textContent =
+(totalWater / 1000).toFixed(2) + " L";
+}else{
+document.getElementById("water").textContent =
+totalWater.toLocaleString("en-IN") + " ml";
+}
+
+document.getElementById("glasses").textContent = glasses;
+document.getElementById("bottles").textContent = bottles;
+
+document.getElementById("result").style.display = "block";
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+}
+</script>
+
+</body>
+</html>
