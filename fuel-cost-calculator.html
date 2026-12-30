@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fuel Cost Calculator - Calculate Trip Fuel Expenses | EasyTools</title>
+<meta name="description" content="Calculate your trip fuel cost, fuel required and cost per kilometre using our free Fuel Cost Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/fuel-cost-calculator.html">
+
+<!-- Google Analytics 4 - EasyTools -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
+header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
+header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
+.container{max-width:760px;margin:30px auto;padding:0 16px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+h1{font-size:27px;margin-bottom:10px}
+.intro{color:#64748b;margin-bottom:22px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#1055bd}
+.result{display:none;margin-top:25px;padding:20px;background:#eff6ff;border-radius:12px}
+.result h2{font-size:21px;margin-bottom:15px}
+.main-result{background:#dbeafe;padding:18px;border-radius:10px;text-align:center;margin-bottom:15px}
+.main-result span{display:block;color:#475569;font-size:14px}
+.main-result strong{font-size:30px;color:#1455b8}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #d5e2f2}
+.result-row:last-child{border-bottom:0}
+.result-row strong{text-align:right}
+.note{font-size:13px;color:#64748b;margin-top:15px}
+section{background:white;padding:22px;border-radius:13px;margin-top:20px}
+section h2{font-size:21px;margin-bottom:10px}
+section p,section li{color:#475569;margin-bottom:9px}
+section ul{padding-left:20px}
+footer{text-align:center;padding:25px 15px;color:#64748b}
+footer a{color:#1769e0;text-decoration:none;margin:0 7px}
+@media(max-width:500px){.card{padding:18px}h1{font-size:23px}.result-row{font-size:14px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html">EasyTools</a>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h1>Fuel Cost Calculator</h1>
+<p class="intro">
+Calculate how much fuel you need and the estimated cost of your journey.
+</p>
+
+<label for="currency">Currency</label>
+<select id="currency">
+<option value="₹">Indian Rupee (₹)</option>
+<option value="$">US Dollar ($)</option>
+<option value="€">Euro (€)</option>
+<option value="£">British Pound (£)</option>
+</select>
+
+<label for="fuel">Fuel Type</label>
+<select id="fuel">
+<option value="Petrol">Petrol</option>
+<option value="Diesel">Diesel</option>
+<option value="CNG">CNG</option>
+<option value="LPG">LPG</option>
+<option value="Electricity">Electricity</option>
+</select>
+
+<label for="distance">Travel Distance (km)</label>
+<input type="number" id="distance" placeholder="Example: 250" min="0.01" step="any">
+
+<label for="mileage" id="mileageLabel">Vehicle Mileage (km per litre)</label>
+<input type="number" id="mileage" placeholder="Example: 40" min="0.01" step="any">
+
+<label for="price" id="priceLabel">Fuel Price per Litre (₹)</label>
+<input type="number" id="price" placeholder="Example: 100" min="0" step="any">
+
+<button onclick="calculateFuel()">Calculate Fuel Cost</button>
+
+<div class="result" id="result">
+<h2>Your Trip Summary</h2>
+
+<div class="main-result">
+<span>Estimated Total Cost</span>
+<strong id="cost">₹0</strong>
+</div>
+
+<div class="result-row">
+<span>Fuel Required</span>
+<strong id="required">0</strong>
+</div>
+
+<div class="result-row">
+<span>Cost per Kilometre</span>
+<strong id="perKm">₹0</strong>
+</div>
+
+<div class="result-row">
+<span>Travel Distance</span>
+<strong id="tripDistance">0 km</strong>
+</div>
+
+<div class="result-row">
+<span>Fuel Type</span>
+<strong id="fuelType">Petrol</strong>
+</div>
+
+<p class="note">
+This is an estimate based on the mileage and fuel price entered. Actual consumption may vary with traffic, road conditions, driving style and vehicle condition.
+</p>
+</div>
+</div>
+
+<section>
+<h2>What is a Fuel Cost Calculator?</h2>
+<p>
+A Fuel Cost Calculator estimates the fuel required and total fuel expense for a journey using travel distance, vehicle efficiency and fuel price.
+</p>
+</section>
+
+<section>
+<h2>How to Use the Calculator</h2>
+<ul>
+<li>Select your fuel type.</li>
+<li>Enter the total travel distance in kilometres.</li>
+<li>Enter your vehicle's mileage or energy efficiency.</li>
+<li>Enter the price of fuel per litre or unit.</li>
+<li>Click Calculate Fuel Cost to see your estimate.</li>
+</ul>
+</section>
+
+<section>
+<h2>Fuel Cost Formula</h2>
+<p>
+Fuel Required = Distance ÷ Mileage
+</p>
+<p>
+Total Fuel Cost = Fuel Required × Fuel Price
+</p>
+<p>
+Cost per Kilometre = Total Fuel Cost ÷ Distance
+</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is this Fuel Cost Calculator free?</h3>
+<p>Yes, it is free to use.</p>
+
+<h3>2. Can I calculate petrol and diesel costs?</h3>
+<p>Yes. You can select petrol, diesel, CNG, LPG or electricity.</p>
+
+<h3>3. Does the calculator show fuel required?</h3>
+<p>Yes. It estimates the amount of fuel or energy needed for your journey.</p>
+
+<h3>4. Are the fuel prices updated automatically?</h3>
+<p>No. Enter the latest price applicable to your location manually.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EasyTools. All rights reserved.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+const fuelSelect = document.getElementById("fuel");
+
+fuelSelect.addEventListener("change", function(){
+
+const isElectric = this.value === "Electricity";
+const isCNG = this.value === "CNG";
+
+document.getElementById("mileageLabel").textContent =
+isElectric ? "Vehicle Efficiency (km per kWh)" :
+isCNG ? "Vehicle Mileage (km per kg)" :
+"Vehicle Mileage (km per litre)";
+
+document.getElementById("priceLabel").textContent =
+isElectric ? "Electricity Price per kWh" :
+isCNG ? "CNG Price per kg" :
+"Fuel Price per Litre";
+});
+
+function calculateFuel(){
+
+const distance = Number(document.getElementById("distance").value);
+const mileage = Number(document.getElementById("mileage").value);
+const price = Number(document.getElementById("price").value);
+const currency = document.getElementById("currency").value;
+const fuel = document.getElementById("fuel").value;
+
+if(!Number.isFinite(distance) || distance <= 0){
+alert("Please enter a valid travel distance.");
+return;
+}
+
+if(!Number.isFinite(mileage) || mileage <= 0){
+alert("Please enter a valid vehicle mileage or efficiency.");
+return;
+}
+
+if(!Number.isFinite(price) || price < 0){
+alert("Please enter a valid fuel price.");
+return;
+}
+
+const required = distance / mileage;
+const totalCost = required * price;
+const costPerKm = totalCost / distance;
+
+const formatter = new Intl.NumberFormat("en-IN",{
+maximumFractionDigits:2,
+minimumFractionDigits:2
+});
+
+function money(value){
+return currency + formatter.format(value);
+}
+
+document.getElementById("cost").textContent = money(totalCost);
+document.getElementById("required").textContent =
+formatter.format(required) +
+(fuel === "Electricity" ? " kWh" :
+fuel === "CNG" ? " kg" : " litres");
+
+document.getElementById("perKm").textContent = money(costPerKm);
+document.getElementById("tripDistance").textContent =
+formatter.format(distance) + " km";
+document.getElementById("fuelType").textContent = fuel;
+
+document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
