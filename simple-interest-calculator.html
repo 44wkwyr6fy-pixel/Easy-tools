@@ -2,157 +2,455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-RPQXW31MB6');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
 </script>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Simple Interest Calculator - Free Online Calculator | EasyTools</title>
 <meta name="description" content="Calculate simple interest and total amount instantly with our free online simple interest calculator. Enter principal, interest rate and time.">
 <meta name="keywords" content="simple interest calculator, interest calculator, simple interest formula, total amount calculator">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/simple-interest-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box}
+
+:root{
+ --bg:#f5f7fc;
+ --surface:#ffffff;
+ --text:#172033;
+ --muted:#68758c;
+ --border:#e5eaf3;
+ --primary:#635bff;
+ --primary2:#8b5cf6;
+ --soft:#f0efff;
+ --input:#ffffff;
+ --shadow:0 12px 35px rgba(30,41,80,.07);
 }
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #172033;
-    line-height: 1.6;
+
+body.dark{
+ --bg:#080b12;
+ --surface:#111827;
+ --text:#f1f5f9;
+ --muted:#9aa8bd;
+ --border:#263246;
+ --primary:#928bff;
+ --primary2:#a78bfa;
+ --soft:#201d3c;
+ --input:#0c1422;
+ --shadow:0 12px 35px rgba(0,0,0,.22);
 }
-header {
-    background: #102a56;
-    color: white;
-    padding: 20px;
-    text-align: center;
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:background .25s,color .25s;
+ line-height:1.6;
 }
-header h1 {
-    font-size: 27px;
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 6%;
+ background:var(--surface);
+ border-bottom:1px solid var(--border);
 }
-header p {
-    color: #dce8ff;
-    margin-top: 5px;
+
+.brand img{
+ display:block;
+ width:180px;
+ max-width:55vw;
+ height:auto;
 }
-nav {
-    background: white;
-    padding: 13px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+
+.theme-btn{
+ border:1px solid var(--border);
+ background:var(--bg);
+ color:var(--text);
+ width:43px;
+ height:43px;
+ border-radius:13px;
+ font-size:19px;
+ cursor:pointer;
 }
-nav a {
-    color: #174ea6;
-    text-decoration: none;
-    font-weight: bold;
+
+.container{
+ max-width:1050px;
+ margin:auto;
+ padding:32px 20px 55px;
 }
-.container {
-    max-width: 850px;
-    margin: 30px auto;
-    padding: 0 16px;
+
+.back{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ color:var(--primary);
+ text-decoration:none;
+ font-weight:700;
+ font-size:14px;
+ margin-bottom:23px;
 }
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-    margin-bottom: 22px;
+
+.hero{
+ text-align:center;
+ max-width:720px;
+ margin:10px auto 30px;
 }
-h2 {
-    color: #102a56;
-    margin-bottom: 15px;
+
+.eyebrow{
+ display:inline-block;
+ padding:7px 13px;
+ background:var(--soft);
+ color:var(--primary);
+ border-radius:30px;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:.5px;
+ margin-bottom:12px;
 }
-h3 {
-    color: #174ea6;
-    margin: 17px 0 8px;
+
+h1{
+ font-size:clamp(29px,5vw,43px);
+ line-height:1.15;
+ letter-spacing:-1.3px;
+ margin:5px 0 13px;
 }
-label {
-    display: block;
-    font-weight: bold;
-    margin: 12px 0 5px;
+
+.hero p{
+ color:var(--muted);
+ font-size:16px;
+ line-height:1.7;
+ margin:0;
 }
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 16px;
-    margin-bottom: 10px;
+
+.calculator{
+ max-width:720px;
+ margin:0 auto 28px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:23px;
+ padding:30px;
+ box-shadow:var(--shadow);
 }
-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: #1765d1;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
+
+.card-heading{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin-bottom:23px;
 }
-button:hover {
-    background: #104da5;
+
+.interest-icon{
+ width:49px;
+ height:49px;
+ display:grid;
+ place-items:center;
+ border-radius:16px;
+ background:linear-gradient(135deg,#d9fbe9,#8de8b8);
+ color:#087b4d;
+ font-size:25px;
+ font-weight:900;
+ flex-shrink:0;
 }
-.result {
-    background: #eaf2ff;
-    padding: 18px;
-    border-radius: 8px;
-    margin-top: 15px;
-    color: #123d7a;
-    display: none;
-    overflow-wrap: anywhere;
+
+.card-heading h2{
+ margin:0 0 4px;
+ font-size:20px;
 }
-.result p {
-    margin: 6px 0;
-    font-weight: bold;
+
+.card-heading p{
+ margin:0;
+ color:var(--muted);
+ font-size:13px;
 }
-.result strong {
-    font-size: 20px;
+
+.field-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:19px;
 }
-p {
-    margin-bottom: 12px;
+
+.field.full{grid-column:1/-1}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:750;
+ margin-bottom:9px;
 }
-ul {
-    padding-left: 22px;
-    margin-bottom: 12px;
+
+.input-wrap{position:relative}
+
+.input-prefix{
+ position:absolute;
+ left:15px;
+ top:50%;
+ transform:translateY(-50%);
+ color:var(--muted);
+ font-weight:700;
+ pointer-events:none;
 }
-footer {
-    background: #102a56;
-    color: white;
-    text-align: center;
-    padding: 24px 15px;
-    margin-top: 35px;
+
+input,select{
+ width:100%;
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:var(--input);
+ color:var(--text);
+ font-size:16px;
+ outline:none;
+ transition:border .2s,box-shadow .2s;
 }
-footer a {
-    color: #dce8ff;
-    text-decoration: none;
-    margin: 0 8px;
-    line-height: 2.2;
+
+input.money{padding-left:35px}
+
+input:focus,select:focus{
+ border-color:var(--primary);
+ box-shadow:0 0 0 3px rgba(99,91,255,.13);
 }
-footer a:hover {
-    text-decoration: underline;
+
+input::placeholder{color:#9aa4b5}
+
+.hint{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:7px;
 }
-footer p {
-    margin: 8px 0;
+
+.time-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
 }
-@media(max-width:600px) {
-    header h1 {
-        font-size: 23px;
-    }
-    .card {
-        padding: 19px;
-    }
+
+.calculate-btn{
+ width:100%;
+ border:0;
+ padding:16px;
+ margin-top:25px;
+ border-radius:13px;
+ background:linear-gradient(110deg,var(--primary),var(--primary2));
+ color:white;
+ font-size:16px;
+ font-weight:800;
+ cursor:pointer;
+ box-shadow:0 7px 18px rgba(99,91,255,.22);
+ transition:transform .2s,opacity .2s;
+}
+
+.calculate-btn:hover{transform:translateY(-2px)}
+.calculate-btn:active{transform:scale(.99)}
+
+.result{
+ display:none;
+ margin-top:25px;
+ padding:22px;
+ border:1px solid var(--border);
+ border-radius:17px;
+ background:var(--bg);
+}
+
+.result-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+}
+
+.result-top h3{
+ margin:0;
+ font-size:17px;
+}
+
+.result-status{
+ font-size:11px;
+ font-weight:800;
+ padding:6px 10px;
+ border-radius:30px;
+ background:var(--soft);
+ color:var(--primary);
+}
+
+.total-card{
+ border-radius:14px;
+ padding:19px;
+ background:var(--soft);
+ margin-bottom:17px;
+}
+
+.total-label{
+ font-size:12px;
+ color:var(--muted);
+ font-weight:700;
+ margin-bottom:7px;
+}
+
+.total-value{
+ font-size:clamp(27px,5vw,36px);
+ font-weight:850;
+ letter-spacing:-1px;
+ overflow-wrap:anywhere;
+ color:var(--primary);
+}
+
+.interest-earned{
+ font-size:13px;
+ font-weight:750;
+ margin-top:7px;
+ color:#16a36a;
+}
+
+.result-details{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.detail{
+ padding:13px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:11px;
+ min-width:0;
+}
+
+.detail span{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:6px;
+}
+
+.detail strong{
+ display:block;
+ font-size:15px;
+ overflow-wrap:anywhere;
+}
+
+.error{
+ display:none;
+ margin-top:17px;
+ padding:13px 15px;
+ border-radius:11px;
+ color:#dc4545;
+ background:rgba(220,69,69,.09);
+ font-size:13px;
+ font-weight:650;
+}
+
+.content{
+ max-width:850px;
+ margin:0 auto;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:21px;
+ padding:29px;
+ box-shadow:var(--shadow);
+}
+
+.content h2{
+ font-size:21px;
+ margin:26px 0 10px;
+ letter-spacing:-.3px;
+}
+
+.content h2:first-child{margin-top:0}
+
+.content h3{
+ font-size:15px;
+ margin:20px 0 7px;
+}
+
+.content p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+ margin:8px 0 13px;
+}
+
+.content ul{
+ color:var(--muted);
+ padding-left:22px;
+ font-size:14px;
+ line-height:1.9;
+}
+
+.formula{
+ padding:15px 17px;
+ background:var(--soft);
+ border-radius:12px;
+ color:var(--text);
+ font-size:14px;
+ line-height:2;
+ margin:13px 0;
+ overflow-wrap:anywhere;
+}
+
+.disclaimer{
+ padding:14px 16px;
+ background:var(--bg);
+ border:1px solid var(--border);
+ border-radius:12px;
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.7;
+ margin-top:22px;
+}
+
+footer{
+ background:#101827;
+ color:#fff;
+ text-align:center;
+ padding:28px 15px;
+ margin-top:20px;
+}
+
+footer p{
+ color:#b8c3d5;
+ font-size:13px;
+ line-height:1.8;
+}
+
+footer a{
+ display:inline-block;
+ color:#e2e8f0;
+ margin:4px 9px;
+ text-decoration:none;
+ font-size:13px;
+}
+
+footer a:hover{text-decoration:underline}
+
+@media(max-width:600px){
+ header{padding:12px 5%}
+ .brand img{width:155px}
+ .container{padding:23px 14px 40px}
+ .calculator{padding:21px 17px;border-radius:19px}
+ .field-grid{grid-template-columns:1fr;gap:15px}
+ .field.full{grid-column:auto}
+ .content{padding:21px 18px}
+ .result{padding:16px}
+ .result-details{gap:8px}
+ .detail{padding:11px}
+ .detail strong{font-size:13px}
 }
 </style>
 </head>
@@ -160,141 +458,266 @@ footer p {
 <body>
 
 <header>
-    <h1>EasyTools</h1>
-    <p>Free Online Calculators for Everyone</p>
+ <a href="index.html" class="brand" aria-label="EasyTools Home">
+  <img src="logo.svg" alt="EasyTools - Free Online Tools">
+ </a>
+ <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
 </header>
 
-<nav>
-    <a href="index.html">← Back to Home</a>
-</nav>
+<main class="container">
 
-<div class="container">
+<a href="index.html" class="back">← Back to Home</a>
 
-<div class="card">
-    <h2>Free Simple Interest Calculator</h2>
-    <p>Calculate simple interest and the total amount on your investment or loan. Enter the principal amount, annual interest rate and time.</p>
+<section class="hero">
+ <span class="eyebrow">FREE FINANCIAL CALCULATOR</span>
+ <h1>Simple Interest Calculator</h1>
+ <p>Calculate simple interest and total amount instantly. Enter your principal amount, annual interest rate and time to get your result.</p>
+</section>
 
-    <label for="principal">Principal Amount (₹)</label>
-    <input type="number" id="principal" placeholder="Example: 10000" min="0" step="any">
+<section class="calculator">
 
-    <label for="rate">Annual Interest Rate (%)</label>
-    <input type="number" id="rate" placeholder="Example: 5" min="0" step="any">
+ <div class="card-heading">
+  <div class="interest-icon">₹</div>
+  <div>
+   <h2>Calculate Your Interest</h2>
+   <p>Enter your financial details below.</p>
+  </div>
+ </div>
 
-    <label for="time">Time (Years)</label>
-    <input type="number" id="time" placeholder="Example: 2" min="0" step="any">
+ <form id="interestForm">
 
-    <button onclick="calculateInterest()">Calculate Simple Interest</button>
+  <div class="field-grid">
 
-    <div class="result" id="result" aria-live="polite">
-        <p>Principal Amount: <span id="pResult"></span></p>
-        <p>Simple Interest: <span id="siResult"></span></p>
-        <p>Total Amount: <strong id="totalResult"></strong></p>
+   <div class="field full">
+    <label for="principal">Principal Amount (INR)</label>
+    <div class="input-wrap">
+     <span class="input-prefix">₹</span>
+     <input class="money" type="number" id="principal" placeholder="10000" min="0" step="any" inputmode="decimal" required>
     </div>
-</div>
+    <span class="hint">The original amount invested or borrowed</span>
+   </div>
 
-<div class="card">
-    <h2>What Is Simple Interest?</h2>
-    <p>Simple interest is the interest calculated only on the original principal amount for a specific period. It does not include interest on previously earned interest.</p>
-    <p>It is commonly used for basic loan and investment calculations.</p>
+   <div class="field">
+    <label for="rate">Annual Interest Rate (%)</label>
+    <input type="number" id="rate" placeholder="5" min="0" step="any" inputmode="decimal" required>
+    <span class="hint">Enter the yearly interest rate</span>
+   </div>
 
-    <h2>Simple Interest Formula</h2>
-    <p><strong>SI = (P × R × T) ÷ 100</strong></p>
-    <ul>
-        <li><strong>P:</strong> Principal amount</li>
-        <li><strong>R:</strong> Annual interest rate</li>
-        <li><strong>T:</strong> Time in years</li>
-        <li><strong>SI:</strong> Simple interest</li>
-    </ul>
-    <p><strong>Total Amount = Principal + Simple Interest</strong></p>
-</div>
+   <div class="field">
+    <label for="time">Time Period</label>
+    <div class="time-grid">
+     <input type="number" id="time" placeholder="2" min="0" step="any" inputmode="decimal" required>
+     <select id="timeUnit" aria-label="Time unit">
+      <option value="years">Years</option>
+      <option value="months">Months</option>
+     </select>
+    </div>
+    <span class="hint">Choose years or months</span>
+   </div>
 
-<div class="card">
-    <h2>Simple Interest Calculation Example</h2>
-    <p>Suppose you deposit ₹10,000 at an annual interest rate of 5% for 2 years.</p>
+  </div>
 
-    <h3>Step 1: Apply the Formula</h3>
-    <p>SI = (10,000 × 5 × 2) ÷ 100</p>
+  <button class="calculate-btn" type="submit">Calculate Simple Interest →</button>
 
-    <h3>Step 2: Calculate Interest</h3>
-    <p>Simple Interest = ₹1,000</p>
+ </form>
 
-    <h3>Step 3: Calculate Total Amount</h3>
-    <p>Total Amount = ₹10,000 + ₹1,000 = ₹11,000</p>
-</div>
+ <div class="error" id="error" role="alert"></div>
 
-<div class="card">
-    <h2>Frequently Asked Questions</h2>
+ <div class="result" id="result" aria-live="polite">
 
-    <h3>1. What is the formula for simple interest?</h3>
-    <p>The formula is SI = (P × R × T) ÷ 100.</p>
+  <div class="result-top">
+   <h3>Your Calculation Result</h3>
+   <span class="result-status">CALCULATED</span>
+  </div>
 
-    <h3>2. Is simple interest calculated on the original amount?</h3>
-    <p>Yes, simple interest is calculated only on the original principal amount.</p>
+  <div class="total-card">
+   <div class="total-label">Total Amount</div>
+   <div class="total-value" id="totalResult">₹0.00</div>
+   <div class="interest-earned" id="siResult">Interest earned: ₹0.00</div>
+  </div>
 
-    <h3>3. What is the difference between simple and compound interest?</h3>
-    <p>Simple interest is calculated on the original principal, while compound interest is calculated on the principal plus accumulated interest.</p>
+  <div class="result-details">
+   <div class="detail">
+    <span>Principal Amount</span>
+    <strong id="pResult">₹0.00</strong>
+   </div>
+   <div class="detail">
+    <span>Simple Interest</span>
+    <strong id="interestDetail">₹0.00</strong>
+   </div>
+   <div class="detail">
+    <span>Annual Interest Rate</span>
+    <strong id="rateResult">0%</strong>
+   </div>
+   <div class="detail">
+    <span>Time Period</span>
+    <strong id="timeResult">0 years</strong>
+   </div>
+  </div>
 
-    <h3>4. Is this calculator free?</h3>
-    <p>Yes, the EasyTools simple interest calculator is free to use.</p>
+ </div>
 
-    <h3>5. Can I calculate interest for months?</h3>
-    <p>Yes. Convert months into years by dividing the number of months by 12 before entering the time.</p>
-</div>
+</section>
 
-<div class="card">
-    <h2>About EasyTools</h2>
-    <p>EasyTools provides free and simple online calculators to help users perform everyday calculations quickly. Our goal is to make useful online tools accessible to everyone.</p>
-</div>
+<section class="content">
 
-</div>
+ <h2>What Is Simple Interest?</h2>
+ <p>Simple interest is the interest calculated only on the original principal amount for a specific period. It does not include interest on previously earned interest.</p>
+ <p>It is commonly used for basic loan and investment calculations.</p>
+
+ <h2>Simple Interest Formula</h2>
+ <p>The simple interest formula is:</p>
+
+ <div class="formula">
+  <strong>SI = (P × R × T) ÷ 100</strong><br>
+  <strong>Total Amount = Principal + Simple Interest</strong>
+ </div>
+
+ <ul>
+  <li><strong>P:</strong> Principal amount</li>
+  <li><strong>R:</strong> Annual interest rate</li>
+  <li><strong>T:</strong> Time in years</li>
+  <li><strong>SI:</strong> Simple interest</li>
+ </ul>
+
+ <h2>Simple Interest Calculation Example</h2>
+ <p>Suppose you deposit ₹10,000 at an annual interest rate of 5% for 2 years.</p>
+
+ <h3>Step 1: Apply the Formula</h3>
+ <p>SI = (10,000 × 5 × 2) ÷ 100</p>
+
+ <h3>Step 2: Calculate Interest</h3>
+ <p>Simple Interest = ₹1,000</p>
+
+ <h3>Step 3: Calculate Total Amount</h3>
+ <p>Total Amount = ₹10,000 + ₹1,000 = ₹11,000</p>
+
+ <h2>Frequently Asked Questions</h2>
+
+ <h3>1. What is the formula for simple interest?</h3>
+ <p>The formula is SI = (P × R × T) ÷ 100.</p>
+
+ <h3>2. Is simple interest calculated on the original amount?</h3>
+ <p>Yes, simple interest is calculated only on the original principal amount.</p>
+
+ <h3>3. What is the difference between simple and compound interest?</h3>
+ <p>Simple interest is calculated on the original principal, while compound interest is calculated on the principal plus accumulated interest.</p>
+
+ <h3>4. Is this calculator free?</h3>
+ <p>Yes, the EasyTools Simple Interest Calculator is free to use.</p>
+
+ <h3>5. Can I calculate interest for months?</h3>
+ <p>Yes. Select Months in the time-period option. The calculator automatically converts months into years for the calculation.</p>
+
+ <h2>About EasyTools</h2>
+ <p>EasyTools provides free and simple online calculators to help users perform everyday calculations quickly. Our goal is to make useful online tools accessible to everyone.</p>
+
+ <div class="disclaimer">
+  <strong>Note:</strong> This calculator provides an estimate using the simple interest formula. Actual loan or investment amounts may differ due to fees, taxes, payment schedules or other terms.
+ </div>
+
+ <br>
+ <a href="index.html" class="back">Explore More Free Calculators →</a>
+
+</section>
+
+</main>
 
 <footer>
-    <p>EasyTools © 2026. All rights reserved.</p>
-    <p>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-    </p>
-    <p>Free Online Calculators for Everyone</p>
+ <p>EasyTools © 2026. All rights reserved.</p>
+ <p>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms &amp; Conditions</a>
+ </p>
+ <p>Free Online Calculators for Everyone</p>
 </footer>
 
 <script>
-function calculateInterest() {
-    const principal = parseFloat(document.getElementById("principal").value);
-    const rate = parseFloat(document.getElementById("rate").value);
-    const time = parseFloat(document.getElementById("time").value);
-    const result = document.getElementById("result");
+// Shared EasyTools theme
+const themeToggle = document.getElementById("themeToggle");
 
-    if (
-        !Number.isFinite(principal) ||
-        !Number.isFinite(rate) ||
-        !Number.isFinite(time) ||
-        principal <= 0 ||
-        rate < 0 ||
-        time < 0
-    ) {
-        alert("Please enter a positive principal amount and valid rate and time.");
-        return;
-    }
-
-    const interest = (principal * rate * time) / 100;
-    const total = principal + interest;
-
-    function formatMoney(value) {
-        return "₹" + value.toLocaleString("en-IN", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-    }
-
-    document.getElementById("pResult").innerText = formatMoney(principal);
-    document.getElementById("siResult").innerText = formatMoney(interest);
-    document.getElementById("totalResult").innerText = formatMoney(total);
-
-    result.style.display = "block";
+function applyTheme(theme){
+ document.body.classList.toggle("dark", theme === "dark");
+ themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
 }
+
+const savedTheme = localStorage.getItem("easytools-theme") || "light";
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", function(){
+ const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+ localStorage.setItem("easytools-theme", newTheme);
+ applyTheme(newTheme);
+});
+
+// Simple Interest Calculator
+const form = document.getElementById("interestForm");
+const result = document.getElementById("result");
+const error = document.getElementById("error");
+
+const inr = new Intl.NumberFormat("en-IN", {
+ style:"currency",
+ currency:"INR",
+ minimumFractionDigits:2,
+ maximumFractionDigits:2
+});
+
+form.addEventListener("submit", function(event){
+ event.preventDefault();
+
+ const principalInput = document.getElementById("principal");
+ const rateInput = document.getElementById("rate");
+ const timeInput = document.getElementById("time");
+
+ const principal = Number(principalInput.value);
+ const rate = Number(rateInput.value);
+ const time = Number(timeInput.value);
+ const unit = document.getElementById("timeUnit").value;
+
+ result.style.display = "none";
+ error.style.display = "none";
+
+ if(
+  principalInput.value.trim() === "" ||
+  rateInput.value.trim() === "" ||
+  timeInput.value.trim() === "" ||
+  !Number.isFinite(principal) ||
+  !Number.isFinite(rate) ||
+  !Number.isFinite(time) ||
+  principal <= 0 ||
+  rate < 0 ||
+  time < 0
+ ){
+  error.textContent = "Please enter a valid principal amount greater than zero, and a valid interest rate and time.";
+  error.style.display = "block";
+  return;
+ }
+
+ const years = unit === "months" ? time / 12 : time;
+ const interest = (principal * rate * years) / 100;
+ const total = principal + interest;
+
+ if(
+  !Number.isFinite(interest) ||
+  !Number.isFinite(total)
+ ){
+  error.textContent = "These values are too large to calculate. Please enter smaller values.";
+  error.style.display = "block";
+  return;
+ }
+
+ document.getElementById("pResult").textContent = inr.format(principal);
+ document.getElementById("siResult").textContent = "Interest earned: " + inr.format(interest);
+ document.getElementById("interestDetail").textContent = inr.format(interest);
+ document.getElementById("totalResult").textContent = inr.format(total);
+ document.getElementById("rateResult").textContent = rate + "%";
+ document.getElementById("timeResult").textContent = time + (unit === "months" ? " months" : " years");
+
+ result.style.display = "block";
+});
 </script>
 
 </body>
