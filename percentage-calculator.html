@@ -5,10 +5,10 @@
 <!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-RPQXW31MB6');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <meta charset="UTF-8">
@@ -27,366 +27,373 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "EasyTools Percentage Calculator",
-  "url": "https://44wkwyr6fy-pixel.github.io/Easy-tools/percentage-calculator.html",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "description": "A free online percentage calculator for calculating percentages, percentage increases and decreases.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "INR"
-  }
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"EasyTools Percentage Calculator",
+  "url":"https://44wkwyr6fy-pixel.github.io/Easy-tools/percentage-calculator.html",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "description":"A free online percentage calculator for calculating percentages, percentage increases and decreases.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}
 }
 </script>
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
     {
-      "@type": "Question",
-      "name": "How do I calculate a percentage of a number?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Divide the percentage by 100 and multiply the result by the number. For example, 20% of 500 is 100."
-      }
+      "@type":"Question",
+      "name":"How do I calculate a percentage of a number?",
+      "acceptedAnswer":{"@type":"Answer","text":"Divide the percentage by 100 and multiply the result by the number. For example, 20% of 500 is 100."}
     },
     {
-      "@type": "Question",
-      "name": "How do I calculate what percentage one number is of another?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Divide the part by the total and multiply by 100. For example, 25 out of 100 is 25%."
-      }
+      "@type":"Question",
+      "name":"How do I calculate what percentage one number is of another?",
+      "acceptedAnswer":{"@type":"Answer","text":"Divide the part by the total and multiply by 100. For example, 25 out of 100 is 25%."}
     },
     {
-      "@type": "Question",
-      "name": "How do I calculate percentage increase?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Subtract the original value from the new value, divide the difference by the original value and multiply by 100."
-      }
+      "@type":"Question",
+      "name":"How do I calculate percentage increase?",
+      "acceptedAnswer":{"@type":"Answer","text":"Subtract the original value from the new value, divide the difference by the original value and multiply by 100."}
     },
     {
-      "@type": "Question",
-      "name": "How do I calculate percentage decrease?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Subtract the new value from the original value, divide the difference by the original value and multiply by 100."
-      }
+      "@type":"Question",
+      "name":"How do I calculate percentage decrease?",
+      "acceptedAnswer":{"@type":"Answer","text":"Subtract the new value from the original value, divide the difference by the original value and multiply by 100."}
     },
     {
-      "@type": "Question",
-      "name": "Is the EasyTools percentage calculator free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The EasyTools percentage calculator is free to use and does not require an account."
-      }
+      "@type":"Question",
+      "name":"Is the EasyTools percentage calculator free?",
+      "acceptedAnswer":{"@type":"Answer","text":"Yes. The EasyTools percentage calculator is free to use and does not require an account."}
     }
   ]
 }
 </script>
 
 <style>
+:root {
+    --bg:#f5f7fc;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#68748a;
+    --border:#e4e9f2;
+    --primary:#6258e8;
+    --primary2:#3985f5;
+    --soft:#f0f1ff;
+    --shadow:0 12px 35px rgba(30,45,90,.07);
+}
+body.dark {
+    --bg:#080b12;
+    --card:#111827;
+    --text:#edf2ff;
+    --muted:#a2aec2;
+    --border:#263247;
+    --soft:#1b2440;
+    --shadow:0 12px 35px rgba(0,0,0,.2);
+}
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
-
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #172033;
-    line-height: 1.7;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    transition:background .25s,color .25s;
 }
-
-header {
-    background: #102a56;
-    color: white;
-    padding: 24px 15px;
-    text-align: center;
+a {text-decoration:none}
+.topbar {
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    padding:14px 20px;
 }
-
-header h1 {
-    font-size: 28px;
+.nav-inner {
+    max-width:1080px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
 }
-
-header p {
-    color: #dce8ff;
-    margin-top: 5px;
+.logo {
+    width:185px;
+    max-width:65%;
+    display:block;
 }
-
-nav {
-    background: white;
-    padding: 13px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+.theme-btn {
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
 }
-
-nav a {
-    color: #174ea6;
-    text-decoration: none;
-    font-weight: bold;
-}
-
 .container {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 0 16px;
+    max-width:900px;
+    padding:30px 18px;
+    margin:auto;
 }
-
+.back {
+    display:inline-block;
+    color:var(--primary);
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+.hero {
+    text-align:center;
+    margin:10px 0 28px;
+}
+.tag {
+    display:inline-block;
+    background:var(--soft);
+    color:var(--primary);
+    border-radius:30px;
+    padding:6px 14px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.6px;
+    margin-bottom:12px;
+}
+.hero h1 {
+    font-size:clamp(28px,5vw,40px);
+    line-height:1.2;
+    letter-spacing:-1px;
+    margin-bottom:12px;
+}
+.hero p {
+    max-width:680px;
+    margin:auto;
+    color:var(--muted);
+    font-size:15px;
+}
 .card {
-    background: white;
-    padding: 28px;
-    border-radius: 14px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-    margin-bottom: 22px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:26px;
+    margin-bottom:22px;
+    box-shadow:var(--shadow);
 }
-
-h2 {
-    color: #102a56;
-    font-size: 23px;
-    margin-bottom: 14px;
+.card h2 {
+    font-size:22px;
+    margin-bottom:12px;
+    letter-spacing:-.4px;
 }
-
-h3 {
-    color: #174ea6;
-    font-size: 18px;
-    margin: 20px 0 8px;
+.card h3 {
+    font-size:16px;
+    margin:20px 0 8px;
 }
-
-p {
-    margin-bottom: 13px;
-    color: #45536b;
+.card p {
+    color:var(--muted);
+    margin-bottom:13px;
 }
-
-ul, ol {
-    padding-left: 23px;
-    margin-bottom: 14px;
-    color: #45536b;
+.card ul,.card ol {
+    color:var(--muted);
+    padding-left:22px;
+    margin:12px 0;
 }
-
-li {
-    margin-bottom: 8px;
-}
-
+.card li {margin:7px 0}
 label {
-    display: block;
-    font-weight: bold;
-    margin: 13px 0 6px;
-    color: #26334d;
+    display:block;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:7px;
 }
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 16px;
-    margin-bottom: 10px;
-    background: white;
+input,select {
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--bg);
+    color:var(--text);
+    font-size:16px;
+    outline:none;
+    margin-bottom:14px;
 }
-
-input:focus, select:focus {
-    outline: 2px solid #8bb8f5;
-    border-color: #1765d1;
+input:focus,select:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(98,88,232,.12);
 }
-
-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: #1765d1;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
+.field {margin-top:16px}
+.calculate {
+    width:100%;
+    margin-top:10px;
+    padding:15px;
+    border:0;
+    border-radius:13px;
+    background:linear-gradient(110deg,var(--primary),var(--primary2));
+    color:white;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 7px 18px rgba(75,100,220,.22);
+    transition:transform .2s,opacity .2s;
 }
-
-button:hover {
-    background: #104da5;
+.calculate:hover {
+    transform:translateY(-2px);
+    opacity:.94;
 }
-
 .result {
-    background: #eaf2ff;
-    padding: 17px;
-    border-radius: 8px;
-    margin-top: 15px;
-    font-size: 18px;
-    font-weight: bold;
-    color: #123d7a;
-    display: none;
-    overflow-wrap: anywhere;
+    display:none;
+    margin-top:22px;
+    padding:22px;
+    background:var(--soft);
+    border:1px solid var(--border);
+    border-radius:16px;
 }
-
+.result-label {
+    color:var(--muted);
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+.result-value {
+    color:var(--primary);
+    font-size:clamp(25px,5vw,34px);
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+.result-detail {
+    color:var(--muted);
+    font-size:14px;
+    margin-top:8px;
+}
 .formula {
-    background: #f0f5ff;
-    border-left: 4px solid #1765d1;
-    padding: 13px 16px;
-    border-radius: 6px;
-    margin: 10px 0 16px;
-    color: #18366b;
-    font-weight: bold;
-    overflow-wrap: anywhere;
+    background:var(--soft);
+    border:1px solid var(--border);
+    border-left:4px solid var(--primary);
+    padding:15px 17px;
+    border-radius:12px;
+    margin:12px 0 16px;
+    color:var(--primary);
+    font-weight:800;
+    overflow-wrap:anywhere;
 }
-
 .example {
-    background: #f8faff;
-    padding: 15px;
-    border: 1px solid #e1e9f5;
-    border-radius: 9px;
-    margin: 12px 0;
+    background:var(--bg);
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    margin:12px 0;
 }
-
-.example p:last-child {
-    margin-bottom: 0;
-}
-
+.example p:last-child {margin-bottom:0}
 .info {
-    background: #fff8e8;
-    border-left: 4px solid #e4a52c;
-    padding: 14px;
-    border-radius: 6px;
-    margin: 14px 0;
+    background:var(--soft);
+    border-left:4px solid var(--primary);
+    padding:15px;
+    border-radius:10px;
+    margin:14px 0;
+    color:var(--muted);
 }
-
 .tool-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-    margin-top: 15px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:12px;
+    margin-top:15px;
 }
-
 .tool-links a {
-    display: block;
-    background: #f0f5ff;
-    color: #174ea6;
-    text-decoration: none;
-    padding: 14px;
-    border-radius: 9px;
-    font-weight: bold;
-    border: 1px solid #e0eaff;
+    display:block;
+    background:var(--soft);
+    color:var(--primary);
+    padding:14px;
+    border-radius:12px;
+    font-weight:700;
+    border:1px solid var(--border);
+    transition:transform .2s;
 }
-
-.tool-links a:hover {
-    background: #e1edff;
-}
-
+.tool-links a:hover {transform:translateY(-2px)}
 footer {
-    background: #102a56;
-    color: white;
-    text-align: center;
-    padding: 24px 15px;
-    margin-top: 35px;
+    background:var(--card);
+    border-top:1px solid var(--border);
+    text-align:center;
+    padding:28px 15px;
+    margin-top:25px;
 }
-
-footer a {
-    color: #dce8ff;
-    text-decoration: none;
-    margin: 0 8px;
-    line-height: 2.2;
-}
-
-footer a:hover {
-    text-decoration: underline;
-}
-
 footer p {
-    color: white;
-    margin: 8px 0;
+    color:var(--muted);
+    font-size:13px;
+    margin:8px 0;
 }
-
+.footer-links {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:16px;
+    margin:14px 0;
+}
+.footer-links a {
+    color:var(--primary);
+    font-size:13px;
+    font-weight:700;
+}
 @media(max-width:600px) {
-    header h1 {
-        font-size: 24px;
-    }
-
-    .container {
-        margin: 18px auto;
-    }
-
-    .card {
-        padding: 20px;
-    }
-
-    h2 {
-        font-size: 21px;
-    }
+    .container {padding:23px 14px}
+    .card {padding:20px;border-radius:16px}
+    .card h2 {font-size:20px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>EasyTools</h1>
-    <p>Free Online Calculators for Everyone</p>
-</header>
-
-<nav>
-    <a href="index.html">← Back to Home</a>
-</nav>
+<div class="topbar">
+    <div class="nav-inner">
+        <a href="index.html">
+            <img src="logo.svg" class="logo" alt="EasyTools - Free Online Tools">
+        </a>
+        <button class="theme-btn" id="themeToggle" type="button">🌙 Dark Mode</button>
+    </div>
+</div>
 
 <main class="container">
 
+<a href="index.html" class="back">← Back to Home</a>
+
+<section class="hero">
+    <div class="tag">FREE MATH CALCULATOR</div>
+    <h1>Percentage Calculator</h1>
+    <p>Calculate percentages, percentage increases and decreases in seconds. Get quick and accurate results with our free online calculator.</p>
+</section>
+
 <section class="card">
-    <h2>Free Online Percentage Calculator</h2>
+    <h2>Calculate Your Percentage</h2>
+    <p>Select a calculation type and enter your numbers below.</p>
 
-    <p>
-        Use this free percentage calculator to solve common percentage problems.
-        You can find a percentage of a number, calculate what percentage one
-        number is of another, and work out percentage increases and decreases.
-    </p>
-
-    <p>
-        Whether you are calculating exam marks, shopping discounts, price changes
-        or everyday numbers, this tool provides quick results without requiring
-        an account or installation.
-    </p>
-
-    <label for="type">Select Calculation</label>
-
-    <select id="type" onchange="changeCalculator()">
-        <option value="of">What is X% of Y?</option>
-        <option value="is">X is what percent of Y?</option>
-        <option value="increase">Percentage Increase</option>
-        <option value="decrease">Percentage Decrease</option>
-    </select>
+    <div class="field">
+        <label for="type">Select Calculation</label>
+        <select id="type">
+            <option value="of">What is X% of Y?</option>
+            <option value="is">X is what percent of Y?</option>
+            <option value="increase">Percentage Increase</option>
+            <option value="decrease">Percentage Decrease</option>
+        </select>
+    </div>
 
     <div id="fields"></div>
 
-    <button type="button" onclick="calculate()">Calculate Percentage</button>
+    <button class="calculate" type="button" id="calculateButton">Calculate Percentage →</button>
 
-    <div class="result" id="result" aria-live="polite"></div>
+    <div class="result" id="result" aria-live="polite">
+        <div class="result-label">YOUR RESULT</div>
+        <div class="result-value" id="resultValue"></div>
+        <div class="result-detail" id="resultDetail"></div>
+    </div>
 </section>
 
 <section class="card">
     <h2>What Is a Percentage?</h2>
-
-    <p>
-        A percentage is a way of expressing a number as a fraction of 100.
-        The word percentage means "per hundred" and is represented by the
-        percent symbol (%).
-    </p>
-
-    <p>
-        For example, 25% means 25 out of every 100. Similarly, 50% represents
-        half of a quantity, and 100% represents the entire quantity.
-    </p>
-
+    <p>A percentage is a way of expressing a number as a fraction of 100. The word percentage means "per hundred" and is represented by the percent symbol (%).</p>
+    <p>For example, 25% means 25 out of every 100. Similarly, 50% represents half of a quantity, and 100% represents the entire quantity.</p>
     <div class="example">
         <h3>Simple Example</h3>
-        <p>
-            Imagine a class has 100 students and 60 students pass an examination.
-            The pass percentage is:
-        </p>
+        <p>Imagine a class has 100 students and 60 students pass an examination. The pass percentage is:</p>
         <div class="formula">(60 ÷ 100) × 100 = 60%</div>
         <p>Therefore, 60% of the students passed the examination.</p>
     </div>
@@ -394,43 +401,23 @@ footer p {
 
 <section class="card">
     <h2>Percentage Calculator Formulas</h2>
-
-    <p>
-        You can solve different types of percentage problems using these
-        basic mathematical formulas.
-    </p>
+    <p>You can solve different types of percentage problems using these basic mathematical formulas.</p>
 
     <h3>1. Find X% of Y</h3>
     <div class="formula">Percentage result = (X ÷ 100) × Y</div>
-    <p>
-        Use this formula when you want to find a particular percentage
-        of a number.
-    </p>
+    <p>Use this formula when you want to find a particular percentage of a number.</p>
 
     <h3>2. Find What Percent X Is of Y</h3>
     <div class="formula">Percentage = (X ÷ Y) × 100</div>
-    <p>
-        Use this formula when you know a part and a total and want to
-        calculate the percentage represented by the part.
-    </p>
+    <p>Use this formula when you know a part and a total and want to calculate the percentage represented by the part.</p>
 
     <h3>3. Percentage Increase</h3>
-    <div class="formula">
-        Increase (%) = ((New Value − Original Value) ÷ Original Value) × 100
-    </div>
-    <p>
-        This formula measures how much a value has increased compared
-        with its original value.
-    </p>
+    <div class="formula">Increase (%) = ((New Value − Original Value) ÷ Original Value) × 100</div>
+    <p>This formula measures how much a value has increased compared with its original value.</p>
 
     <h3>4. Percentage Decrease</h3>
-    <div class="formula">
-        Decrease (%) = ((Original Value − New Value) ÷ Original Value) × 100
-    </div>
-    <p>
-        This formula measures how much a value has decreased compared
-        with its original value.
-    </p>
+    <div class="formula">Decrease (%) = ((Original Value − New Value) ÷ Original Value) × 100</div>
+    <p>This formula measures how much a value has decreased compared with its original value.</p>
 </section>
 
 <section class="card">
@@ -468,55 +455,26 @@ footer p {
 
 <section class="card">
     <h2>Everyday Uses of Percentage Calculations</h2>
-
-    <p>
-        Percentages are useful in many everyday situations. Here are some
-        common examples of how percentage calculations can help.
-    </p>
-
     <h3>1. Exam Marks and Results</h3>
-    <p>
-        Students can calculate their examination percentage by dividing
-        the marks obtained by the maximum marks and multiplying by 100.
-    </p>
-    <div class="formula">
-        (Marks Obtained ÷ Total Marks) × 100
-    </div>
-    <p>
-        For example, scoring 420 marks out of 500 gives a result of 84%.
-    </p>
+    <p>Students can calculate their examination percentage by dividing the marks obtained by the maximum marks and multiplying by 100.</p>
+    <div class="formula">(Marks Obtained ÷ Total Marks) × 100</div>
+    <p>For example, scoring 420 marks out of 500 gives a result of 84%.</p>
 
     <h3>2. Shopping Discounts</h3>
-    <p>
-        If a product costs ₹2,000 and the shop offers a 10% discount,
-        the discount amount is ₹200. The final price is ₹1,800.
-    </p>
+    <p>If a product costs ₹2,000 and the shop offers a 10% discount, the discount amount is ₹200. The final price is ₹1,800.</p>
 
     <h3>3. Salary Increase</h3>
-    <p>
-        If a monthly salary increases from ₹20,000 to ₹22,000,
-        the increase is ₹2,000, which represents a 10% increase.
-    </p>
+    <p>If a monthly salary increases from ₹20,000 to ₹22,000, the increase is ₹2,000, which represents a 10% increase.</p>
 
     <h3>4. Price Changes</h3>
-    <p>
-        Percentage calculations can help compare changes in product prices,
-        household expenses and other costs over time.
-    </p>
+    <p>Percentage calculations can help compare changes in product prices, household expenses and other costs over time.</p>
 </section>
 
 <section class="card">
     <h2>Percentage vs Percentage Points</h2>
-
-    <p>
-        Percentage and percentage points are related but have different meanings.
-        Understanding the difference can help avoid calculation mistakes.
-    </p>
-
+    <p>Percentage and percentage points are related but have different meanings. Understanding the difference can help avoid calculation mistakes.</p>
     <div class="example">
-        <p>
-            Suppose an examination pass rate increases from 60% to 70%.
-        </p>
+        <p>Suppose an examination pass rate increases from 60% to 70%.</p>
         <ul>
             <li>The increase is 10 percentage points.</li>
             <li>The relative percentage increase is approximately 16.67%.</li>
@@ -527,7 +485,6 @@ footer p {
 
 <section class="card">
     <h2>How to Use This Percentage Calculator</h2>
-
     <ol>
         <li>Select the type of percentage calculation you need.</li>
         <li>Enter the required numbers in the input fields.</li>
@@ -535,65 +492,30 @@ footer p {
         <li>Click the Calculate Percentage button.</li>
         <li>Your result will appear below the calculator.</li>
     </ol>
-
-    <p>
-        The calculator supports decimal numbers and can be used on
-        mobile phones, tablets and desktop computers.
-    </p>
+    <p>The calculator supports decimal numbers and can be used on mobile phones, tablets and desktop computers.</p>
 </section>
 
 <section class="card">
     <h2>Frequently Asked Questions</h2>
-
     <h3>1. How do I calculate a percentage of a number?</h3>
-    <p>
-        Divide the percentage by 100 and multiply the result by the number.
-        For example, 20% of 500 is 100.
-    </p>
-
+    <p>Divide the percentage by 100 and multiply the result by the number. For example, 20% of 500 is 100.</p>
     <h3>2. What is 10% of 100?</h3>
-    <p>
-        10% of 100 is 10 because (10 ÷ 100) × 100 = 10.
-    </p>
-
+    <p>10% of 100 is 10 because (10 ÷ 100) × 100 = 10.</p>
     <h3>3. How do I calculate percentage increase?</h3>
-    <p>
-        Subtract the original value from the new value, divide the difference
-        by the original value and multiply by 100.
-    </p>
-
+    <p>Subtract the original value from the new value, divide the difference by the original value and multiply by 100.</p>
     <h3>4. How do I calculate percentage decrease?</h3>
-    <p>
-        Subtract the new value from the original value, divide the difference
-        by the original value and multiply by 100.
-    </p>
-
+    <p>Subtract the new value from the original value, divide the difference by the original value and multiply by 100.</p>
     <h3>5. Can I calculate percentages using decimal numbers?</h3>
-    <p>
-        Yes. This calculator accepts decimal numbers as well as whole numbers.
-    </p>
-
+    <p>Yes. This calculator accepts decimal numbers as well as whole numbers.</p>
     <h3>6. Is this percentage calculator free?</h3>
-    <p>
-        Yes. The EasyTools percentage calculator is free to use and does
-        not require an account.
-    </p>
-
+    <p>Yes. The EasyTools percentage calculator is free to use and does not require an account.</p>
     <h3>7. Can I use this calculator on my mobile phone?</h3>
-    <p>
-        Yes. The calculator is designed to work on mobile phones,
-        tablets and desktop computers.
-    </p>
+    <p>Yes. The calculator is designed to work on mobile phones, tablets and desktop computers.</p>
 </section>
 
 <section class="card">
     <h2>Explore More Free Calculators</h2>
-
-    <p>
-        You can also use these free EasyTools calculators for other
-        everyday mathematical and financial calculations.
-    </p>
-
+    <p>You can also use these free EasyTools calculators for other everyday mathematical and financial calculations.</p>
     <div class="tool-links">
         <a href="bmi-calculator.html">BMI Calculator</a>
         <a href="bitcoin-calculator.html">Bitcoin Profit Calculator</a>
@@ -605,155 +527,181 @@ footer p {
 
 <section class="card">
     <h2>About EasyTools</h2>
-
-    <p>
-        EasyTools provides free online calculators designed to make
-        everyday calculations simple and accessible. Our goal is to
-        offer useful tools with clear explanations and an easy-to-use
-        experience.
-    </p>
-
-    <p>
-        The results provided by this calculator are for general
-        informational and educational purposes.
-    </p>
-
-    <p>
-        <a href="about.html">Learn more about EasyTools</a> or
-        <a href="contact.html">contact us</a> with questions and suggestions.
-    </p>
+    <p>EasyTools provides free online calculators designed to make everyday calculations simple and accessible. Our goal is to offer useful tools with clear explanations and an easy-to-use experience.</p>
+    <p>The results provided by this calculator are for general informational and educational purposes.</p>
+    <p><a href="about.html">Learn more about EasyTools</a> or <a href="contact.html">contact us</a> with questions and suggestions.</p>
 </section>
 
 </main>
 
 <footer>
     <p>EasyTools © 2026. All rights reserved.</p>
-
-    <p>
+    <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; Conditions</a>
-    </p>
-
+    </div>
     <p>Free Online Calculators for Everyone</p>
 </footer>
 
 <script>
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+    themeToggle.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+let savedTheme = "light";
+try {
+    savedTheme = localStorage.getItem("easytools-theme") || "light";
+} catch(e) {}
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", function() {
+    const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+    applyTheme(newTheme);
+    try {
+        localStorage.setItem("easytools-theme", newTheme);
+    } catch(e) {}
+});
+
+const typeSelect = document.getElementById("type");
+const fields = document.getElementById("fields");
+const result = document.getElementById("result");
+const resultValue = document.getElementById("resultValue");
+const resultDetail = document.getElementById("resultDetail");
+
 function changeCalculator() {
-    const type = document.getElementById("type").value;
-    const fields = document.getElementById("fields");
-    const result = document.getElementById("result");
-
-    if (type === "of") {
-        fields.innerHTML = `
-            <label for="x">Percentage (X)</label>
-            <input type="number" id="x" step="any" placeholder="Enter percentage">
-
-            <label for="y">Number (Y)</label>
-            <input type="number" id="y" step="any" placeholder="Enter number">
-        `;
-    } else if (type === "is") {
-        fields.innerHTML = `
-            <label for="x">Part (X)</label>
-            <input type="number" id="x" step="any" placeholder="Enter first number">
-
-            <label for="y">Total (Y)</label>
-            <input type="number" id="y" step="any" placeholder="Enter total">
-        `;
-    } else {
-        fields.innerHTML = `
-            <label for="x">Original Value</label>
-            <input type="number" id="x" step="any" placeholder="Enter original value">
-
-            <label for="y">New Value</label>
-            <input type="number" id="y" step="any" placeholder="Enter new value">
-        `;
-    }
+    const type = typeSelect.value;
 
     result.style.display = "none";
-    result.innerText = "";
+
+    let firstLabel = "Percentage (X)";
+    let secondLabel = "Number (Y)";
+    let firstPlaceholder = "Enter percentage";
+    let secondPlaceholder = "Enter number";
+
+    if (type === "is") {
+        firstLabel = "Part (X)";
+        secondLabel = "Total (Y)";
+        firstPlaceholder = "Enter part";
+        secondPlaceholder = "Enter total";
+    } else if (type === "increase" || type === "decrease") {
+        firstLabel = "Original Value";
+        secondLabel = "New Value";
+        firstPlaceholder = "Enter original value";
+        secondPlaceholder = "Enter new value";
+    }
+
+    fields.innerHTML = `
+        <div class="field">
+            <label for="x">${firstLabel}</label>
+            <input type="number" id="x" step="any" placeholder="${firstPlaceholder}">
+        </div>
+        <div class="field">
+            <label for="y">${secondLabel}</label>
+            <input type="number" id="y" step="any" placeholder="${secondPlaceholder}">
+        </div>
+    `;
 }
 
 function formatNumber(number) {
     return number.toLocaleString("en-IN", {
-        maximumFractionDigits: 6
+        maximumFractionDigits:6
     });
 }
 
-function calculate() {
-    const type = document.getElementById("type").value;
-    const x = Number(document.getElementById("x").value);
-    const y = Number(document.getElementById("y").value);
-    const result = document.getElementById("result");
+function showResult(value, detail) {
+    resultValue.textContent = value;
+    resultDetail.textContent = detail || "";
+    result.style.display = "block";
+}
 
-    if (
-        document.getElementById("x").value.trim() === "" ||
-        document.getElementById("y").value.trim() === "" ||
-        !Number.isFinite(x) ||
-        !Number.isFinite(y)
-    ) {
-        result.innerText = "Please enter both valid numbers.";
-        result.style.display = "block";
+function calculate() {
+    const xInput = document.getElementById("x");
+    const yInput = document.getElementById("y");
+
+    const xText = xInput.value.trim();
+    const yText = yInput.value.trim();
+
+    if (xText === "" || yText === "") {
+        showResult("Enter both numbers", "Please fill in both input fields.");
         return;
     }
 
+    const x = Number(xText);
+    const y = Number(yText);
+
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        showResult("Invalid numbers", "Please enter valid numerical values.");
+        return;
+    }
+
+    const type = typeSelect.value;
     let answer;
 
     if (type === "of") {
         answer = (x / 100) * y;
 
-        result.innerText =
-            formatNumber(x) + "% of " +
-            formatNumber(y) + " = " +
-            formatNumber(answer);
+        if (!Number.isFinite(answer)) {
+            showResult("Calculation too large", "Please enter smaller numbers.");
+            return;
+        }
+
+        showResult(
+            formatNumber(answer),
+            formatNumber(x) + "% of " + formatNumber(y)
+        );
 
     } else if (type === "is") {
         if (y === 0) {
-            result.innerText = "Total cannot be zero.";
-            result.style.display = "block";
+            showResult("Cannot calculate", "The total value cannot be zero.");
             return;
         }
 
         answer = (x / y) * 100;
 
-        result.innerText =
-            formatNumber(x) + " is " +
-            answer.toFixed(2) + "% of " +
-            formatNumber(y);
-
-    } else if (type === "increase") {
-        if (x === 0) {
-            result.innerText = "Original value cannot be zero.";
-            result.style.display = "block";
+        if (!Number.isFinite(answer)) {
+            showResult("Calculation too large", "Please enter smaller numbers.");
             return;
         }
 
-        answer = ((y - x) / Math.abs(x)) * 100;
+        showResult(
+            answer.toFixed(2) + "%",
+            formatNumber(x) + " is this percentage of " + formatNumber(y)
+        );
 
-        result.innerText =
-            "Percentage change: " +
-            answer.toFixed(2) + "% " +
-            (answer >= 0 ? "increase" : "decrease");
-
-    } else if (type === "decrease") {
+    } else if (type === "increase" || type === "decrease") {
         if (x === 0) {
-            result.innerText = "Original value cannot be zero.";
-            result.style.display = "block";
+            showResult("Cannot calculate", "The original value cannot be zero.");
             return;
         }
 
-        answer = ((x - y) / Math.abs(x)) * 100;
+        const change = ((y - x) / Math.abs(x)) * 100;
 
-        result.innerText =
-            "Percentage change: " +
-            answer.toFixed(2) + "% " +
-            (answer >= 0 ? "decrease" : "increase");
+        if (!Number.isFinite(change)) {
+            showResult("Calculation too large", "Please enter smaller numbers.");
+            return;
+        }
+
+        const isIncrease = change >= 0;
+        const direction = isIncrease ? "increase" : "decrease";
+
+        showResult(
+            Math.abs(change).toFixed(2) + "%",
+            "Percentage " + direction + " from " + formatNumber(x) + " to " + formatNumber(y)
+        );
     }
 
-    result.style.display = "block";
+    result.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+
+typeSelect.addEventListener("change", changeCalculator);
+document.getElementById("calculateButton").addEventListener("click", calculate);
 
 changeCalculator();
 </script>
