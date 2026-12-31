@@ -1,10 +1,17 @@
 
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/</loc></url>
+
+  <!-- Important Pages -->
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/about.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/contact.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/privacy-policy.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/terms.html</loc></url>
+  <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/disclaimer.html</loc></url>
+
+  <!-- Calculators -->
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/bitcoin-calculator.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/bmi-calculator.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/percentage-calculator.html</loc></url>
@@ -23,19 +30,28 @@
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/protein-calculator.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/time-calculator.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/unit-converter.html</loc></url>
+
+  <!-- PDF Tools -->
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/pdf-to-jpg.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/jpg-to-pdf.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/merge-pdf.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/split-pdf.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/compress-pdf.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/pdf-to-word.html</loc></url>
+
+  <!-- Image Tools -->
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/image-compressor.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/image-resizer.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/image-converter.html</loc></url>
+
+  <!-- Text Tools -->
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/character-counter.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/word-counter.html</loc></url>
+
+  <!-- Other Tools -->
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/qr-code-generator.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/password-generator.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/random-number-generator.html</loc></url>
   <url><loc>https://44wkwyr6fy-pixel.github.io/Easy-tools/coin-flip-simulator.html</loc></url>
+
 </urlset>
