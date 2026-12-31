@@ -5,10 +5,10 @@
 <!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-RPQXW31MB6');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <meta charset="UTF-8">
@@ -21,194 +21,343 @@
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/compound-interest-calculator.html">
 
 <style>
+:root {
+    --bg:#f5f7fc;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#68748a;
+    --border:#e4e9f2;
+    --primary:#6258e8;
+    --primary2:#3985f5;
+    --soft:#f0f1ff;
+    --shadow:0 12px 35px rgba(30,45,90,.07);
+}
+body.dark {
+    --bg:#080b12;
+    --card:#111827;
+    --text:#edf2ff;
+    --muted:#a2aec2;
+    --border:#263247;
+    --soft:#1b2440;
+    --shadow:0 12px 35px rgba(0,0,0,.2);
+}
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #172033;
-    line-height: 1.6;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    transition:background .25s,color .25s;
 }
-header {
-    background: #102a56;
-    color: white;
-    padding: 20px;
-    text-align: center;
+a {text-decoration:none}
+.topbar {
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    padding:14px 20px;
 }
-header h1 {
-    font-size: 27px;
+.nav-inner {
+    max-width:1080px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
 }
-header p {
-    color: #dce8ff;
-    margin-top: 5px;
+.logo {
+    width:185px;
+    max-width:65%;
+    display:block;
 }
-nav {
-    background: white;
-    padding: 13px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+.theme-btn {
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
 }
-nav a {
-    color: #174ea6;
-    text-decoration: none;
-    font-weight: bold;
+.back {
+    display:inline-block;
+    color:var(--primary);
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:20px;
 }
 .container {
-    max-width: 850px;
-    margin: 30px auto;
-    padding: 0 16px;
+    max-width:900px;
+    padding:30px 18px;
+    margin:auto;
+}
+.hero {
+    text-align:center;
+    margin:10px 0 28px;
+}
+.tag {
+    display:inline-block;
+    background:var(--soft);
+    color:var(--primary);
+    border-radius:30px;
+    padding:6px 14px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.6px;
+    margin-bottom:12px;
+}
+.hero h1 {
+    font-size:clamp(28px,5vw,40px);
+    line-height:1.2;
+    letter-spacing:-1px;
+    margin-bottom:12px;
+}
+.hero p {
+    max-width:650px;
+    margin:auto;
+    color:var(--muted);
+    font-size:15px;
 }
 .card {
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-    margin-bottom: 22px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:26px;
+    margin-bottom:22px;
+    box-shadow:var(--shadow);
 }
-h2 {
-    color: #102a56;
-    margin-bottom: 15px;
+.card h2 {
+    font-size:22px;
+    margin-bottom:12px;
+    letter-spacing:-.4px;
 }
-h3 {
-    color: #174ea6;
-    margin: 17px 0 8px;
+.card h3 {
+    font-size:16px;
+    margin:20px 0 7px;
 }
+.card p {
+    color:var(--muted);
+    margin-bottom:12px;
+}
+.card ul {
+    color:var(--muted);
+    padding-left:22px;
+    margin:12px 0;
+}
+.card li {margin:5px 0}
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 16px;
+}
+.field {margin-top:13px}
 label {
-    display: block;
-    font-weight: bold;
-    margin: 12px 0 5px;
+    display:block;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:7px;
 }
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 16px;
-    margin-bottom: 10px;
-    background: white;
+input,select {
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--bg);
+    color:var(--text);
+    font-size:16px;
+    outline:none;
+    transition:border .2s,box-shadow .2s;
 }
-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: #1765d1;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
+input:focus,select:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(98,88,232,.12);
 }
-button:hover {
-    background: #104da5;
+.calculate {
+    width:100%;
+    margin-top:22px;
+    padding:15px;
+    border:0;
+    border-radius:13px;
+    background:linear-gradient(110deg,var(--primary),var(--primary2));
+    color:white;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 7px 18px rgba(75,100,220,.22);
+    transition:transform .2s,opacity .2s;
+}
+.calculate:hover {
+    transform:translateY(-2px);
+    opacity:.94;
 }
 .result {
-    background: #eaf2ff;
-    padding: 18px;
-    border-radius: 8px;
-    margin-top: 15px;
-    color: #123d7a;
-    display: none;
-    overflow-wrap: anywhere;
+    display:none;
+    margin-top:22px;
+    padding:22px;
+    background:var(--soft);
+    border:1px solid var(--border);
+    border-radius:16px;
 }
-.result p {
-    margin: 6px 0;
-    font-weight: bold;
+.result h3 {
+    color:var(--primary);
+    margin:0 0 15px;
+    font-size:18px;
 }
-.result strong {
-    font-size: 20px;
+.result-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
 }
-p {
-    margin-bottom: 12px;
+.result-row:last-child {border:0}
+.result-row span {color:var(--muted)}
+.result-row strong {text-align:right;overflow-wrap:anywhere}
+.total {
+    font-size:23px;
+    color:var(--primary);
 }
-ul {
-    padding-left: 22px;
-    margin-bottom: 12px;
+.error {
+    color:#dc4545;
+    font-size:14px;
+    margin-top:12px;
+    display:none;
+}
+.formula {
+    background:var(--soft);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:18px;
+    text-align:center;
+    font-size:19px;
+    font-weight:800;
+    color:var(--primary);
+    margin:15px 0;
+    overflow-wrap:anywhere;
 }
 footer {
-    background: #102a56;
-    color: white;
-    text-align: center;
-    padding: 24px 15px;
-    margin-top: 35px;
-}
-footer a {
-    color: #dce8ff;
-    text-decoration: none;
-    margin: 0 8px;
-    line-height: 2.2;
-}
-footer a:hover {
-    text-decoration: underline;
+    background:var(--card);
+    border-top:1px solid var(--border);
+    text-align:center;
+    padding:28px 15px;
+    margin-top:25px;
 }
 footer p {
-    margin: 8px 0;
+    color:var(--muted);
+    font-size:13px;
+    margin:8px 0;
+}
+.footer-links {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:16px;
+    margin:14px 0;
+}
+.footer-links a {
+    color:var(--primary);
+    font-size:13px;
+    font-weight:700;
 }
 @media(max-width:600px) {
-    header h1 {
-        font-size: 23px;
-    }
-    .card {
-        padding: 19px;
-    }
+    .container {padding:23px 14px}
+    .card {padding:20px;border-radius:16px}
+    .form-grid {grid-template-columns:1fr}
+    .card h2 {font-size:20px}
+    .result-row {font-size:13px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>EasyTools</h1>
-    <p>Free Online Calculators for Everyone</p>
-</header>
-
-<nav>
-    <a href="index.html">← Back to Home</a>
-</nav>
-
-<div class="container">
-
-<div class="card">
-    <h2>Free Compound Interest Calculator</h2>
-    <p>Calculate compound interest and the future value of your investment. Enter your principal amount, annual interest rate, time and compounding frequency.</p>
-
-    <label for="principal">Principal Amount (₹)</label>
-    <input type="number" id="principal" placeholder="Example: 10000" min="0" step="any">
-
-    <label for="rate">Annual Interest Rate (%)</label>
-    <input type="number" id="rate" placeholder="Example: 8" min="0" step="any">
-
-    <label for="time">Time (Years)</label>
-    <input type="number" id="time" placeholder="Example: 5" min="0" step="any">
-
-    <label for="frequency">Compounding Frequency</label>
-    <select id="frequency">
-        <option value="1">Yearly</option>
-        <option value="2">Half-Yearly</option>
-        <option value="4">Quarterly</option>
-        <option value="12">Monthly</option>
-    </select>
-
-    <button onclick="calculateCompoundInterest()">Calculate Compound Interest</button>
-
-    <div class="result" id="result" aria-live="polite">
-        <p>Principal Amount: <span id="pResult"></span></p>
-        <p>Compound Interest: <span id="ciResult"></span></p>
-        <p>Total Amount: <strong id="totalResult"></strong></p>
+<div class="topbar">
+    <div class="nav-inner">
+        <a href="index.html">
+            <img src="logo.svg" class="logo" alt="EasyTools - Free Online Tools">
+        </a>
+        <button class="theme-btn" id="themeToggle" type="button">🌙 Dark Mode</button>
     </div>
 </div>
 
-<div class="card">
+<main class="container">
+
+<a href="index.html" class="back">← Back to Home</a>
+
+<section class="hero">
+    <div class="tag">FREE FINANCIAL CALCULATOR</div>
+    <h1>Compound Interest Calculator</h1>
+    <p>Calculate your investment growth and compound interest easily. Choose your compounding frequency and discover how your money can grow over time.</p>
+</section>
+
+<section class="card">
+    <h2>Calculate Your Compound Interest</h2>
+    <p>Enter your investment details below to calculate the final amount and interest earned.</p>
+
+    <div class="form-grid">
+        <div class="field">
+            <label for="principal">Principal Amount (₹)</label>
+            <input type="number" id="principal" placeholder="Example: 10000" min="0" step="any">
+        </div>
+
+        <div class="field">
+            <label for="rate">Annual Interest Rate (%)</label>
+            <input type="number" id="rate" placeholder="Example: 8" min="0" step="any">
+        </div>
+
+        <div class="field">
+            <label for="time">Time (Years)</label>
+            <input type="number" id="time" placeholder="Example: 5" min="0" step="any">
+        </div>
+
+        <div class="field">
+            <label for="frequency">Compounding Frequency</label>
+            <select id="frequency">
+                <option value="1">Yearly</option>
+                <option value="2">Half-Yearly</option>
+                <option value="4">Quarterly</option>
+                <option value="12">Monthly</option>
+            </select>
+        </div>
+    </div>
+
+    <p class="error" id="error" role="alert"></p>
+
+    <button class="calculate" type="button" onclick="calculateCompoundInterest()">Calculate Compound Interest →</button>
+
+    <div class="result" id="result" aria-live="polite">
+        <h3>Your Calculation Results</h3>
+        <div class="result-row">
+            <span>Principal Amount</span>
+            <strong id="pResult"></strong>
+        </div>
+        <div class="result-row">
+            <span>Compound Interest</span>
+            <strong id="ciResult"></strong>
+        </div>
+        <div class="result-row">
+            <span>Total Amount</span>
+            <strong class="total" id="totalResult"></strong>
+        </div>
+        <div class="result-row">
+            <span>Compounding Frequency</span>
+            <strong id="frequencyResult"></strong>
+        </div>
+    </div>
+</section>
+
+<section class="card">
     <h2>What Is Compound Interest?</h2>
     <p>Compound interest is interest calculated on the original principal as well as the interest accumulated over previous periods.</p>
     <p>In simple words, you earn interest on your interest. This can help investments grow over time.</p>
 
     <h2>Compound Interest Formula</h2>
-    <p><strong>A = P (1 + R/100n)<sup>nt</sup></strong></p>
-
+    <div class="formula">A = P (1 + R / 100n)<sup>nt</sup></div>
     <ul>
         <li><strong>A:</strong> Final amount</li>
         <li><strong>P:</strong> Principal amount</li>
@@ -216,95 +365,124 @@ footer p {
         <li><strong>n:</strong> Compounding periods per year</li>
         <li><strong>t:</strong> Time in years</li>
     </ul>
-
     <p><strong>Compound Interest = A − P</strong></p>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
     <h2>Compound Interest Calculation Example</h2>
     <p>Suppose you invest ₹10,000 at an annual interest rate of 8% for 5 years, compounded yearly.</p>
-
     <h3>Step 1: Enter the Values</h3>
-    <p>Principal = ₹10,000</p>
-    <p>Rate = 8%</p>
-    <p>Time = 5 years</p>
-    <p>Frequency = 1 (Yearly)</p>
-
+    <p>Principal = ₹10,000<br>Rate = 8%<br>Time = 5 years<br>Frequency = 1 (Yearly)</p>
     <h3>Step 2: Calculate Final Amount</h3>
     <p>A = 10,000 × (1 + 0.08)<sup>5</sup></p>
-
     <h3>Step 3: Result</h3>
     <p>Final Amount = ₹14,693.28 (approximately)</p>
     <p>Compound Interest = ₹4,693.28 (approximately)</p>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
     <h2>Simple Interest vs Compound Interest</h2>
-
     <h3>Simple Interest</h3>
     <p>Interest is calculated only on the original principal amount.</p>
-
     <h3>Compound Interest</h3>
     <p>Interest is calculated on the principal amount and previously accumulated interest.</p>
-
     <p>For the same positive rate and time, compounding more frequently generally produces a higher final amount.</p>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
     <h2>Frequently Asked Questions</h2>
-
     <h3>1. What is the formula for compound interest?</h3>
     <p>The formula is A = P (1 + R/100n)<sup>nt</sup>. Compound interest is the final amount minus the principal.</p>
-
     <h3>2. What is monthly compounding?</h3>
     <p>Monthly compounding means interest is added to the balance 12 times per year.</p>
-
     <h3>3. Is compound interest better than simple interest?</h3>
     <p>At a positive rate over time, compound interest generally produces more interest because it includes interest on previously accumulated interest.</p>
-
     <h3>4. Is this calculator free?</h3>
     <p>Yes, the EasyTools compound interest calculator is free to use.</p>
-
     <h3>5. Does this calculator include additional monthly deposits?</h3>
     <p>No. This calculator estimates growth on a single initial investment without additional deposits or withdrawals.</p>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
     <h2>About EasyTools</h2>
     <p>EasyTools provides free and simple online calculators to help users perform everyday calculations quickly. Our goal is to make useful online tools accessible to everyone.</p>
-</div>
+</section>
 
-</div>
+</main>
 
 <footer>
     <p>EasyTools © 2026. All rights reserved.</p>
-    <p>
+    <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; Conditions</a>
-    </p>
+    </div>
     <p>Free Online Calculators for Everyone</p>
 </footer>
 
 <script>
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+    themeToggle.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+let savedTheme = "light";
+try {
+    savedTheme = localStorage.getItem("easytools-theme") || "light";
+} catch(e) {}
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", function() {
+    const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+    applyTheme(newTheme);
+    try {
+        localStorage.setItem("easytools-theme", newTheme);
+    } catch(e) {}
+});
+
+function formatMoney(value) {
+    return "₹" + value.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
 function calculateCompoundInterest() {
-    const principal = parseFloat(document.getElementById("principal").value);
-    const rate = parseFloat(document.getElementById("rate").value);
-    const time = parseFloat(document.getElementById("time").value);
-    const frequency = parseInt(document.getElementById("frequency").value, 10);
+    const principal = Number(document.getElementById("principal").value);
+    const rate = Number(document.getElementById("rate").value);
+    const time = Number(document.getElementById("time").value);
+    const frequency = Number(document.getElementById("frequency").value);
+
     const result = document.getElementById("result");
+    const error = document.getElementById("error");
+
+    error.style.display = "none";
+    result.style.display = "none";
+
+    const principalInput = document.getElementById("principal").value.trim();
+    const rateInput = document.getElementById("rate").value.trim();
+    const timeInput = document.getElementById("time").value.trim();
 
     if (
+        principalInput === "" ||
+        rateInput === "" ||
+        timeInput === "" ||
         !Number.isFinite(principal) ||
         !Number.isFinite(rate) ||
         !Number.isFinite(time) ||
         principal <= 0 ||
         rate < 0 ||
-        time < 0
+        time <= 0 ||
+        rate > 10000 ||
+        time > 10000
     ) {
-        alert("Please enter a positive principal amount and valid rate and time.");
+        error.textContent = "Please enter a valid principal amount, interest rate and time. Principal and time must be greater than zero.";
+        error.style.display = "block";
         return;
     }
 
@@ -313,18 +491,25 @@ function calculateCompoundInterest() {
         frequency * time
     );
 
-    const interest = total - principal;
-
-    function formatMoney(value) {
-        return "₹" + value.toLocaleString("en-IN", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
+    if (!Number.isFinite(total)) {
+        error.textContent = "The entered values are too large to calculate. Please use smaller values.";
+        error.style.display = "block";
+        return;
     }
 
-    document.getElementById("pResult").innerText = formatMoney(principal);
-    document.getElementById("ciResult").innerText = formatMoney(interest);
-    document.getElementById("totalResult").innerText = formatMoney(total);
+    const interest = total - principal;
+
+    const frequencies = {
+        1: "Yearly",
+        2: "Half-Yearly",
+        4: "Quarterly",
+        12: "Monthly"
+    };
+
+    document.getElementById("pResult").textContent = formatMoney(principal);
+    document.getElementById("ciResult").textContent = formatMoney(interest);
+    document.getElementById("totalResult").textContent = formatMoney(total);
+    document.getElementById("frequencyResult").textContent = frequencies[frequency];
 
     result.style.display = "block";
 }
