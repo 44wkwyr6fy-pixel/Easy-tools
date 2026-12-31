@@ -6,149 +6,223 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Ideal Weight Calculator - Healthy Weight Range | EasyTools</title>
-<meta name="description" content="Calculate your estimated healthy weight range based on your height, age and gender using our free Ideal Weight Calculator.">
+<meta name="description" content="Calculate your estimated healthy weight range using your height and adult BMI reference values. Free Ideal Weight Calculator by EasyTools.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/ideal-weight-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
 
-<!-- Google Analytics 4 - EasyTools -->
+<meta property="og:title" content="Ideal Weight Calculator | EasyTools">
+<meta property="og:description" content="Find your estimated healthy weight range with our free calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://44wkwyr6fy-pixel.github.io/Easy-tools/ideal-weight-calculator.html">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
-function gtag(){gtag('js', new Date());}
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
 gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
+:root{
+--bg:#f5f7fc;
+--surface:#ffffff;
+--surface2:#f1f4fb;
+--text:#172033;
+--muted:#718096;
+--border:#e5eaf3;
+--blue:#3867f5;
+--purple:#7657ee;
+--green:#16a67a;
+--shadow:0 12px 35px rgba(35,55,100,.07);
+}
+body.dark{
+--bg:#080b12;
+--surface:#111621;
+--surface2:#1a2231;
+--text:#f5f7ff;
+--muted:#9ba5b9;
+--border:#252e40;
+--blue:#8caaff;
+--purple:#a18aff;
+--green:#48d6a5;
+--shadow:0 12px 35px rgba(0,0,0,.2);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-font-family:Arial,sans-serif;
-background:#f5f7fb;
-color:#172033;
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
 line-height:1.6;
+transition:background .25s,color .25s;
 }
 header{
-background:white;
-padding:17px 5%;
-box-shadow:0 2px 12px rgba(0,0,0,.05);
+position:sticky;top:0;z-index:10;
+background:var(--surface);
+border-bottom:1px solid var(--border);
 }
 .header-inner{
-max-width:1050px;
-margin:auto;
-display:flex;
-justify-content:space-between;
-align-items:center;
+max-width:1120px;margin:auto;padding:13px 20px;
+display:flex;align-items:center;justify-content:space-between;
 }
-.logo{
-font-size:25px;
-font-weight:800;
-color:#2563eb;
-text-decoration:none;
-}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:38px;height:38px;object-fit:contain}
+.brand span{font-size:21px;font-weight:850;color:var(--blue);letter-spacing:-.7px}
+.header-actions{display:flex;align-items:center;gap:12px}
 .home-link{
-text-decoration:none;
-color:#334155;
-font-weight:600;
+text-decoration:none;color:var(--text);font-weight:650;
+font-size:14px;padding:9px 15px;border-radius:12px;
+background:var(--surface2);
 }
-.container{
-max-width:850px;
-margin:35px auto;
-padding:0 16px;
+.theme-btn{
+border:1px solid var(--border);background:var(--surface);
+color:var(--text);width:40px;height:40px;border-radius:12px;
+font-size:18px;cursor:pointer;
 }
-.intro{text-align:center;margin-bottom:25px}
-.intro h1{font-size:32px;margin-bottom:8px}
-.intro p{color:#64748b}
-.calculator{
-background:white;
-padding:27px;
-border-radius:16px;
-box-shadow:0 5px 25px rgba(0,0,0,.06);
+.container{max-width:1050px;margin:36px auto;padding:0 18px 30px}
+.hero{text-align:center;margin-bottom:28px}
+.hero-icon{
+width:92px;height:92px;margin:0 auto 15px;
+border-radius:29px;
+display:flex;align-items:center;justify-content:center;
+font-size:48px;
+background:linear-gradient(145deg,#e0eaff,#f1e6ff);
+box-shadow:0 13px 28px rgba(110,130,220,.17),inset 0 3px 8px #ffffff;
+transform:rotate(-4deg);
 }
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:18px;
+.hero h1{font-size:clamp(27px,5vw,38px);letter-spacing:-1.2px;line-height:1.2}
+.hero p{color:var(--muted);margin-top:9px;font-size:15px}
+.tag{
+display:inline-block;margin-top:13px;padding:6px 12px;
+border-radius:30px;background:var(--surface2);
+color:var(--blue);font-size:12px;font-weight:750;
 }
-.field label{
-display:block;
-font-weight:700;
-margin-bottom:7px;
-font-size:14px;
+.layout{
+display:grid;grid-template-columns:1.15fr .85fr;
+gap:20px;align-items:start;
 }
+.card{
+background:var(--surface);border:1px solid var(--border);
+border-radius:23px;padding:25px;box-shadow:var(--shadow);
+}
+.card-heading{display:flex;align-items:center;gap:11px;margin-bottom:22px}
+.heading-icon{
+width:43px;height:43px;border-radius:14px;
+background:linear-gradient(145deg,#e4ebff,#f0e9ff);
+display:flex;align-items:center;justify-content:center;font-size:21px;
+}
+.card-heading h2{font-size:19px;letter-spacing:-.4px}
+.card-heading p{font-size:12px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field label{display:block;font-size:13px;font-weight:750;margin-bottom:7px}
 .field input,.field select{
-width:100%;
-padding:13px;
-border:1px solid #cbd5e1;
-border-radius:9px;
-font-size:16px;
-background:white;
-outline:none;
+width:100%;height:49px;padding:0 13px;
+border:1px solid var(--border);border-radius:13px;
+background:var(--surface2);color:var(--text);
+font-size:15px;outline:none;
 }
-.field input:focus,.field select:focus{border-color:#2563eb}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.field small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .calculate{
-width:100%;
-margin-top:24px;
-padding:15px;
-border:0;
-border-radius:10px;
-background:#2563eb;
-color:white;
-font-size:17px;
-font-weight:700;
-cursor:pointer;
+width:100%;margin-top:23px;padding:15px;
+border:0;border-radius:14px;
+background:linear-gradient(110deg,#3867f5,#7657ee);
+color:white;font-size:15px;font-weight:800;
+cursor:pointer;box-shadow:0 8px 18px rgba(76,94,220,.2);
 }
-.calculate:hover{background:#1d4ed8}
-.result{
-display:none;
-margin-top:25px;
-padding:22px;
-background:#eff6ff;
-border:1px solid #bfdbfe;
-border-radius:12px;
-text-align:center;
+.calculate:active{transform:scale(.99)}
+.reset{
+width:100%;margin-top:10px;padding:12px;
+border:1px solid var(--border);border-radius:13px;
+background:var(--surface);color:var(--text);
+font-weight:700;cursor:pointer;
 }
-.result h2{font-size:20px;color:#1e40af}
-.weight-number{
-font-size:35px;
-font-weight:800;
-color:#2563eb;
-margin:12px 0;
+.result-card{
+background:linear-gradient(145deg,#edf2ff,#f6edff);
+color:#172033;border:1px solid #dfe5ff;
+border-radius:23px;padding:24px;
 }
-.result-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-top:18px;
+.result-top{display:flex;align-items:center;justify-content:space-between}
+.result-top h2{font-size:17px}
+.result-top span{font-size:22px}
+.result-label{font-size:12px;color:#64748b;margin-top:22px}
+.range{
+font-size:clamp(30px,5vw,39px);font-weight:900;
+letter-spacing:-1.5px;color:#3459d7;margin:4px 0;
 }
-.detail{
-background:white;
-padding:14px;
-border-radius:9px;
+.result-unit{font-size:13px;color:#64748b}
+.range-bar{
+height:12px;background:#d8def2;border-radius:20px;
+margin:22px 0 9px;overflow:hidden;position:relative;
 }
-.detail strong{
-display:block;
-font-size:20px;
-color:#1e40af;
+.range-fill{
+position:absolute;left:0;right:0;height:100%;
+background:linear-gradient(90deg,#5e8cf9,#9274ed);
+border-radius:20px;
 }
-.info{
-background:white;
-margin-top:25px;
-padding:25px;
-border-radius:14px;
+.range-labels{display:flex;justify-content:space-between;font-size:11px;color:#64748b}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:21px}
+.metric{
+background:rgba(255,255,255,.78);
+border:1px solid rgba(255,255,255,.9);
+padding:13px;border-radius:15px;
 }
-.info h2{font-size:21px;margin-bottom:12px}
-.info p,.info li{color:#475569;margin-bottom:10px}
-.info ul{padding-left:20px}
+.metric strong{display:block;font-size:20px;color:#263e91}
+.metric span{font-size:11px;color:#64748b}
+.comparison{
+margin-top:15px;padding:13px;border-radius:14px;
+background:rgba(255,255,255,.78);font-size:13px;
+}
+.message{font-size:12px;color:#53617b;margin-top:13px}
+.result-actions{display:flex;gap:9px;margin-top:15px}
+.result-actions button{
+flex:1;padding:11px;border:1px solid #d8def2;
+border-radius:12px;background:#fff;color:#263e91;
+font-weight:750;cursor:pointer;
+}
+.result{display:none}
+.placeholder{
+text-align:center;padding:35px 15px;
+border:1px dashed var(--border);border-radius:18px;
+margin-top:15px;
+}
+.placeholder-icon{font-size:35px;margin-bottom:8px}
+.placeholder strong{display:block;font-size:15px}
+.placeholder p{font-size:12px;color:var(--muted);margin-top:5px}
+.side-info{margin-top:16px}
+.side-info h3{font-size:15px;margin-bottom:7px}
+.side-info p{font-size:12px;color:var(--muted)}
+.content{
+margin-top:24px;background:var(--surface);
+border:1px solid var(--border);border-radius:22px;
+padding:26px;box-shadow:var(--shadow);
+}
+.content h2{font-size:20px;margin:21px 0 8px;letter-spacing:-.4px}
+.content h2:first-child{margin-top:0}
+.content p,.content li{font-size:14px;color:var(--muted);margin-bottom:9px}
+.content ul{padding-left:20px}
+.faq{
+padding:14px 0;border-bottom:1px solid var(--border);
+}
+.faq:last-child{border:0}
+.faq h3{font-size:14px;margin-bottom:5px}
+.faq p{margin:0}
 footer{
-text-align:center;
-padding:30px 15px;
-color:#64748b;
-font-size:14px;
+text-align:center;padding:30px 15px 35px;
+color:var(--muted);font-size:13px;
 }
-footer a{color:#2563eb;text-decoration:none}
-@media(max-width:600px){
-.grid{grid-template-columns:1fr}
-.intro h1{font-size:26px}
-.calculator{padding:20px}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:9px 17px;margin-top:12px}
+footer a{color:var(--blue);text-decoration:none;font-weight:600}
+@media(max-width:750px){
+.layout{grid-template-columns:1fr}
+.container{margin-top:25px}
+}
+@media(max-width:480px){
+.fields{grid-template-columns:1fr}
+.card{padding:19px}
+.content{padding:20px}
+.hero-icon{width:80px;height:80px;font-size:42px}
 }
 </style>
 </head>
@@ -157,180 +231,323 @@ footer a{color:#2563eb;text-decoration:none}
 
 <header>
 <div class="header-inner">
-<a class="logo" href="index.html">EasyTools</a>
-<a class="home-link" href="index.html">Home</a>
+<a class="brand" href="index.html">
+<img src="logo.svg" alt="EasyTools logo">
+<span>EasyTools</span>
+</a>
+<div class="header-actions">
+<a class="home-link" href="index.html">← Home</a>
+<button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+</div>
 </div>
 </header>
 
 <main class="container">
 
-<div class="intro">
+<section class="hero">
+<div class="hero-icon">⚖️</div>
 <h1>Ideal Weight Calculator</h1>
-<p>Find an estimated healthy weight range for your height.</p>
+<p>Explore an estimated healthy weight range based on your height.</p>
+<div class="tag">FREE HEALTH CALCULATOR</div>
+</section>
+
+<div class="layout">
+
+<section class="card">
+<div class="card-heading">
+<div class="heading-icon">📏</div>
+<div>
+<h2>Your Measurements</h2>
+<p>Enter your details below</p>
+</div>
 </div>
 
-<section class="calculator">
-
-<div class="grid">
-
+<div class="fields">
 <div class="field">
 <label for="height">Height (cm)</label>
 <input type="number" id="height" min="100" max="250" step="0.1" placeholder="e.g. 170">
+<small>Range: 100–250 cm</small>
 </div>
 
 <div class="field">
 <label for="age">Age (years)</label>
 <input type="number" id="age" min="18" max="100" placeholder="e.g. 25">
+<small>Adults aged 18–100</small>
 </div>
 
 <div class="field">
-<label for="gender">Gender</label>
+<label for="gender">Gender (optional)</label>
 <select id="gender">
+<option value="not-specified">Prefer not to say</option>
 <option value="male">Male</option>
 <option value="female">Female</option>
-<option value="other">Prefer not to say</option>
 </select>
+<small>Not used in the BMI formula</small>
 </div>
 
 <div class="field">
-<label for="currentWeight">Current Weight (kg) - Optional</label>
-<input type="number" id="currentWeight" min="20" max="300" step="0.1" placeholder="e.g. 65">
-</div>
-
-</div>
-
-<button class="calculate" onclick="calculateWeight()">Calculate Healthy Weight</button>
-
-<div class="result" id="result">
-
-<h2>Estimated Healthy Weight Range</h2>
-<div class="weight-number" id="range">0–0 kg</div>
-<p>Based on the adult BMI reference range of 18.5–24.9</p>
-
-<div class="result-grid">
-<div class="detail">
-<strong id="lower">0 kg</strong>
-<small>Lower Reference Weight</small>
-</div>
-<div class="detail">
-<strong id="upper">0 kg</strong>
-<small>Upper Reference Weight</small>
-</div>
-<div class="detail">
-<strong id="bmi">0</strong>
-<small>Reference BMI Range</small>
-</div>
-<div class="detail">
-<strong id="comparison">-</strong>
-<small>Current Weight Comparison</small>
+<label for="currentWeight">Current Weight (kg)</label>
+<input type="number" id="currentWeight" min="20" max="300" step="0.1" placeholder="Optional">
+<small>Optional comparison</small>
 </div>
 </div>
 
-<p id="message" style="margin-top:18px;font-weight:600"></p>
-</div>
-
+<button class="calculate" onclick="calculateWeight()">Calculate Healthy Weight →</button>
+<button class="reset" onclick="resetCalculator()">↻ Reset Calculator</button>
 </section>
 
-<section class="info">
+<section class="card">
+<div class="card-heading">
+<div class="heading-icon">✨</div>
+<div>
+<h2>Your Results</h2>
+<p>Your estimated reference range</p>
+</div>
+</div>
 
+<div class="placeholder" id="placeholder">
+<div class="placeholder-icon">⚖️</div>
+<strong>Your result will appear here</strong>
+<p>Enter your height and age to get started.</p>
+</div>
+
+<div class="result" id="result">
+<div class="result-card">
+<div class="result-top">
+<h2>Estimated Healthy Range</h2>
+<span>💚</span>
+</div>
+<div class="result-label">WEIGHT RANGE</div>
+<div class="range" id="range">0–0 kg</div>
+<div class="result-unit">Based on adult BMI reference values</div>
+
+<div class="range-bar"><div class="range-fill"></div></div>
+<div class="range-labels">
+<span>Lower reference</span>
+<span>Upper reference</span>
+</div>
+
+<div class="result-grid">
+<div class="metric">
+<strong id="lower">0 kg</strong>
+<span>Lower reference weight</span>
+</div>
+<div class="metric">
+<strong id="upper">0 kg</strong>
+<span>Upper reference weight</span>
+</div>
+<div class="metric">
+<strong id="bmi">18.5–24.9</strong>
+<span>BMI reference range</span>
+</div>
+<div class="metric">
+<strong id="currentBmi">—</strong>
+<span>Your calculated BMI</span>
+</div>
+</div>
+
+<div class="comparison" id="comparison">
+Current weight comparison will appear here.
+</div>
+<p class="message" id="message"></p>
+<div class="result-actions">
+<button onclick="copyResult()">📋 Copy Result</button>
+<button onclick="resetCalculator()">↻ Reset</button>
+</div>
+</div>
+</section>
+
+</div>
+
+<section class="content">
 <h2>What Is an Ideal Weight?</h2>
-<p>Ideal weight is a general estimate of a weight range associated with better health. It is not one fixed number for everyone.</p>
+<p>Ideal weight is a general estimate rather than one fixed number. A healthy weight range can vary between individuals depending on body composition, muscle mass, age and other factors.</p>
 
-<h2>How Is This Calculator Working?</h2>
-<p>This calculator uses the adult Body Mass Index (BMI) reference range of 18.5 to 24.9.</p>
-<p>Formula: Weight = BMI × Height² (height in metres).</p>
+<h2>How Does This Calculator Work?</h2>
+<p>This calculator uses the adult Body Mass Index (BMI) reference range of 18.5 to 24.9 to estimate a weight range for your height.</p>
+<p><strong>Formula:</strong> Weight (kg) = BMI × Height (m)²</p>
+<p>The lower reference uses BMI 18.5, while the upper reference uses BMI 24.9.</p>
 
-<h2>Why Does Healthy Weight Matter?</h2>
+<h2>Example Calculation</h2>
+<p>For a height of 170 cm (1.70 m):</p>
 <ul>
-<li>Maintaining a healthy weight can support overall wellbeing.</li>
-<li>Regular physical activity supports fitness and strength.</li>
-<li>A balanced diet helps provide essential nutrients.</li>
-<li>Sleep and consistent habits are also important.</li>
+<li>Lower reference: 18.5 × 1.70² = 53.5 kg</li>
+<li>Upper reference: 24.9 × 1.70² = 72.0 kg</li>
 </ul>
 
-<h2>Important Health Information</h2>
-<p>This calculator is designed for adults aged 18 and above. BMI is a screening measure, not a diagnosis. It does not directly measure body fat or distinguish muscle from fat. Healthy weight can vary with body composition, age and individual health. Athletes, pregnant people and those with specific medical conditions may need a different assessment. Consult a qualified healthcare professional for personalized guidance.</p>
+<h2>Why Is Healthy Weight Important?</h2>
+<ul>
+<li>Balanced nutrition supports overall wellbeing.</li>
+<li>Regular physical activity helps maintain strength and fitness.</li>
+<li>Consistent sleep and healthy habits support general health.</li>
+<li>Weight is only one part of assessing overall health.</li>
+</ul>
 
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">
+<h3>1. Is ideal weight the same for everyone?</h3>
+<p>No. Healthy weight varies according to body composition, muscle mass, age and individual circumstances.</p>
+</div>
+
+<div class="faq">
+<h3>2. What BMI range does this calculator use?</h3>
+<p>It uses the general adult BMI reference range of 18.5 to 24.9.</p>
+</div>
+
+<div class="faq">
+<h3>3. Does gender affect this calculation?</h3>
+<p>This calculator uses the same adult BMI reference values regardless of gender. Gender is not used in its formula.</p>
+</div>
+
+<div class="faq">
+<h3>4. Can I use this calculator for children?</h3>
+<p>No. This calculator is intended for adults aged 18 and above. Children and teenagers require age- and sex-specific BMI assessments.</p>
+</div>
+
+<div class="faq">
+<h3>5. Is BMI a medical diagnosis?</h3>
+<p>No. BMI is a screening measure and does not directly measure body fat or distinguish muscle from fat.</p>
+</div>
+
+<h2>Important Health Information</h2>
+<p>This calculator provides general educational estimates, not medical advice or a personal weight target. Athletes, pregnant people and individuals with specific medical conditions may need a different assessment. Consult a qualified healthcare professional for personalized guidance.</p>
 </section>
 
 </main>
 
 <footer>
 <p>© 2026 EasyTools. All Rights Reserved.</p>
-<p>
-<a href="about.html">About</a> |
-<a href="contact.html">Contact</a> |
-<a href="privacy-policy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a>
-</p>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact Us</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+<a href="disclaimer.html">Disclaimer</a>
+</div>
 </footer>
 
 <script>
+const themeToggle=document.getElementById("themeToggle");
+
+function applyTheme(theme){
+document.body.classList.toggle("dark",theme==="dark");
+themeToggle.textContent=theme==="dark"?"☀️":"🌙";
+localStorage.setItem("easytools-theme",theme);
+}
+
+applyTheme(localStorage.getItem("easytools-theme")||"light");
+
+themeToggle.addEventListener("click",()=>{
+applyTheme(document.body.classList.contains("dark")?"light":"dark");
+});
+
 function calculateWeight(){
 
-const height = Number(document.getElementById("height").value);
-const age = Number(document.getElementById("age").value);
-const currentWeight = Number(document.getElementById("currentWeight").value);
+const height=Number(document.getElementById("height").value);
+const age=Number(document.getElementById("age").value);
+const currentWeightInput=document.getElementById("currentWeight").value.trim();
+const currentWeight=currentWeightInput===""?null:Number(currentWeightInput);
 
-if(!height || height < 100 || height > 250){
+if(!Number.isFinite(height)||height<100||height>250){
 alert("Please enter a valid height between 100 and 250 cm.");
 return;
 }
-
-if(!age || age < 18 || age > 100){
+if(!Number.isInteger(age)||age<18||age>100){
 alert("Please enter a valid age between 18 and 100 years.");
 return;
 }
-
-if(currentWeight && (currentWeight < 20 || currentWeight > 300)){
-alert("Please enter a valid current weight or leave it blank.");
+if(currentWeight!==null&&(!Number.isFinite(currentWeight)||currentWeight<20||currentWeight>300)){
+alert("Please enter a valid current weight between 20 and 300 kg, or leave it blank.");
 return;
 }
 
-const heightM = height / 100;
-const heightSquared = heightM * heightM;
+const heightM=height/100;
+const heightSquared=heightM*heightM;
+const lowerWeight=18.5*heightSquared;
+const upperWeight=24.9*heightSquared;
 
-const lowerWeight = 18.5 * heightSquared;
-const upperWeight = 24.9 * heightSquared;
+document.getElementById("range").textContent=
+lowerWeight.toFixed(1)+" – "+upperWeight.toFixed(1)+" kg";
+document.getElementById("lower").textContent=lowerWeight.toFixed(1)+" kg";
+document.getElementById("upper").textContent=upperWeight.toFixed(1)+" kg";
+document.getElementById("bmi").textContent="18.5–24.9";
 
-document.getElementById("range").textContent =
-lowerWeight.toFixed(1) + " – " + upperWeight.toFixed(1) + " kg";
+let comparison="Not entered";
+let message="This is a general adult reference range, not a personal weight target.";
+let bmiText="Not entered";
 
-document.getElementById("lower").textContent =
-lowerWeight.toFixed(1) + " kg";
+if(currentWeight!==null){
+const currentBMI=currentWeight/heightSquared;
+bmiText=currentBMI.toFixed(1);
 
-document.getElementById("upper").textContent =
-upperWeight.toFixed(1) + " kg";
-
-document.getElementById("bmi").textContent = "18.5 – 24.9";
-
-let comparison = "Not entered";
-let message = "This is a general reference range, not a personal target.";
-
-if(currentWeight){
-const currentBMI = currentWeight / heightSquared;
-
-if(currentBMI < 18.5){
-comparison = "Below range";
-message = "Your entered weight is below the adult BMI reference range.";
-}else if(currentBMI <= 24.9){
-comparison = "Within range";
-message = "Your entered weight is within the adult BMI reference range.";
+if(currentBMI<18.5){
+comparison="Below range";
+message="Your entered weight is below the general adult BMI reference range.";
+}else if(currentBMI<=24.9){
+comparison="Within range";
+message="Your entered weight is within the general adult BMI reference range.";
 }else{
-comparison = "Above range";
-message = "Your entered weight is above the adult BMI reference range.";
+comparison="Above range";
+message="Your entered weight is above the general adult BMI reference range.";
 }
 }
 
-document.getElementById("comparison").textContent = comparison;
-document.getElementById("message").textContent = message;
+document.getElementById("currentBmi").textContent=bmiText;
+document.getElementById("comparison").textContent="Current weight: "+
+(currentWeight===null?"Not entered":currentWeight.toFixed(1)+" kg · "+comparison);
+document.getElementById("message").textContent=message;
 
-document.getElementById("result").style.display = "block";
+document.getElementById("placeholder").style.display="none";
+document.getElementById("result").style.display="block";
 
 document.getElementById("result").scrollIntoView({
-behavior:"smooth",
-block:"nearest"
+behavior:"smooth",block:"nearest"
 });
+}
+
+function resetCalculator(){
+document.getElementById("height").value="";
+document.getElementById("age").value="";
+document.getElementById("gender").value="not-specified";
+document.getElementById("currentWeight").value="";
+document.getElementById("result").style.display="none";
+document.getElementById("placeholder").style.display="block";
+}
+
+function copyResult(){
+const text=
+"Ideal Weight Calculator - EasyTools\n"+
+"Estimated healthy weight range: "+document.getElementById("range").textContent+"\n"+
+"Lower reference: "+document.getElementById("lower").textContent+"\n"+
+"Upper reference: "+document.getElementById("upper").textContent+"\n"+
+"BMI reference range: 18.5–24.9\n"+
+"Current BMI: "+document.getElementById("currentBmi").textContent+"\n"+
+document.getElementById("comparison").textContent+"\n"+
+"General educational estimate, not medical advice.";
+
+if(navigator.clipboard&&window.isSecureContext){
+navigator.clipboard.writeText(text)
+.then(()=>alert("Result copied successfully!"))
+.catch(()=>fallbackCopy(text));
+}else{
+fallbackCopy(text);
+}
+}
+
+function fallbackCopy(text){
+const area=document.createElement("textarea");
+area.value=text;
+document.body.appendChild(area);
+area.select();
+try{
+document.execCommand("copy");
+alert("Result copied successfully!");
+}catch(e){
+alert("Unable to copy. Please select and copy the result manually.");
+}
+area.remove();
 }
 </script>
 
