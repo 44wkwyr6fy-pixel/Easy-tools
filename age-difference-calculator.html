@@ -5,10 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Age Difference Calculator - Compare Two Ages | EasyTools</title>
-<meta name="description" content="Calculate the exact age difference between two people in years, months and days with our free Age Difference Calculator.">
+<title>Age Difference Calculator - Compare Two Ages Online | EasyTools</title>
+<meta name="description" content="Calculate the exact age difference between two people in years, months, days, weeks and total days with our free online Age Difference Calculator.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/age-difference-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
+
+<meta property="og:title" content="Free Age Difference Calculator | EasyTools">
+<meta property="og:description" content="Compare two dates of birth and find the exact age difference in years, months, days and weeks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://44wkwyr6fy-pixel.github.io/Easy-tools/age-difference-calculator.html">
+
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 
 <!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
@@ -20,211 +28,982 @@ gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
+:root{
+ --bg:#f5f7fc;
+ --surface:#ffffff;
+ --text:#151a30;
+ --muted:#788198;
+ --border:#e8ebf3;
+ --soft:#f0f3fa;
+ --accent:#3867f5;
+ --accent2:#7657ee;
+ --result:#edf3ff;
+ --shadow:0 8px 28px rgba(28,45,90,.055);
+}
+
+body.dark{
+ --bg:#080b12;
+ --surface:#111621;
+ --text:#f5f7ff;
+ --muted:#9ba5b9;
+ --border:#252e40;
+ --soft:#1a2231;
+ --accent:#8caaff;
+ --accent2:#b09aff;
+ --result:#1b2a46;
+ --shadow:0 8px 28px rgba(0,0,0,.25);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
-header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
-header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
-.container{max-width:760px;margin:30px auto;padding:0 16px}
-.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
-h1{font-size:27px;margin-bottom:10px}
-.intro{color:#64748b;margin-bottom:22px}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
-button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:17px;font-weight:bold;cursor:pointer}
-button:hover{background:#1055bd}
-.result{display:none;margin-top:25px;padding:20px;background:#eff6ff;border-radius:12px}
-.result h2{font-size:21px;margin-bottom:15px}
-.main-result{background:#dbeafe;padding:18px;border-radius:10px;text-align:center;margin-bottom:15px}
-.main-result span{display:block;color:#475569;font-size:14px}
-.main-result strong{font-size:27px;color:#1455b8}
-.result-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #d5e2f2}
-.result-row:last-child{border-bottom:0}
-.result-row strong{text-align:right}
-section{background:white;padding:22px;border-radius:13px;margin-top:20px}
-section h2{font-size:21px;margin-bottom:10px}
-section p,section li{color:#475569;margin-bottom:9px}
-section ul{padding-left:20px}
-footer{text-align:center;padding:25px 15px;color:#64748b}
-footer a{color:#1769e0;text-decoration:none;margin:0 7px}
-@media(max-width:500px){.card{padding:18px}h1{font-size:23px}.result-row{font-size:14px}}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body{
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ line-height:1.6;
+ transition:background .25s,color .25s;
+}
+
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+
+/* HEADER */
+
+header{
+ width:94%;
+ max-width:1100px;
+ margin:12px auto;
+ padding:10px 17px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:50px;
+ box-shadow:var(--shadow);
+ position:sticky;
+ top:8px;
+ z-index:100;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:22px;
+ font-weight:900;
+ white-space:nowrap;
+}
+
+.logo img{
+ width:45px;
+ height:45px;
+ object-fit:contain;
+}
+
+.logo span{color:var(--accent)}
+
+.home-link{
+ font-size:13px;
+ font-weight:750;
+ color:var(--accent);
+}
+
+.theme-toggle{
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ border-radius:30px;
+ padding:5px 9px;
+ cursor:pointer;
+ font-size:17px;
+}
+
+/* MAIN */
+
+.container{
+ width:94%;
+ max-width:850px;
+ margin:25px auto 45px;
+}
+
+.breadcrumb{
+ font-size:12px;
+ color:var(--muted);
+ margin-bottom:15px;
+}
+
+.breadcrumb a{color:var(--accent)}
+
+.page-heading{
+ text-align:center;
+ margin-bottom:22px;
+}
+
+.page-heading .tag{
+ display:inline-block;
+ padding:6px 13px;
+ border-radius:30px;
+ background:#eaf0ff;
+ color:#3159d8;
+ font-size:11px;
+ font-weight:850;
+ letter-spacing:.5px;
+ margin-bottom:10px;
+}
+
+body.dark .page-heading .tag{
+ background:#202e4b;
+ color:#b3c8ff;
+}
+
+.page-heading h1{
+ font-size:clamp(27px,5vw,38px);
+ line-height:1.2;
+ letter-spacing:-1px;
+ margin-bottom:8px;
+}
+
+.page-heading p{
+ color:var(--muted);
+ font-size:14px;
+ max-width:590px;
+ margin:auto;
+}
+
+/* CALCULATOR */
+
+.calculator-card{
+ border:1px solid var(--border);
+ border-radius:24px;
+ padding:24px;
+ background:var(--surface);
+ box-shadow:var(--shadow);
+ margin-bottom:22px;
+}
+
+.calculator-card h2{
+ font-size:21px;
+ margin-bottom:5px;
+}
+
+.calculator-subtitle{
+ font-size:13px;
+ color:var(--muted);
+ margin-bottom:20px;
+}
+
+.person-fields{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+}
+
+.person-box{
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:15px;
+ background:var(--soft);
+}
+
+.person-title{
+ font-size:14px;
+ font-weight:850;
+ margin-bottom:8px;
+}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:800;
+ margin:9px 0 7px;
+}
+
+input{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:14px;
+ font-size:16px;
+ outline:none;
+ background:var(--surface);
+ color:var(--text);
+ transition:.2s;
+}
+
+input:focus{
+ border-color:var(--accent);
+ box-shadow:0 0 0 3px rgba(56,103,245,.10);
+}
+
+.calculate-btn{
+ width:100%;
+ border:0;
+ border-radius:13px;
+ padding:15px;
+ margin-top:22px;
+ background:linear-gradient(120deg,#397af7,#594de8);
+ color:white;
+ font-weight:850;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 7px 18px #3867f533;
+ transition:.2s;
+}
+
+.calculate-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 10px 22px #3867f544;
+}
+
+.reset-btn{
+ width:100%;
+ padding:11px;
+ margin-top:10px;
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ border-radius:11px;
+ font-size:13px;
+ font-weight:800;
+ cursor:pointer;
+}
+
+.error-message{
+ display:none;
+ color:#dc3545;
+ font-size:12px;
+ font-weight:700;
+ margin-top:9px;
+}
+
+/* RESULTS */
+
+.result{
+ display:none;
+ margin-top:22px;
+ padding:18px;
+ border-radius:17px;
+ background:var(--result);
+ border:1px solid var(--border);
+}
+
+.result-heading{
+ font-size:16px;
+ font-weight:900;
+ margin-bottom:14px;
+}
+
+.main-result{
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:18px;
+ border-radius:14px;
+ text-align:center;
+ margin-bottom:14px;
+}
+
+.main-result span{
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ font-weight:750;
+}
+
+.main-result strong{
+ display:block;
+ font-size:clamp(22px,5vw,29px);
+ color:var(--accent);
+ margin-top:7px;
+ overflow-wrap:anywhere;
+}
+
+.result-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:11px;
+}
+
+.detail{
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:14px;
+ border-radius:13px;
+ text-align:center;
+}
+
+.detail strong{
+ display:block;
+ font-size:22px;
+ color:var(--accent);
+ font-weight:900;
+ overflow-wrap:anywhere;
+}
+
+.detail small{
+ color:var(--muted);
+ font-size:11px;
+ font-weight:700;
+}
+
+.copy-btn{
+ width:100%;
+ padding:11px;
+ border:1px solid var(--accent);
+ background:transparent;
+ color:var(--accent);
+ border-radius:11px;
+ font-size:13px;
+ font-weight:850;
+ margin-top:15px;
+ cursor:pointer;
+}
+
+.copy-btn:hover{background:var(--surface)}
+
+/* CONTENT */
+
+.card{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:22px;
+ padding:24px;
+ margin-bottom:18px;
+ box-shadow:var(--shadow);
+}
+
+.card h2{
+ font-size:21px;
+ letter-spacing:-.5px;
+ margin-bottom:12px;
+}
+
+.card h3{
+ font-size:16px;
+ margin:20px 0 7px;
+ color:var(--accent);
+}
+
+.card p{
+ color:var(--muted);
+ font-size:14px;
+ margin-bottom:11px;
+}
+
+.card ul{
+ padding-left:21px;
+ color:var(--muted);
+ font-size:14px;
+ margin:10px 0;
+}
+
+.card li{margin-bottom:7px}
+
+.formula-box{
+ background:var(--soft);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:14px;
+ margin:12px 0;
+ font-size:14px;
+ font-weight:750;
+ overflow-wrap:anywhere;
+}
+
+.faq-item{
+ border-bottom:1px solid var(--border);
+ padding:13px 0;
+}
+
+.faq-item:last-child{border:0}
+
+.faq-item h3{
+ color:var(--text);
+ font-size:14px;
+ margin:0 0 6px;
+}
+
+.faq-item p{margin:0}
+
+/* FOOTER */
+
+footer{
+ background:var(--surface);
+ border-top:1px solid var(--border);
+ padding:27px 15px;
+ text-align:center;
+ color:var(--muted);
+}
+
+footer p{
+ font-size:12px;
+ margin:8px 0;
+}
+
+.footer-links{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:17px;
+ margin:12px 0;
+}
+
+.footer-links a{
+ font-size:12px;
+ font-weight:700;
+}
+
+.footer-links a:hover{color:var(--accent)}
+
+@media(max-width:600px){
+ header{
+  width:96%;
+  padding:7px 10px;
+ }
+
+ .logo{font-size:18px}
+ .logo img{width:37px;height:37px}
+ .home-link{font-size:11px}
+
+ .container{margin-top:18px}
+
+ .page-heading h1{font-size:28px}
+ .page-heading p{font-size:12px}
+
+ .card,.calculator-card{
+  padding:18px;
+  border-radius:19px;
+ }
+
+ .card h2,.calculator-card h2{font-size:19px}
+
+ .person-fields{grid-template-columns:1fr}
+ .result{padding:14px}
+ .detail{padding:12px 7px}
+ .detail strong{font-size:20px}
+ .footer-links{gap:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<a href="index.html">EasyTools</a>
+ <a href="index.html" class="logo">
+  <img src="logo.svg" alt="EasyTools Logo">
+  <span>EasyTools</span>
+ </a>
+
+ <a href="index.html" class="home-link">← Back to Home</a>
+
+ <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
 </header>
 
 <main class="container">
 
-<div class="card">
-<h1>Age Difference Calculator</h1>
-<p class="intro">
-Find the exact age difference between two people using their dates of birth.
-</p>
+ <div class="breadcrumb">
+  <a href="index.html">Home</a> ›
+  <a href="index.html#calculators">Calculators</a> › Age Difference Calculator
+ </div>
 
-<label for="date1">Person 1 - Date of Birth</label>
-<input type="date" id="date1">
+ <section class="page-heading">
+  <span class="tag">SIMPLE • FREE • USEFUL</span>
+  <h1>Free Age Difference Calculator</h1>
+  <p>Compare two dates of birth and find the exact age difference in years, months, days and weeks.</p>
+ </section>
 
-<label for="date2">Person 2 - Date of Birth</label>
-<input type="date" id="date2">
+ <section class="calculator-card">
 
-<button onclick="calculateDifference()">Calculate Age Difference</button>
+  <h2>Age Difference Calculator</h2>
+  <p class="calculator-subtitle">Enter the dates of birth of two people to calculate their age difference.</p>
 
-<div class="result" id="result">
-<h2>Age Difference Result</h2>
+  <div class="person-fields">
 
-<div class="main-result">
-<span>Exact Age Difference</span>
-<strong id="difference">0 years, 0 months, 0 days</strong>
-</div>
+   <div class="person-box">
+    <div class="person-title">Person 1</div>
+    <label for="date1">Date of Birth</label>
+    <input type="date" id="date1" autocomplete="bday">
+   </div>
 
-<div class="result-row">
-<span>Total Days</span>
-<strong id="days">0</strong>
-</div>
+   <div class="person-box">
+    <div class="person-title">Person 2</div>
+    <label for="date2">Date of Birth</label>
+    <input type="date" id="date2" autocomplete="off">
+   </div>
 
-<div class="result-row">
-<span>Total Weeks</span>
-<strong id="weeks">0</strong>
-</div>
+  </div>
 
-<div class="result-row">
-<span>Older Person</span>
-<strong id="older">Person 1</strong>
-</div>
+  <button type="button" class="calculate-btn" id="calculateButton">Calculate Age Difference →</button>
 
-<div class="result-row">
-<span>Younger Person</span>
-<strong id="younger">Person 2</strong>
-</div>
-</div>
-</div>
+  <button type="button" class="reset-btn" id="resetButton">Reset Calculator</button>
 
-<section>
-<h2>What is an Age Difference Calculator?</h2>
-<p>
-An Age Difference Calculator helps you find the exact time gap between two dates of birth. It displays the difference in years, months, days, total days and weeks.
-</p>
-</section>
+  <p class="error-message" id="errorMessage" role="alert"></p>
 
-<section>
-<h2>How to Use the Calculator</h2>
-<ul>
-<li>Select the first person's date of birth.</li>
-<li>Select the second person's date of birth.</li>
-<li>Click Calculate Age Difference.</li>
-<li>View the exact age gap and total days.</li>
-</ul>
-</section>
+  <div class="result" id="result" aria-live="polite">
 
-<section>
-<h2>Frequently Asked Questions</h2>
+   <div class="result-heading">Your Age Difference Result</div>
 
-<h3>1. Is this calculator free?</h3>
-<p>Yes, this Age Difference Calculator is free to use.</p>
+   <div class="main-result">
+    <span>Exact Age Difference</span>
+    <strong id="difference">0 Years, 0 Months, 0 Days</strong>
+   </div>
 
-<h3>2. Can I compare the ages of two people?</h3>
-<p>Yes. Enter both dates of birth to calculate the age difference.</p>
+   <div class="result-grid">
 
-<h3>3. Does it calculate the difference in days?</h3>
-<p>Yes. It displays the total difference in days and weeks as well as years, months and days.</p>
+    <div class="detail">
+     <strong id="days">0</strong>
+     <small>Total Days</small>
+    </div>
 
-<h3>4. Does it work for leap years?</h3>
-<p>Yes. The calculator uses calendar dates and accounts for leap years.</p>
-</section>
+    <div class="detail">
+     <strong id="weeks">0</strong>
+     <small>Total Weeks</small>
+    </div>
+
+    <div class="detail">
+     <strong id="older">Person 1</strong>
+     <small>Older Person</small>
+    </div>
+
+    <div class="detail">
+     <strong id="younger">Person 2</strong>
+     <small>Younger Person</small>
+    </div>
+
+   </div>
+
+   <button type="button" class="copy-btn" id="copyButton">Copy Result</button>
+
+  </div>
+
+ </section>
+
+ <section class="card">
+  <h2>What Is an Age Difference Calculator?</h2>
+  <p>An Age Difference Calculator is an online tool that finds the exact time gap between two dates of birth. It displays the difference in years, months and days, along with total days and weeks.</p>
+  <p>You can use it to compare the ages of family members, friends, couples or any two people.</p>
+
+  <h3>How to Use This Calculator</h3>
+  <ul>
+   <li>Select Person 1's date of birth.</li>
+   <li>Select Person 2's date of birth.</li>
+   <li>Click Calculate Age Difference.</li>
+   <li>View the exact difference in years, months and days.</li>
+   <li>Check total days, weeks and who is older.</li>
+   <li>Copy your result if needed.</li>
+  </ul>
+ </section>
+
+ <section class="card">
+  <h2>How Is Age Difference Calculated?</h2>
+  <p>The calculator first identifies the earlier and later birth dates. It then calculates the completed calendar years, months and remaining days between them.</p>
+
+  <h3>Age Difference in Years, Months and Days</h3>
+  <div class="formula-box">
+   Age Difference = Later Date of Birth − Earlier Date of Birth
+  </div>
+
+  <h3>Total Days</h3>
+  <div class="formula-box">
+   Total Days = Number of calendar days between both dates
+  </div>
+
+  <h3>Total Weeks</h3>
+  <div class="formula-box">
+   Total Weeks = Total Days ÷ 7
+  </div>
+  <p>The total weeks result is displayed as a decimal value.</p>
+ </section>
+
+ <section class="card">
+  <h2>Age Difference Example</h2>
+  <p>Suppose Person 1 was born on 15 January 2000 and Person 2 was born on 15 January 2005.</p>
+
+  <div class="formula-box">
+   Age Difference = 5 Years, 0 Months, 0 Days
+  </div>
+
+  <p>Person 1 is older than Person 2 by exactly five calendar years.</p>
+
+  <h3>Who Is Older?</h3>
+  <p>The person with the earlier date of birth is considered older. The calculator automatically identifies the older and younger person, regardless of the order in which you enter the dates.</p>
+ </section>
+
+ <section class="card">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+   <h3>1. Is this Age Difference Calculator free?</h3>
+   <p>Yes. The EasyTools Age Difference Calculator is free to use and does not require registration.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>2. Can I compare the ages of two people?</h3>
+   <p>Yes. Enter both dates of birth to calculate the exact age difference between two people.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>3. Does it calculate the difference in days?</h3>
+   <p>Yes. It displays the total calendar days and the equivalent number of weeks.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>4. Does the calculator account for leap years?</h3>
+   <p>Yes. The calculator uses calendar dates and accounts for leap years when calculating the total elapsed days.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>5. Does the order of dates matter?</h3>
+   <p>No. You can enter either person's date first. The calculator automatically identifies who is older and who is younger.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>6. Can two people have the same age?</h3>
+   <p>Yes. If both dates of birth are the same, the age difference will be zero years, zero months and zero days.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>7. Can I use this calculator on my phone?</h3>
+   <p>Yes. It is designed to work on mobile phones, tablets and desktop devices.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>8. Is my date of birth stored?</h3>
+   <p>No. The calculator processes the dates directly in your browser and does not send them to our server.</p>
+  </div>
+
+ </section>
+
+ <section class="card">
+  <h2>About EasyTools</h2>
+  <p>EasyTools provides free online calculators and useful digital tools designed to make everyday tasks easier.</p>
+  <p>Explore our age, percentage, BMI, GST, interest and other calculators without installing software or creating an account.</p>
+  <p>Our goal is to provide simple, accessible and easy-to-use tools for everyone.</p>
+ </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All rights reserved.</p>
-<p>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="privacy-policy.html">Privacy</a>
-<a href="terms.html">Terms</a>
-</p>
+ <p>© 2026 EasyTools. All Rights Reserved.</p>
+
+ <div class="footer-links">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms &amp; Conditions</a>
+  <a href="disclaimer.html">Disclaimer</a>
+ </div>
+
+ <p>Free Online Calculators for Everyone</p>
 </footer>
 
 <script>
-function calculateDifference(){
+/* THEME */
 
-const firstValue = document.getElementById("date1").value;
-const secondValue = document.getElementById("date2").value;
+const themeButton = document.getElementById("themeToggle");
 
-if(!firstValue || !secondValue){
-alert("Please select both dates of birth.");
-return;
+function setTheme(theme){
+ document.body.classList.toggle("dark",theme==="dark");
+ themeButton.textContent = theme==="dark" ? "☀️" : "🌙";
+
+ document.querySelector('meta[name="theme-color"]').content =
+  theme==="dark" ? "#080b12" : "#f5f7fc";
+
+ try{
+  localStorage.setItem("easytools-theme",theme);
+ }catch(error){}
 }
+
+let savedTheme = "light";
+
+try{
+ savedTheme = localStorage.getItem("easytools-theme") || "light";
+}catch(error){}
+
+setTheme(savedTheme);
+
+themeButton.addEventListener("click",function(){
+ setTheme(document.body.classList.contains("dark") ? "light" : "dark");
+});
+
+/* AGE DIFFERENCE CALCULATOR */
+
+const date1Input=document.getElementById("date1");
+const date2Input=document.getElementById("date2");
+const resultBox=document.getElementById("result");
+const errorMessage=document.getElementById("errorMessage");
+
+let lastResultText="";
 
 function parseDate(value){
-const parts = value.split("-").map(Number);
-return new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+ const parts=value.split("-").map(Number);
+
+ const date=new Date(
+  parts[0],
+  parts[1]-1,
+  parts[2]
+ );
+
+ if(
+  date.getFullYear()!==parts[0] ||
+  date.getMonth()!==parts[1]-1 ||
+  date.getDate()!==parts[2]
+ ){
+  return null;
+ }
+
+ date.setHours(0,0,0,0);
+ return date;
 }
 
-const first = parseDate(firstValue);
-const second = parseDate(secondValue);
-const today = new Date();
-const todayUTC = Date.UTC(
-today.getFullYear(),
-today.getMonth(),
-today.getDate()
-);
+function daysBetween(start,end){
+ const startUTC=Date.UTC(
+  start.getFullYear(),
+  start.getMonth(),
+  start.getDate()
+ );
 
-if(first.getTime() > todayUTC || second.getTime() > todayUTC){
-alert("Dates of birth cannot be in the future.");
-return;
+ const endUTC=Date.UTC(
+  end.getFullYear(),
+  end.getMonth(),
+  end.getDate()
+ );
+
+ return Math.round((endUTC-startUTC)/86400000);
 }
 
-let older = first;
-let younger = second;
-let olderName = "Person 1";
-let youngerName = "Person 2";
+function addYearsClamped(date,years){
+ const targetYear=date.getFullYear()+years;
+ const month=date.getMonth();
+ const day=date.getDate();
 
-if(first > second){
-older = second;
-younger = first;
-olderName = "Person 2";
-youngerName = "Person 1";
+ const lastDay=new Date(
+  targetYear,
+  month+1,
+  0
+ ).getDate();
+
+ return new Date(
+  targetYear,
+  month,
+  Math.min(day,lastDay)
+ );
 }
 
-const totalDays = (younger - older) / 86400000;
+function addMonthsClamped(date,months){
+ const totalMonths=date.getMonth()+months;
 
-let years = younger.getUTCFullYear() - older.getUTCFullYear();
-let months = younger.getUTCMonth() - older.getUTCMonth();
-let days = younger.getUTCDate() - older.getUTCDate();
+ const targetYear=
+  date.getFullYear()+Math.floor(totalMonths/12);
 
-if(days < 0){
-months--;
-const previousMonth = new Date(Date.UTC(
-younger.getUTCFullYear(),
-younger.getUTCMonth(),
-0
-));
-days += previousMonth.getUTCDate();
+ const targetMonth=((totalMonths%12)+12)%12;
+
+ const lastDay=new Date(
+  targetYear,
+  targetMonth+1,
+  0
+ ).getDate();
+
+ return new Date(
+  targetYear,
+  targetMonth,
+  Math.min(date.getDate(),lastDay)
+ );
 }
 
-if(months < 0){
-years--;
-months += 12;
+function getCalendarDifference(older,younger){
+
+ let years=
+  younger.getFullYear()-older.getFullYear();
+
+ let currentDate=addYearsClamped(older,years);
+
+ if(currentDate>younger){
+  years--;
+  currentDate=addYearsClamped(older,years);
+ }
+
+ let months=0;
+
+ while(months<11){
+  const nextDate=addMonthsClamped(currentDate,1);
+
+  if(nextDate>younger){
+   break;
+  }
+
+  currentDate=nextDate;
+  months++;
+ }
+
+ const days=daysBetween(currentDate,younger);
+
+ return {years,months,days};
 }
 
-document.getElementById("difference").textContent =
-years + " years, " + months + " months, " + days + " days";
+function calculateDifference(){
 
-document.getElementById("days").textContent =
-totalDays.toLocaleString("en-IN");
+ const firstValue=date1Input.value;
+ const secondValue=date2Input.value;
 
-document.getElementById("weeks").textContent =
-(totalDays / 7).toFixed(2);
+ if(!firstValue || !secondValue){
+  errorMessage.textContent="Please select both dates of birth.";
+  errorMessage.style.display="block";
+  resultBox.style.display="none";
+  return;
+ }
 
-document.getElementById("older").textContent = olderName;
-document.getElementById("younger").textContent = youngerName;
+ const first=parseDate(firstValue);
+ const second=parseDate(secondValue);
 
-document.getElementById("result").style.display = "block";
+ if(!first || !second){
+  errorMessage.textContent="Please enter valid dates.";
+  errorMessage.style.display="block";
+  resultBox.style.display="none";
+  return;
+ }
+
+ const today=new Date();
+ today.setHours(0,0,0,0);
+
+ if(first>today || second>today){
+  errorMessage.textContent="Dates of birth cannot be in the future.";
+  errorMessage.style.display="block";
+  resultBox.style.display="none";
+  return;
+ }
+
+ errorMessage.style.display="none";
+
+ let older=first;
+ let younger=second;
+
+ let olderName="Person 1";
+ let youngerName="Person 2";
+
+ if(first>second){
+  older=second;
+  younger=first;
+  olderName="Person 2";
+  youngerName="Person 1";
+ }
+
+ const difference=getCalendarDifference(older,younger);
+
+ const totalDays=daysBetween(older,younger);
+ const totalWeeks=(totalDays/7).toFixed(2);
+
+ const differenceText=
+  difference.years+" Years, "+
+  difference.months+" Months, "+
+  difference.days+" Days";
+
+ document.getElementById("difference").textContent=differenceText;
+
+ document.getElementById("days").textContent=
+  totalDays.toLocaleString("en-IN");
+
+ document.getElementById("weeks").textContent=
+  Number(totalWeeks).toLocaleString("en-IN",{
+   minimumFractionDigits:2,
+   maximumFractionDigits:2
+  });
+
+ document.getElementById("older").textContent=olderName;
+ document.getElementById("younger").textContent=youngerName;
+
+ lastResultText=
+  "EasyTools Age Difference Calculator\n"+
+  "Person 1 Date of Birth: "+firstValue+"\n"+
+  "Person 2 Date of Birth: "+secondValue+"\n"+
+  "Exact Age Difference: "+differenceText+"\n"+
+  "Total Days: "+totalDays+"\n"+
+  "Total Weeks: "+totalWeeks+"\n"+
+  "Older Person: "+olderName+"\n"+
+  "Younger Person: "+youngerName;
+
+ resultBox.style.display="block";
+
+ resultBox.scrollIntoView({
+  behavior:"smooth",
+  block:"nearest"
+ });
 }
+
+/* BUTTONS */
+
+document.getElementById("calculateButton").addEventListener("click",calculateDifference);
+
+[date1Input,date2Input].forEach(function(input){
+ input.addEventListener("change",function(){
+  errorMessage.style.display="none";
+  resultBox.style.display="none";
+ });
+ input.addEventListener("keydown",function(event){
+  if(event.key==="Enter"){
+   calculateDifference();
+  }
+ });
+});
+
+document.getElementById("resetButton").addEventListener("click",function(){
+ date1Input.value="";
+ date2Input.value="";
+ resultBox.style.display="none";
+ errorMessage.style.display="none";
+ lastResultText="";
+});
+
+/* COPY RESULT */
+
+document.getElementById("copyButton").addEventListener("click",async function(){
+
+ if(!lastResultText)return;
+
+ const button=this;
+
+ try{
+  await navigator.clipboard.writeText(lastResultText);
+  button.textContent="Copied Successfully ✓";
+ }catch(error){
+
+  const textArea=document.createElement("textarea");
+  textArea.value=lastResultText;
+  textArea.style.position="fixed";
+  textArea.style.opacity="0";
+
+  document.body.appendChild(textArea);
+  textArea.select();
+
+  try{
+   document.execCommand("copy");
+   button.textContent="Copied Successfully ✓";
+  }catch(copyError){
+   button.textContent="Unable to Copy";
+  }
+
+  textArea.remove();
+ }
+
+ setTimeout(function(){
+  button.textContent="Copy Result";
+ },2000);
+});
 </script>
 
 </body>
