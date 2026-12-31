@@ -718,54 +718,37 @@ footer p{font-size:12px;margin-bottom:13px}
 
  .sidebar h2{font-size:20px;margin:0 0 12px 5px}
 
- /* MOBILE CATEGORY SCROLLING - FIXED */
+ /* COMPACT CATEGORY ICONS - NO SIDE SCROLL */
 
  .category-list{
-  display:flex;
-  flex-direction:row;
-  flex-wrap:nowrap;
-  gap:12px;
-
-  width:100%;
-  max-width:100%;
-  min-width:0;
-
-  overflow-x:scroll;
-  overflow-y:hidden;
-
-  padding:5px 4px 14px;
-
-  -webkit-overflow-scrolling:touch;
-  touch-action:auto;
-  overscroll-behavior-x:contain;
-
-  scroll-snap-type:x mandatory;
-  scrollbar-width:none;
-
-  cursor:grab;
-  user-select:none;
-  -webkit-user-select:none;
- }
-
- .category-list::-webkit-scrollbar{
-  display:none;
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  flex-direction:unset !important;
+  flex-wrap:unset !important;
+  gap:4px !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  overflow:visible !important;
+  padding:4px 0 !important;
  }
 
  .category-link{
-  flex:0 0 112px;
-  width:112px;
-  min-width:112px;
-  max-width:112px;
-  min-height:105px;
-
+  display:flex;
   flex-direction:column;
+  align-items:center;
   justify-content:center;
-  gap:7px;
-  padding:9px 5px;
-  font-size:12px;
-  border-radius:19px;
+  min-width:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  min-height:75px !important;
+  flex:none !important;
+  padding:6px 1px !important;
+  gap:5px !important;
+  font-size:9px !important;
+  border-radius:12px !important;
   text-align:center;
-  scroll-snap-align:start;
+  overflow-wrap:anywhere;
  }
 
  .category-link:hover,
@@ -774,11 +757,11 @@ footer p{font-size:12px;margin-bottom:13px}
  }
 
  .cat-icon{
-  width:57px;
-  height:57px;
-  min-width:57px;
-  border-radius:19px;
-  font-size:31px;
+  width:32px !important;
+  height:32px !important;
+  min-width:32px !important;
+  border-radius:11px !important;
+  font-size:19px !important;
  }
 
  .search-box{margin-bottom:8px;padding:4px 5px 4px 12px}
