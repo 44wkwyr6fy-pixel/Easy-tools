@@ -5,10 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Calorie Calculator - Daily Calorie Needs | EasyTools</title>
-<meta name="description" content="Calculate your daily calorie needs for weight loss, maintenance or weight gain using our free Calorie Calculator.">
+<title>Calorie Calculator - Daily Calorie Needs & TDEE | EasyTools</title>
+<meta name="description" content="Calculate your daily calorie needs, BMR and TDEE with our free calorie calculator. Find estimated calories for weight loss, maintenance or weight gain.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/calorie-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
+
+<meta property="og:title" content="Free Calorie Calculator | EasyTools">
+<meta property="og:description" content="Find your estimated daily calorie needs with our free BMR and TDEE calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://44wkwyr6fy-pixel.github.io/Easy-tools/calorie-calculator.html">
+
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 
 <!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
@@ -20,139 +28,634 @@ gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
+:root{
+ --bg:#f5f7fc;
+ --surface:#ffffff;
+ --text:#171c32;
+ --muted:#7b849a;
+ --border:#e8ebf3;
+ --soft:#f1f3fa;
+ --accent:#536df5;
+ --purple:#8764ed;
+ --pink:#f28ab5;
+ --green:#27ae85;
+ --shadow:0 10px 35px rgba(38,48,91,.07);
+}
+
+body.dark{
+ --bg:#090d17;
+ --surface:#131a29;
+ --text:#f5f7ff;
+ --muted:#a0aac0;
+ --border:#283247;
+ --soft:#1b2537;
+ --accent:#91a5ff;
+ --purple:#b09aff;
+ --pink:#f5a2c5;
+ --green:#53d5ad;
+ --shadow:0 10px 35px rgba(0,0,0,.25);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
 body{
-font-family:Arial,sans-serif;
-background:#f5f7fb;
-color:#172033;
-line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ line-height:1.6;
+ transition:background .25s,color .25s;
 }
+
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+
 header{
-background:white;
-padding:17px 5%;
-box-shadow:0 2px 12px rgba(0,0,0,.05);
+ width:94%;
+ max-width:1120px;
+ margin:12px auto;
+ padding:9px 16px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:50px;
+ box-shadow:var(--shadow);
+ position:sticky;
+ top:8px;
+ z-index:100;
 }
-.header-inner{
-max-width:1050px;
-margin:auto;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
+
 .logo{
-font-size:25px;
-font-weight:800;
-color:#2563eb;
-text-decoration:none;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:21px;
+ font-weight:900;
+ white-space:nowrap;
 }
+
+.logo img{
+ width:43px;
+ height:43px;
+ object-fit:contain;
+}
+
+.logo span{color:var(--accent)}
+
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
 .home-link{
-text-decoration:none;
-color:#334155;
-font-weight:600;
+ color:var(--accent);
+ font-size:13px;
+ font-weight:800;
 }
+
+.theme-toggle{
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ cursor:pointer;
+ font-size:17px;
+}
+
+/* LAYOUT */
+
 .container{
-max-width:850px;
-margin:35px auto;
-padding:0 16px;
+ width:94%;
+ max-width:1000px;
+ margin:25px auto 50px;
 }
-.intro{text-align:center;margin-bottom:25px}
-.intro h1{font-size:32px;margin-bottom:8px}
-.intro p{color:#64748b}
-.calculator{
-background:white;
-padding:27px;
-border-radius:16px;
-box-shadow:0 5px 25px rgba(0,0,0,.06);
+
+.breadcrumb{
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:18px;
 }
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:18px;
+
+.breadcrumb a{color:var(--accent)}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(120deg,#e8edff,#f7eaff 55%,#fff0f5);
+ border:1px solid #e3e5ff;
+ border-radius:27px;
+ padding:30px;
+ margin-bottom:23px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
 }
+
+body.dark .hero{
+ background:linear-gradient(120deg,#1b2947,#302342 60%,#36243a);
+ border-color:#39405e;
+}
+
+.hero-content{max-width:650px;position:relative;z-index:2}
+
+.hero-tag{
+ display:inline-block;
+ padding:6px 12px;
+ border-radius:30px;
+ background:#fff;
+ color:#5965c9;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1px;
+ margin-bottom:12px;
+}
+
+body.dark .hero-tag{
+ background:#263452;
+ color:#c4ceff;
+}
+
+.hero h1{
+ font-size:clamp(28px,5vw,40px);
+ line-height:1.16;
+ letter-spacing:-1.3px;
+ margin-bottom:10px;
+}
+
+.hero p{
+ color:#68718d;
+ font-size:14px;
+ max-width:540px;
+}
+
+body.dark .hero p{color:#c0c7dc}
+
+.hero-art{
+ flex-shrink:0;
+ width:140px;
+ height:140px;
+ display:grid;
+ place-items:center;
+ border-radius:36px;
+ background:linear-gradient(145deg,#fff,#dce5ff);
+ box-shadow:12px 15px 30px rgba(77,93,174,.16),inset -5px -7px 12px #cbd5f0,inset 5px 5px 12px #fff;
+ transform:rotate(5deg);
+}
+
+.hero-art span{
+ font-size:69px;
+ filter:drop-shadow(4px 7px 5px rgba(50,55,110,.2));
+}
+
+/* MAIN GRID */
+
+.main-grid{
+ display:grid;
+ grid-template-columns:1.15fr .85fr;
+ gap:20px;
+ align-items:start;
+}
+
+.panel{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:23px;
+ padding:23px;
+ box-shadow:var(--shadow);
+}
+
+.panel-heading{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:6px;
+}
+
+.heading-icon{
+ width:43px;
+ height:43px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ background:#edf0ff;
+ font-size:22px;
+}
+
+body.dark .heading-icon{background:#293451}
+
+.panel-heading h2{
+ font-size:19px;
+ letter-spacing:-.4px;
+}
+
+.panel-subtitle{
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:21px;
+}
+
+/* FORM */
+
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+
 .field label{
-display:block;
-font-weight:700;
-margin-bottom:7px;
-font-size:14px;
+ display:block;
+ font-size:12px;
+ font-weight:850;
+ margin-bottom:7px;
 }
+
 .field input,.field select{
-width:100%;
-padding:13px;
-border:1px solid #cbd5e1;
-border-radius:9px;
-font-size:16px;
-background:white;
-outline:none;
+ width:100%;
+ min-width:0;
+ padding:13px 12px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:var(--soft);
+ color:var(--text);
+ outline:none;
+ font-size:14px;
 }
+
 .field input:focus,.field select:focus{
-border-color:#2563eb;
+ border-color:var(--accent);
+ box-shadow:0 0 0 3px rgba(83,109,245,.12);
 }
-.calculate{
-width:100%;
-margin-top:24px;
-padding:15px;
-border:0;
-border-radius:10px;
-background:#2563eb;
-color:white;
-font-size:17px;
-font-weight:700;
-cursor:pointer;
+
+.field select{cursor:pointer}
+
+.full-width{grid-column:1/-1}
+
+.field-hint{
+ color:var(--muted);
+ font-size:10px;
+ margin-top:5px;
 }
-.calculate:hover{background:#1d4ed8}
+
+.calculate-btn{
+ width:100%;
+ margin-top:21px;
+ padding:15px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(110deg,#536df5,#8764ed);
+ color:white;
+ font-size:15px;
+ font-weight:900;
+ cursor:pointer;
+ box-shadow:0 7px 18px rgba(83,109,245,.23);
+ transition:transform .2s,box-shadow .2s;
+}
+
+.calculate-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 10px 22px rgba(83,109,245,.3);
+}
+
+.reset-btn{
+ width:100%;
+ margin-top:9px;
+ padding:10px;
+ border:1px solid var(--border);
+ border-radius:11px;
+ background:var(--soft);
+ color:var(--text);
+ font-size:12px;
+ font-weight:800;
+ cursor:pointer;
+}
+
+.error-message{
+ display:none;
+ color:#e05265;
+ font-size:12px;
+ font-weight:750;
+ margin-top:12px;
+}
+
+/* SIDE PANEL */
+
+.side-panel{
+ display:flex;
+ flex-direction:column;
+ gap:13px;
+}
+
+.side-card{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:19px;
+ padding:17px;
+ box-shadow:var(--shadow);
+}
+
+.side-card h3{
+ font-size:14px;
+ margin-bottom:7px;
+}
+
+.side-card p{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.mini-icon{
+ width:38px;
+ height:38px;
+ display:grid;
+ place-items:center;
+ border-radius:12px;
+ font-size:20px;
+ margin-bottom:9px;
+}
+
+.icon-purple{background:#eee9ff}
+.icon-pink{background:#ffeaf2}
+.icon-green{background:#e1f8ef}
+
+body.dark .icon-purple{background:#302a4c}
+body.dark .icon-pink{background:#40283b}
+body.dark .icon-green{background:#1d3b36}
+
+/* RESULTS */
+
 .result{
-display:none;
-margin-top:25px;
-padding:22px;
-background:#eff6ff;
-border:1px solid #bfdbfe;
-border-radius:12px;
-text-align:center;
+ display:none;
+ margin-top:22px;
+ border-radius:19px;
+ padding:19px;
+ background:linear-gradient(135deg,#e9edff,#f4eaff);
+ border:1px solid #dce1ff;
 }
-.result h2{font-size:20px;color:#1e40af}
+
+body.dark .result{
+ background:linear-gradient(135deg,#202c49,#302543);
+ border-color:#41415f;
+}
+
+.result-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:13px;
+}
+
+.result-top h3{font-size:15px}
+
+.result-badge{
+ background:#fff;
+ color:#5364c9;
+ padding:5px 9px;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:900;
+}
+
+body.dark .result-badge{
+ background:#1c2941;
+ color:#c2ceff;
+}
+
+.calorie-hero{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:20px 12px;
+ text-align:center;
+}
+
+.flame-icon{
+ width:54px;
+ height:54px;
+ display:grid;
+ place-items:center;
+ border-radius:18px;
+ background:#fff0e7;
+ margin:0 auto 8px;
+ font-size:29px;
+ box-shadow:inset -3px -4px 8px #f6d7c9,inset 3px 3px 8px white;
+}
+
+body.dark .flame-icon{
+ background:#443027;
+ box-shadow:none;
+}
+
+.calorie-label{
+ font-size:11px;
+ color:var(--muted);
+ font-weight:800;
+}
+
 .calorie-number{
-font-size:43px;
-font-weight:800;
-color:#2563eb;
-margin:8px 0;
+ font-size:clamp(35px,7vw,48px);
+ line-height:1.2;
+ font-weight:950;
+ letter-spacing:-1.5px;
+ color:var(--accent);
+ margin:5px 0;
 }
-.result p{color:#334155}
-.result-details{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-top:18px;
+
+.calorie-unit{
+ color:var(--muted);
+ font-size:11px;
+ font-weight:700;
 }
-.detail{
-background:white;
-padding:13px;
-border-radius:9px;
+
+.goal-message{
+ color:var(--text);
+ font-size:12px;
+ font-weight:750;
+ margin-top:12px;
 }
-.detail strong{
-display:block;
-font-size:19px;
-color:#1e40af;
+
+.result-stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:12px;
 }
-.info{
-background:white;
-margin-top:25px;
-padding:25px;
-border-radius:14px;
+
+.stat-box{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:13px;
+ text-align:center;
 }
-.info h2{font-size:21px;margin-bottom:12px}
-.info p,.info li{color:#475569;margin-bottom:10px}
-.info ul{padding-left:20px}
+
+.stat-box strong{
+ display:block;
+ font-size:19px;
+ color:var(--accent);
+ overflow-wrap:anywhere;
+}
+
+.stat-box small{
+ font-size:10px;
+ color:var(--muted);
+ font-weight:750;
+}
+
+.result-note{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:13px;
+}
+
+.copy-btn{
+ width:100%;
+ padding:11px;
+ margin-top:14px;
+ border:1px solid var(--accent);
+ border-radius:11px;
+ background:transparent;
+ color:var(--accent);
+ font-size:12px;
+ font-weight:900;
+ cursor:pointer;
+}
+
+/* INFORMATION */
+
+.info-section{
+ margin-top:22px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:22px;
+ padding:25px;
+ box-shadow:var(--shadow);
+}
+
+.info-section h2{
+ font-size:20px;
+ margin-bottom:11px;
+ letter-spacing:-.5px;
+}
+
+.info-section h3{
+ font-size:15px;
+ margin:20px 0 7px;
+ color:var(--accent);
+}
+
+.info-section p,.info-section li{
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:10px;
+}
+
+.info-section ul{padding-left:20px}
+
+.formula{
+ background:var(--soft);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:14px;
+ margin:12px 0;
+ font-size:13px;
+ font-weight:800;
+ overflow-wrap:anywhere;
+}
+
+.faq-item{
+ padding:14px 0;
+ border-bottom:1px solid var(--border);
+}
+
+.faq-item:last-child{border:0;padding-bottom:0}
+
+.faq-item h3{
+ color:var(--text);
+ margin:0 0 6px;
+ font-size:14px;
+}
+
+.faq-item p{margin:0}
+
+/* FOOTER */
+
 footer{
-text-align:center;
-padding:30px 15px;
-color:#64748b;
-font-size:14px;
+ background:var(--surface);
+ border-top:1px solid var(--border);
+ text-align:center;
+ padding:28px 15px;
+ color:var(--muted);
 }
-footer a{color:#2563eb;text-decoration:none}
-@media(max-width:600px){
-.grid{grid-template-columns:1fr}
-.intro h1{font-size:26px}
-.calculator{padding:20px}
+
+.footer-links{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:17px;
+ margin:13px 0;
+}
+
+.footer-links a{
+ font-size:12px;
+ font-weight:750;
+}
+
+.footer-links a:hover{color:var(--accent)}
+
+footer p{font-size:12px;margin:7px 0}
+
+/* RESPONSIVE */
+
+@media(max-width:720px){
+ .main-grid{grid-template-columns:1fr}
+ .side-panel{display:grid;grid-template-columns:repeat(3,1fr)}
+ .side-card{padding:13px}
+ .side-card p{font-size:11px}
+}
+
+@media(max-width:520px){
+ header{width:96%;padding:7px 10px}
+ .logo{font-size:18px}
+ .logo img{width:36px;height:36px}
+ .header-right{gap:10px}
+ .home-link{font-size:11px}
+ .container{margin-top:17px}
+ .hero{padding:21px;border-radius:21px}
+ .hero-art{width:88px;height:88px;border-radius:25px}
+ .hero-art span{font-size:45px}
+ .hero h1{font-size:29px}
+ .hero p{font-size:12px}
+ .panel{padding:17px;border-radius:19px}
+ .form-grid{gap:12px}
+ .field input,.field select{padding:12px 9px;font-size:13px}
+ .side-panel{grid-template-columns:1fr}
+ .side-card{padding:15px}
+ .info-section{padding:19px;border-radius:19px}
+ .result{padding:13px}
+ .result-stats{gap:8px}
+ .footer-links{gap:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
@@ -160,183 +663,513 @@ footer a{color:#2563eb;text-decoration:none}
 <body>
 
 <header>
-<div class="header-inner">
-<a class="logo" href="index.html">EasyTools</a>
-<a class="home-link" href="index.html">Home</a>
-</div>
+ <a href="index.html" class="logo">
+  <img src="logo.svg" alt="EasyTools Logo">
+  <span>EasyTools</span>
+ </a>
+
+ <div class="header-right">
+  <a href="index.html" class="home-link">← Home</a>
+  <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+ </div>
 </header>
 
 <main class="container">
 
-<div class="intro">
-<h1>Calorie Calculator</h1>
-<p>Find out how many calories your body needs every day.</p>
-</div>
+ <div class="breadcrumb">
+  <a href="index.html">Home</a> ›
+  <a href="index.html#calculators">Calculators</a> › Calorie Calculator
+ </div>
 
-<section class="calculator">
+ <section class="hero">
+  <div class="hero-content">
+   <span class="hero-tag">HEALTH & FITNESS TOOL</span>
+   <h1>Calorie Calculator</h1>
+   <p>Discover your estimated daily calorie needs. Calculate your BMR and maintenance calories, then choose a goal that fits your needs.</p>
+  </div>
 
-<div class="grid">
+  <div class="hero-art" aria-hidden="true">
+   <span>🔥</span>
+  </div>
+ </section>
 
-<div class="field">
-<label for="age">Age (years)</label>
-<input type="number" id="age" min="18" max="100" placeholder="e.g. 25">
-</div>
+ <div class="main-grid">
 
-<div class="field">
-<label for="gender">Gender</label>
-<select id="gender">
-<option value="male">Male</option>
-<option value="female">Female</option>
-</select>
-</div>
+  <section class="panel">
 
-<div class="field">
-<label for="weight">Weight (kg)</label>
-<input type="number" id="weight" min="20" max="300" step="0.1" placeholder="e.g. 60">
-</div>
+   <div class="panel-heading">
+    <div class="heading-icon">⚡</div>
+    <h2>Calculate Your Calories</h2>
+   </div>
 
-<div class="field">
-<label for="height">Height (cm)</label>
-<input type="number" id="height" min="100" max="250" placeholder="e.g. 170">
-</div>
+   <p class="panel-subtitle">Enter your personal details to estimate your daily energy requirements.</p>
 
-<div class="field">
-<label for="activity">Activity Level</label>
-<select id="activity">
-<option value="1.2">Sedentary (little or no exercise)</option>
-<option value="1.375">Lightly active (1–3 days/week)</option>
-<option value="1.55">Moderately active (3–5 days/week)</option>
-<option value="1.725">Very active (6–7 days/week)</option>
-<option value="1.9">Extra active (intense training)</option>
-</select>
-</div>
+   <div class="form-grid">
 
-<div class="field">
-<label for="goal">Your Goal</label>
-<select id="goal">
-<option value="maintain">Maintain weight</option>
-<option value="lose">Lose weight</option>
-<option value="gain">Gain weight</option>
-</select>
-</div>
+    <div class="field">
+     <label for="age">Age (years)</label>
+     <input type="number" id="age" min="18" max="100" placeholder="e.g. 25" inputmode="numeric">
+    </div>
 
-</div>
+    <div class="field">
+     <label for="gender">Biological sex</label>
+     <select id="gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+     </select>
+    </div>
 
-<button class="calculate" onclick="calculateCalories()">Calculate Calories</button>
+    <div class="field">
+     <label for="weight">Weight (kg)</label>
+     <input type="number" id="weight" min="20" max="300" step="0.1" placeholder="e.g. 60" inputmode="decimal">
+    </div>
 
-<div class="result" id="result">
-<h2>Your Estimated Daily Calories</h2>
-<div class="calorie-number"><span id="calories">0</span></div>
-<p>Calories per day for your selected goal</p>
+    <div class="field">
+     <label for="height">Height (cm)</label>
+     <input type="number" id="height" min="100" max="250" step="0.1" placeholder="e.g. 170" inputmode="decimal">
+    </div>
 
-<div class="result-details">
-<div class="detail">
-<strong id="maintenance">0</strong>
-<small>Maintenance calories</small>
-</div>
-<div class="detail">
-<strong id="bmr">0</strong>
-<small>Basal Metabolic Rate (BMR)</small>
-</div>
-</div>
+    <div class="field full-width">
+     <label for="activity">Daily Activity Level</label>
+     <select id="activity">
+      <option value="1.2">Sedentary – Little or no exercise</option>
+      <option value="1.375">Lightly Active – Exercise 1–3 days/week</option>
+      <option value="1.55">Moderately Active – Exercise 3–5 days/week</option>
+      <option value="1.725">Very Active – Exercise 6–7 days/week</option>
+      <option value="1.9">Extra Active – Intense physical activity</option>
+     </select>
+     <p class="field-hint">Choose the activity level that best describes your typical week.</p>
+    </div>
 
-<p id="goalText" style="margin-top:18px;font-weight:600"></p>
-<p style="margin-top:12px;font-size:13px">
-These values are estimates and may vary between individuals.
-</p>
-</div>
+    <div class="field full-width">
+     <label for="goal">Your Fitness Goal</label>
+     <select id="goal">
+      <option value="maintain">Maintain Current Weight</option>
+      <option value="lose">Weight Loss – Moderate Deficit</option>
+      <option value="gain">Weight Gain – Moderate Surplus</option>
+     </select>
+    </div>
 
-</section>
+   </div>
 
-<section class="info">
+   <button type="button" class="calculate-btn" id="calculateButton">Calculate Daily Calories →</button>
+   <button type="button" class="reset-btn" id="resetButton">↻ Reset Calculator</button>
 
-<h2>What Are Calories?</h2>
-<p>Calories are units of energy that your body uses for daily activities, exercise, breathing and other essential functions.</p>
+   <p class="error-message" id="errorMessage" role="alert"></p>
 
-<h2>What Is BMR?</h2>
-<p>Basal Metabolic Rate (BMR) estimates the energy your body uses at rest to maintain essential functions.</p>
+   <div class="result" id="result" aria-live="polite">
 
-<h2>What Is TDEE?</h2>
-<p>Total Daily Energy Expenditure (TDEE) estimates the calories you burn in a day, including your physical activity.</p>
+    <div class="result-top">
+     <h3>Your Daily Calorie Estimate</h3>
+     <span class="result-badge">YOUR RESULT</span>
+    </div>
 
-<h2>How Does Your Goal Affect Calories?</h2>
-<ul>
-<li><strong>Weight loss:</strong> A moderate calorie deficit may help reduce body weight.</li>
-<li><strong>Weight maintenance:</strong> Eat approximately the calories you burn.</li>
-<li><strong>Weight gain:</strong> A moderate calorie surplus may support gradual weight gain.</li>
-</ul>
+    <div class="calorie-hero">
+     <div class="flame-icon">🔥</div>
+     <div class="calorie-label">RECOMMENDED DAILY TARGET</div>
+     <div class="calorie-number" id="calories">0</div>
+     <div class="calorie-unit">kcal per day</div>
+     <p class="goal-message" id="goalText"></p>
+    </div>
 
-<h2>Important Note</h2>
-<p>This calculator uses the Mifflin-St Jeor equation to estimate calorie needs for adults. Actual requirements vary. Avoid extreme calorie restriction. Consult a qualified healthcare professional or registered dietitian for personalized advice, especially if you have a medical condition or are under 18.</p>
+    <div class="result-stats">
 
-</section>
+     <div class="stat-box">
+      <strong id="maintenance">0</strong>
+      <small>Maintenance Calories</small>
+     </div>
+
+     <div class="stat-box">
+      <strong id="bmr">0</strong>
+      <small>Basal Metabolic Rate</small>
+     </div>
+
+    </div>
+
+    <p class="result-note">These numbers are estimates, not exact measurements of your energy needs.</p>
+
+    <button type="button" class="copy-btn" id="copyButton">Copy Result</button>
+
+   </div>
+
+  </section>
+
+  <aside class="side-panel">
+
+   <div class="side-card">
+    <div class="mini-icon icon-purple">🧬</div>
+    <h3>Know Your BMR</h3>
+    <p>Estimate the energy your body uses to maintain essential functions at rest.</p>
+   </div>
+
+   <div class="side-card">
+    <div class="mini-icon icon-pink">🏃</div>
+    <h3>Activity Matters</h3>
+    <p>Your daily movement and exercise influence your estimated calorie needs.</p>
+   </div>
+
+   <div class="side-card">
+    <div class="mini-icon icon-green">🎯</div>
+    <h3>Choose Your Goal</h3>
+    <p>Compare estimated calories for weight maintenance, loss or gain.</p>
+   </div>
+
+  </aside>
+
+ </div>
+
+ <section class="info-section">
+  <h2>What Are Calories?</h2>
+  <p>Calories are units of energy. Your body uses energy for essential functions such as breathing, circulation, digestion, movement and exercise. The amount of energy you need depends on several factors, including age, height, weight, biological sex and activity level.</p>
+
+  <h3>What Is BMR?</h3>
+  <p>Basal Metabolic Rate (BMR) estimates the energy your body uses at rest to maintain basic functions. It is one part of your overall daily energy requirement.</p>
+
+  <h3>What Is TDEE?</h3>
+  <p>Total Daily Energy Expenditure (TDEE) estimates the total calories your body burns in a day, including your usual physical activity.</p>
+
+  <div class="formula">
+   Estimated TDEE = BMR × Activity Factor
+  </div>
+
+  <h3>How Does Your Goal Affect Calories?</h3>
+  <ul>
+   <li><strong>Weight maintenance:</strong> An estimate of the calories needed to maintain your current weight.</li>
+   <li><strong>Weight loss:</strong> This calculator uses an estimated 300 kcal daily deficit from maintenance.</li>
+   <li><strong>Weight gain:</strong> This calculator uses an estimated 250 kcal daily surplus above maintenance.</li>
+  </ul>
+ </section>
+
+ <section class="info-section">
+  <h2>How Does This Calorie Calculator Work?</h2>
+  <p>This calculator uses the Mifflin-St Jeor equation to estimate Basal Metabolic Rate. It then applies an activity multiplier to estimate daily maintenance calories.</p>
+
+  <h3>Mifflin-St Jeor Equation for Men</h3>
+  <div class="formula">
+   BMR = (10 × Weight) + (6.25 × Height) − (5 × Age) + 5
+  </div>
+
+  <h3>Mifflin-St Jeor Equation for Women</h3>
+  <div class="formula">
+   BMR = (10 × Weight) + (6.25 × Height) − (5 × Age) − 161
+  </div>
+
+  <p>Weight is measured in kilograms, height in centimetres and age in years.</p>
+
+  <h3>Activity Multipliers</h3>
+  <ul>
+   <li>Sedentary: 1.2</li>
+   <li>Lightly active: 1.375</li>
+   <li>Moderately active: 1.55</li>
+   <li>Very active: 1.725</li>
+   <li>Extra active: 1.9</li>
+  </ul>
+ </section>
+
+ <section class="info-section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+   <h3>1. Is this Calorie Calculator free?</h3>
+   <p>Yes. EasyTools provides this calculator free of charge, without requiring registration.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>2. What is a daily calorie requirement?</h3>
+   <p>It is an estimate of the energy your body needs each day based on your body measurements and activity level.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>3. What is the difference between BMR and TDEE?</h3>
+   <p>BMR estimates energy used at rest, while TDEE includes estimated energy used through daily activities and exercise.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>4. Which formula does this calculator use?</h3>
+   <p>It uses the Mifflin-St Jeor equation to estimate BMR and an activity multiplier to estimate maintenance calories.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>5. Are the calorie results exact?</h3>
+   <p>No. They are estimates. Actual energy needs can vary because of individual differences, health, body composition and daily activity.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>6. Can I use this calculator for teenagers?</h3>
+   <p>This calculator is intended for adults aged 18 and above. Children and teenagers have different nutritional requirements and should use age-appropriate professional guidance.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>7. Does exercise affect daily calorie needs?</h3>
+   <p>Yes. Physical activity contributes to total daily energy expenditure. Choose an activity level that reflects your usual routine.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>8. Is my personal information stored?</h3>
+   <p>The calculator performs calculations in your browser. Your entered measurements are not sent to our calculator server.</p>
+  </div>
+
+ </section>
+
+ <section class="info-section">
+  <h2>Important Health Disclaimer</h2>
+  <p>This calculator provides general estimates for informational purposes only. It is not a medical assessment or a personalized nutrition plan. Calorie needs vary between individuals, and the results should not replace professional advice.</p>
+  <p>Avoid extreme calorie restriction or excessive calorie intake. Consult a qualified healthcare professional or registered dietitian before making significant dietary changes, especially if you have a medical condition, are pregnant or breastfeeding, or have specific nutritional needs.</p>
+ </section>
+
+ <section class="info-section">
+  <h2>About EasyTools</h2>
+  <p>EasyTools offers free online calculators and practical digital tools designed to make everyday tasks easier.</p>
+  <p>Explore our BMI, age, percentage, GST, interest and other calculators. Use them directly in your browser without installing additional software.</p>
+ </section>
+
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All Rights Reserved.</p>
-<p>
-<a href="about.html">About</a> |
-<a href="contact.html">Contact</a> |
-<a href="privacy-policy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a>
-</p>
+ <p>© 2026 EasyTools. All Rights Reserved.</p>
+
+ <div class="footer-links">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms &amp; Conditions</a>
+  <a href="disclaimer.html">Disclaimer</a>
+ </div>
+
+ <p>Free Online Calculators for Everyone</p>
 </footer>
 
 <script>
+
+/* THEME */
+
+const themeButton=document.getElementById("themeToggle");
+
+function setTheme(theme){
+
+ document.body.classList.toggle("dark",theme==="dark");
+
+ themeButton.textContent=theme==="dark"?"☀️":"🌙";
+
+ document.querySelector('meta[name="theme-color"]').content=
+  theme==="dark"?"#090d17":"#f5f7fc";
+
+ try{
+  localStorage.setItem("easytools-theme",theme);
+ }catch(error){}
+}
+
+let savedTheme="light";
+
+try{
+ savedTheme=localStorage.getItem("easytools-theme")||"light";
+}catch(error){}
+
+setTheme(savedTheme);
+
+themeButton.addEventListener("click",function(){
+ setTheme(document.body.classList.contains("dark")?"light":"dark");
+});
+
+/* CALORIE CALCULATOR */
+
+const ageInput=document.getElementById("age");
+const weightInput=document.getElementById("weight");
+const heightInput=document.getElementById("height");
+const genderInput=document.getElementById("gender");
+const activityInput=document.getElementById("activity");
+const goalInput=document.getElementById("goal");
+
+const resultBox=document.getElementById("result");
+const errorMessage=document.getElementById("errorMessage");
+
+let lastResultText="";
+
+function showError(message){
+ errorMessage.textContent=message;
+ errorMessage.style.display="block";
+ resultBox.style.display="none";
+}
+
 function calculateCalories(){
 
-const age = Number(document.getElementById("age").value);
-const weight = Number(document.getElementById("weight").value);
-const height = Number(document.getElementById("height").value);
-const gender = document.getElementById("gender").value;
-const activity = Number(document.getElementById("activity").value);
-const goal = document.getElementById("goal").value;
+ const age=Number(ageInput.value);
+ const weight=Number(weightInput.value);
+ const height=Number(heightInput.value);
 
-if(!age || !weight || !height ||
-age < 18 || age > 100 ||
-weight < 20 || weight > 300 ||
-height < 100 || height > 250){
-alert("Please enter valid details. This calculator is for adults aged 18 and above.");
-return;
+ const gender=genderInput.value;
+ const activity=Number(activityInput.value);
+ const goal=goalInput.value;
+
+ if(
+  !ageInput.value ||
+  !weightInput.value ||
+  !heightInput.value
+ ){
+  showError("Please enter your age, weight and height.");
+  return;
+ }
+
+ if(
+  !Number.isFinite(age) ||
+  !Number.isFinite(weight) ||
+  !Number.isFinite(height) ||
+  age<18 || age>100 ||
+  weight<20 || weight>300 ||
+  height<100 || height>250
+ ){
+  showError("Please enter valid details. This calculator is designed for adults aged 18 to 100.");
+  return;
+ }
+
+ errorMessage.style.display="none";
+
+ /* Mifflin-St Jeor Equation */
+
+ let bmr;
+
+ if(gender==="male"){
+  bmr=(10*weight)+(6.25*height)-(5*age)+5;
+ }else{
+  bmr=(10*weight)+(6.25*height)-(5*age)-161;
+ }
+
+ const maintenance=Math.round(bmr*activity);
+
+ let target=maintenance;
+ let goalMessage="Estimated calories to maintain your current weight.";
+
+ if(goal==="lose"){
+  target=maintenance-300;
+  goalMessage="Estimated target using a 300 kcal daily deficit.";
+ }
+
+ if(goal==="gain"){
+  target=maintenance+250;
+  goalMessage="Estimated target using a 250 kcal daily surplus.";
+ }
+
+ target=Math.round(target);
+
+ document.getElementById("calories").textContent=
+  target.toLocaleString("en-IN");
+
+ document.getElementById("maintenance").textContent=
+  maintenance.toLocaleString("en-IN");
+
+ document.getElementById("bmr").textContent=
+  Math.round(bmr).toLocaleString("en-IN");
+
+ document.getElementById("goalText").textContent=
+  goalMessage;
+
+ lastResultText=
+  "EasyTools Calorie Calculator\n"+
+  "Age: "+age+" years\n"+
+  "Biological sex: "+gender+"\n"+
+  "Weight: "+weight+" kg\n"+
+  "Height: "+height+" cm\n"+
+  "Activity level: "+activityInput.options[activityInput.selectedIndex].text+"\n"+
+  "Goal: "+goalInput.options[goalInput.selectedIndex].text+"\n"+
+  "Estimated daily calorie target: "+target+" kcal\n"+
+  "Maintenance calories: "+maintenance+" kcal\n"+
+  "BMR: "+Math.round(bmr)+" kcal\n"+
+  "Note: These values are estimates, not medical advice.";
+
+ resultBox.style.display="block";
+
+ resultBox.scrollIntoView({
+  behavior:"smooth",
+  block:"nearest"
+ });
 }
 
-// Mifflin-St Jeor equation
-let bmr;
+/* CALCULATE BUTTON */
 
-if(gender === "male"){
-bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
-}else{
-bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
-}
+document.getElementById("calculateButton").addEventListener("click",calculateCalories);
 
-const maintenance = Math.round(bmr * activity);
+/* RESET */
 
-let target = maintenance;
-let goalMessage = "";
+document.getElementById("resetButton").addEventListener("click",function(){
 
-if(goal === "lose"){
-target = maintenance - 300;
-goalMessage = "Estimated target with a moderate 300-calorie daily deficit.";
-}
-else if(goal === "gain"){
-target = maintenance + 250;
-goalMessage = "Estimated target with a moderate 250-calorie daily surplus.";
-}
-else{
-goalMessage = "Estimated calories to maintain your current weight.";
-}
+ ageInput.value="";
+ weightInput.value="";
+ heightInput.value="";
+ genderInput.value="male";
+ activityInput.value="1.2";
+ goalInput.value="maintain";
 
-document.getElementById("calories").textContent = Math.round(target).toLocaleString("en-IN") + " kcal";
-document.getElementById("maintenance").textContent = maintenance.toLocaleString("en-IN") + " kcal";
-document.getElementById("bmr").textContent = Math.round(bmr).toLocaleString("en-IN") + " kcal";
-document.getElementById("goalText").textContent = goalMessage;
+ resultBox.style.display="none";
+ errorMessage.style.display="none";
+ lastResultText="";
 
-document.getElementById("result").style.display = "block";
-document.getElementById("result").scrollIntoView({
-behavior:"smooth",
-block:"nearest"
 });
-}
+
+/* HIDE OLD RESULT WHEN INPUT CHANGES */
+
+[
+ ageInput,
+ weightInput,
+ heightInput,
+ genderInput,
+ activityInput,
+ goalInput
+].forEach(function(input){
+
+ input.addEventListener("input",function(){
+  resultBox.style.display="none";
+  errorMessage.style.display="none";
+ });
+
+ input.addEventListener("change",function(){
+  resultBox.style.display="none";
+  errorMessage.style.display="none";
+ });
+
+});
+
+/* COPY RESULT */
+
+document.getElementById("copyButton").addEventListener("click",async function(){
+
+ if(!lastResultText)return;
+
+ const button=this;
+
+ try{
+
+  await navigator.clipboard.writeText(lastResultText);
+  button.textContent="Copied Successfully ✓";
+
+ }catch(error){
+
+  const textArea=document.createElement("textarea");
+
+  textArea.value=lastResultText;
+  textArea.style.position="fixed";
+  textArea.style.opacity="0";
+
+  document.body.appendChild(textArea);
+  textArea.select();
+
+  try{
+   document.execCommand("copy");
+   button.textContent="Copied Successfully ✓";
+  }catch(copyError){
+   button.textContent="Unable to Copy";
+  }
+
+  textArea.remove();
+
+ }
+
+ setTimeout(function(){
+  button.textContent="Copy Result";
+ },2000);
+
+});
+
 </script>
 
 </body>
