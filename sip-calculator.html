@@ -18,6 +18,17 @@ gtag('js', new Date());
 gtag('config', 'G-RPQXW31MB6');
 </script>
 
+<script>
+(function(){
+try{
+const savedTheme = localStorage.getItem("easytools-theme");
+if(savedTheme === "dark"){
+document.documentElement.classList.add("dark");
+}
+}catch(e){}
+})();
+</script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
@@ -34,7 +45,7 @@ gtag('config', 'G-RPQXW31MB6');
 --shadow:0 8px 30px rgba(25,45,90,.07);
 }
 
-body.dark{
+:root.dark,body.dark{
 --bg:#080b12;
 --card:#111621;
 --text:#f5f7ff;
@@ -75,12 +86,6 @@ text-decoration:none;
 letter-spacing:-.6px;
 }
 
-.header-right{
-display:flex;
-align-items:center;
-gap:12px;
-}
-
 .theme-btn{
 width:42px;
 height:42px;
@@ -98,9 +103,7 @@ margin:32px auto;
 padding:0 18px;
 }
 
-.page-heading{
-margin-bottom:24px;
-}
+.page-heading{margin-bottom:24px}
 
 .eyebrow{
 display:inline-block;
@@ -120,10 +123,7 @@ letter-spacing:-1px;
 margin-bottom:9px;
 }
 
-.subtitle{
-color:var(--muted);
-font-size:15px;
-}
+.subtitle{color:var(--muted);font-size:15px}
 
 .calculator-grid{
 display:grid;
@@ -140,21 +140,10 @@ padding:25px;
 box-shadow:var(--shadow);
 }
 
-.card-title{
-font-size:19px;
-font-weight:750;
-margin-bottom:5px;
-}
+.card-title{font-size:19px;font-weight:750;margin-bottom:5px}
+.card-subtitle{font-size:13px;color:var(--muted);margin-bottom:22px}
 
-.card-subtitle{
-font-size:13px;
-color:var(--muted);
-margin-bottom:22px;
-}
-
-.field{
-margin-bottom:20px;
-}
+.field{margin-bottom:20px}
 
 .label-row{
 display:flex;
@@ -164,10 +153,7 @@ gap:10px;
 margin-bottom:8px;
 }
 
-label{
-font-size:14px;
-font-weight:700;
-}
+label{font-size:14px;font-weight:700}
 
 .field-value{
 color:var(--primary);
@@ -212,9 +198,7 @@ border-color:var(--primary);
 box-shadow:0 0 0 3px rgba(56,103,245,.10);
 }
 
-.input-wrap:focus-within{
-border-color:var(--primary);
-}
+.input-wrap:focus-within{border-color:var(--primary)}
 
 input[type=range]{
 padding:0;
@@ -225,9 +209,7 @@ margin-top:12px;
 cursor:pointer;
 }
 
-select{
-cursor:pointer;
-}
+select{cursor:pointer}
 
 .button-row{
 display:grid;
@@ -236,9 +218,7 @@ gap:10px;
 margin-top:24px;
 }
 
-button{
-font-family:inherit;
-}
+button{font-family:inherit}
 
 .calculate-btn,.reset-btn,.copy-btn{
 padding:14px;
@@ -260,10 +240,7 @@ transform:translateY(-2px);
 filter:brightness(1.07);
 }
 
-.reset-btn{
-background:var(--soft);
-color:var(--primary);
-}
+.reset-btn{background:var(--soft);color:var(--primary)}
 
 .result-card{
 background:linear-gradient(135deg,#315ee9,#7657ee);
@@ -282,12 +259,10 @@ border-radius:50%;
 background:rgba(255,255,255,.08);
 right:-70px;
 top:-90px;
+pointer-events:none;
 }
 
-.result-label{
-font-size:13px;
-color:rgba(255,255,255,.82);
-}
+.result-label{font-size:13px;color:rgba(255,255,255,.82)}
 
 .future-value{
 font-size:36px;
@@ -335,21 +310,9 @@ background:white;
 color:#315ee9;
 }
 
-.chart-card{
-margin-top:20px;
-}
-
-.chart-title{
-font-size:18px;
-font-weight:750;
-margin-bottom:5px;
-}
-
-.chart-subtitle{
-font-size:13px;
-color:var(--muted);
-margin-bottom:20px;
-}
+.chart-card{margin-top:20px}
+.chart-title{font-size:18px;font-weight:750;margin-bottom:5px}
+.chart-subtitle{font-size:13px;color:var(--muted);margin-bottom:20px}
 
 .chart-area{
 height:20px;
@@ -383,28 +346,11 @@ font-size:13px;
 color:var(--muted);
 }
 
-.legend-item{
-display:flex;
-align-items:center;
-gap:7px;
-}
+.legend-item{display:flex;align-items:center;gap:7px}
 
-.dot{
-width:10px;
-height:10px;
-border-radius:50%;
-display:inline-block;
-}
-
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .invested-dot{background:#8fa8ff}
 .returns-dot{background:#24c99a}
-
-.empty-result{
-color:var(--muted);
-font-size:14px;
-padding:30px 0;
-text-align:center;
-}
 
 .info-section{
 background:var(--card);
@@ -415,15 +361,8 @@ margin-top:20px;
 box-shadow:var(--shadow);
 }
 
-.info-section h2{
-font-size:20px;
-margin-bottom:12px;
-}
-
-.info-section h3{
-font-size:15px;
-margin:16px 0 5px;
-}
+.info-section h2{font-size:20px;margin-bottom:12px}
+.info-section h3{font-size:15px;margin:16px 0 5px}
 
 .info-section p,.info-section li{
 color:var(--muted);
@@ -431,9 +370,7 @@ font-size:14px;
 margin-bottom:9px;
 }
 
-.info-section ul{
-padding-left:20px;
-}
+.info-section ul{padding-left:20px}
 
 .formula{
 background:var(--soft);
@@ -479,9 +416,7 @@ h1{font-size:27px}
 
 <header>
 <a class="logo" href="index.html">EasyTools</a>
-<div class="header-right">
 <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
-</div>
 </header>
 
 <main class="container">
@@ -499,9 +434,7 @@ h1{font-size:27px}
 <p class="card-subtitle">Enter your SIP investment information below.</p>
 
 <div class="field">
-<div class="label-row">
-<label for="currency">Currency</label>
-</div>
+<div class="label-row"><label for="currency">Currency</label></div>
 <select id="currency" onchange="updatePreview()">
 <option value="₹">Indian Rupee (₹)</option>
 <option value="$">US Dollar ($)</option>
@@ -552,18 +485,17 @@ h1{font-size:27px}
 <div>
 <div class="card result-card">
 <div class="result-label">Estimated Future Value</div>
-<div class="future-value" id="future">₹11,61,695</div>
-
+<div class="future-value" id="future">₹0</div>
 <div class="result-divider"></div>
 
 <div class="result-stats">
 <div class="stat-box">
 <span>Total Invested</span>
-<strong id="invested">₹6,00,000</strong>
+<strong id="invested">₹0</strong>
 </div>
 <div class="stat-box">
 <span>Estimated Returns</span>
-<strong id="returns">₹5,61,695</strong>
+<strong id="returns">₹0</strong>
 </div>
 </div>
 
@@ -652,141 +584,150 @@ h1{font-size:27px}
 </footer>
 
 <script>
-const currencySymbols = ["₹","$","€","£"];
-
 function getCurrency(){
 return document.getElementById("currency").value;
 }
 
 function formatMoney(value){
-const formatter = new Intl.NumberFormat("en-IN",{
+return getCurrency() + new Intl.NumberFormat("en-IN",{
 maximumFractionDigits:2,
 minimumFractionDigits:2
-});
-return getCurrency() + formatter.format(value);
+}).format(value);
+}
+
+function applyTheme(theme){
+document.documentElement.classList.toggle("dark",theme==="dark");
+document.body.classList.toggle("dark",theme==="dark");
+document.getElementById("themeBtn").textContent =
+theme==="dark" ? "☀️" : "🌙";
+
+try{
+localStorage.setItem("easytools-theme",theme);
+}catch(e){}
+}
+
+function toggleTheme(){
+const isDark=document.documentElement.classList.contains("dark");
+applyTheme(isDark ? "light" : "dark");
+}
+
+function syncRange(inputId,rangeId,previewId){
+const input=document.getElementById(inputId);
+const range=document.getElementById(rangeId);
+const value=Number(input.value);
+
+if(input.value==="" || !Number.isFinite(value)) return;
+
+if(value>=Number(range.min) && value<=Number(range.max)){
+range.value=value;
+}
+
+let display=value;
+
+if(inputId==="monthly"){
+display=formatMoney(value);
+}else if(inputId==="rate"){
+display=value+"%";
+}else{
+display=value+(value===1?" Year":" Years");
+}
+
+document.getElementById(previewId).textContent=display;
+}
+
+function syncInput(inputId,rangeId,previewId){
+document.getElementById(inputId).value=
+document.getElementById(rangeId).value;
+syncRange(inputId,rangeId,previewId);
 }
 
 function updatePreview(){
-const currency = getCurrency();
-document.getElementById("currencySymbol").textContent = currency;
+document.getElementById("currencySymbol").textContent=getCurrency();
 syncRange("monthly","monthlyRange","monthlyPreview");
 syncRange("rate","rateRange","ratePreview");
 syncRange("years","yearsRange","yearsPreview");
 }
 
-function syncRange(inputId,rangeId,previewId){
-const input = document.getElementById(inputId);
-const range = document.getElementById(rangeId);
-const value = Number(input.value);
-
-if(input.value === "" || !Number.isFinite(value)) return;
-
-if(value >= Number(range.min) && value <= Number(range.max)){
-range.value = value;
-}
-
-let display = value;
-
-if(inputId === "monthly"){
-display = formatMoney(value);
-}else if(inputId === "rate"){
-display = value + "%";
-}else{
-display = value + (value === 1 ? " Year" : " Years");
-}
-
-document.getElementById(previewId).textContent = display;
-}
-
-function syncInput(inputId,rangeId,previewId){
-const input = document.getElementById(inputId);
-input.value = document.getElementById(rangeId).value;
-syncRange(inputId,rangeId,previewId);
-}
-
 function calculateSIP(){
+const monthly=Number(document.getElementById("monthly").value);
+const annualRate=Number(document.getElementById("rate").value);
+const years=Number(document.getElementById("years").value);
 
-const monthly = Number(document.getElementById("monthly").value);
-const annualRate = Number(document.getElementById("rate").value);
-const years = Number(document.getElementById("years").value);
-
-if(!Number.isFinite(monthly) || monthly <= 0){
+if(!Number.isFinite(monthly)||monthly<=0){
 alert("Please enter a valid monthly investment.");
 return;
 }
 
-if(!Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100){
+if(!Number.isFinite(annualRate)||annualRate<0||annualRate>100){
 alert("Please enter an annual return between 0 and 100%.");
 return;
 }
 
-if(!Number.isFinite(years) || years <= 0 || years > 100){
-alert("Please enter an investment period between 0 and 100 years.");
+if(!Number.isFinite(years)||years<=0||years>100){
+alert("Please enter an investment period between 1 and 100 years.");
 return;
 }
 
-const months = Math.round(years * 12);
-const monthlyRate = Math.pow(1 + annualRate / 100,1/12) - 1;
+const months=Math.round(years*12);
+const monthlyRate=Math.pow(1+annualRate/100,1/12)-1;
 
 let futureValue;
 
-if(monthlyRate === 0){
-futureValue = monthly * months;
+if(monthlyRate===0){
+futureValue=monthly*months;
 }else{
-futureValue = monthly *
-((Math.pow(1 + monthlyRate,months) - 1) / monthlyRate) *
-(1 + monthlyRate);
+futureValue=monthly*
+((Math.pow(1+monthlyRate,months)-1)/monthlyRate)*
+(1+monthlyRate);
 }
 
-const totalInvested = monthly * months;
-const estimatedReturns = futureValue - totalInvested;
+const totalInvested=monthly*months;
+const estimatedReturns=futureValue-totalInvested;
 
-document.getElementById("future").textContent = formatMoney(futureValue);
-document.getElementById("invested").textContent = formatMoney(totalInvested);
-document.getElementById("returns").textContent = formatMoney(estimatedReturns);
-document.getElementById("duration").textContent =
-"Investment period: " + years + (years === 1 ? " year" : " years");
+document.getElementById("future").textContent=formatMoney(futureValue);
+document.getElementById("invested").textContent=formatMoney(totalInvested);
+document.getElementById("returns").textContent=formatMoney(estimatedReturns);
+document.getElementById("duration").textContent=
+"Investment period: "+years+(years===1?" year":" years");
 
-const investedPercentage = futureValue > 0
-? (totalInvested / futureValue) * 100
-: 100;
+const investedPercentage=futureValue>0
+?(totalInvested/futureValue)*100:100;
 
-document.getElementById("investedBar").style.width =
-Math.min(100,Math.max(0,investedPercentage)) + "%";
+document.getElementById("investedBar").style.width=
+Math.min(100,Math.max(0,investedPercentage))+"%";
 
-document.getElementById("returnsBar").style.width =
-Math.min(100,Math.max(0,100-investedPercentage)) + "%";
+document.getElementById("returnsBar").style.width=
+Math.min(100,Math.max(0,100-investedPercentage))+"%";
 
-window.sipSummary =
-"SIP Investment Summary\n" +
-"Monthly Investment: " + formatMoney(monthly) + "\n" +
-"Expected Annual Return: " + annualRate + "%\n" +
-"Investment Duration: " + years + " years\n" +
-"Total Invested: " + formatMoney(totalInvested) + "\n" +
-"Estimated Returns: " + formatMoney(estimatedReturns) + "\n" +
-"Estimated Future Value: " + formatMoney(futureValue) + "\n\n" +
+window.sipSummary=
+"SIP Investment Summary\n"+
+"Monthly Investment: "+formatMoney(monthly)+"\n"+
+"Expected Annual Return: "+annualRate+"%\n"+
+"Investment Duration: "+years+" years\n"+
+"Total Invested: "+formatMoney(totalInvested)+"\n"+
+"Estimated Returns: "+formatMoney(estimatedReturns)+"\n"+
+"Estimated Future Value: "+formatMoney(futureValue)+"\n\n"+
 "Illustrative estimate only. Mutual fund returns are not guaranteed.";
-
 }
 
 function resetCalculator(){
-document.getElementById("monthly").value = 5000;
-document.getElementById("rate").value = 12;
-document.getElementById("years").value = 10;
-document.getElementById("monthlyRange").value = 5000;
-document.getElementById("rateRange").value = 12;
-document.getElementById("yearsRange").value = 10;
-document.getElementById("currency").value = "₹";
+document.getElementById("monthly").value=5000;
+document.getElementById("rate").value=12;
+document.getElementById("years").value=10;
+document.getElementById("monthlyRange").value=5000;
+document.getElementById("rateRange").value=12;
+document.getElementById("yearsRange").value=10;
+document.getElementById("currency").value="₹";
 
-document.getElementById("future").textContent = formatMoney(0);
-document.getElementById("invested").textContent = formatMoney(0);
-document.getElementById("returns").textContent = formatMoney(0);
-document.getElementById("duration").textContent = "Investment period: 10 years";
+document.getElementById("future").textContent=formatMoney(0);
+document.getElementById("invested").textContent=formatMoney(0);
+document.getElementById("returns").textContent=formatMoney(0);
+document.getElementById("duration").textContent="Investment period: 10 years";
 
-document.getElementById("investedBar").style.width = "0%";
-document.getElementById("returnsBar").style.width = "0%";
+document.getElementById("investedBar").style.width="0%";
+document.getElementById("returnsBar").style.width="0%";
+window.sipSummary="";
 
-window.sipSummary = "";
 updatePreview();
 }
 
@@ -796,7 +737,7 @@ alert("Please calculate your SIP returns first.");
 return;
 }
 
-if(navigator.clipboard && window.isSecureContext){
+if(navigator.clipboard&&window.isSecureContext){
 navigator.clipboard.writeText(window.sipSummary)
 .then(()=>alert("Investment summary copied!"))
 .catch(()=>fallbackCopy());
@@ -806,8 +747,8 @@ fallbackCopy();
 }
 
 function fallbackCopy(){
-const area = document.createElement("textarea");
-area.value = window.sipSummary;
+const area=document.createElement("textarea");
+area.value=window.sipSummary;
 document.body.appendChild(area);
 area.select();
 
@@ -821,10 +762,11 @@ alert("Unable to copy. Please try again.");
 area.remove();
 }
 
-function toggleTheme(){
-document.body.classList.toggle("dark");
-const isDark = document.body.classList.contains("dark");
-document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
+try{
+const savedTheme=localStorage.getItem("easytools-theme");
+applyTheme(savedTheme==="dark"?"dark":"light");
+}catch(e){
+applyTheme("light");
 }
 
 updatePreview();
