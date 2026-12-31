@@ -6,11 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>SIP Calculator - Calculate Mutual Fund Returns | EasyTools</title>
-<meta name="description" content="Use our free SIP Calculator to estimate your mutual fund investment value, total invested amount and expected returns based on monthly investment and annual return.">
+<meta name="description" content="Calculate your SIP returns online for free. Estimate mutual fund future value, invested amount and potential returns with our easy SIP calculator.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/sip-calculator.html">
 
-<!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -21,168 +20,695 @@ gtag('config', 'G-RPQXW31MB6');
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
-header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
-header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
-.container{max-width:760px;margin:30px auto;padding:0 16px}
-.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
-h1{font-size:27px;margin-bottom:10px}
-.intro{color:#64748b;margin-bottom:22px}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
-button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:17px;font-weight:bold;cursor:pointer}
-button:hover{background:#1055bd}
-.result{display:none;margin-top:25px;padding:20px;background:#eff6ff;border-radius:12px}
-.result h2{font-size:21px;margin-bottom:15px}
-.main-result{background:#dbeafe;padding:18px;border-radius:10px;text-align:center;margin-bottom:15px}
-.main-result span{display:block;color:#475569;font-size:14px}
-.main-result strong{font-size:30px;color:#1455b8}
-.result-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #d5e2f2}
-.result-row:last-child{border-bottom:0}
-.result-row strong{text-align:right}
-.note{font-size:13px;color:#64748b;margin-top:15px}
-section{background:white;padding:22px;border-radius:13px;margin-top:20px}
-section h2{font-size:21px;margin-bottom:10px}
-section p,section li{color:#475569;margin-bottom:9px}
-section ul{padding-left:20px}
-footer{text-align:center;padding:25px 15px;color:#64748b}
-footer a{color:#1769e0;text-decoration:none;margin:0 7px}
-@media(max-width:500px){.card{padding:18px}h1{font-size:23px}.result-row{font-size:14px}}
+
+:root{
+--bg:#f5f7fc;
+--card:#ffffff;
+--text:#172033;
+--muted:#758198;
+--border:#e5eaf3;
+--primary:#3867f5;
+--purple:#7657ee;
+--soft:#edf2ff;
+--green:#13a879;
+--shadow:0 8px 30px rgba(25,45,90,.07);
+}
+
+body.dark{
+--bg:#080b12;
+--card:#111621;
+--text:#f5f7ff;
+--muted:#9ba5b9;
+--border:#252e40;
+--primary:#8caaff;
+--purple:#a18bff;
+--soft:#19243a;
+--green:#36d6a2;
+--shadow:0 8px 30px rgba(0,0,0,.22);
+}
+
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+transition:background .25s,color .25s;
+}
+
+header{
+background:var(--card);
+border-bottom:1px solid var(--border);
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+font-size:23px;
+font-weight:800;
+color:var(--primary);
+text-decoration:none;
+letter-spacing:-.6px;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.theme-btn{
+width:42px;
+height:42px;
+border:1px solid var(--border);
+border-radius:13px;
+background:var(--bg);
+color:var(--text);
+font-size:19px;
+cursor:pointer;
+}
+
+.container{
+max-width:1050px;
+margin:32px auto;
+padding:0 18px;
+}
+
+.page-heading{
+margin-bottom:24px;
+}
+
+.eyebrow{
+display:inline-block;
+padding:5px 12px;
+border-radius:30px;
+background:var(--soft);
+color:var(--primary);
+font-size:12px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+h1{
+font-size:32px;
+line-height:1.25;
+letter-spacing:-1px;
+margin-bottom:9px;
+}
+
+.subtitle{
+color:var(--muted);
+font-size:15px;
+}
+
+.calculator-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+align-items:start;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:20px;
+padding:25px;
+box-shadow:var(--shadow);
+}
+
+.card-title{
+font-size:19px;
+font-weight:750;
+margin-bottom:5px;
+}
+
+.card-subtitle{
+font-size:13px;
+color:var(--muted);
+margin-bottom:22px;
+}
+
+.field{
+margin-bottom:20px;
+}
+
+.label-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:8px;
+}
+
+label{
+font-size:14px;
+font-weight:700;
+}
+
+.field-value{
+color:var(--primary);
+font-size:13px;
+font-weight:700;
+}
+
+.input-wrap{
+display:flex;
+align-items:center;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--bg);
+overflow:hidden;
+}
+
+.input-wrap span{
+padding:0 13px;
+font-weight:700;
+color:var(--muted);
+}
+
+input,select{
+width:100%;
+padding:13px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--bg);
+color:var(--text);
+font-size:15px;
+outline:none;
+}
+
+.input-wrap input{
+border:0;
+background:transparent;
+border-radius:0;
+}
+
+input:focus,select:focus{
+border-color:var(--primary);
+box-shadow:0 0 0 3px rgba(56,103,245,.10);
+}
+
+.input-wrap:focus-within{
+border-color:var(--primary);
+}
+
+input[type=range]{
+padding:0;
+border:0;
+box-shadow:none;
+accent-color:var(--primary);
+margin-top:12px;
+cursor:pointer;
+}
+
+select{
+cursor:pointer;
+}
+
+.button-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:24px;
+}
+
+button{
+font-family:inherit;
+}
+
+.calculate-btn,.reset-btn,.copy-btn{
+padding:14px;
+border:0;
+border-radius:12px;
+font-size:14px;
+font-weight:750;
+cursor:pointer;
+transition:.2s;
+}
+
+.calculate-btn{
+background:linear-gradient(110deg,#3867f5,#7657ee);
+color:white;
+}
+
+.calculate-btn:hover,.copy-btn:hover{
+transform:translateY(-2px);
+filter:brightness(1.07);
+}
+
+.reset-btn{
+background:var(--soft);
+color:var(--primary);
+}
+
+.result-card{
+background:linear-gradient(135deg,#315ee9,#7657ee);
+color:white;
+border:0;
+overflow:hidden;
+position:relative;
+}
+
+.result-card:before{
+content:"";
+position:absolute;
+width:200px;
+height:200px;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+right:-70px;
+top:-90px;
+}
+
+.result-label{
+font-size:13px;
+color:rgba(255,255,255,.82);
+}
+
+.future-value{
+font-size:36px;
+font-weight:800;
+letter-spacing:-1px;
+margin:5px 0 18px;
+overflow-wrap:anywhere;
+}
+
+.result-divider{
+height:1px;
+background:rgba(255,255,255,.22);
+margin:15px 0;
+}
+
+.result-stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.stat-box span{
+display:block;
+font-size:12px;
+color:rgba(255,255,255,.78);
+}
+
+.stat-box strong{
+display:block;
+font-size:18px;
+margin-top:4px;
+overflow-wrap:anywhere;
+}
+
+.result-duration{
+margin-top:17px;
+font-size:13px;
+color:rgba(255,255,255,.85);
+}
+
+.copy-btn{
+width:100%;
+margin-top:18px;
+background:white;
+color:#315ee9;
+}
+
+.chart-card{
+margin-top:20px;
+}
+
+.chart-title{
+font-size:18px;
+font-weight:750;
+margin-bottom:5px;
+}
+
+.chart-subtitle{
+font-size:13px;
+color:var(--muted);
+margin-bottom:20px;
+}
+
+.chart-area{
+height:20px;
+width:100%;
+background:var(--soft);
+border-radius:30px;
+overflow:hidden;
+display:flex;
+margin:18px 0 12px;
+}
+
+.chart-invested{
+height:100%;
+background:#8fa8ff;
+width:50%;
+transition:width .4s;
+}
+
+.chart-returns{
+height:100%;
+background:#24c99a;
+flex:1;
+transition:width .4s;
+}
+
+.legend{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+font-size:13px;
+color:var(--muted);
+}
+
+.legend-item{
+display:flex;
+align-items:center;
+gap:7px;
+}
+
+.dot{
+width:10px;
+height:10px;
+border-radius:50%;
+display:inline-block;
+}
+
+.invested-dot{background:#8fa8ff}
+.returns-dot{background:#24c99a}
+
+.empty-result{
+color:var(--muted);
+font-size:14px;
+padding:30px 0;
+text-align:center;
+}
+
+.info-section{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:23px;
+margin-top:20px;
+box-shadow:var(--shadow);
+}
+
+.info-section h2{
+font-size:20px;
+margin-bottom:12px;
+}
+
+.info-section h3{
+font-size:15px;
+margin:16px 0 5px;
+}
+
+.info-section p,.info-section li{
+color:var(--muted);
+font-size:14px;
+margin-bottom:9px;
+}
+
+.info-section ul{
+padding-left:20px;
+}
+
+.formula{
+background:var(--soft);
+padding:15px;
+border-radius:12px;
+margin:13px 0;
+font-size:15px;
+font-weight:700;
+overflow-wrap:anywhere;
+}
+
+footer{
+text-align:center;
+padding:28px 15px;
+color:var(--muted);
+font-size:13px;
+}
+
+footer a{
+color:var(--primary);
+text-decoration:none;
+margin:0 7px;
+}
+
+@media(max-width:750px){
+.container{margin:23px auto}
+.calculator-grid{grid-template-columns:1fr}
+h1{font-size:27px}
+.card{padding:21px}
+.future-value{font-size:32px}
+}
+
+@media(max-width:400px){
+.container{padding:0 12px}
+.card{padding:17px}
+.future-value{font-size:28px}
+.stat-box strong{font-size:15px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<a href="index.html">EasyTools</a>
+<a class="logo" href="index.html">EasyTools</a>
+<div class="header-right">
+<button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+</div>
 </header>
 
 <main class="container">
 
-<div class="card">
+<div class="page-heading">
+<span class="eyebrow">INVESTMENT TOOL</span>
 <h1>SIP Calculator</h1>
-<p class="intro">
-Estimate the future value of your monthly mutual fund investments with our free SIP Calculator.
-</p>
+<p class="subtitle">Plan your monthly investments and estimate your mutual fund wealth over time.</p>
+</div>
 
+<div class="calculator-grid">
+
+<div class="card">
+<div class="card-title">Investment Details</div>
+<p class="card-subtitle">Enter your SIP investment information below.</p>
+
+<div class="field">
+<div class="label-row">
 <label for="currency">Currency</label>
-<select id="currency">
+</div>
+<select id="currency" onchange="updatePreview()">
 <option value="₹">Indian Rupee (₹)</option>
 <option value="$">US Dollar ($)</option>
 <option value="€">Euro (€)</option>
 <option value="£">British Pound (£)</option>
 </select>
+</div>
 
+<div class="field">
+<div class="label-row">
 <label for="monthly">Monthly Investment</label>
-<input type="number" id="monthly" placeholder="Example: 5000" min="1" step="any">
-
-<label for="rate">Expected Annual Return (%)</label>
-<input type="number" id="rate" placeholder="Example: 12" min="0" step="any">
-
-<label for="years">Investment Period (Years)</label>
-<input type="number" id="years" placeholder="Example: 10" min="1" max="100" step="any">
-
-<button onclick="calculateSIP()">Calculate SIP Returns</button>
-
-<div class="result" id="result">
-<h2>Your SIP Investment Summary</h2>
-
-<div class="main-result">
-<span>Estimated Future Value</span>
-<strong id="future">₹0</strong>
+<span class="field-value" id="monthlyPreview">₹5,000</span>
+</div>
+<div class="input-wrap">
+<span id="currencySymbol">₹</span>
+<input type="number" id="monthly" value="5000" min="1" step="any" placeholder="5000" oninput="syncRange('monthly','monthlyRange','monthlyPreview')">
+</div>
+<input type="range" id="monthlyRange" min="500" max="100000" step="500" value="5000" oninput="syncInput('monthly','monthlyRange','monthlyPreview')">
 </div>
 
-<div class="result-row">
-<span>Total Invested Amount</span>
-<strong id="invested">₹0</strong>
+<div class="field">
+<div class="label-row">
+<label for="rate">Expected Annual Return</label>
+<span class="field-value" id="ratePreview">12%</span>
+</div>
+<div class="input-wrap">
+<input type="number" id="rate" value="12" min="0" max="100" step="any" placeholder="12" oninput="syncRange('rate','rateRange','ratePreview')">
+<span>%</span>
+</div>
+<input type="range" id="rateRange" min="0" max="30" step="0.5" value="12" oninput="syncInput('rate','rateRange','ratePreview')">
 </div>
 
-<div class="result-row">
+<div class="field">
+<div class="label-row">
+<label for="years">Investment Period</label>
+<span class="field-value" id="yearsPreview">10 Years</span>
+</div>
+<input type="number" id="years" value="10" min="1" max="100" step="any" placeholder="10" oninput="syncRange('years','yearsRange','yearsPreview')">
+<input type="range" id="yearsRange" min="1" max="40" step="1" value="10" oninput="syncInput('years','yearsRange','yearsPreview')">
+</div>
+
+<div class="button-row">
+<button class="calculate-btn" onclick="calculateSIP()">Calculate Returns</button>
+<button class="reset-btn" onclick="resetCalculator()">Reset ↺</button>
+</div>
+</div>
+
+<div>
+<div class="card result-card">
+<div class="result-label">Estimated Future Value</div>
+<div class="future-value" id="future">₹11,61,695</div>
+
+<div class="result-divider"></div>
+
+<div class="result-stats">
+<div class="stat-box">
+<span>Total Invested</span>
+<strong id="invested">₹6,00,000</strong>
+</div>
+<div class="stat-box">
 <span>Estimated Returns</span>
-<strong id="returns">₹0</strong>
-</div>
-
-<div class="result-row">
-<span>Investment Duration</span>
-<strong id="duration">0 years</strong>
-</div>
-
-<p class="note">
-This is an illustrative estimate, not a guaranteed return. Actual mutual fund returns depend on market performance, expenses and investment conditions.
-</p>
+<strong id="returns">₹5,61,695</strong>
 </div>
 </div>
 
-<section>
+<div class="result-duration" id="duration">Investment period: 10 years</div>
+<button class="copy-btn" onclick="copyResult()">Copy Investment Summary</button>
+</div>
+
+<div class="card chart-card">
+<div class="chart-title">Investment Breakdown</div>
+<p class="chart-subtitle">See how your investment and estimated returns contribute to your future value.</p>
+
+<div class="chart-area">
+<div class="chart-invested" id="investedBar"></div>
+<div class="chart-returns" id="returnsBar"></div>
+</div>
+
+<div class="legend">
+<div class="legend-item"><span class="dot invested-dot"></span>Invested Amount</div>
+<div class="legend-item"><span class="dot returns-dot"></span>Estimated Returns</div>
+</div>
+</div>
+</div>
+</div>
+
+<section class="info-section">
 <h2>What is SIP?</h2>
-<p>
-SIP stands for Systematic Investment Plan. It allows investors to invest a fixed amount regularly, usually every month, in a mutual fund scheme.
-</p>
+<p>SIP stands for Systematic Investment Plan. It allows investors to invest a fixed amount at regular intervals, usually monthly, into a mutual fund scheme. It helps build an investment habit and participate in market growth over the long term.</p>
 </section>
 
-<section>
+<section class="info-section">
 <h2>How to Use the SIP Calculator</h2>
 <ul>
-<li>Enter your monthly investment amount.</li>
-<li>Enter an assumed annual rate of return.</li>
-<li>Choose your investment duration in years.</li>
-<li>Click Calculate SIP Returns.</li>
-<li>View your estimated investment value and returns.</li>
+<li>Choose your preferred currency.</li>
+<li>Enter the amount you want to invest every month.</li>
+<li>Enter your assumed annual rate of return.</li>
+<li>Select your investment duration in years.</li>
+<li>Click Calculate Returns to view your estimated future value.</li>
 </ul>
 </section>
 
-<section>
+<section class="info-section">
 <h2>SIP Calculator Formula</h2>
-<p>
-For monthly investments made at the end of each month:
-</p>
-<p>
-FV = P × [((1 + i)<sup>n</sup> − 1) ÷ i] × (1 + i)
-</p>
-<p>
-P = Monthly investment, i = Monthly rate of return, n = Total number of monthly investments.
-</p>
-<p>
-When the assumed return is zero, the future value equals the total amount invested.
-</p>
+<p>For monthly investments made at the end of each month, the estimated future value is calculated using:</p>
+<div class="formula">FV = P × [((1 + i)<sup>n</sup> − 1) ÷ i] × (1 + i)</div>
+<p>Where:</p>
+<ul>
+<li><strong>P</strong> = Monthly investment amount.</li>
+<li><strong>i</strong> = Monthly rate of return.</li>
+<li><strong>n</strong> = Total number of monthly investments.</li>
+<li><strong>FV</strong> = Estimated future value.</li>
+</ul>
+<p>The monthly rate is derived from the assumed effective annual return. If the assumed return is zero, the future value equals the total invested amount.</p>
 </section>
 
-<section>
+<section class="info-section">
 <h2>Frequently Asked Questions</h2>
 
 <h3>1. Is this SIP Calculator free?</h3>
-<p>Yes, this calculator is free to use.</p>
+<p>Yes. EasyTools SIP Calculator is free to use and does not require registration.</p>
 
 <h3>2. Are SIP returns guaranteed?</h3>
-<p>No. Mutual fund returns are market-linked and are not guaranteed.</p>
+<p>No. Mutual fund investments are subject to market risks. The results are estimates based on your assumed return rate, not guaranteed returns.</p>
 
 <h3>3. Can I change the expected return?</h3>
-<p>Yes. You can enter different assumed annual return rates to compare estimates.</p>
+<p>Yes. You can enter different annual return assumptions to compare possible investment outcomes.</p>
 
 <h3>4. Does this calculator include taxes and fees?</h3>
-<p>No. The estimate does not include taxes, exit loads or fund expenses.</p>
+<p>No. The estimate does not account for taxes, exit loads, fund expenses or other charges.</p>
+
+<h3>5. How does investment duration affect SIP returns?</h3>
+<p>A longer investment period can allow more time for compounding. However, actual market returns may vary and are not assured.</p>
 </section>
 
 </main>
 
 <footer>
 <p>© 2026 EasyTools. All rights reserved.</p>
-<p>
+<p style="margin-top:9px">
 <a href="index.html">Home</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy</a>
 <a href="terms.html">Terms</a>
+<a href="disclaimer.html">Disclaimer</a>
 </p>
 </footer>
 
 <script>
+const currencySymbols = ["₹","$","€","£"];
+
+function getCurrency(){
+return document.getElementById("currency").value;
+}
+
+function formatMoney(value){
+const formatter = new Intl.NumberFormat("en-IN",{
+maximumFractionDigits:2,
+minimumFractionDigits:2
+});
+return getCurrency() + formatter.format(value);
+}
+
+function updatePreview(){
+const currency = getCurrency();
+document.getElementById("currencySymbol").textContent = currency;
+syncRange("monthly","monthlyRange","monthlyPreview");
+syncRange("rate","rateRange","ratePreview");
+syncRange("years","yearsRange","yearsPreview");
+}
+
+function syncRange(inputId,rangeId,previewId){
+const input = document.getElementById(inputId);
+const range = document.getElementById(rangeId);
+const value = Number(input.value);
+
+if(input.value === "" || !Number.isFinite(value)) return;
+
+if(value >= Number(range.min) && value <= Number(range.max)){
+range.value = value;
+}
+
+let display = value;
+
+if(inputId === "monthly"){
+display = formatMoney(value);
+}else if(inputId === "rate"){
+display = value + "%";
+}else{
+display = value + (value === 1 ? " Year" : " Years");
+}
+
+document.getElementById(previewId).textContent = display;
+}
+
+function syncInput(inputId,rangeId,previewId){
+const input = document.getElementById(inputId);
+input.value = document.getElementById(rangeId).value;
+syncRange(inputId,rangeId,previewId);
+}
+
 function calculateSIP(){
 
 const monthly = Number(document.getElementById("monthly").value);
 const annualRate = Number(document.getElementById("rate").value);
 const years = Number(document.getElementById("years").value);
-const currency = document.getElementById("currency").value;
 
 if(!Number.isFinite(monthly) || monthly <= 0){
 alert("Please enter a valid monthly investment.");
@@ -195,12 +721,12 @@ return;
 }
 
 if(!Number.isFinite(years) || years <= 0 || years > 100){
-alert("Please enter an investment period between 1 and 100 years.");
+alert("Please enter an investment period between 0 and 100 years.");
 return;
 }
 
 const months = Math.round(years * 12);
-const monthlyRate = Math.pow(1 + annualRate / 100, 1/12) - 1;
+const monthlyRate = Math.pow(1 + annualRate / 100,1/12) - 1;
 
 let futureValue;
 
@@ -208,30 +734,101 @@ if(monthlyRate === 0){
 futureValue = monthly * months;
 }else{
 futureValue = monthly *
-((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
+((Math.pow(1 + monthlyRate,months) - 1) / monthlyRate) *
 (1 + monthlyRate);
 }
 
 const totalInvested = monthly * months;
 const estimatedReturns = futureValue - totalInvested;
 
-const formatter = new Intl.NumberFormat("en-IN",{
-maximumFractionDigits:2,
-minimumFractionDigits:2
-});
-
-function money(value){
-return currency + formatter.format(value);
-}
-
-document.getElementById("future").textContent = money(futureValue);
-document.getElementById("invested").textContent = money(totalInvested);
-document.getElementById("returns").textContent = money(estimatedReturns);
+document.getElementById("future").textContent = formatMoney(futureValue);
+document.getElementById("invested").textContent = formatMoney(totalInvested);
+document.getElementById("returns").textContent = formatMoney(estimatedReturns);
 document.getElementById("duration").textContent =
-years + (years === 1 ? " year" : " years");
+"Investment period: " + years + (years === 1 ? " year" : " years");
 
-document.getElementById("result").style.display = "block";
+const investedPercentage = futureValue > 0
+? (totalInvested / futureValue) * 100
+: 100;
+
+document.getElementById("investedBar").style.width =
+Math.min(100,Math.max(0,investedPercentage)) + "%";
+
+document.getElementById("returnsBar").style.width =
+Math.min(100,Math.max(0,100-investedPercentage)) + "%";
+
+window.sipSummary =
+"SIP Investment Summary\n" +
+"Monthly Investment: " + formatMoney(monthly) + "\n" +
+"Expected Annual Return: " + annualRate + "%\n" +
+"Investment Duration: " + years + " years\n" +
+"Total Invested: " + formatMoney(totalInvested) + "\n" +
+"Estimated Returns: " + formatMoney(estimatedReturns) + "\n" +
+"Estimated Future Value: " + formatMoney(futureValue) + "\n\n" +
+"Illustrative estimate only. Mutual fund returns are not guaranteed.";
+
 }
+
+function resetCalculator(){
+document.getElementById("monthly").value = 5000;
+document.getElementById("rate").value = 12;
+document.getElementById("years").value = 10;
+document.getElementById("monthlyRange").value = 5000;
+document.getElementById("rateRange").value = 12;
+document.getElementById("yearsRange").value = 10;
+document.getElementById("currency").value = "₹";
+
+document.getElementById("future").textContent = formatMoney(0);
+document.getElementById("invested").textContent = formatMoney(0);
+document.getElementById("returns").textContent = formatMoney(0);
+document.getElementById("duration").textContent = "Investment period: 10 years";
+
+document.getElementById("investedBar").style.width = "0%";
+document.getElementById("returnsBar").style.width = "0%";
+
+window.sipSummary = "";
+updatePreview();
+}
+
+function copyResult(){
+if(!window.sipSummary){
+alert("Please calculate your SIP returns first.");
+return;
+}
+
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(window.sipSummary)
+.then(()=>alert("Investment summary copied!"))
+.catch(()=>fallbackCopy());
+}else{
+fallbackCopy();
+}
+}
+
+function fallbackCopy(){
+const area = document.createElement("textarea");
+area.value = window.sipSummary;
+document.body.appendChild(area);
+area.select();
+
+try{
+document.execCommand("copy");
+alert("Investment summary copied!");
+}catch(error){
+alert("Unable to copy. Please try again.");
+}
+
+area.remove();
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+const isDark = document.body.classList.contains("dark");
+document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
+}
+
+updatePreview();
+calculateSIP();
 </script>
 
 </body>
