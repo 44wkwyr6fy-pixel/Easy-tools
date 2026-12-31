@@ -74,197 +74,361 @@ gtag('config', 'G-RPQXW31MB6');
 
 <style>
 :root {
-    --bg:#f5f7fc;
-    --card:#ffffff;
-    --text:#172033;
-    --muted:#68748a;
-    --border:#e4e9f2;
-    --primary:#6258e8;
-    --primary2:#3985f5;
-    --soft:#f0f1ff;
-    --shadow:0 12px 35px rgba(30,45,90,.07);
+    --bg:#f4f6fc;
+    --surface:#ffffff;
+    --surface2:#f8f9ff;
+    --text:#182139;
+    --muted:#78839a;
+    --border:#e7eaf3;
+    --primary:#6558e8;
+    --primary2:#8c65f5;
+    --blue:#4388f5;
+    --soft:#f0edff;
+    --shadow:0 14px 40px rgba(37,42,90,.07);
+    --green:#159b70;
 }
 body.dark {
-    --bg:#080b12;
-    --card:#111827;
-    --text:#edf2ff;
-    --muted:#a2aec2;
-    --border:#263247;
-    --soft:#1b2440;
-    --shadow:0 12px 35px rgba(0,0,0,.2);
+    --bg:#090e19;
+    --surface:#121a2a;
+    --surface2:#182235;
+    --text:#f0f3ff;
+    --muted:#a2aec4;
+    --border:#29364d;
+    --primary:#998bff;
+    --primary2:#7064ef;
+    --blue:#66a4ff;
+    --soft:#252342;
+    --shadow:0 14px 40px rgba(0,0,0,.25);
+    --green:#43d4a2;
 }
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
 body {
-    font-family:Arial,Helvetica,sans-serif;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
     background:var(--bg);
     color:var(--text);
     line-height:1.7;
     transition:background .25s,color .25s;
 }
 a {text-decoration:none}
+button,input {font:inherit}
 .topbar {
-    background:var(--card);
+    background:var(--surface);
     border-bottom:1px solid var(--border);
     padding:14px 20px;
 }
 .nav-inner {
-    max-width:1080px;
+    max-width:1120px;
     margin:auto;
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:15px;
 }
-.logo {
-    width:185px;
-    max-width:65%;
-    display:block;
-}
+.logo {width:185px;max-width:65%;display:block}
 .theme-btn {
     border:1px solid var(--border);
-    background:var(--bg);
+    background:var(--surface2);
     color:var(--text);
-    border-radius:12px;
-    padding:10px 14px;
-    font-size:14px;
-    font-weight:700;
+    border-radius:13px;
+    padding:10px 15px;
+    font-size:13px;
+    font-weight:800;
     cursor:pointer;
 }
-.container {
-    max-width:900px;
-    padding:30px 18px;
-    margin:auto;
-}
+.container {max-width:1000px;padding:28px 18px;margin:auto}
 .back {
-    display:inline-block;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
     color:var(--primary);
     font-size:14px;
-    font-weight:700;
-    margin-bottom:20px;
+    font-weight:800;
+    margin-bottom:22px;
 }
 .hero {
+    position:relative;
+    overflow:hidden;
+    padding:43px 25px;
+    border-radius:27px;
+    background:linear-gradient(125deg,#25265f 0%,#5549bd 48%,#7563ed 100%);
+    color:#fff;
     text-align:center;
-    margin:10px 0 28px;
+    margin-bottom:25px;
+    box-shadow:0 18px 45px rgba(79,69,180,.2);
 }
-.tag {
-    display:inline-block;
-    background:var(--soft);
-    color:var(--primary);
+.hero:before,.hero:after {
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.07);
+    pointer-events:none;
+}
+.hero:before {width:260px;height:260px;top:-145px;right:-65px}
+.hero:after {width:190px;height:190px;bottom:-125px;left:-50px}
+.hero-content {position:relative;z-index:1}
+.hero-tag {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    border:1px solid rgba(255,255,255,.23);
+    background:rgba(255,255,255,.12);
+    padding:7px 14px;
     border-radius:30px;
-    padding:6px 14px;
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:.6px;
-    margin-bottom:12px;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1.2px;
+    margin-bottom:17px;
 }
 .hero h1 {
-    font-size:clamp(28px,5vw,40px);
-    line-height:1.2;
-    letter-spacing:-1px;
-    margin-bottom:12px;
-}
-.hero p {
-    max-width:680px;
-    margin:auto;
-    color:var(--muted);
-    font-size:15px;
-}
-.card {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:26px;
-    margin-bottom:22px;
-    box-shadow:var(--shadow);
-}
-.card h2 {
-    font-size:22px;
-    margin-bottom:12px;
-    letter-spacing:-.4px;
-}
-.card h3 {
-    font-size:16px;
-    margin:20px 0 8px;
-}
-.card p {
-    color:var(--muted);
+    font-size:clamp(30px,5vw,43px);
+    line-height:1.15;
+    letter-spacing:-1.4px;
     margin-bottom:13px;
 }
-.card ul,.card ol {
-    color:var(--muted);
-    padding-left:22px;
-    margin:12px 0;
+.hero p {
+    max-width:650px;
+    margin:auto;
+    color:rgba(255,255,255,.83);
+    font-size:15px;
 }
-.card li {margin:7px 0}
-label {
-    display:block;
-    font-size:14px;
+.hero-stats {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
+}
+.hero-stats span {
+    font-size:12px;
     font-weight:700;
-    margin-bottom:7px;
+    color:#fff;
+    padding:7px 12px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:30px;
 }
-input,select {
-    width:100%;
-    padding:14px;
+.calculator-shell {
+    background:var(--surface);
     border:1px solid var(--border);
-    border-radius:12px;
-    background:var(--bg);
+    border-radius:25px;
+    padding:26px;
+    box-shadow:var(--shadow);
+    margin-bottom:25px;
+}
+.calc-heading {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:8px;
+}
+.calc-icon {
+    width:49px;
+    height:49px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    border-radius:15px;
+    background:linear-gradient(135deg,#eeeaff,#dce8ff);
+    color:#6255db;
+    font-size:25px;
+}
+body.dark .calc-icon {background:#292746;color:#b9adff}
+.calc-heading h2 {font-size:22px;letter-spacing:-.5px}
+.calc-intro {color:var(--muted);font-size:14px;margin-bottom:23px}
+.section-label {
+    font-size:12px;
+    font-weight:900;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:12px;
+}
+.mode-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+.mode-card {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    min-height:78px;
+    padding:13px;
+    border:1.5px solid var(--border);
+    background:var(--surface2);
     color:var(--text);
-    font-size:16px;
-    outline:none;
+    border-radius:16px;
+    cursor:pointer;
+    transition:border .2s,background .2s,transform .2s;
+}
+.mode-card:hover {transform:translateY(-2px);border-color:var(--primary)}
+.mode-card.active {
+    border-color:var(--primary);
+    background:var(--soft);
+    box-shadow:0 0 0 2px rgba(110,95,230,.08);
+}
+.mode-icon {
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:var(--surface);
+    font-size:20px;
+}
+.mode-card strong {display:block;font-size:13px;line-height:1.4}
+.mode-card small {display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.mode-card.active strong {color:var(--primary)}
+.input-area {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:21px;
+    margin-top:23px;
+}
+.input-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
     margin-bottom:14px;
 }
-input:focus,select:focus {
-    border-color:var(--primary);
-    box-shadow:0 0 0 3px rgba(98,88,232,.12);
-}
-.field {margin-top:16px}
-.calculate {
-    width:100%;
-    margin-top:10px;
-    padding:15px;
-    border:0;
-    border-radius:13px;
-    background:linear-gradient(110deg,var(--primary),var(--primary2));
-    color:white;
-    font-size:16px;
+.input-heading h3 {font-size:16px}
+.input-heading span {font-size:11px;color:var(--muted)}
+.field-grid {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field label {
+    display:block;
+    font-size:13px;
     font-weight:800;
+    margin-bottom:7px;
+}
+.input-wrap {position:relative}
+.input-wrap input {
+    width:100%;
+    height:54px;
+    padding:0 14px;
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    background:var(--surface);
+    color:var(--text);
+    font-size:17px;
+    font-weight:700;
+    outline:none;
+    transition:border .2s,box-shadow .2s;
+}
+.input-wrap input:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(101,88,232,.11);
+}
+.input-wrap input::placeholder {color:var(--muted);font-size:14px;font-weight:500}
+.input-hint {font-size:11px;color:var(--muted);margin-top:6px}
+.calculate {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    width:100%;
+    min-height:55px;
+    margin-top:20px;
+    border:0;
+    border-radius:14px;
+    background:linear-gradient(110deg,#6255df,#8067f3 60%,#4388f5);
+    color:white;
+    font-size:15px;
+    font-weight:900;
     cursor:pointer;
-    box-shadow:0 7px 18px rgba(75,100,220,.22);
-    transition:transform .2s,opacity .2s;
+    box-shadow:0 9px 22px rgba(94,83,218,.22);
+    transition:transform .2s,filter .2s;
 }
-.calculate:hover {
-    transform:translateY(-2px);
-    opacity:.94;
-}
+.calculate:hover {transform:translateY(-2px);filter:brightness(1.05)}
+.calculate:active {transform:scale(.99)}
 .result {
     display:none;
     margin-top:22px;
-    padding:22px;
-    background:var(--soft);
+    overflow:hidden;
     border:1px solid var(--border);
-    border-radius:16px;
+    border-radius:19px;
+    background:var(--surface);
+    animation:resultIn .3s ease;
 }
-.result-label {
-    color:var(--muted);
-    font-size:13px;
-    font-weight:700;
-    margin-bottom:8px;
+@keyframes resultIn {
+    from {opacity:0;transform:translateY(9px)}
+    to {opacity:1;transform:translateY(0)}
+}
+.result-top {
+    padding:19px 21px;
+    background:linear-gradient(115deg,#29265e,#5147b7,#7062e8);
+    color:#fff;
+}
+.result-top small {
+    display:block;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1.2px;
+    opacity:.8;
+}
+.result-main {
+    padding:20px 21px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
 }
 .result-value {
+    font-size:clamp(29px,6vw,39px);
+    line-height:1.2;
+    font-weight:900;
+    letter-spacing:-1px;
     color:var(--primary);
-    font-size:clamp(25px,5vw,34px);
-    font-weight:800;
     overflow-wrap:anywhere;
 }
-.result-detail {
-    color:var(--muted);
-    font-size:14px;
-    margin-top:8px;
+.result-detail {font-size:13px;color:var(--muted);margin-top:7px}
+.result-symbol {
+    width:55px;
+    height:55px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:17px;
+    background:var(--soft);
+    color:var(--primary);
+    font-size:25px;
 }
+.result-error .result-top {background:linear-gradient(115deg,#913d56,#ce5269)}
+.result-error .result-value {color:#d65d73}
+.result-formula {
+    border-top:1px solid var(--border);
+    padding:12px 21px;
+    font-size:12px;
+    color:var(--muted);
+    background:var(--surface2);
+}
+.result-formula strong {color:var(--text)}
+.content-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:21px;
+    padding:26px;
+    margin-bottom:19px;
+    box-shadow:var(--shadow);
+}
+.content-card h2 {
+    font-size:21px;
+    letter-spacing:-.5px;
+    margin-bottom:12px;
+}
+.content-card h3 {font-size:16px;margin:21px 0 8px}
+.content-card p {color:var(--muted);margin-bottom:13px;font-size:14px}
+.content-card ul,.content-card ol {
+    color:var(--muted);
+    padding-left:22px;
+    margin:12px 0;
+    font-size:14px;
+}
+.content-card li {margin:7px 0}
 .formula {
     background:var(--soft);
     border:1px solid var(--border);
@@ -273,11 +437,12 @@ input:focus,select:focus {
     border-radius:12px;
     margin:12px 0 16px;
     color:var(--primary);
-    font-weight:800;
+    font-weight:850;
+    font-size:14px;
     overflow-wrap:anywhere;
 }
 .example {
-    background:var(--bg);
+    background:var(--surface2);
     padding:17px;
     border:1px solid var(--border);
     border-radius:13px;
@@ -291,36 +456,38 @@ input:focus,select:focus {
     border-radius:10px;
     margin:14px 0;
     color:var(--muted);
+    font-size:14px;
 }
 .tool-links {
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
     gap:12px;
     margin-top:15px;
 }
 .tool-links a {
-    display:block;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
     background:var(--soft);
     color:var(--primary);
     padding:14px;
     border-radius:12px;
-    font-weight:700;
+    font-size:13px;
+    font-weight:800;
     border:1px solid var(--border);
-    transition:transform .2s;
+    transition:transform .2s,border .2s;
 }
-.tool-links a:hover {transform:translateY(-2px)}
+.tool-links a:hover {transform:translateY(-2px);border-color:var(--primary)}
+.content-card a:not(.tool-links a) {color:var(--primary);font-weight:700}
 footer {
-    background:var(--card);
+    background:var(--surface);
     border-top:1px solid var(--border);
     text-align:center;
     padding:28px 15px;
     margin-top:25px;
 }
-footer p {
-    color:var(--muted);
-    font-size:13px;
-    margin:8px 0;
-}
+footer p {color:var(--muted);font-size:13px;margin:8px 0}
 .footer-links {
     display:flex;
     flex-wrap:wrap;
@@ -328,15 +495,26 @@ footer p {
     gap:16px;
     margin:14px 0;
 }
-.footer-links a {
-    color:var(--primary);
-    font-size:13px;
-    font-weight:700;
-}
+.footer-links a {color:var(--primary);font-size:13px;font-weight:700}
 @media(max-width:600px) {
-    .container {padding:23px 14px}
-    .card {padding:20px;border-radius:16px}
-    .card h2 {font-size:20px}
+    .container {padding:20px 13px}
+    .hero {padding:34px 18px;border-radius:21px}
+    .hero h1 {font-size:32px}
+    .calculator-shell {padding:19px 15px;border-radius:20px}
+    .calc-heading h2 {font-size:19px}
+    .mode-grid {gap:9px}
+    .mode-card {padding:10px;gap:8px;min-height:75px}
+    .mode-icon {width:34px;height:34px;font-size:17px}
+    .mode-card strong {font-size:12px}
+    .mode-card small {font-size:10px}
+    .input-area {padding:15px}
+    .field-grid {grid-template-columns:1fr;gap:12px}
+    .content-card {padding:20px 17px;border-radius:17px}
+    .content-card h2 {font-size:19px}
+    .result-main {padding:17px}
+}
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -357,37 +535,99 @@ footer p {
 <a href="index.html" class="back">← Back to Home</a>
 
 <section class="hero">
-    <div class="tag">FREE MATH CALCULATOR</div>
-    <h1>Percentage Calculator</h1>
-    <p>Calculate percentages, percentage increases and decreases in seconds. Get quick and accurate results with our free online calculator.</p>
-</section>
-
-<section class="card">
-    <h2>Calculate Your Percentage</h2>
-    <p>Select a calculation type and enter your numbers below.</p>
-
-    <div class="field">
-        <label for="type">Select Calculation</label>
-        <select id="type">
-            <option value="of">What is X% of Y?</option>
-            <option value="is">X is what percent of Y?</option>
-            <option value="increase">Percentage Increase</option>
-            <option value="decrease">Percentage Decrease</option>
-        </select>
-    </div>
-
-    <div id="fields"></div>
-
-    <button class="calculate" type="button" id="calculateButton">Calculate Percentage →</button>
-
-    <div class="result" id="result" aria-live="polite">
-        <div class="result-label">YOUR RESULT</div>
-        <div class="result-value" id="resultValue"></div>
-        <div class="result-detail" id="resultDetail"></div>
+    <div class="hero-content">
+        <div class="hero-tag">✦ FREE MATH TOOL</div>
+        <h1>Percentage Calculator</h1>
+        <p>Make percentage calculations effortless. Find percentages, compare values and calculate increases or decreases with instant results.</p>
+        <div class="hero-stats">
+            <span>✓ 100% Free</span>
+            <span>⚡ Instant Results</span>
+            <span>📱 Mobile Friendly</span>
+        </div>
     </div>
 </section>
 
-<section class="card">
+<section class="calculator-shell">
+    <div class="calc-heading">
+        <div class="calc-icon">％</div>
+        <div>
+            <h2>Smart Percentage Calculator</h2>
+            <p style="font-size:12px;color:var(--muted)">Choose a calculation to get started</p>
+        </div>
+    </div>
+    <p class="calc-intro">Select one of the four calculation methods below and enter your numbers.</p>
+
+    <div class="section-label">01 — Choose calculation type</div>
+
+    <div class="mode-grid" id="modeGrid">
+        <button type="button" class="mode-card active" data-type="of" aria-pressed="true">
+            <span class="mode-icon">％</span>
+            <span><strong>Percentage of a Number</strong><small>Find X% of Y</small></span>
+        </button>
+
+        <button type="button" class="mode-card" data-type="is" aria-pressed="false">
+            <span class="mode-icon">÷</span>
+            <span><strong>What Percentage?</strong><small>X is what % of Y?</small></span>
+        </button>
+
+        <button type="button" class="mode-card" data-type="increase" aria-pressed="false">
+            <span class="mode-icon">↗</span>
+            <span><strong>Percentage Increase</strong><small>Compare old and new values</small></span>
+        </button>
+
+        <button type="button" class="mode-card" data-type="decrease" aria-pressed="false">
+            <span class="mode-icon">↘</span>
+            <span><strong>Percentage Decrease</strong><small>Calculate a value reduction</small></span>
+        </button>
+    </div>
+
+    <form id="calculatorForm" novalidate>
+        <div class="input-area">
+            <div class="input-heading">
+                <h3 id="inputTitle">Enter your numbers</h3>
+                <span>02 — Input values</span>
+            </div>
+
+            <div class="field-grid">
+                <div class="field">
+                    <label for="x" id="labelX">Percentage (X)</label>
+                    <div class="input-wrap">
+                        <input type="number" id="x" step="any" inputmode="decimal" placeholder="e.g. 20" required>
+                    </div>
+                    <div class="input-hint" id="hintX">Enter the percentage value</div>
+                </div>
+
+                <div class="field">
+                    <label for="y" id="labelY">Number (Y)</label>
+                    <div class="input-wrap">
+                        <input type="number" id="y" step="any" inputmode="decimal" placeholder="e.g. 500" required>
+                    </div>
+                    <div class="input-hint" id="hintY">Enter the total number</div>
+                </div>
+            </div>
+
+            <button class="calculate" type="submit">
+                Calculate Percentage <span>→</span>
+            </button>
+        </div>
+    </form>
+
+    <div class="result" id="result" aria-live="polite" aria-atomic="true">
+        <div class="result-top">
+            <small id="resultLabel">YOUR CALCULATION RESULT</small>
+        </div>
+        <div class="result-main">
+            <div>
+                <div class="result-value" id="resultValue"></div>
+                <div class="result-detail" id="resultDetail"></div>
+            </div>
+            <div class="result-symbol" id="resultSymbol">✓</div>
+        </div>
+        <div class="result-formula" id="resultFormula"></div>
+    </div>
+</section>
+
+<section class="content-card">
     <h2>What Is a Percentage?</h2>
     <p>A percentage is a way of expressing a number as a fraction of 100. The word percentage means "per hundred" and is represented by the percent symbol (%).</p>
     <p>For example, 25% means 25 out of every 100. Similarly, 50% represents half of a quantity, and 100% represents the entire quantity.</p>
@@ -399,7 +639,7 @@ footer p {
     </div>
 </section>
 
-<section class="card">
+<section class="content-card">
     <h2>Percentage Calculator Formulas</h2>
     <p>You can solve different types of percentage problems using these basic mathematical formulas.</p>
 
@@ -420,7 +660,7 @@ footer p {
     <p>This formula measures how much a value has decreased compared with its original value.</p>
 </section>
 
-<section class="card">
+<section class="content-card">
     <h2>Percentage Calculation Examples</h2>
 
     <h3>Example 1: What Is 20% of 500?</h3>
@@ -453,7 +693,7 @@ footer p {
     </div>
 </section>
 
-<section class="card">
+<section class="content-card">
     <h2>Everyday Uses of Percentage Calculations</h2>
     <h3>1. Exam Marks and Results</h3>
     <p>Students can calculate their examination percentage by dividing the marks obtained by the maximum marks and multiplying by 100.</p>
@@ -470,7 +710,7 @@ footer p {
     <p>Percentage calculations can help compare changes in product prices, household expenses and other costs over time.</p>
 </section>
 
-<section class="card">
+<section class="content-card">
     <h2>Percentage vs Percentage Points</h2>
     <p>Percentage and percentage points are related but have different meanings. Understanding the difference can help avoid calculation mistakes.</p>
     <div class="example">
@@ -483,7 +723,7 @@ footer p {
     </div>
 </section>
 
-<section class="card">
+<section class="content-card">
     <h2>How to Use This Percentage Calculator</h2>
     <ol>
         <li>Select the type of percentage calculation you need.</li>
@@ -495,7 +735,7 @@ footer p {
     <p>The calculator supports decimal numbers and can be used on mobile phones, tablets and desktop computers.</p>
 </section>
 
-<section class="card">
+<section class="content-card">
     <h2>Frequently Asked Questions</h2>
     <h3>1. How do I calculate a percentage of a number?</h3>
     <p>Divide the percentage by 100 and multiply the result by the number. For example, 20% of 500 is 100.</p>
@@ -513,19 +753,19 @@ footer p {
     <p>Yes. The calculator is designed to work on mobile phones, tablets and desktop computers.</p>
 </section>
 
-<section class="card">
+<section class="content-card">
     <h2>Explore More Free Calculators</h2>
     <p>You can also use these free EasyTools calculators for other everyday mathematical and financial calculations.</p>
     <div class="tool-links">
-        <a href="bmi-calculator.html">BMI Calculator</a>
-        <a href="bitcoin-calculator.html">Bitcoin Profit Calculator</a>
-        <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
-        <a href="compound-interest-calculator.html">Compound Interest Calculator</a>
-        <a href="gst-calculator.html">GST Calculator</a>
+        <a href="bmi-calculator.html">BMI Calculator <span>→</span></a>
+        <a href="bitcoin-calculator.html">Bitcoin Profit Calculator <span>→</span></a>
+        <a href="simple-interest-calculator.html">Simple Interest Calculator <span>→</span></a>
+        <a href="compound-interest-calculator.html">Compound Interest Calculator <span>→</span></a>
+        <a href="gst-calculator.html">GST Calculator <span>→</span></a>
     </div>
 </section>
 
-<section class="card">
+<section class="content-card">
     <h2>About EasyTools</h2>
     <p>EasyTools provides free online calculators designed to make everyday calculations simple and accessible. Our goal is to offer useful tools with clear explanations and an easy-to-use experience.</p>
     <p>The results provided by this calculator are for general informational and educational purposes.</p>
@@ -569,45 +809,93 @@ themeToggle.addEventListener("click", function() {
     } catch(e) {}
 });
 
-const typeSelect = document.getElementById("type");
-const fields = document.getElementById("fields");
+const form = document.getElementById("calculatorForm");
+const modeCards = document.querySelectorAll(".mode-card");
+const xInput = document.getElementById("x");
+const yInput = document.getElementById("y");
+
+const labelX = document.getElementById("labelX");
+const labelY = document.getElementById("labelY");
+const hintX = document.getElementById("hintX");
+const hintY = document.getElementById("hintY");
+
 const result = document.getElementById("result");
 const resultValue = document.getElementById("resultValue");
 const resultDetail = document.getElementById("resultDetail");
+const resultFormula = document.getElementById("resultFormula");
+const resultLabel = document.getElementById("resultLabel");
+const resultSymbol = document.getElementById("resultSymbol");
 
-function changeCalculator() {
-    const type = typeSelect.value;
+let currentType = "of";
 
-    result.style.display = "none";
-
-    let firstLabel = "Percentage (X)";
-    let secondLabel = "Number (Y)";
-    let firstPlaceholder = "Enter percentage";
-    let secondPlaceholder = "Enter number";
-
-    if (type === "is") {
-        firstLabel = "Part (X)";
-        secondLabel = "Total (Y)";
-        firstPlaceholder = "Enter part";
-        secondPlaceholder = "Enter total";
-    } else if (type === "increase" || type === "decrease") {
-        firstLabel = "Original Value";
-        secondLabel = "New Value";
-        firstPlaceholder = "Enter original value";
-        secondPlaceholder = "Enter new value";
+const calculatorSettings = {
+    of: {
+        title:"Find a percentage of a number",
+        xLabel:"Percentage (X)",
+        yLabel:"Number (Y)",
+        xPlaceholder:"e.g. 20",
+        yPlaceholder:"e.g. 500",
+        xHint:"Enter the percentage value",
+        yHint:"Enter the number"
+    },
+    is: {
+        title:"Find what percentage one number is of another",
+        xLabel:"Part (X)",
+        yLabel:"Total (Y)",
+        xPlaceholder:"e.g. 25",
+        yPlaceholder:"e.g. 100",
+        xHint:"Enter the part value",
+        yHint:"Enter the total value"
+    },
+    increase: {
+        title:"Calculate percentage change",
+        xLabel:"Original Value",
+        yLabel:"New Value",
+        xPlaceholder:"e.g. 100",
+        yPlaceholder:"e.g. 120",
+        xHint:"Enter the starting value",
+        yHint:"Enter the new value"
+    },
+    decrease: {
+        title:"Calculate percentage change",
+        xLabel:"Original Value",
+        yLabel:"New Value",
+        xPlaceholder:"e.g. 200",
+        yPlaceholder:"e.g. 150",
+        xHint:"Enter the starting value",
+        yHint:"Enter the new value"
     }
+};
 
-    fields.innerHTML = `
-        <div class="field">
-            <label for="x">${firstLabel}</label>
-            <input type="number" id="x" step="any" placeholder="${firstPlaceholder}">
-        </div>
-        <div class="field">
-            <label for="y">${secondLabel}</label>
-            <input type="number" id="y" step="any" placeholder="${secondPlaceholder}">
-        </div>
-    `;
+function changeCalculator(type) {
+    currentType = type;
+    const settings = calculatorSettings[type];
+
+    modeCards.forEach(function(card) {
+        const active = card.dataset.type === type;
+        card.classList.toggle("active", active);
+        card.setAttribute("aria-pressed", String(active));
+    });
+
+    document.getElementById("inputTitle").textContent = settings.title;
+    labelX.textContent = settings.xLabel;
+    labelY.textContent = settings.yLabel;
+    xInput.placeholder = settings.xPlaceholder;
+    yInput.placeholder = settings.yPlaceholder;
+    hintX.textContent = settings.xHint;
+    hintY.textContent = settings.yHint;
+
+    xInput.value = "";
+    yInput.value = "";
+    result.style.display = "none";
+    result.classList.remove("result-error");
 }
+
+modeCards.forEach(function(card) {
+    card.addEventListener("click", function() {
+        changeCalculator(card.dataset.type);
+    });
+});
 
 function formatNumber(number) {
     return number.toLocaleString("en-IN", {
@@ -615,21 +903,23 @@ function formatNumber(number) {
     });
 }
 
-function showResult(value, detail) {
+function showResult(value, detail, formula, isError) {
     resultValue.textContent = value;
     resultDetail.textContent = detail || "";
+    resultFormula.textContent = formula || "";
+    resultLabel.textContent = isError ? "CHECK YOUR INPUT" : "YOUR CALCULATION RESULT";
+    resultSymbol.textContent = isError ? "!" : "✓";
+    result.classList.toggle("result-error", Boolean(isError));
     result.style.display = "block";
+    result.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 function calculate() {
-    const xInput = document.getElementById("x");
-    const yInput = document.getElementById("y");
-
     const xText = xInput.value.trim();
     const yText = yInput.value.trim();
 
     if (xText === "" || yText === "") {
-        showResult("Enter both numbers", "Please fill in both input fields.");
+        showResult("Enter both numbers","Please fill in both input fields.","Both values are required.",true);
         return;
     }
 
@@ -637,73 +927,91 @@ function calculate() {
     const y = Number(yText);
 
     if (!Number.isFinite(x) || !Number.isFinite(y)) {
-        showResult("Invalid numbers", "Please enter valid numerical values.");
+        showResult("Invalid numbers","Please enter valid numerical values.","Check your inputs and try again.",true);
         return;
     }
 
-    const type = typeSelect.value;
     let answer;
+    const fx = formatNumber(x);
+    const fy = formatNumber(y);
 
-    if (type === "of") {
+    if (currentType === "of") {
         answer = (x / 100) * y;
 
         if (!Number.isFinite(answer)) {
-            showResult("Calculation too large", "Please enter smaller numbers.");
+            showResult("Calculation too large","Please enter smaller numbers.","The result exceeds the supported range.",true);
             return;
         }
 
         showResult(
             formatNumber(answer),
-            formatNumber(x) + "% of " + formatNumber(y)
+            fx + "% of " + fy,
+            "(" + fx + " ÷ 100) × " + fy + " = " + formatNumber(answer),
+            false
         );
 
-    } else if (type === "is") {
+    } else if (currentType === "is") {
         if (y === 0) {
-            showResult("Cannot calculate", "The total value cannot be zero.");
+            showResult("Cannot calculate","The total value cannot be zero.","Division by zero is not possible.",true);
             return;
         }
 
         answer = (x / y) * 100;
 
         if (!Number.isFinite(answer)) {
-            showResult("Calculation too large", "Please enter smaller numbers.");
+            showResult("Calculation too large","Please enter smaller numbers.","The result exceeds the supported range.",true);
             return;
         }
 
         showResult(
             answer.toFixed(2) + "%",
-            formatNumber(x) + " is this percentage of " + formatNumber(y)
+            fx + " is this percentage of " + fy,
+            "(" + fx + " ÷ " + fy + ") × 100 = " + answer.toFixed(2) + "%",
+            false
         );
 
-    } else if (type === "increase" || type === "decrease") {
+    } else if (currentType === "increase" || currentType === "decrease") {
         if (x === 0) {
-            showResult("Cannot calculate", "The original value cannot be zero.");
+            showResult("Cannot calculate","The original value cannot be zero.","Percentage change requires a non-zero original value.",true);
             return;
         }
 
         const change = ((y - x) / Math.abs(x)) * 100;
 
         if (!Number.isFinite(change)) {
-            showResult("Calculation too large", "Please enter smaller numbers.");
+            showResult("Calculation too large","Please enter smaller numbers.","The result exceeds the supported range.",true);
             return;
         }
 
-        const isIncrease = change >= 0;
+        if (change === 0) {
+            showResult(
+                "0.00%",
+                "There is no change between the two values.",
+                "((" + fy + " − " + fx + ") ÷ |" + fx + "|) × 100 = 0%",
+                false
+            );
+            return;
+        }
+
+        const isIncrease = change > 0;
         const direction = isIncrease ? "increase" : "decrease";
+        const absoluteChange = Math.abs(change);
 
         showResult(
-            Math.abs(change).toFixed(2) + "%",
-            "Percentage " + direction + " from " + formatNumber(x) + " to " + formatNumber(y)
+            absoluteChange.toFixed(2) + "%",
+            "Percentage " + direction + " from " + fx + " to " + fy,
+            "((" + fy + " − " + fx + ") ÷ |" + fx + "|) × 100 = " + change.toFixed(2) + "%",
+            false
         );
     }
-
-    result.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
-typeSelect.addEventListener("change", changeCalculator);
-document.getElementById("calculateButton").addEventListener("click", calculate);
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    calculate();
+});
 
-changeCalculator();
+changeCalculator("of");
 </script>
 
 </body>
