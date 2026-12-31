@@ -2,172 +2,559 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Analytics 4 - EasyTools -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-RPQXW31MB6');
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>GST Calculator - Free Online GST Calculator | EasyTools</title>
-<meta name="description" content="Calculate GST instantly with our free online GST calculator. Add or remove GST at 5%, 12%, 18% and 28%. Find original amount, GST amount and final price.">
-<meta name="keywords" content="GST calculator, GST calculator India, GST inclusive calculator, GST exclusive calculator, GST percentage calculator">
+<meta name="description" content="Calculate GST online for free. Add or remove 5%, 12%, 18% and 28% GST and find the original price, tax amount and final price instantly.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/gst-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
+
+<meta property="og:title" content="Free GST Calculator | EasyTools">
+<meta property="og:description" content="Calculate GST instantly. Add or remove GST and find the original amount, tax and final price.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://44wkwyr6fy-pixel.github.io/Easy-tools/gst-calculator.html">
+
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPQXW31MB6');
+</script>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root{
+ --bg:#f5f7fc;
+ --surface:#ffffff;
+ --text:#151a30;
+ --muted:#788198;
+ --border:#e8ebf3;
+ --soft:#f0f3fa;
+ --accent:#3867f5;
+ --accent2:#7657ee;
+ --result:#edf3ff;
+ --shadow:0 8px 28px rgba(28,45,90,.055);
 }
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #172033;
-    line-height: 1.6;
+
+body.dark{
+ --bg:#080b12;
+ --surface:#111621;
+ --text:#f5f7ff;
+ --muted:#9ba5b9;
+ --border:#252e40;
+ --soft:#1a2231;
+ --accent:#8caaff;
+ --accent2:#b09aff;
+ --result:#1b2a46;
+ --shadow:0 8px 28px rgba(0,0,0,.25);
 }
-header {
-    background: #102a56;
-    color: white;
-    padding: 20px;
-    text-align: center;
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
 }
-header h1 {
-    font-size: 27px;
+
+body{
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ line-height:1.6;
+ transition:background .25s,color .25s;
 }
-header p {
-    color: #dce8ff;
-    margin-top: 5px;
+
+a{text-decoration:none;color:inherit}
+
+button,input,select{font:inherit}
+
+/* HEADER */
+
+header{
+ width:94%;
+ max-width:1100px;
+ margin:12px auto;
+ padding:10px 17px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:50px;
+ box-shadow:var(--shadow);
+ position:sticky;
+ top:8px;
+ z-index:100;
 }
-nav {
-    background: white;
-    padding: 13px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:22px;
+ font-weight:900;
+ white-space:nowrap;
 }
-nav a {
-    color: #174ea6;
-    text-decoration: none;
-    font-weight: bold;
+
+.logo img{
+ width:45px;
+ height:45px;
+ object-fit:contain;
 }
-.container {
-    max-width: 850px;
-    margin: 30px auto;
-    padding: 0 16px;
+
+.logo span{color:var(--accent)}
+
+.home-link{
+ font-size:13px;
+ font-weight:750;
+ color:var(--accent);
 }
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-    margin-bottom: 22px;
+
+.theme-toggle{
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ border-radius:30px;
+ padding:5px 9px;
+ cursor:pointer;
+ font-size:17px;
 }
-h2 {
-    color: #102a56;
-    margin-bottom: 15px;
+
+/* MAIN */
+
+.container{
+ width:94%;
+ max-width:850px;
+ margin:25px auto 45px;
 }
-h3 {
-    color: #174ea6;
-    margin: 17px 0 8px;
+
+.breadcrumb{
+ font-size:12px;
+ color:var(--muted);
+ margin-bottom:15px;
 }
-label {
-    display: block;
-    font-weight: bold;
-    margin: 12px 0 5px;
+
+.breadcrumb a{color:var(--accent)}
+
+.page-heading{
+ text-align:center;
+ margin-bottom:22px;
 }
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 16px;
-    margin-bottom: 10px;
-    background: white;
+
+.page-heading .tag{
+ display:inline-block;
+ padding:6px 13px;
+ border-radius:30px;
+ background:#eaf0ff;
+ color:#3159d8;
+ font-size:11px;
+ font-weight:850;
+ letter-spacing:.5px;
+ margin-bottom:10px;
 }
-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: #1765d1;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
+
+body.dark .page-heading .tag{
+ background:#202e4b;
+ color:#b3c8ff;
 }
-button:hover {
-    background: #104da5;
+
+.page-heading h1{
+ font-size:clamp(27px,5vw,38px);
+ line-height:1.2;
+ letter-spacing:-1px;
+ margin-bottom:8px;
 }
-.result {
-    background: #eaf2ff;
-    padding: 18px;
-    border-radius: 8px;
-    margin-top: 15px;
-    color: #123d7a;
-    display: none;
-    overflow-wrap: anywhere;
+
+.page-heading p{
+ color:var(--muted);
+ font-size:14px;
+ max-width:590px;
+ margin:auto;
 }
-.result p {
-    margin: 7px 0;
-    font-weight: bold;
+
+/* CARDS */
+
+.card{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:22px;
+ padding:24px;
+ margin-bottom:18px;
+ box-shadow:var(--shadow);
 }
-.result strong {
-    font-size: 20px;
+
+.card h2{
+ font-size:21px;
+ letter-spacing:-.5px;
+ margin-bottom:12px;
 }
-p {
-    margin-bottom: 12px;
+
+.card h3{
+ font-size:16px;
+ margin:20px 0 7px;
+ color:var(--accent);
 }
-ul {
-    padding-left: 22px;
-    margin-bottom: 12px;
+
+.card p{
+ color:var(--muted);
+ font-size:14px;
+ margin-bottom:11px;
 }
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 15px 0;
+
+.card ul{
+ padding-left:21px;
+ color:var(--muted);
+ font-size:14px;
+ margin:10px 0;
 }
-th, td {
-    border: 1px solid #ddd;
-    padding: 12px;
-    text-align: left;
+
+.card li{margin-bottom:7px}
+
+/* CALCULATOR */
+
+.calculator-card{
+ border:1px solid var(--border);
+ border-radius:24px;
+ padding:24px;
+ background:var(--surface);
+ box-shadow:var(--shadow);
+ margin-bottom:22px;
 }
-th {
-    background: #eaf2ff;
-    color: #102a56;
+
+.calculator-card h2{
+ font-size:21px;
+ margin-bottom:5px;
 }
-footer {
-    background: #102a56;
-    color: white;
-    text-align: center;
-    padding: 24px 15px;
-    margin-top: 35px;
+
+.calculator-subtitle{
+ font-size:13px;
+ color:var(--muted);
+ margin-bottom:20px;
 }
-footer a {
-    color: #dce8ff;
-    text-decoration: none;
-    margin: 0 8px;
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:800;
+ margin:16px 0 7px;
 }
-footer p {
-    margin: 8px 0;
+
+.mode-options{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
 }
-@media(max-width:600px) {
-    header h1 {
-        font-size: 23px;
-    }
-    .card {
-        padding: 19px;
-    }
-    th, td {
-        padding: 9px;
-        font-size: 14px;
-    }
+
+.mode-option{
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:12px;
+ text-align:center;
+ font-weight:800;
+ font-size:13px;
+ cursor:pointer;
+ background:var(--soft);
+ color:var(--text);
+ transition:.2s;
+}
+
+.mode-option.active{
+ background:#eaf0ff;
+ border-color:#7897ff;
+ color:#2455d6;
+ box-shadow:0 0 0 2px #3867f51a;
+}
+
+body.dark .mode-option.active{
+ background:#202e4b;
+ border-color:#6888e7;
+ color:#b3c8ff;
+}
+
+.input-wrap{
+ position:relative;
+}
+
+.currency-symbol{
+ position:absolute;
+ left:15px;
+ top:50%;
+ transform:translateY(-50%);
+ font-size:17px;
+ font-weight:800;
+ color:var(--muted);
+}
+
+input,select{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:14px;
+ font-size:16px;
+ outline:none;
+ background:var(--surface);
+ color:var(--text);
+ transition:.2s;
+}
+
+input:focus,select:focus{
+ border-color:var(--accent);
+ box-shadow:0 0 0 3px rgba(56,103,245,.10);
+}
+
+.amount-input{padding-left:42px}
+
+.rate-options{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
+}
+
+.rate-option{
+ padding:11px 5px;
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ border-radius:11px;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:850;
+ transition:.2s;
+}
+
+.rate-option.active{
+ background:#eaf0ff;
+ border-color:#7897ff;
+ color:#2455d6;
+}
+
+body.dark .rate-option.active{
+ background:#202e4b;
+ border-color:#6888e7;
+ color:#b3c8ff;
+}
+
+.calculate-btn{
+ width:100%;
+ border:0;
+ border-radius:13px;
+ padding:15px;
+ margin-top:22px;
+ background:linear-gradient(120deg,#397af7,#594de8);
+ color:white;
+ font-weight:850;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 7px 18px #3867f533;
+ transition:.2s;
+}
+
+.calculate-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 10px 22px #3867f544;
+}
+
+.error-message{
+ display:none;
+ color:#dc3545;
+ font-size:12px;
+ font-weight:700;
+ margin-top:9px;
+}
+
+/* RESULTS */
+
+.result{
+ display:none;
+ margin-top:22px;
+ padding:18px;
+ border-radius:17px;
+ background:var(--result);
+ border:1px solid var(--border);
+}
+
+.result-heading{
+ font-size:16px;
+ font-weight:900;
+ margin-bottom:14px;
+}
+
+.result-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:10px 0;
+ border-bottom:1px solid var(--border);
+ font-size:13px;
+}
+
+.result-row span:first-child{color:var(--muted)}
+.result-row span:last-child{font-weight:800;text-align:right}
+
+.final-row{
+ border:0;
+ padding-top:16px;
+ margin-top:3px;
+}
+
+.final-row span:last-child{
+ font-size:23px;
+ color:var(--accent);
+}
+
+.tax-breakdown{
+ margin-top:13px;
+ padding:12px;
+ border-radius:12px;
+ background:var(--surface);
+ font-size:12px;
+}
+
+.tax-breakdown div{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin:5px 0;
+}
+
+.copy-btn{
+ width:100%;
+ padding:11px;
+ border:1px solid var(--accent);
+ background:transparent;
+ color:var(--accent);
+ border-radius:11px;
+ font-size:13px;
+ font-weight:850;
+ margin-top:15px;
+ cursor:pointer;
+}
+
+.copy-btn:hover{background:var(--surface)}
+
+/* CONTENT */
+
+.formula-box{
+ background:var(--soft);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:14px;
+ margin:12px 0;
+ font-size:14px;
+ font-weight:750;
+ overflow-wrap:anywhere;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin:13px 0;
+ font-size:13px;
+}
+
+th,td{
+ border:1px solid var(--border);
+ padding:11px;
+ text-align:left;
+}
+
+th{
+ background:var(--soft);
+ color:var(--text);
+}
+
+td{color:var(--muted)}
+
+.faq-item{
+ border-bottom:1px solid var(--border);
+ padding:13px 0;
+}
+
+.faq-item:last-child{border:0}
+
+.faq-item h3{
+ color:var(--text);
+ font-size:14px;
+ margin:0 0 6px;
+}
+
+.faq-item p{margin:0}
+
+/* FOOTER */
+
+footer{
+ background:var(--surface);
+ border-top:1px solid var(--border);
+ padding:27px 15px;
+ text-align:center;
+ color:var(--muted);
+}
+
+footer p{
+ font-size:12px;
+ margin:8px 0;
+}
+
+.footer-links{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:17px;
+ margin:12px 0;
+}
+
+.footer-links a{
+ font-size:12px;
+ font-weight:700;
+}
+
+.footer-links a:hover{color:var(--accent)}
+
+@media(max-width:600px){
+ header{
+  width:96%;
+  padding:7px 10px;
+ }
+
+ .logo{font-size:18px}
+ .logo img{width:37px;height:37px}
+ .home-link{font-size:11px}
+
+ .container{margin-top:18px}
+
+ .page-heading h1{font-size:28px}
+ .page-heading p{font-size:12px}
+
+ .card,.calculator-card{
+  padding:18px;
+  border-radius:19px;
+ }
+
+ .card h2,.calculator-card h2{font-size:19px}
+
+ .rate-options{gap:6px}
+ .rate-option{font-size:13px;padding:11px 3px}
+
+ .result{padding:14px}
+ .result-row{font-size:12px}
+ .final-row span:last-child{font-size:20px}
+
+ th,td{padding:8px;font-size:12px}
+ .footer-links{gap:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
@@ -175,179 +562,396 @@ footer p {
 <body>
 
 <header>
-    <h1>EasyTools</h1>
-    <p>Free Online Calculators for Everyone</p>
+ <a href="index.html" class="logo">
+  <img src="logo.svg" alt="EasyTools Logo">
+  <span>EasyTools</span>
+ </a>
+
+ <a href="index.html" class="home-link">← Back to Home</a>
+
+ <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
 </header>
 
-<nav>
-    <a href="index.html">← Back to Home</a>
-</nav>
+<main class="container">
 
-<div class="container">
+ <div class="breadcrumb">
+  <a href="index.html">Home</a> ›
+  <a href="index.html#calculators">Calculators</a> › GST Calculator
+ </div>
 
-<div class="card">
-    <h2>Free GST Calculator</h2>
-    <p>Calculate Goods and Services Tax (GST) easily. Add GST to an amount or remove GST from an inclusive price.</p>
+ <section class="page-heading">
+  <span class="tag">SIMPLE • FREE • USEFUL</span>
+  <h1>Free GST Calculator</h1>
+  <p>Calculate GST in seconds. Add tax to an original price or remove GST from an inclusive amount.</p>
+ </section>
 
-    <label for="mode">Select Calculation Type</label>
-    <select id="mode">
-        <option value="add">Add GST</option>
-        <option value="remove">Remove GST</option>
-    </select>
+ <section class="calculator-card">
+  <h2>GST Calculator</h2>
+  <p class="calculator-subtitle">Enter an amount and choose the applicable GST rate.</p>
 
-    <label for="amount">Enter Amount (₹)</label>
-    <input type="number" id="amount" placeholder="Example: 10000" min="0" step="any">
+  <label>Select Calculation</label>
+  <div class="mode-options">
+   <button type="button" class="mode-option active" data-mode="add">Add GST</button>
+   <button type="button" class="mode-option" data-mode="remove">Remove GST</button>
+  </div>
 
-    <label for="rate">Select GST Rate</label>
-    <select id="rate">
-        <option value="5">5%</option>
-        <option value="12">12%</option>
-        <option value="18" selected>18%</option>
-        <option value="28">28%</option>
-    </select>
+  <label for="amount">Enter Amount (₹)</label>
+  <div class="input-wrap">
+   <span class="currency-symbol">₹</span>
+   <input type="number" id="amount" class="amount-input" placeholder="Example: 10000" min="0" step="any" inputmode="decimal">
+  </div>
 
-    <button onclick="calculateGST()">Calculate GST</button>
+  <label>Select GST Rate</label>
+  <div class="rate-options">
+   <button type="button" class="rate-option" data-rate="5">5%</button>
+   <button type="button" class="rate-option" data-rate="12">12%</button>
+   <button type="button" class="rate-option active" data-rate="18">18%</button>
+   <button type="button" class="rate-option" data-rate="28">28%</button>
+  </div>
 
-    <div class="result" id="result" aria-live="polite">
-        <p>Original Amount: <span id="original"></span></p>
-        <p>GST Amount: <span id="gst"></span></p>
-        <p>Final Amount: <strong id="final"></strong></p>
-    </div>
-</div>
+  <button type="button" class="calculate-btn" id="calculateButton">Calculate GST →</button>
+  <p class="error-message" id="errorMessage" role="alert">Please enter a valid amount greater than zero.</p>
 
-<div class="card">
-    <h2>What Is GST?</h2>
-    <p>GST stands for Goods and Services Tax. It is an indirect tax applied to the supply of goods and services in India.</p>
-    <p>GST replaced several indirect taxes and created a unified tax structure across much of the country.</p>
+  <div class="result" id="result" aria-live="polite">
+   <div class="result-heading">Your GST Calculation</div>
 
-    <h2>Common GST Rates</h2>
-    <table>
-        <tr>
-            <th>GST Rate</th>
-            <th>Example Calculation on ₹1,000</th>
-        </tr>
-        <tr>
-            <td>5%</td>
-            <td>₹50 GST</td>
-        </tr>
-        <tr>
-            <td>12%</td>
-            <td>₹120 GST</td>
-        </tr>
-        <tr>
-            <td>18%</td>
-            <td>₹180 GST</td>
-        </tr>
-        <tr>
-            <td>28%</td>
-            <td>₹280 GST</td>
-        </tr>
-    </table>
-    <p>These are commonly used GST slabs for illustration. The applicable rate depends on the specific goods or services.</p>
-</div>
+   <div class="result-row">
+    <span id="originalLabel">Original Amount</span>
+    <span id="original">₹0.00</span>
+   </div>
 
-<div class="card">
-    <h2>GST Calculation Formulas</h2>
+   <div class="result-row">
+    <span>GST Rate</span>
+    <span id="resultRate">18%</span>
+   </div>
 
-    <h3>1. Adding GST</h3>
-    <p>GST Amount = Original Amount × GST Rate ÷ 100</p>
-    <p>Final Amount = Original Amount + GST Amount</p>
+   <div class="result-row">
+    <span>GST Amount</span>
+    <span id="gst">₹0.00</span>
+   </div>
 
-    <h3>2. Removing GST</h3>
-    <p>Original Amount = Inclusive Amount × 100 ÷ (100 + GST Rate)</p>
-    <p>GST Amount = Inclusive Amount − Original Amount</p>
-</div>
+   <div class="tax-breakdown">
+    <div><span>CGST (half of GST)</span><strong id="cgst">₹0.00</strong></div>
+    <div><span>SGST (half of GST)</span><strong id="sgst">₹0.00</strong></div>
+    <div><span>Combined GST</span><strong id="combinedGst">₹0.00</strong></div>
+   </div>
 
-<div class="card">
-    <h2>GST Calculation Examples</h2>
+   <div class="result-row final-row">
+    <span id="finalLabel">Final Amount</span>
+    <span id="final">₹0.00</span>
+   </div>
 
-    <h3>Example 1: Adding 18% GST</h3>
-    <p>Original Amount = ₹1,000</p>
-    <p>GST = ₹1,000 × 18 ÷ 100 = ₹180</p>
-    <p>Final Amount = ₹1,180</p>
+   <button type="button" class="copy-btn" id="copyButton">Copy Result</button>
+  </div>
+ </section>
 
-    <h3>Example 2: Removing 18% GST</h3>
-    <p>Inclusive Amount = ₹1,180</p>
-    <p>Original Amount = ₹1,180 × 100 ÷ 118 = ₹1,000</p>
-    <p>GST Amount = ₹180</p>
-</div>
+ <section class="card">
+  <h2>What Is GST?</h2>
+  <p>GST stands for Goods and Services Tax. It is an indirect tax applied to the supply of goods and services in India.</p>
+  <p>A GST calculator helps you calculate the tax amount on a price or find the original price when GST is already included.</p>
 
-<div class="card">
-    <h2>Frequently Asked Questions</h2>
+  <h3>Common GST Rates</h3>
+  <p>The following rates are included in this calculator. The applicable GST rate depends on the specific goods or services and current tax rules.</p>
 
-    <h3>1. What is a GST calculator?</h3>
-    <p>A GST calculator helps calculate tax amounts and final prices with or without GST.</p>
+  <table>
+   <thead>
+    <tr>
+     <th>GST Rate</th>
+     <th>GST on ₹1,000</th>
+     <th>Total Price</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>5%</td><td>₹50</td><td>₹1,050</td></tr>
+    <tr><td>12%</td><td>₹120</td><td>₹1,120</td></tr>
+    <tr><td>18%</td><td>₹180</td><td>₹1,180</td></tr>
+    <tr><td>28%</td><td>₹280</td><td>₹1,280</td></tr>
+   </tbody>
+  </table>
+ </section>
 
-    <h3>2. How do I add GST to a price?</h3>
-    <p>Multiply the original amount by the GST rate and divide by 100. Add the GST amount to the original price.</p>
+ <section class="card">
+  <h2>GST Calculation Formulas</h2>
 
-    <h3>3. How do I remove GST from a price?</h3>
-    <p>Divide the GST-inclusive amount by (100 + GST rate), then multiply by 100.</p>
+  <h3>1. Adding GST</h3>
+  <div class="formula-box">
+   GST Amount = Original Amount × GST Rate ÷ 100
+  </div>
+  <div class="formula-box">
+   Final Amount = Original Amount + GST Amount
+  </div>
 
-    <h3>4. Is this GST calculator free?</h3>
-    <p>Yes, the EasyTools GST calculator is free to use.</p>
+  <h3>2. Removing GST</h3>
+  <div class="formula-box">
+   Original Amount = Inclusive Amount × 100 ÷ (100 + GST Rate)
+  </div>
+  <div class="formula-box">
+   GST Amount = Inclusive Amount − Original Amount
+  </div>
 
-    <h3>5. What GST rates are available?</h3>
-    <p>This calculator includes 5%, 12%, 18% and 28% rates.</p>
-</div>
+  <p>These formulas calculate the tax portion of a price using the selected GST rate.</p>
+ </section>
 
-<div class="card">
-    <h2>About EasyTools</h2>
-    <p>EasyTools provides free and simple online calculators to help users perform everyday calculations quickly. Our goal is to make useful online tools accessible to everyone.</p>
-</div>
+ <section class="card">
+  <h2>GST Calculation Examples</h2>
 
-</div>
+  <h3>Example 1: Adding 18% GST</h3>
+  <p>Suppose the original price is ₹1,000 and the GST rate is 18%.</p>
+  <div class="formula-box">
+   GST = ₹1,000 × 18 ÷ 100 = ₹180
+  </div>
+  <div class="formula-box">
+   Final Price = ₹1,000 + ₹180 = ₹1,180
+  </div>
+
+  <h3>Example 2: Removing 18% GST</h3>
+  <p>Suppose the GST-inclusive price is ₹1,180.</p>
+  <div class="formula-box">
+   Original Price = ₹1,180 × 100 ÷ 118 = ₹1,000
+  </div>
+  <div class="formula-box">
+   GST Amount = ₹1,180 − ₹1,000 = ₹180
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+   <h3>1. What is a GST calculator?</h3>
+   <p>A GST calculator helps you calculate tax amounts and prices with or without GST.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>2. How do I add GST to a price?</h3>
+   <p>Enter the original price, select Add GST and choose the applicable rate. The calculator shows the tax and final amount.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>3. How do I remove GST from a price?</h3>
+   <p>Select Remove GST, enter the inclusive price and choose the rate. The calculator separates the original price and tax amount.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>4. Is this GST calculator free?</h3>
+   <p>Yes. The EasyTools GST calculator is free to use and does not require an account.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>5. Which GST rates are available?</h3>
+   <p>This calculator includes 5%, 12%, 18% and 28% as selectable rates.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>6. What are CGST and SGST?</h3>
+   <p>For an eligible intra-state supply, GST is generally divided into Central GST (CGST) and State GST (SGST). This calculator displays an illustrative equal split of the total GST.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>7. Does this calculator determine the correct GST rate?</h3>
+   <p>No. You must select the applicable rate for your goods or services. This tool performs calculations and does not determine tax classification.</p>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>About EasyTools</h2>
+  <p>EasyTools offers free online calculators and useful digital tools designed to make everyday tasks easier. You can explore percentage, BMI, interest, GST and many other calculators on our website.</p>
+  <p>Our goal is to provide simple, accessible and easy-to-use online tools.</p>
+  <p>GST calculations are for general informational purposes. Check applicable tax rules or consult a qualified tax professional for tax compliance decisions.</p>
+ </section>
+
+</main>
 
 <footer>
-    <p>EasyTools © 2026. All rights reserved.</p>
-    <p>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-    </p>
-    <p>Free Online Calculators for Everyone</p>
+ <p>© 2026 EasyTools. All Rights Reserved.</p>
+
+ <div class="footer-links">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms &amp; Conditions</a>
+  <a href="disclaimer.html">Disclaimer</a>
+ </div>
+
+ <p>Free Online Calculators for Everyone</p>
 </footer>
 
 <script>
-function calculateGST() {
-    const amount = parseFloat(document.getElementById("amount").value);
-    const rate = parseFloat(document.getElementById("rate").value);
-    const mode = document.getElementById("mode").value;
+/* THEME */
 
-    if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter a valid amount greater than zero.");
-        return;
-    }
+const themeButton = document.getElementById("themeToggle");
 
-    let originalAmount;
-    let gstAmount;
-    let finalAmount;
+function setTheme(theme){
+ document.body.classList.toggle("dark",theme==="dark");
+ themeButton.textContent = theme==="dark" ? "☀️" : "🌙";
 
-    if (mode === "add") {
-        originalAmount = amount;
-        gstAmount = amount * rate / 100;
-        finalAmount = amount + gstAmount;
-    } else {
-        finalAmount = amount;
-        originalAmount = amount * 100 / (100 + rate);
-        gstAmount = finalAmount - originalAmount;
-    }
+ document.querySelector('meta[name="theme-color"]').content =
+  theme==="dark" ? "#080b12" : "#f5f7fc";
 
-    function money(value) {
-        return "₹" + value.toLocaleString("en-IN", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-    }
-
-    document.getElementById("original").innerText = money(originalAmount);
-    document.getElementById("gst").innerText = money(gstAmount);
-    document.getElementById("final").innerText = money(finalAmount);
-
-    document.getElementById("result").style.display = "block";
+ try{
+  localStorage.setItem("easytools-theme",theme);
+ }catch(error){}
 }
+
+let savedTheme = "light";
+
+try{
+ savedTheme = localStorage.getItem("easytools-theme") || "light";
+}catch(error){}
+
+setTheme(savedTheme);
+
+themeButton.addEventListener("click",function(){
+ setTheme(document.body.classList.contains("dark") ? "light" : "dark");
+});
+
+/* CALCULATOR */
+
+let selectedMode = "add";
+let selectedRate = 18;
+let lastResultText = "";
+
+const amountInput = document.getElementById("amount");
+const resultBox = document.getElementById("result");
+const errorMessage = document.getElementById("errorMessage");
+
+document.querySelectorAll(".mode-option").forEach(function(button){
+ button.addEventListener("click",function(){
+  selectedMode = this.dataset.mode;
+
+  document.querySelectorAll(".mode-option").forEach(function(item){
+   item.classList.toggle("active",item===button);
+  });
+
+  document.getElementById("originalLabel").textContent =
+   selectedMode==="add" ? "Original Amount" : "Amount Before GST";
+
+  document.getElementById("finalLabel").textContent =
+   selectedMode==="add" ? "Final Amount (Including GST)" : "Amount Including GST";
+
+  resultBox.style.display="none";
+  errorMessage.style.display="none";
+ });
+});
+
+document.querySelectorAll(".rate-option").forEach(function(button){
+ button.addEventListener("click",function(){
+  selectedRate = Number(this.dataset.rate);
+
+  document.querySelectorAll(".rate-option").forEach(function(item){
+   item.classList.toggle("active",item===button);
+  });
+
+  resultBox.style.display="none";
+ });
+});
+
+function money(value){
+ return "₹" + value.toLocaleString("en-IN",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function calculateGST(){
+
+ const amount = Number(amountInput.value);
+
+ if(!Number.isFinite(amount) || amount<=0){
+  errorMessage.style.display="block";
+  resultBox.style.display="none";
+  amountInput.focus();
+  return;
+ }
+
+ errorMessage.style.display="none";
+
+ let originalAmount;
+ let gstAmount;
+ let finalAmount;
+
+ if(selectedMode==="add"){
+  originalAmount=amount;
+  gstAmount=amount*selectedRate/100;
+  finalAmount=amount+gstAmount;
+ }else{
+  finalAmount=amount;
+  originalAmount=amount*100/(100+selectedRate);
+  gstAmount=finalAmount-originalAmount;
+ }
+
+ const cgst=gstAmount/2;
+ const sgst=gstAmount/2;
+
+ document.getElementById("original").textContent=money(originalAmount);
+ document.getElementById("gst").textContent=money(gstAmount);
+ document.getElementById("final").textContent=money(finalAmount);
+ document.getElementById("cgst").textContent=money(cgst);
+ document.getElementById("sgst").textContent=money(sgst);
+ document.getElementById("combinedGst").textContent=money(gstAmount);
+ document.getElementById("resultRate").textContent=selectedRate+"%";
+
+ lastResultText =
+  "EasyTools GST Calculation\n"+
+  "Calculation: "+(selectedMode==="add"?"Add GST":"Remove GST")+"\n"+
+  "GST Rate: "+selectedRate+"%\n"+
+  "Original Amount: "+money(originalAmount)+"\n"+
+  "GST Amount: "+money(gstAmount)+"\n"+
+  "CGST (illustrative): "+money(cgst)+"\n"+
+  "SGST (illustrative): "+money(sgst)+"\n"+
+  "Final Amount: "+money(finalAmount);
+
+ resultBox.style.display="block";
+}
+
+/* BUTTON AND ENTER KEY */
+
+document.getElementById("calculateButton").addEventListener("click",calculateGST);
+
+amountInput.addEventListener("keydown",function(event){
+ if(event.key==="Enter"){
+  calculateGST();
+ }
+});
+
+amountInput.addEventListener("input",function(){
+ errorMessage.style.display="none";
+});
+
+/* COPY RESULT */
+
+document.getElementById("copyButton").addEventListener("click",async function(){
+
+ if(!lastResultText)return;
+
+ const button=this;
+
+ try{
+  await navigator.clipboard.writeText(lastResultText);
+  button.textContent="Copied Successfully ✓";
+ }catch(error){
+  const textArea=document.createElement("textarea");
+  textArea.value=lastResultText;
+  textArea.style.position="fixed";
+  textArea.style.opacity="0";
+  document.body.appendChild(textArea);
+  textArea.select();
+
+  try{
+   document.execCommand("copy");
+   button.textContent="Copied Successfully ✓";
+  }catch(copyError){
+   button.textContent="Unable to Copy";
+  }
+
+  textArea.remove();
+ }
+
+ setTimeout(function(){
+  button.textContent="Copy Result";
+ },2000);
+});
 </script>
 
 </body>
