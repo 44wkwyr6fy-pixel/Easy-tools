@@ -5,10 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Age Calculator - Calculate Your Exact Age | EasyTools</title>
-<meta name="description" content="Calculate your exact age in years, months, days, weeks and total days using our free online Age Calculator.">
+<title>Age Calculator - Calculate Your Exact Age Online | EasyTools</title>
+<meta name="description" content="Calculate your exact age in years, months, days, weeks and total days. Find your next birthday countdown with this free online Age Calculator.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/age-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
+
+<meta property="og:title" content="Free Age Calculator | EasyTools">
+<meta property="og:description" content="Find your exact age in years, months, days and more with our free online age calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://44wkwyr6fy-pixel.github.io/Easy-tools/age-calculator.html">
+
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 
 <!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
@@ -20,127 +28,458 @@ gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
+:root{
+ --bg:#f5f7fc;
+ --surface:#ffffff;
+ --text:#151a30;
+ --muted:#788198;
+ --border:#e8ebf3;
+ --soft:#f0f3fa;
+ --accent:#3867f5;
+ --accent2:#7657ee;
+ --result:#edf3ff;
+ --shadow:0 8px 28px rgba(28,45,90,.055);
+}
+
+body.dark{
+ --bg:#080b12;
+ --surface:#111621;
+ --text:#f5f7ff;
+ --muted:#9ba5b9;
+ --border:#252e40;
+ --soft:#1a2231;
+ --accent:#8caaff;
+ --accent2:#b09aff;
+ --result:#1b2a46;
+ --shadow:0 8px 28px rgba(0,0,0,.25);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
 body{
-font-family:Arial,sans-serif;
-background:#f5f7fb;
-color:#172033;
-line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ line-height:1.6;
+ transition:background .25s,color .25s;
 }
+
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+
+/* HEADER */
+
 header{
-background:white;
-padding:17px 5%;
-box-shadow:0 2px 12px rgba(0,0,0,.05);
+ width:94%;
+ max-width:1100px;
+ margin:12px auto;
+ padding:10px 17px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:50px;
+ box-shadow:var(--shadow);
+ position:sticky;
+ top:8px;
+ z-index:100;
 }
-.header-inner{
-max-width:1050px;
-margin:auto;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
+
 .logo{
-font-size:25px;
-font-weight:800;
-color:#2563eb;
-text-decoration:none;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:22px;
+ font-weight:900;
+ white-space:nowrap;
 }
+
+.logo img{
+ width:45px;
+ height:45px;
+ object-fit:contain;
+}
+
+.logo span{color:var(--accent)}
+
 .home-link{
-text-decoration:none;
-color:#334155;
-font-weight:600;
+ font-size:13px;
+ font-weight:750;
+ color:var(--accent);
 }
+
+.theme-toggle{
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ border-radius:30px;
+ padding:5px 9px;
+ cursor:pointer;
+ font-size:17px;
+}
+
+/* MAIN */
+
 .container{
-max-width:850px;
-margin:35px auto;
-padding:0 16px;
+ width:94%;
+ max-width:850px;
+ margin:25px auto 45px;
 }
-.intro{text-align:center;margin-bottom:25px}
-.intro h1{font-size:32px;margin-bottom:8px}
-.intro p{color:#64748b}
-.calculator{
-background:white;
-padding:27px;
-border-radius:16px;
-box-shadow:0 5px 25px rgba(0,0,0,.06);
+
+.breadcrumb{
+ font-size:12px;
+ color:var(--muted);
+ margin-bottom:15px;
 }
-.field label{
-display:block;
-font-weight:700;
-margin-bottom:8px;
+
+.breadcrumb a{color:var(--accent)}
+
+.page-heading{
+ text-align:center;
+ margin-bottom:22px;
 }
-.field input{
-width:100%;
-padding:14px;
-border:1px solid #cbd5e1;
-border-radius:9px;
-font-size:16px;
-background:white;
+
+.page-heading .tag{
+ display:inline-block;
+ padding:6px 13px;
+ border-radius:30px;
+ background:#eaf0ff;
+ color:#3159d8;
+ font-size:11px;
+ font-weight:850;
+ letter-spacing:.5px;
+ margin-bottom:10px;
 }
-.calculate{
-width:100%;
-margin-top:22px;
-padding:15px;
-border:0;
-border-radius:10px;
-background:#2563eb;
-color:white;
-font-size:17px;
-font-weight:700;
-cursor:pointer;
+
+body.dark .page-heading .tag{
+ background:#202e4b;
+ color:#b3c8ff;
 }
-.calculate:hover{background:#1d4ed8}
+
+.page-heading h1{
+ font-size:clamp(27px,5vw,38px);
+ line-height:1.2;
+ letter-spacing:-1px;
+ margin-bottom:8px;
+}
+
+.page-heading p{
+ color:var(--muted);
+ font-size:14px;
+ max-width:590px;
+ margin:auto;
+}
+
+/* CALCULATOR */
+
+.calculator-card{
+ border:1px solid var(--border);
+ border-radius:24px;
+ padding:24px;
+ background:var(--surface);
+ box-shadow:var(--shadow);
+ margin-bottom:22px;
+}
+
+.calculator-card h2{
+ font-size:21px;
+ margin-bottom:5px;
+}
+
+.calculator-subtitle{
+ font-size:13px;
+ color:var(--muted);
+ margin-bottom:20px;
+}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:800;
+ margin:16px 0 7px;
+}
+
+input{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:14px;
+ font-size:16px;
+ outline:none;
+ background:var(--surface);
+ color:var(--text);
+ transition:.2s;
+}
+
+input:focus{
+ border-color:var(--accent);
+ box-shadow:0 0 0 3px rgba(56,103,245,.10);
+}
+
+input::-webkit-calendar-picker-indicator{
+ cursor:pointer;
+}
+
+.calculate-btn{
+ width:100%;
+ border:0;
+ border-radius:13px;
+ padding:15px;
+ margin-top:22px;
+ background:linear-gradient(120deg,#397af7,#594de8);
+ color:white;
+ font-weight:850;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 7px 18px #3867f533;
+ transition:.2s;
+}
+
+.calculate-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 10px 22px #3867f544;
+}
+
+.reset-btn{
+ width:100%;
+ padding:11px;
+ margin-top:10px;
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ border-radius:11px;
+ font-size:13px;
+ font-weight:800;
+ cursor:pointer;
+}
+
+.error-message{
+ display:none;
+ color:#dc3545;
+ font-size:12px;
+ font-weight:700;
+ margin-top:9px;
+}
+
+/* RESULTS */
+
 .result{
-display:none;
-margin-top:25px;
-padding:22px;
-background:#eff6ff;
-border:1px solid #bfdbfe;
-border-radius:12px;
-text-align:center;
+ display:none;
+ margin-top:22px;
+ padding:18px;
+ border-radius:17px;
+ background:var(--result);
+ border:1px solid var(--border);
 }
-.result h2{font-size:20px;color:#1e40af}
+
+.result-heading{
+ font-size:16px;
+ font-weight:900;
+ margin-bottom:5px;
+ text-align:center;
+}
+
+.result-subtitle{
+ color:var(--muted);
+ text-align:center;
+ font-size:12px;
+ margin-bottom:15px;
+}
+
 .age-number{
-font-size:36px;
-font-weight:800;
-color:#2563eb;
-margin:12px 0;
+ text-align:center;
+ font-size:clamp(23px,5vw,31px);
+ font-weight:900;
+ color:var(--accent);
+ line-height:1.4;
+ margin:12px 0 18px;
+ overflow-wrap:anywhere;
 }
+
 .result-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-margin-top:18px;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:11px;
 }
+
 .detail{
-background:white;
-padding:14px;
-border-radius:9px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:13px;
+ text-align:center;
 }
+
 .detail strong{
-display:block;
-font-size:21px;
-color:#1e40af;
+ display:block;
+ font-size:23px;
+ color:var(--accent);
+ font-weight:900;
 }
-.info{
-background:white;
-margin-top:25px;
-padding:25px;
-border-radius:14px;
+
+.detail small{
+ color:var(--muted);
+ font-size:11px;
+ font-weight:700;
 }
-.info h2{font-size:21px;margin-bottom:12px}
-.info p,.info li{color:#475569;margin-bottom:10px}
-.info ul{padding-left:20px}
+
+.birthday-message{
+ margin-top:17px;
+ text-align:center;
+ font-weight:800;
+ font-size:13px;
+}
+
+.copy-btn{
+ width:100%;
+ padding:11px;
+ border:1px solid var(--accent);
+ background:transparent;
+ color:var(--accent);
+ border-radius:11px;
+ font-size:13px;
+ font-weight:850;
+ margin-top:15px;
+ cursor:pointer;
+}
+
+.copy-btn:hover{background:var(--surface)}
+
+/* CONTENT */
+
+.card{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:22px;
+ padding:24px;
+ margin-bottom:18px;
+ box-shadow:var(--shadow);
+}
+
+.card h2{
+ font-size:21px;
+ letter-spacing:-.5px;
+ margin-bottom:12px;
+}
+
+.card h3{
+ font-size:16px;
+ margin:20px 0 7px;
+ color:var(--accent);
+}
+
+.card p{
+ color:var(--muted);
+ font-size:14px;
+ margin-bottom:11px;
+}
+
+.card ul{
+ padding-left:21px;
+ color:var(--muted);
+ font-size:14px;
+ margin:10px 0;
+}
+
+.card li{margin-bottom:7px}
+
+.formula-box{
+ background:var(--soft);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:14px;
+ margin:12px 0;
+ font-size:14px;
+ font-weight:750;
+ overflow-wrap:anywhere;
+}
+
+.faq-item{
+ border-bottom:1px solid var(--border);
+ padding:13px 0;
+}
+
+.faq-item:last-child{border:0}
+
+.faq-item h3{
+ color:var(--text);
+ font-size:14px;
+ margin:0 0 6px;
+}
+
+.faq-item p{margin:0}
+
+/* FOOTER */
+
 footer{
-text-align:center;
-padding:30px 15px;
-color:#64748b;
-font-size:14px;
+ background:var(--surface);
+ border-top:1px solid var(--border);
+ padding:27px 15px;
+ text-align:center;
+ color:var(--muted);
 }
-footer a{color:#2563eb;text-decoration:none}
+
+footer p{
+ font-size:12px;
+ margin:8px 0;
+}
+
+.footer-links{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:17px;
+ margin:12px 0;
+}
+
+.footer-links a{
+ font-size:12px;
+ font-weight:700;
+}
+
+.footer-links a:hover{color:var(--accent)}
+
 @media(max-width:600px){
-.intro h1{font-size:26px}
-.calculator{padding:20px}
+ header{
+  width:96%;
+  padding:7px 10px;
+ }
+
+ .logo{font-size:18px}
+ .logo img{width:37px;height:37px}
+ .home-link{font-size:11px}
+
+ .container{margin-top:18px}
+
+ .page-heading h1{font-size:28px}
+ .page-heading p{font-size:12px}
+
+ .card,.calculator-card{
+  padding:18px;
+  border-radius:19px;
+ }
+
+ .card h2,.calculator-card h2{font-size:19px}
+
+ .result{padding:14px}
+ .detail{padding:12px 7px}
+ .detail strong{font-size:20px}
+ .footer-links{gap:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
@@ -148,193 +487,490 @@ footer a{color:#2563eb;text-decoration:none}
 <body>
 
 <header>
-<div class="header-inner">
-<a class="logo" href="index.html">EasyTools</a>
-<a class="home-link" href="index.html">Home</a>
-</div>
+ <a href="index.html" class="logo">
+  <img src="logo.svg" alt="EasyTools Logo">
+  <span>EasyTools</span>
+ </a>
+
+ <a href="index.html" class="home-link">← Back to Home</a>
+
+ <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
 </header>
 
 <main class="container">
 
-<div class="intro">
-<h1>Age Calculator</h1>
-<p>Find your exact age from your date of birth.</p>
-</div>
+ <div class="breadcrumb">
+  <a href="index.html">Home</a> ›
+  <a href="index.html#calculators">Calculators</a> › Age Calculator
+ </div>
 
-<section class="calculator">
+ <section class="page-heading">
+  <span class="tag">SIMPLE • FREE • USEFUL</span>
+  <h1>Free Age Calculator</h1>
+  <p>Calculate your exact age in years, months, days, weeks and total days. Find out how long until your next birthday.</p>
+ </section>
 
-<div class="field">
-<label for="dob">Enter Your Date of Birth</label>
-<input type="date" id="dob">
-</div>
+ <section class="calculator-card">
 
-<button class="calculate" onclick="calculateAge()">Calculate Age</button>
+  <h2>Age Calculator</h2>
+  <p class="calculator-subtitle">Enter your date of birth to calculate your exact age.</p>
 
-<div class="result" id="result">
-<h2>Your Exact Age</h2>
-<div class="age-number" id="age">0 Years, 0 Months, 0 Days</div>
+  <label for="dob">Enter Your Date of Birth</label>
+  <input type="date" id="dob" autocomplete="bday">
 
-<div class="result-grid">
-<div class="detail">
-<strong id="totalMonths">0</strong>
-<small>Total Months</small>
-</div>
-<div class="detail">
-<strong id="totalWeeks">0</strong>
-<small>Total Weeks</small>
-</div>
-<div class="detail">
-<strong id="totalDays">0</strong>
-<small>Total Days</small>
-</div>
-<div class="detail">
-<strong id="nextBirthday">0</strong>
-<small>Days Until Next Birthday</small>
-</div>
-</div>
+  <button type="button" class="calculate-btn" id="calculateButton">Calculate My Age →</button>
 
-<p id="birthdayMessage" style="margin-top:18px;font-weight:600"></p>
-</div>
+  <button type="button" class="reset-btn" id="resetButton">Reset Calculator</button>
 
-</section>
+  <p class="error-message" id="errorMessage" role="alert"></p>
 
-<section class="info">
+  <div class="result" id="result" aria-live="polite">
 
-<h2>What Is an Age Calculator?</h2>
-<p>An age calculator helps you find the exact time between your date of birth and a selected date. It displays your age in years, months and days.</p>
+   <div class="result-heading">Your Exact Age</div>
+   <p class="result-subtitle">Your age based on today's date</p>
 
-<h2>How to Calculate Your Age</h2>
-<ul>
-<li>Enter your date of birth.</li>
-<li>Click on Calculate Age.</li>
-<li>See your age in years, months and days.</li>
-<li>Check total days, weeks and months lived.</li>
-</ul>
+   <div class="age-number" id="age">0 Years, 0 Months, 0 Days</div>
 
-<h2>Why Use an Age Calculator?</h2>
-<p>You can use this tool to calculate your age for personal records, applications, forms, planning birthdays and general information.</p>
+   <div class="result-grid">
 
-<h2>Privacy</h2>
-<p>Your date of birth is processed directly in your browser. It is not uploaded to our server by this calculator.</p>
+    <div class="detail">
+     <strong id="totalMonths">0</strong>
+     <small>Total Months</small>
+    </div>
 
-</section>
+    <div class="detail">
+     <strong id="totalWeeks">0</strong>
+     <small>Total Weeks</small>
+    </div>
+
+    <div class="detail">
+     <strong id="totalDays">0</strong>
+     <small>Total Days</small>
+    </div>
+
+    <div class="detail">
+     <strong id="nextBirthday">0</strong>
+     <small>Days Until Next Birthday</small>
+    </div>
+
+   </div>
+
+   <p class="birthday-message" id="birthdayMessage"></p>
+
+   <button type="button" class="copy-btn" id="copyButton">Copy Age Result</button>
+
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>What Is an Age Calculator?</h2>
+  <p>An age calculator is an online tool that calculates the time between your date of birth and the current date. It shows your age in years, months and days.</p>
+  <p>It can also calculate your total months, weeks and days lived, along with the number of days remaining until your next birthday.</p>
+
+  <h3>How to Use This Age Calculator</h3>
+  <ul>
+   <li>Enter your date of birth using the date picker.</li>
+   <li>Click the Calculate My Age button.</li>
+   <li>View your exact age in years, months and days.</li>
+   <li>Check your total days, weeks and months.</li>
+   <li>See the countdown to your next birthday.</li>
+   <li>Use Copy Age Result to copy your calculation.</li>
+  </ul>
+ </section>
+
+ <section class="card">
+  <h2>How Is Your Age Calculated?</h2>
+  <p>Your exact age is calculated by comparing your date of birth with today's date.</p>
+
+  <h3>Age in Years, Months and Days</h3>
+  <div class="formula-box">
+   Exact Age = Current Date − Date of Birth
+  </div>
+  <p>The calculator accounts for the different lengths of calendar months and leap years when calculating the result.</p>
+
+  <h3>Total Days Lived</h3>
+  <div class="formula-box">
+   Total Days = Number of calendar days between birth date and today
+  </div>
+
+  <h3>Total Weeks Lived</h3>
+  <div class="formula-box">
+   Total Weeks = Total Days ÷ 7
+  </div>
+  <p>Only complete weeks are counted in the total weeks result.</p>
+ </section>
+
+ <section class="card">
+  <h2>Why Use an Age Calculator?</h2>
+  <p>You can use an age calculator for many everyday purposes, such as:</p>
+  <ul>
+   <li>Checking your exact age for official forms and applications.</li>
+   <li>Finding the number of days until your next birthday.</li>
+   <li>Calculating total months, weeks and days lived.</li>
+   <li>Checking age eligibility for general purposes.</li>
+   <li>Planning personal milestones and birthday celebrations.</li>
+  </ul>
+  <p>Always check the official eligibility rules when calculating age for examinations, jobs or legal applications.</p>
+ </section>
+
+ <section class="card">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+   <h3>1. How can I calculate my exact age?</h3>
+   <p>Enter your date of birth and click Calculate My Age. The calculator displays your age in years, months and days.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>2. Can I calculate my age in total days?</h3>
+   <p>Yes. The calculator shows the total number of calendar days between your birth date and today's date.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>3. Does this calculator account for leap years?</h3>
+   <p>Yes. It uses calendar dates and accounts for leap years when calculating elapsed days and birthdays.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>4. How many days are left until my next birthday?</h3>
+   <p>After entering your birth date, the calculator displays the number of days remaining until your next birthday.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>5. Is this age calculator free?</h3>
+   <p>Yes. The EasyTools Age Calculator is free to use and does not require registration.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>6. Can I use this age calculator on my phone?</h3>
+   <p>Yes. The calculator is designed to work on mobile phones, tablets and desktop devices.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>7. Is my date of birth stored?</h3>
+   <p>No. This calculator processes your date of birth directly in your browser and does not send it to our server.</p>
+  </div>
+
+  <div class="faq-item">
+   <h3>8. What happens if I enter a future date?</h3>
+   <p>The calculator will show an error because a future date cannot be used as a date of birth.</p>
+  </div>
+
+ </section>
+
+ <section class="card">
+  <h2>About EasyTools</h2>
+  <p>EasyTools provides free online calculators and useful digital tools designed to make everyday tasks easier.</p>
+  <p>Explore our percentage, BMI, GST, interest and other calculators without installing software or creating an account.</p>
+  <p>Our goal is to provide simple, accessible and easy-to-use tools for everyone.</p>
+ </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All Rights Reserved.</p>
-<p>
-<a href="about.html">About</a> |
-<a href="contact.html">Contact</a> |
-<a href="privacy-policy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a>
-</p>
+ <p>© 2026 EasyTools. All Rights Reserved.</p>
+
+ <div class="footer-links">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms &amp; Conditions</a>
+  <a href="disclaimer.html">Disclaimer</a>
+ </div>
+
+ <p>Free Online Calculators for Everyone</p>
 </footer>
 
 <script>
+/* THEME */
+
+const themeButton = document.getElementById("themeToggle");
+
+function setTheme(theme){
+ document.body.classList.toggle("dark",theme==="dark");
+ themeButton.textContent = theme==="dark" ? "☀️" : "🌙";
+
+ document.querySelector('meta[name="theme-color"]').content =
+  theme==="dark" ? "#080b12" : "#f5f7fc";
+
+ try{
+  localStorage.setItem("easytools-theme",theme);
+ }catch(error){}
+}
+
+let savedTheme = "light";
+
+try{
+ savedTheme = localStorage.getItem("easytools-theme") || "light";
+}catch(error){}
+
+setTheme(savedTheme);
+
+themeButton.addEventListener("click",function(){
+ setTheme(document.body.classList.contains("dark") ? "light" : "dark");
+});
+
+/* AGE CALCULATOR */
+
+const dobInput = document.getElementById("dob");
+const resultBox = document.getElementById("result");
+const errorMessage = document.getElementById("errorMessage");
+
+let lastResultText = "";
+
+function dateOnly(year,month,day){
+ return new Date(year,month,day);
+}
+
+function daysBetween(start,end){
+ const startUTC = Date.UTC(
+  start.getFullYear(),start.getMonth(),start.getDate()
+ );
+
+ const endUTC = Date.UTC(
+  end.getFullYear(),end.getMonth(),end.getDate()
+ );
+
+ return Math.round((endUTC-startUTC)/86400000);
+}
+
+function addYearsClamped(date,years){
+ const targetYear = date.getFullYear()+years;
+ const month = date.getMonth();
+ const day = date.getDate();
+
+ const lastDay = new Date(targetYear,month+1,0).getDate();
+
+ return dateOnly(targetYear,month,Math.min(day,lastDay));
+}
+
+function addMonthsClamped(date,months){
+ const totalMonths = date.getMonth()+months;
+ const targetYear = date.getFullYear()+Math.floor(totalMonths/12);
+ const targetMonth = ((totalMonths%12)+12)%12;
+ const lastDay = new Date(targetYear,targetMonth+1,0).getDate();
+
+ return dateOnly(targetYear,targetMonth,Math.min(date.getDate(),lastDay));
+}
+
+function getNextBirthday(birth,today){
+
+ let year = today.getFullYear();
+
+ let birthday = dateOnly(
+  year,
+  birth.getMonth(),
+  birth.getDate()
+ );
+
+ // February 29 birthdays are observed on February 28
+ // in non-leap years for this calculator.
+ if(
+  birth.getMonth()===1 &&
+  birth.getDate()===29 &&
+  birthday.getMonth()!==1
+ ){
+  birthday=dateOnly(year,1,28);
+ }
+
+ if(birthday<today){
+  year++;
+
+  birthday=dateOnly(
+   year,
+   birth.getMonth(),
+   birth.getDate()
+  );
+
+  if(
+   birth.getMonth()===1 &&
+   birth.getDate()===29 &&
+   birthday.getMonth()!==1
+  ){
+   birthday=dateOnly(year,1,28);
+  }
+ }
+
+ return birthday;
+}
+
 function calculateAge(){
 
-const dobValue = document.getElementById("dob").value;
+ const dobValue=dobInput.value;
 
-if(!dobValue){
-alert("Please select your date of birth.");
-return;
+ if(!dobValue){
+  errorMessage.textContent="Please select your date of birth.";
+  errorMessage.style.display="block";
+  resultBox.style.display="none";
+  return;
+ }
+
+ const parts=dobValue.split("-").map(Number);
+
+ const birth=dateOnly(
+  parts[0],
+  parts[1]-1,
+  parts[2]
+ );
+
+ const today=new Date();
+
+ today.setHours(0,0,0,0);
+
+ if(
+  birth.getFullYear()!==parts[0] ||
+  birth.getMonth()!==parts[1]-1 ||
+  birth.getDate()!==parts[2]
+ ){
+  errorMessage.textContent="Please enter a valid date of birth.";
+  errorMessage.style.display="block";
+  resultBox.style.display="none";
+  return;
+ }
+
+ if(birth>today){
+  errorMessage.textContent="Date of birth cannot be in the future.";
+  errorMessage.style.display="block";
+  resultBox.style.display="none";
+  return;
+ }
+
+ errorMessage.style.display="none";
+
+ // Calculate completed years.
+ let years=today.getFullYear()-birth.getFullYear();
+
+ let yearAnniversary=addYearsClamped(birth,years);
+
+ if(yearAnniversary>today){
+  years--;
+  yearAnniversary=addYearsClamped(birth,years);
+ }
+
+ // Calculate completed months after completed years.
+ let months=0;
+ let monthDate=yearAnniversary;
+
+ while(months<11){
+  const nextMonth=addMonthsClamped(monthDate,1);
+
+  if(nextMonth>today){
+   break;
+  }
+
+  monthDate=nextMonth;
+  months++;
+ }
+
+ // Remaining calendar days.
+ const days=daysBetween(monthDate,today);
+
+ // Total elapsed days.
+ const totalDays=daysBetween(birth,today);
+
+ const totalWeeks=Math.floor(totalDays/7);
+
+ const totalMonths=years*12+months;
+
+ // Next birthday countdown.
+ const nextBirthday=getNextBirthday(birth,today);
+ const daysUntilBirthday=daysBetween(today,nextBirthday);
+
+ document.getElementById("age").textContent=
+  years+" Years, "+months+" Months, "+days+" Days";
+
+ document.getElementById("totalMonths").textContent=
+  totalMonths.toLocaleString("en-IN");
+
+ document.getElementById("totalWeeks").textContent=
+  totalWeeks.toLocaleString("en-IN");
+
+ document.getElementById("totalDays").textContent=
+  totalDays.toLocaleString("en-IN");
+
+ document.getElementById("nextBirthday").textContent=
+  daysUntilBirthday.toLocaleString("en-IN");
+
+ document.getElementById("birthdayMessage").textContent=
+  daysUntilBirthday===0
+  ? "Happy Birthday! 🎉"
+  : "Your next birthday is in "+daysUntilBirthday+" days. 🎂";
+
+ lastResultText=
+  "EasyTools Age Calculator Result\n"+
+  "Date of Birth: "+dobValue+"\n"+
+  "Exact Age: "+years+" Years, "+months+" Months, "+days+" Days\n"+
+  "Total Months: "+totalMonths+"\n"+
+  "Total Weeks: "+totalWeeks+"\n"+
+  "Total Days: "+totalDays+"\n"+
+  "Days Until Next Birthday: "+daysUntilBirthday;
+
+ resultBox.style.display="block";
+
+ resultBox.scrollIntoView({
+  behavior:"smooth",
+  block:"nearest"
+ });
 }
 
-const parts = dobValue.split("-").map(Number);
-const birth = new Date(parts[0],parts[1]-1,parts[2]);
-const today = new Date();
+/* BUTTONS */
 
-today.setHours(0,0,0,0);
+document.getElementById("calculateButton").addEventListener("click",calculateAge);
 
-if(birth > today){
-alert("Date of birth cannot be in the future.");
-return;
-}
-
-let years = today.getFullYear() - birth.getFullYear();
-let months = today.getMonth() - birth.getMonth();
-let days = today.getDate() - birth.getDate();
-
-if(days < 0){
-months--;
-const previousMonthDays = new Date(
-today.getFullYear(),
-today.getMonth(),
-0
-).getDate();
-days += previousMonthDays;
-}
-
-if(months < 0){
-years--;
-months += 12;
-}
-
-const totalDays = Math.floor(
-(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()) -
-Date.UTC(birth.getFullYear(),birth.getMonth(),birth.getDate()))
-/86400000
-);
-
-const totalWeeks = Math.floor(totalDays / 7);
-const totalMonthsValue = years * 12 + months;
-
-let nextYear = today.getFullYear();
-let nextBirthdayDate = new Date(
-nextYear,
-birth.getMonth(),
-birth.getDate()
-);
-
-if(nextBirthdayDate <= today){
-nextYear++;
-nextBirthdayDate = new Date(
-nextYear,
-birth.getMonth(),
-birth.getDate()
-);
-}
-
-// Handle February 29 birthdays in non-leap years
-if(birth.getMonth() === 1 && birth.getDate() === 29 &&
-nextBirthdayDate.getMonth() !== 1){
-nextBirthdayDate = new Date(nextYear,2,1);
-}
-
-const daysUntilBirthday = Math.ceil(
-(Date.UTC(nextBirthdayDate.getFullYear(),nextBirthdayDate.getMonth(),nextBirthdayDate.getDate()) -
-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))
-/86400000
-);
-
-document.getElementById("age").textContent =
-years + " Years, " + months + " Months, " + days + " Days";
-
-document.getElementById("totalMonths").textContent =
-totalMonthsValue.toLocaleString("en-IN");
-
-document.getElementById("totalWeeks").textContent =
-totalWeeks.toLocaleString("en-IN");
-
-document.getElementById("totalDays").textContent =
-totalDays.toLocaleString("en-IN");
-
-document.getElementById("nextBirthday").textContent =
-daysUntilBirthday;
-
-document.getElementById("birthdayMessage").textContent =
-daysUntilBirthday === 0
-? "Happy Birthday! 🎉"
-: "Your next birthday is in " + daysUntilBirthday + " days.";
-
-document.getElementById("result").style.display = "block";
-
-document.getElementById("result").scrollIntoView({
-behavior:"smooth",
-block:"nearest"
+dobInput.addEventListener("keydown",function(event){
+ if(event.key==="Enter"){
+  calculateAge();
+ }
 });
-}
+
+dobInput.addEventListener("change",function(){
+ errorMessage.style.display="none";
+ resultBox.style.display="none";
+});
+
+document.getElementById("resetButton").addEventListener("click",function(){
+ dobInput.value="";
+ resultBox.style.display="none";
+ errorMessage.style.display="none";
+ lastResultText="";
+});
+
+/* COPY RESULT */
+
+document.getElementById("copyButton").addEventListener("click",async function(){
+
+ if(!lastResultText)return;
+
+ const button=this;
+
+ try{
+  await navigator.clipboard.writeText(lastResultText);
+  button.textContent="Copied Successfully ✓";
+ }catch(error){
+
+  const textArea=document.createElement("textarea");
+  textArea.value=lastResultText;
+  textArea.style.position="fixed";
+  textArea.style.opacity="0";
+
+  document.body.appendChild(textArea);
+  textArea.select();
+
+  try{
+   document.execCommand("copy");
+   button.textContent="Copied Successfully ✓";
+  }catch(copyError){
+   button.textContent="Unable to Copy";
+  }
+
+  textArea.remove();
+ }
+
+ setTimeout(function(){
+  button.textContent="Copy Age Result";
+ },2000);
+});
 </script>
 
 </body>
