@@ -718,7 +718,7 @@ footer p{font-size:12px;margin-bottom:13px}
 
  .sidebar h2{font-size:20px;margin:0 0 12px 5px}
 
- /* MOBILE CATEGORY SCROLLING */
+ /* MOBILE CATEGORY SCROLLING - FIXED */
 
  .category-list{
   display:flex;
@@ -730,18 +730,17 @@ footer p{font-size:12px;margin-bottom:13px}
   max-width:100%;
   min-width:0;
 
-  overflow-x:auto;
+  overflow-x:scroll;
   overflow-y:hidden;
 
   padding:5px 4px 14px;
 
   -webkit-overflow-scrolling:touch;
-  touch-action:pan-y;
+  touch-action:auto;
   overscroll-behavior-x:contain;
 
-  scroll-snap-type:x proximity;
-  scrollbar-width:thin;
-  scrollbar-color:var(--muted) transparent;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
 
   cursor:grab;
   user-select:none;
@@ -749,16 +748,7 @@ footer p{font-size:12px;margin-bottom:13px}
  }
 
  .category-list::-webkit-scrollbar{
-  height:4px;
- }
-
- .category-list::-webkit-scrollbar-thumb{
-  background:var(--muted);
-  border-radius:10px;
- }
-
- .category-list::-webkit-scrollbar-track{
-  background:transparent;
+  display:none;
  }
 
  .category-link{
@@ -1196,70 +1186,6 @@ searchInput.addEventListener("keydown",function(event){
   searchInput.blur();
  }
 });
-
-/* MOBILE CATEGORY DRAG SCROLL */
-
-const categoryList = document.querySelector(".category-list");
-
-let categoryPointerStartX = 0;
-let categoryPointerStartY = 0;
-let categoryScrollStart = 0;
-let categoryDragging = false;
-let categoryPointerId = null;
-
-categoryList.addEventListener("pointerdown",function(e){
-
- if(e.pointerType === "mouse" && e.button !== 0) return;
-
- categoryPointerStartX = e.clientX;
- categoryPointerStartY = e.clientY;
- categoryScrollStart = categoryList.scrollLeft;
-
- categoryDragging = false;
- categoryPointerId = e.pointerId;
-
-});
-
-categoryList.addEventListener("pointermove",function(e){
-
- if(categoryPointerId !== e.pointerId) return;
-
- const dx = e.clientX - categoryPointerStartX;
- const dy = e.clientY - categoryPointerStartY;
-
- if(Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)){
-  categoryDragging = true;
-  categoryList.scrollLeft = categoryScrollStart - dx;
-  categoryList.style.cursor = "grabbing";
- }
-
-});
-
-function stopCategoryDrag(e){
-
- if(categoryPointerId !== e.pointerId) return;
-
- categoryPointerId = null;
-
- setTimeout(function(){
-  categoryDragging = false;
- },50);
-
- categoryList.style.cursor = "grab";
-
-}
-
-categoryList.addEventListener("pointerup",stopCategoryDrag);
-categoryList.addEventListener("pointercancel",stopCategoryDrag);
-
-categoryList.addEventListener("click",function(e){
-
- if(categoryDragging){
-  e.preventDefault();
-  e.stopPropagation();
- }
-
-},true);
 
 /* CATEGORY ACTIVE STATE */
 
