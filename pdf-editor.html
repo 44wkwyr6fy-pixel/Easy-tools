@@ -31,6 +31,52 @@ body.eraser-mode .leftpanel #eraserSizeWrap{display:flex!important;position:fixe
 body.eraser-mode .leftpanel #eraserSizeWrap label{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;margin:0!important;font-size:10px!important;text-align:center!important}
 body.eraser-mode .leftpanel #eraserSize{display:block!important;width:130px!important;height:26px!important;padding:0!important;transform:rotate(-90deg)!important;transform-origin:center!important;accent-color:#2563eb!important;flex:none!important;margin:45px 0!important;touch-action:pan-y!important}
 body.eraser-mode .leftpanel #eraserSizeWrap .hint{font-size:9px!important;text-align:center!important}
+
+/* CapCut-inspired workspace layout */
+body{background:#101114!important;color:#f4f5f7!important;overflow:hidden!important}
+.head{height:56px!important;background:#17181c!important;border-color:#292b31!important;padding:0 16px!important}
+.head a{color:#c9cbd1!important}.brand{color:#fff!important}
+#theme{background:#25272d;color:#fff;border:1px solid #3a3c43;border-radius:8px;padding:6px 10px}
+.wrap{position:fixed!important;inset:56px 0 0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+.intro{display:none!important}
+.workspace{display:block!important;width:100%!important;height:100%!important}
+.stage{position:absolute!important;left:78px!important;right:270px!important;top:0!important;bottom:0!important;border:0!important;border-radius:0!important;background:#101114!important;display:flex!important;flex-direction:column!important;min-width:0!important}
+.canvasarea{height:auto!important;min-height:0!important;flex:1!important;overflow:auto!important;align-items:center!important;justify-content:center!important;padding:22px!important;background:#202126!important}
+.stagebar{order:2!important;flex:0 0 54px!important;height:54px!important;background:#191a1f!important;border-top:1px solid #303139!important;border-bottom:0!important;padding:7px 14px!important}
+.stagebar button{background:#292b32!important;color:#f5f5f5!important;border-color:#41434b!important}
+.counter{color:#b7bac3!important}
+.leftpanel{position:fixed!important;z-index:30!important;left:0!important;top:56px!important;bottom:0!important;width:78px!important;padding:10px 6px!important;border:0!important;border-right:1px solid #2d2f35!important;border-radius:0!important;background:#17181c!important;overflow:hidden!important}
+.leftpanel h2,.leftpanel .pick,.leftpanel>.ctrl:not(#eraserSizeWrap),.leftpanel>.row,.leftpanel>p{display:none!important}
+.toolgrid{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;max-height:100%!important;scrollbar-width:none!important}
+.toolgrid::-webkit-scrollbar{display:none}
+.tool{flex:0 0 58px!important;width:100%!important;min-height:56px!important;padding:5px 2px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#c7c9d0!important;font-size:10px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important}
+.tool span{font-size:20px!important;line-height:1!important}
+.tool.active{background:#30343d!important;border-color:#4c5260!important;color:#fff!important;box-shadow:inset 3px 0 #20c5dc!important;transform:none!important}
+.rightpanel{position:fixed!important;z-index:25!important;right:0!important;top:56px!important;bottom:0!important;width:270px!important;overflow-y:auto!important;border:0!important;border-left:1px solid #2d2f35!important;border-radius:0!important;background:#191a1f!important;color:#f4f5f7!important;padding:14px!important}
+.rightpanel h2{color:#fff!important}
+.rightpanel .ctrl label,.rightpanel .hint{color:#aeb2bc!important}
+.rightpanel input,.rightpanel select{background:#25272d!important;color:#fff!important;border-color:#3b3e47!important}
+.rightpanel .btn{background:#292b32!important;color:#f5f5f5!important;border-color:#41434b!important}
+.rightpanel .primary{background:#19b9ce!important;color:#071317!important;border:0!important}
+.rightpanel .status{background:#24262d!important;color:#c4c7cf!important}
+#mobileDone{display:none!important}
+body.eraser-mode .leftpanel #eraserSizeWrap{display:flex!important;position:fixed!important;z-index:70!important;left:90px!important;right:280px!important;bottom:66px!important;width:auto!important;height:auto!important;min-height:48px!important;margin:0!important;padding:8px 12px!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;background:#24262d!important;border:1px solid #444751!important;border-radius:12px!important;box-shadow:0 5px 20px #0007!important}
+body.eraser-mode .leftpanel #eraserSizeWrap label{display:flex!important;flex-direction:row!important;gap:8px!important;color:#fff!important;font-size:12px!important}
+body.eraser-mode .leftpanel #eraserSize{width:min(260px,40vw)!important;height:24px!important;transform:none!important;margin:0!important}
+body.eraser-mode .leftpanel #eraserSizeWrap .hint{display:none!important}
+@media(max-width:700px){
+ .head{height:48px!important;padding:0 10px!important}
+ .wrap{inset:48px 0 0!important}
+ .stage{left:0!important;right:0!important;top:0!important;bottom:76px!important}
+ .canvasarea{padding:10px 5px!important}
+ .stagebar{flex-basis:44px!important;height:44px!important}
+ .leftpanel{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:76px!important;padding:5px 6px calc(5px + env(safe-area-inset-bottom))!important;border-right:0!important;border-top:1px solid #303139!important}
+ .toolgrid{display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;height:100%!important;gap:5px!important}
+ .tool{flex:0 0 58px!important;width:58px!important;min-height:60px!important;height:60px!important}
+ .rightpanel{display:none!important}
+ body.eraser-mode .leftpanel #eraserSizeWrap{left:8px!important;right:8px!important;bottom:84px!important;min-height:44px!important;padding:6px 10px!important}
+ body.eraser-mode .leftpanel #eraserSize{width:min(220px,48vw)!important}
+}
 </style></head><body><header class="head"><a class="brand" href="index.html">◈ EasyTools</a><div><a href="index.html">⌂ Home</a>　<button id="theme">🌙</button></div></header><main class="wrap"><div class="intro"><h1>Visual PDF Editor</h1><p>Open a PDF, see the page, then add and arrange edits directly on it. <b style="color:#079669">🔒 Files stay in your browser</b></p></div><div class="workspace">
 <aside class="panel leftpanel"><h2>Editing tools</h2><label class="pick">📄 Open PDF<input id="pdf" type="file" accept="application/pdf,.pdf"></label><div class="toolgrid" style="margin-top:12px"><button class="tool active" data-tool="select"><span>↖</span>Select</button><button class="tool" data-tool="text"><span>T</span>Text</button><button class="tool" data-tool="image"><span>🖼</span>Image</button><button class="tool" data-tool="draw"><span>✎</span>Draw</button><button class="tool" data-tool="highlight"><span>🖍</span>Highlight</button><button class="tool" data-tool="rect"><span>▭</span>Rectangle</button><button class="tool" data-tool="line"><span>／</span>Line</button><button class="tool" data-tool="signature"><span>✍</span>Signature</button><button class="tool" data-tool="eraser"><span>🩹</span>Eraser</button><button class="tool" data-tool="erase"><span>▱</span>Whiteout</button><button class="tool" data-tool="replace"><span>✎</span>Replace</button></div><div class="ctrl" id="eraserSizeWrap"><label for="eraserSize">Eraser size: <strong id="eraserSizeValue">28 px</strong></label><input id="eraserSize" type="range" min="4" max="100" step="1" value="28"><div class="hint">Thin for details · Thick for large areas</div></div><div class="ctrl"><label>Image / signature file</label><input id="img" type="file" accept="image/png,image/jpeg"></div><div class="row"><button class="btn" id="undo">↶ Undo</button><button class="btn" id="del">Delete</button></div><p class="hint">With Select active, drag a blue box around any area. When you lift your finger, choose Add text, Add signature, Whiteout, Replace or Add image. Tap an added item to move it; drag its blue corner handle to resize.</p></aside>
 <section class="stage"><div class="stagebar"><div><button id="prev" disabled>←</button><span class="counter" id="count">No PDF</span><button id="next" disabled>→</button></div><div><button id="minus">−</button><span class="counter" id="zoom">100%</span><button id="plus">+</button></div></div><div class="canvasarea" id="area"><div class="empty"><span>📄</span><strong>Your PDF preview will appear here</strong><p>Open a PDF to begin editing.</p></div></div></section>
