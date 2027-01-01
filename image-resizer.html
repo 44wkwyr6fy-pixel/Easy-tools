@@ -5,7 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google Analytics 4 - EasyTools -->
+<title>Free Image Resizer Online - Resize JPG, PNG & WebP | EasyTools</title>
+<meta name="description" content="Resize images online for free. Change image width and height, maintain aspect ratio and download JPG, PNG or WebP images easily.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/image-resizer.html">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -14,569 +20,828 @@ gtag('js', new Date());
 gtag('config', 'G-RPQXW31MB6');
 </script>
 
-<title>Free Image Resizer Online - Resize JPG, PNG & WebP | EasyTools</title>
-<meta name="description" content="Resize images online for free. Change image width and height, maintain aspect ratio and download JPG, PNG or WebP images easily.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/image-resizer.html">
-<meta name="theme-color" content="#101b3c">
-
 <style>
 :root {
-  --navy: #101b3c;
-  --blue: #4169e1;
-  --light: #f5f7ff;
-  --text: #243252;
-  --muted: #78849d;
-  --border: #e5eaf4;
-  --green: #16834b;
+  color-scheme: light;
+  --bg:#f5f7fc;
+  --surface:#ffffff;
+  --surface2:#f0f3fa;
+  --text:#151a30;
+  --muted:#788198;
+  --border:#e8ebf3;
+  --accent:#3867f5;
+  --accent2:#7657ee;
+  --navy:#17234a;
+  --success:#16834b;
+  --success-bg:#eaf8ef;
+  --danger:#d64b4b;
+  --shadow:0 12px 35px rgba(25,42,85,.07);
+}
+
+[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#080b12;
+  --surface:#111621;
+  --surface2:#1a2231;
+  --text:#f5f7ff;
+  --muted:#9ba5b9;
+  --border:#252e40;
+  --accent:#8caaff;
+  --accent2:#b09aff;
+  --navy:#f5f7ff;
+  --success:#70d69a;
+  --success-bg:#153324;
+  --danger:#ff8585;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
+
+html {scroll-behavior:smooth;}
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #f6f8fc;
-  color: var(--text);
-  line-height: 1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  transition:background .2s,color .2s;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+a {text-decoration:none;color:inherit;}
+
+button,input,select {font:inherit;}
+
+button {cursor:pointer;}
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:50;
+  padding:12px 4%;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
 }
 
-header {
-  background: var(--navy);
-  color: white;
-  padding: 13px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+.header-inner {
+  max-width:1120px;
+  margin:auto;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:7px 13px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:var(--shadow);
 }
 
-.logo {
-  font-size: 23px;
-  font-weight: 850;
-  letter-spacing: -.7px;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
 }
 
-.logo span {
-  color: #83a8ff;
+.brand img {
+  width:46px;
+  height:46px;
+  object-fit:contain;
+}
+
+.brand-name {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:var(--text);
+}
+
+.brand-name span {
+  background:linear-gradient(110deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
 }
 
 nav {
-  display: flex;
-  gap: 20px;
-  font-size: 13px;
-  font-weight: 600;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
 }
 
-nav a {
-  color: #e1e8ff;
-}
+nav a:hover {color:var(--accent);}
 
-nav a:hover {
-  color: #91b3ff;
+.theme-toggle {
+  width:39px;
+  height:39px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface2);
+  color:var(--text);
+  font-size:18px;
 }
 
 .container {
-  max-width: 900px;
-  width: 92%;
-  margin: auto;
+  max-width:1050px;
+  width:92%;
+  margin:auto;
 }
 
+.breadcrumb {
+  padding-top:20px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.breadcrumb a:hover {color:var(--accent);}
+
 .hero {
-  text-align: center;
-  padding: 35px 15px 22px;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:37px 20px 33px;
+  margin-top:17px;
+  border:1px solid var(--border);
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(118,87,238,.13),transparent 35%),
+    radial-gradient(circle at 90% 90%,rgba(56,103,245,.13),transparent 35%),
+    var(--surface);
 }
 
 .hero-tag {
-  display: inline-block;
-  background: #eaf0ff;
-  color: #4169e1;
-  padding: 5px 13px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 750;
-  margin-bottom: 10px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:var(--surface2);
+  color:var(--accent);
+  border:1px solid var(--border);
+  padding:6px 13px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.8px;
+  margin-bottom:12px;
+}
+
+.hero-icon {
+  width:64px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 12px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#e8edff,#e8ddff);
+  font-size:34px;
+  box-shadow:0 8px 22px rgba(75,90,190,.13);
 }
 
 .hero h1 {
-  font-size: clamp(27px, 5vw, 38px);
-  letter-spacing: -1px;
-  color: var(--navy);
-  line-height: 1.2;
-  margin-bottom: 10px;
+  font-size:clamp(30px,5vw,43px);
+  line-height:1.15;
+  letter-spacing:-1.6px;
+  margin-bottom:11px;
+  color:var(--text);
 }
 
 .hero h1 span {
-  color: var(--blue);
+  background:linear-gradient(110deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
 
 .hero p {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 570px;
-  margin: auto;
+  max-width:610px;
+  margin:auto;
+  color:var(--muted);
+  font-size:14px;
 }
 
 .main-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 22px;
-  box-shadow: 0 8px 30px #15274d0b;
-  margin-bottom: 25px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:25px;
+  margin:22px 0;
+  box-shadow:var(--shadow);
 }
 
-.section-title {
-  font-size: 17px;
-  font-weight: 750;
-  margin-bottom: 12px;
-  color: var(--navy);
+.section-heading {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:15px;
 }
 
-/* FIXED UPLOAD BOX */
+.heading-icon {
+  width:42px;
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  border-radius:13px;
+  background:linear-gradient(145deg,#e8edff,#eee6ff);
+  font-size:21px;
+}
+
+.section-heading h2 {
+  font-size:17px;
+  font-weight:850;
+  color:var(--text);
+}
+
+.section-heading p {
+  font-size:11px;
+  color:var(--muted);
+}
+
 .upload-box {
-  display: block;
-  width: 100%;
-  border: 2px dashed #b9c9ef;
-  background: #f8faff;
-  border-radius: 16px;
-  padding: 30px 15px;
-  text-align: center;
-  cursor: pointer;
-  transition: .2s;
+  display:block;
+  width:100%;
+  text-align:center;
+  padding:30px 15px;
+  border:2px dashed #aebfe9;
+  border-radius:18px;
+  background:var(--surface2);
+  cursor:pointer;
+  transition:.2s;
 }
 
 .upload-box:hover,
 .upload-box.dragover {
-  border-color: var(--blue);
-  background: #eef3ff;
+  border-color:var(--accent);
+  background:rgba(56,103,245,.08);
 }
 
 .upload-icon {
-  font-size: 39px;
-  margin-bottom: 5px;
+  font-size:39px;
+  margin-bottom:5px;
 }
 
 .upload-box h3 {
-  font-size: 17px;
-  margin-bottom: 5px;
+  font-size:17px;
+  margin-bottom:5px;
+  color:var(--text);
 }
 
 .upload-box p {
-  color: var(--muted);
-  font-size: 12px;
+  font-size:12px;
+  color:var(--muted);
 }
 
 .browse-text {
-  display: inline-block;
-  margin-top: 12px;
-  background: var(--blue);
-  color: white;
-  padding: 9px 20px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 700;
+  display:inline-block;
+  margin-top:12px;
+  padding:10px 21px;
+  border-radius:11px;
+  background:linear-gradient(110deg,var(--accent),var(--accent2));
+  color:white;
+  font-size:12px;
+  font-weight:800;
 }
 
-input[type="file"] {
-  display: none;
-}
+input[type="file"] {display:none;}
 
 .file-info {
-  display: none;
-  background: #f1f5ff;
-  border-radius: 11px;
-  padding: 11px 13px;
-  margin-top: 12px;
-  font-size: 12px;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:13px;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--surface2);
+  font-size:12px;
 }
 
 .file-info strong {
-  color: var(--navy);
-  word-break: break-word;
+  color:var(--text);
+  overflow-wrap:anywhere;
 }
 
-.actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
+.file-info span {color:var(--muted);}
+
+.status {
+  display:none;
+  margin-top:13px;
+  padding:11px 13px;
+  border-radius:11px;
+  font-size:12px;
+  line-height:1.5;
 }
 
-button {
-  border: 0;
-  border-radius: 10px;
-  padding: 12px 18px;
-  font-size: 13px;
-  font-weight: 750;
-  cursor: pointer;
-  transition: .2s;
+.status.info {
+  display:block;
+  color:var(--accent);
+  background:rgba(56,103,245,.09);
 }
 
-.primary-btn {
-  background: var(--blue);
-  color: white;
-  flex: 1;
+.status.error {
+  display:block;
+  color:var(--danger);
+  background:rgba(214,75,75,.09);
 }
 
-.primary-btn:hover:not(:disabled) {
-  background: #3154c0;
-}
-
-.primary-btn:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-}
-
-.secondary-btn {
-  background: #edf1fa;
-  color: #52617f;
-}
-
-.secondary-btn:hover {
-  background: #e2e8f5;
+.status.success {
+  display:block;
+  color:var(--success);
+  background:var(--success-bg);
 }
 
 .settings {
-  margin-top: 24px;
+  margin-top:26px;
+  padding-top:23px;
+  border-top:1px solid var(--border);
 }
 
 .setting-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
 }
 
+.field {min-width:0;}
+
 .field label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: #455371;
+  display:block;
+  font-size:12px;
+  font-weight:750;
+  margin-bottom:7px;
+  color:var(--text);
 }
 
 .field input,
 .field select {
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: white;
-  outline: none;
-  font-size: 14px;
-  color: var(--text);
+  width:100%;
+  min-width:0;
+  padding:12px 13px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  outline:none;
+  background:var(--surface);
+  color:var(--text);
+  font-size:14px;
+  transition:.2s;
 }
 
 .field input:focus,
 .field select:focus {
-  border-color: var(--blue);
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(56,103,245,.12);
 }
 
+.field input::placeholder {color:var(--muted);}
+
 .lock-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 14px;
-  font-size: 12px;
-  color: #586682;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:17px;
+  font-size:12px;
+  color:var(--muted);
+  cursor:pointer;
 }
 
 .lock-row input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--blue);
+  width:17px;
+  height:17px;
+  accent-color:var(--accent);
+}
+
+.preset-title {
+  font-size:12px;
+  font-weight:800;
+  margin-top:20px;
+  margin-bottom:9px;
 }
 
 .preset-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 14px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
 }
 
 .preset {
-  background: #f0f3fb;
-  color: #52617f;
-  padding: 7px 12px;
-  border-radius: 8px;
-  font-size: 11px;
+  padding:8px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface2);
+  color:var(--text);
+  font-size:11px;
+  font-weight:750;
+  transition:.2s;
 }
 
 .preset:hover {
-  background: #e2eaff;
-  color: var(--blue);
-}
-
-.result {
-  display: none;
-  margin-top: 23px;
-  border-top: 1px solid var(--border);
-  padding-top: 22px;
-}
-
-.result-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.preview-card {
-  background: #f7f9fd;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 12px;
-  min-width: 0;
-}
-
-.preview-card h4 {
-  font-size: 12px;
-  margin-bottom: 9px;
-}
-
-.preview-card img {
-  display: block;
-  width: 100%;
-  height: 180px;
-  object-fit: contain;
-  background: white;
-  border-radius: 8px;
-}
-
-.preview-meta {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 8px;
-  overflow-wrap: anywhere;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-  margin-top: 14px;
-}
-
-.stat {
-  background: #f2f6ff;
-  border-radius: 10px;
-  padding: 12px 7px;
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  font-size: 15px;
-  color: var(--navy);
-}
-
-.stat span {
-  display: block;
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.success-msg {
-  display: none;
-  margin-top: 12px;
-  padding: 10px;
-  background: #eaf8ef;
-  color: var(--green);
-  font-size: 12px;
-  border-radius: 9px;
-}
-
-.download-btn {
-  display: block;
-  width: 100%;
-  margin-top: 15px;
-  background: #16834b;
-  color: white;
-  padding: 14px;
-  font-size: 14px;
-}
-
-.download-btn:hover {
-  background: #116b3c;
+  border-color:var(--accent);
+  color:var(--accent);
 }
 
 .note {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 10px;
+  margin-top:12px;
+  font-size:11px;
+  color:var(--muted);
 }
 
+.actions {
+  display:flex;
+  gap:11px;
+  margin-top:21px;
+}
+
+.primary-btn,
+.secondary-btn {
+  border:0;
+  border-radius:12px;
+  padding:13px 18px;
+  font-size:13px;
+  font-weight:850;
+  transition:.2s;
+}
+
+.primary-btn {
+  flex:1;
+  color:white;
+  background:linear-gradient(110deg,#3867f5,#7657ee);
+  box-shadow:0 7px 17px rgba(75,93,220,.2);
+}
+
+.primary-btn:hover:not(:disabled) {
+  transform:translateY(-1px);
+  box-shadow:0 10px 22px rgba(75,93,220,.27);
+}
+
+.primary-btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+
+.secondary-btn {
+  background:var(--surface2);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+
+.secondary-btn:hover:not(:disabled) {
+  border-color:var(--accent);
+}
+
+.result {
+  display:none;
+  margin-top:25px;
+  padding-top:23px;
+  border-top:1px solid var(--border);
+}
+
+.result-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.preview-card {
+  min-width:0;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--surface2);
+}
+
+.preview-card h4 {
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.preview-card img {
+  display:block;
+  width:100%;
+  height:190px;
+  object-fit:contain;
+  border-radius:10px;
+  background:#ffffff;
+}
+
+.preview-meta {
+  margin-top:9px;
+  font-size:11px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:14px;
+}
+
+.stat {
+  padding:13px 7px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--surface2);
+  min-width:0;
+}
+
+.stat strong {
+  display:block;
+  font-size:14px;
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+
+.stat span {
+  display:block;
+  margin-top:3px;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.success-msg {
+  display:none;
+  margin-top:13px;
+  padding:11px;
+  border-radius:10px;
+  background:var(--success-bg);
+  color:var(--success);
+  font-size:12px;
+}
+
+.download-btn {
+  display:block;
+  width:100%;
+  margin-top:15px;
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(110deg,#15965a,#20ad70);
+  color:white;
+  font-size:14px;
+  font-weight:850;
+}
+
+.download-btn:hover {filter:brightness(1.06);}
+
 .content-section {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 21px;
-  margin-bottom: 18px;
+  padding:22px;
+  margin-bottom:17px;
+  border:1px solid var(--border);
+  border-radius:19px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
 }
 
 .content-section h2 {
-  font-size: 19px;
-  margin-bottom: 9px;
-  color: var(--navy);
+  font-size:19px;
+  letter-spacing:-.4px;
+  margin-bottom:9px;
+  color:var(--text);
 }
 
-.content-section p,
+.content-section > p,
 .content-section li {
-  font-size: 13px;
-  color: #68758f;
+  color:var(--muted);
+  font-size:13px;
 }
 
 .content-section ul {
-  padding-left: 20px;
-  margin-top: 8px;
+  padding-left:20px;
+  margin-top:9px;
 }
 
+.content-section li {margin:6px 0;}
+
 .steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 13px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:15px;
 }
 
 .step {
-  background: #f5f7ff;
-  border-radius: 12px;
-  padding: 13px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--surface2);
+}
+
+.step-number {
+  display:inline-flex;
+  width:29px;
+  height:29px;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  background:linear-gradient(110deg,var(--accent),var(--accent2));
+  color:white;
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:8px;
 }
 
 .step strong {
-  color: var(--blue);
-  font-size: 12px;
+  display:block;
+  font-size:12px;
+  color:var(--text);
 }
 
 .step p {
-  font-size: 11px;
-  margin-top: 4px;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:11px;
 }
 
 .faq-item {
-  border-bottom: 1px solid var(--border);
-  padding: 12px 0;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
 }
 
-.faq-item:last-child {
-  border: 0;
-}
+.faq-item:last-child {border:0;padding-bottom:0;}
 
 .faq-item h3 {
-  font-size: 13px;
-  margin-bottom: 4px;
+  font-size:13px;
+  margin-bottom:5px;
+  color:var(--text);
 }
 
 .faq-item p {
-  font-size: 12px;
+  font-size:12px;
+  color:var(--muted);
 }
 
 .related-links {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:13px;
 }
 
 .related-links a {
-  background: #edf2ff;
-  color: #315bd0;
-  border-radius: 9px;
-  padding: 9px 12px;
-  font-size: 12px;
-  font-weight: 700;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface2);
+  color:var(--accent);
+  font-size:12px;
+  font-weight:750;
+}
+
+.related-links a:hover {
+  border-color:var(--accent);
+}
+
+.cta {
+  padding:23px;
+  margin:22px 0;
+  text-align:center;
+  border-radius:20px;
+  background:linear-gradient(120deg,#263f9c,#6849c9);
+  color:white;
+}
+
+.cta h2 {
+  font-size:20px;
+  margin-bottom:5px;
+}
+
+.cta p {
+  color:#e0e6ff;
+  font-size:12px;
+}
+
+.cta a {
+  display:inline-block;
+  margin-top:13px;
+  padding:9px 17px;
+  border-radius:10px;
+  background:white;
+  color:#344eaf;
+  font-size:12px;
+  font-weight:850;
 }
 
 footer {
-  background: var(--navy);
-  color: #d5def7;
-  padding: 25px 5%;
-  text-align: center;
-  margin-top: 30px;
+  margin-top:35px;
+  padding:28px 5%;
+  background:#111a36;
+  color:#d5def7;
+  text-align:center;
 }
 
+.footer-brand {
+  font-size:21px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+
+.footer-brand span {color:#91aaff;}
+
 footer p {
-  font-size: 12px;
-  margin-bottom: 10px;
+  font-size:11px;
+  color:#b5c1e0;
+  margin-bottom:13px;
 }
 
 .footer-links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 17px;
-  font-size: 12px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:16px;
+  font-size:11px;
 }
 
-@media(max-width:600px) {
-  header {
-    padding: 10px 4%;
+.footer-links a:hover {color:white;}
+
+@media(max-width:650px) {
+  .site-header {padding:8px 3%;}
+
+  .header-inner {
+    padding:6px 9px;
+    gap:7px;
   }
 
-  .logo {
-    font-size: 20px;
+  .brand {gap:5px;}
+  .brand img {width:38px;height:38px;}
+  .brand-name {font-size:19px;}
+
+  .header-right {gap:8px;}
+
+  nav {gap:10px;font-size:10px;}
+  nav a:nth-child(3),
+  nav a:nth-child(4) {display:none;}
+
+  .theme-toggle {
+    width:35px;
+    height:35px;
+    font-size:16px;
   }
 
-  nav {
-    gap: 11px;
-    font-size: 11px;
-  }
+  .container {width:93%;}
+
+  .breadcrumb {padding-top:15px;font-size:11px;}
 
   .hero {
-    padding: 27px 8px 19px;
+    padding:28px 14px 25px;
+    margin-top:13px;
+    border-radius:20px;
   }
 
-  .hero p {
-    font-size: 12px;
-  }
+  .hero-icon {width:56px;height:56px;font-size:30px;}
+  .hero p {font-size:12px;}
 
   .main-card {
-    padding: 15px;
-    border-radius: 16px;
+    padding:16px;
+    border-radius:19px;
   }
 
-  .upload-box {
-    padding: 24px 10px;
-  }
+  .upload-box {padding:24px 10px;}
+  .upload-box h3 {font-size:15px;}
 
-  .setting-grid {
-    gap: 10px;
-  }
+  .setting-grid {gap:11px;}
+  .field input,.field select {padding:11px 9px;font-size:13px;}
 
-  .field input,
-  .field select {
-    padding: 10px;
-    font-size: 13px;
-  }
+  .actions {flex-direction:column;}
+  .primary-btn,.secondary-btn {width:100%;}
 
-  .actions {
-    flex-direction: column;
-  }
+  .result-grid {grid-template-columns:1fr;}
+  .preview-card img {height:200px;}
 
-  .result-grid {
-    grid-template-columns: 1fr;
-  }
+  .stats {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .stat strong {font-size:12px;}
+  .stat span {font-size:9px;}
 
-  .preview-card img {
-    height: 190px;
-  }
+  .steps {grid-template-columns:1fr;}
+  .content-section {padding:17px;}
+  .content-section h2 {font-size:17px;}
+}
 
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  .steps {
-    grid-template-columns: 1fr;
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
   }
 }
 </style>
@@ -584,238 +849,323 @@ footer p {
 
 <body>
 
-<header>
-  <a href="index.html" class="logo">Easy<span>Tools</span></a>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="index.html#tools">Tools</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.svg" alt="EasyTools Logo">
+      <span class="brand-name">Easy<span>Tools</span></span>
+    </a>
+
+    <div class="header-right">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
 </header>
 
 <main class="container">
 
+<div class="breadcrumb">
+  <a href="index.html">Home</a> / <a href="index.html#tools">Image Tools</a> / Image Resizer
+</div>
+
 <section class="hero">
   <span class="hero-tag">✦ FREE ONLINE IMAGE TOOL</span>
+  <div class="hero-icon">📐</div>
   <h1>Image <span>Resizer</span></h1>
-  <p>Resize your images to any dimension in seconds. Simple, fast and completely free.</p>
+  <p>Resize your images to any dimension in seconds. Set custom width and height, maintain the original aspect ratio and download in your preferred format.</p>
 </section>
 
 <section class="main-card">
 
-<h2 class="section-title">📷 Upload Your Image</h2>
+  <div class="section-heading">
+    <div class="heading-icon">🖼️</div>
+    <div>
+      <h2>Upload Your Image</h2>
+      <p>Select an image from your device to get started.</p>
+    </div>
+  </div>
 
-<label class="upload-box" id="uploadBox" for="imageInput">
-  <div class="upload-icon">🖼️</div>
-  <h3>Drop your image here</h3>
-  <p>or click below to browse your device</p>
-  <span class="browse-text">Choose Image</span>
-  <p style="margin-top:10px">JPG, PNG and WebP · Maximum 15 MB</p>
-</label>
+  <label class="upload-box" id="uploadBox" for="imageInput">
+    <div class="upload-icon">📤</div>
+    <h3>Drop your image here</h3>
+    <p>or click below to browse your device</p>
+    <span class="browse-text">Choose Image</span>
+    <p style="margin-top:12px">JPG, PNG and WebP · Maximum 15 MB</p>
+  </label>
 
-<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+  <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
 
-<div class="file-info" id="fileInfo">
-  <strong id="fileName"></strong>
-  <span id="fileDetails"></span>
-</div>
+  <div class="file-info" id="fileInfo">
+    <strong id="fileName"></strong>
+    <span id="fileDetails"></span>
+  </div>
 
-<div class="settings">
+  <div class="status" id="status" role="status" aria-live="polite"></div>
 
-<h2 class="section-title">⚙️ Resize Settings</h2>
+  <div class="settings">
 
-<div class="setting-grid">
+    <div class="section-heading">
+      <div class="heading-icon">⚙️</div>
+      <div>
+        <h2>Resize Settings</h2>
+        <p>Customize your image dimensions and output.</p>
+      </div>
+    </div>
 
-<div class="field">
-<label for="widthInput">Width (pixels)</label>
-<input type="number" id="widthInput" min="1" max="12000" placeholder="Enter width">
-</div>
+    <div class="setting-grid">
 
-<div class="field">
-<label for="heightInput">Height (pixels)</label>
-<input type="number" id="heightInput" min="1" max="12000" placeholder="Enter height">
-</div>
+      <div class="field">
+        <label for="widthInput">Width (pixels)</label>
+        <input type="number" id="widthInput" min="1" max="12000" placeholder="Enter width">
+      </div>
 
-<div class="field">
-<label for="scaleInput">Resize Percentage</label>
-<select id="scaleInput">
-<option value="100">100% - Original</option>
-<option value="75">75%</option>
-<option value="50">50%</option>
-<option value="25">25%</option>
-<option value="10">10%</option>
-</select>
-</div>
+      <div class="field">
+        <label for="heightInput">Height (pixels)</label>
+        <input type="number" id="heightInput" min="1" max="12000" placeholder="Enter height">
+      </div>
 
-<div class="field">
-<label for="formatInput">Output Format</label>
-<select id="formatInput">
-<option value="image/jpeg">JPG</option>
-<option value="image/png">PNG</option>
-<option value="image/webp">WebP</option>
-</select>
-</div>
+      <div class="field">
+        <label for="scaleInput">Resize Percentage</label>
+        <select id="scaleInput">
+          <option value="100">100% - Original</option>
+          <option value="75">75%</option>
+          <option value="50">50%</option>
+          <option value="25">25%</option>
+          <option value="10">10%</option>
+        </select>
+      </div>
 
-</div>
+      <div class="field">
+        <label for="formatInput">Output Format</label>
+        <select id="formatInput">
+          <option value="image/jpeg">JPG</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+      </div>
 
-<label class="lock-row">
-<input type="checkbox" id="aspectLock" checked>
-Maintain aspect ratio
-</label>
+    </div>
 
-<div class="preset-row">
-<button type="button" class="preset" data-width="1920" data-height="1080">Full HD</button>
-<button type="button" class="preset" data-width="1280" data-height="720">HD</button>
-<button type="button" class="preset" data-width="1080" data-height="1080">Square</button>
-<button type="button" class="preset" data-width="1080" data-height="1350">Instagram Portrait</button>
-</div>
+    <label class="lock-row">
+      <input type="checkbox" id="aspectLock" checked>
+      Maintain aspect ratio
+    </label>
 
-<p class="note">Tip: Keep aspect ratio enabled to avoid stretching your image.</p>
+    <div class="preset-title">Quick Size Presets</div>
+    <div class="preset-row">
+      <button type="button" class="preset" data-width="1920" data-height="1080">Full HD</button>
+      <button type="button" class="preset" data-width="1280" data-height="720">HD</button>
+      <button type="button" class="preset" data-width="1080" data-height="1080">Square</button>
+      <button type="button" class="preset" data-width="1080" data-height="1350">Instagram Portrait</button>
+    </div>
 
-<div class="actions">
-<button class="primary-btn" id="resizeBtn" disabled>Resize Image</button>
-<button class="secondary-btn" id="resetBtn" type="button">Reset</button>
-</div>
+    <p class="note">Tip: Keep aspect ratio enabled to avoid stretching your image. Maximum dimension: 12,000 pixels.</p>
 
-</div>
+    <div class="actions">
+      <button class="primary-btn" id="resizeBtn" type="button" disabled>✨ Resize Image</button>
+      <button class="secondary-btn" id="resetBtn" type="button">Reset</button>
+    </div>
 
-<div class="result" id="result">
+  </div>
 
-<h2 class="section-title">✨ Your Resized Image</h2>
+  <div class="result" id="result">
 
-<div class="result-grid">
-<div class="preview-card">
-<h4>Original Image</h4>
-<img id="originalPreview" alt="Original image preview">
-<p class="preview-meta" id="originalMeta"></p>
-</div>
+    <div class="section-heading">
+      <div class="heading-icon">✨</div>
+      <div>
+        <h2>Your Resized Image</h2>
+        <p>Preview your new image and download it.</p>
+      </div>
+    </div>
 
-<div class="preview-card">
-<h4>Resized Image</h4>
-<img id="resizedPreview" alt="Resized image preview">
-<p class="preview-meta" id="resizedMeta"></p>
-</div>
-</div>
+    <div class="result-grid">
+      <div class="preview-card">
+        <h4>Original Image</h4>
+        <img id="originalPreview" alt="Original image preview">
+        <p class="preview-meta" id="originalMeta"></p>
+      </div>
 
-<div class="stats">
-<div class="stat">
-<strong id="oldSize">-</strong>
-<span>Original Size</span>
-</div>
-<div class="stat">
-<strong id="newSize">-</strong>
-<span>New Size</span>
-</div>
-<div class="stat">
-<strong id="dimensions">-</strong>
-<span>New Dimensions</span>
-</div>
-</div>
+      <div class="preview-card">
+        <h4>Resized Image</h4>
+        <img id="resizedPreview" alt="Resized image preview">
+        <p class="preview-meta" id="resizedMeta"></p>
+      </div>
+    </div>
 
-<div class="success-msg" id="successMsg">
-Your image has been resized successfully!
-</div>
+    <div class="stats">
+      <div class="stat">
+        <strong id="oldSize">-</strong>
+        <span>Original Size</span>
+      </div>
+      <div class="stat">
+        <strong id="newSize">-</strong>
+        <span>New Size</span>
+      </div>
+      <div class="stat">
+        <strong id="dimensions">-</strong>
+        <span>New Dimensions</span>
+      </div>
+    </div>
 
-<button class="download-btn" id="downloadBtn">
-⬇ Download Resized Image
-</button>
+    <div class="success-msg" id="successMsg">
+      Your image has been resized successfully!
+    </div>
 
-<p class="note">Image processing happens directly in your browser. Your image is not uploaded to our server.</p>
+    <button class="download-btn" id="downloadBtn" type="button">
+      ⬇ Download Resized Image
+    </button>
 
-</div>
+    <p class="note">Your image is processed directly in your browser. It is not uploaded to our server.</p>
+
+  </div>
+
 </section>
 
 <section class="content-section">
-<h2>How to Resize an Image Online?</h2>
-<p>Resize your photos easily with EasyTools. Follow these simple steps:</p>
+  <h2>How to Resize an Image Online?</h2>
+  <p>Resize your photos easily with EasyTools in three simple steps.</p>
 
-<div class="steps">
-<div class="step">
-<strong>01 · Upload</strong>
-<p>Select a JPG, PNG or WebP image from your device.</p>
-</div>
-<div class="step">
-<strong>02 · Customize</strong>
-<p>Enter your preferred width and height or choose a preset.</p>
-</div>
-<div class="step">
-<strong>03 · Download</strong>
-<p>Resize your image and download the new file.</p>
-</div>
-</div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-number">01</span>
+      <strong>Upload Your Image</strong>
+      <p>Select a JPG, PNG or WebP image from your device.</p>
+    </div>
+    <div class="step">
+      <span class="step-number">02</span>
+      <strong>Customize Dimensions</strong>
+      <p>Enter your preferred width and height or choose a preset.</p>
+    </div>
+    <div class="step">
+      <span class="step-number">03</span>
+      <strong>Resize and Download</strong>
+      <p>Resize your image and download the new file.</p>
+    </div>
+  </div>
 </section>
 
 <section class="content-section">
-<h2>Why Use EasyTools Image Resizer?</h2>
-<ul>
-<li>Free image resizing without registration.</li>
-<li>Custom width and height in pixels.</li>
-<li>Maintain the original image aspect ratio.</li>
-<li>Export images in JPG, PNG and WebP formats.</li>
-<li>Works on mobile phones, tablets and computers.</li>
-<li>Images are processed locally in your browser.</li>
-</ul>
+  <h2>Why Use EasyTools Image Resizer?</h2>
+  <ul>
+    <li>Free image resizing without registration.</li>
+    <li>Custom width and height in pixels.</li>
+    <li>Maintain the original image aspect ratio.</li>
+    <li>Quick presets for Full HD, HD, Square and Instagram Portrait.</li>
+    <li>Export images in JPG, PNG and WebP formats.</li>
+    <li>Works on supported mobile phones, tablets and computers.</li>
+    <li>Images are processed locally in your browser.</li>
+  </ul>
 </section>
 
 <section class="content-section">
-<h2>Frequently Asked Questions</h2>
+  <h2>Frequently Asked Questions</h2>
 
-<div class="faq-item">
-<h3>Is this image resizer free?</h3>
-<p>Yes. You can resize images for free without creating an account.</p>
-</div>
+  <div class="faq-item">
+    <h3>Is this image resizer free?</h3>
+    <p>Yes. You can resize images for free without creating an account.</p>
+  </div>
 
-<div class="faq-item">
-<h3>Which image formats are supported?</h3>
-<p>You can upload JPG, PNG and WebP images and export them in supported formats.</p>
-</div>
+  <div class="faq-item">
+    <h3>Which image formats are supported?</h3>
+    <p>You can upload JPG, PNG and WebP images and export them in these supported formats.</p>
+  </div>
 
-<div class="faq-item">
-<h3>Will resizing reduce image quality?</h3>
-<p>Changing image dimensions can affect detail. Enlarging a small image may make it look blurry. JPG and WebP output can also affect quality.</p>
-</div>
+  <div class="faq-item">
+    <h3>How do I maintain the original image proportions?</h3>
+    <p>Keep the Maintain Aspect Ratio option checked. When you change the width or height, the other dimension adjusts automatically.</p>
+  </div>
 
-<div class="faq-item">
-<h3>Are my images uploaded to a server?</h3>
-<p>No. Image processing happens directly in your browser. The image is not sent to our server.</p>
-</div>
+  <div class="faq-item">
+    <h3>Will resizing reduce image quality?</h3>
+    <p>Changing image dimensions can affect detail. Enlarging a small image may make it look blurry. JPG output may also change image quality slightly.</p>
+  </div>
 
-<div class="faq-item">
-<h3>Can I resize images on my phone?</h3>
-<p>Yes. This tool works on supported mobile browsers as well as desktop browsers.</p>
-</div>
+  <div class="faq-item">
+    <h3>Are my images uploaded to a server?</h3>
+    <p>No. Image resizing happens directly in your browser. Your selected image is not sent to our server.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can I resize images on my phone?</h3>
+    <p>Yes. This tool works on supported mobile browsers as well as desktop browsers.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What happens when I export a transparent PNG as JPG?</h3>
+    <p>JPG does not support transparency. Transparent areas are filled with a white background when you export as JPG.</p>
+  </div>
 </section>
 
 <section class="content-section">
-<h2>Explore More Free Tools</h2>
-<div class="related-links">
-<a href="image-compressor.html">Image Compressor →</a>
-<a href="percentage-calculator.html">Percentage Calculator →</a>
-<a href="bmi-calculator.html">BMI Calculator →</a>
-<a href="bitcoin-calculator.html">Bitcoin Calculator →</a>
-</div>
+  <h2>Explore More Free Tools</h2>
+  <p>Discover more useful tools from EasyTools.</p>
+  <div class="related-links">
+    <a href="image-compressor.html">Image Compressor →</a>
+    <a href="image-converter.html">Image Converter →</a>
+    <a href="percentage-calculator.html">Percentage Calculator →</a>
+    <a href="bmi-calculator.html">BMI Calculator →</a>
+    <a href="bitcoin-calculator.html">Bitcoin Calculator →</a>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>More Useful Tools, One Place</h2>
+  <p>Explore free online calculators and tools with EasyTools.</p>
+  <a href="index.html#tools">Explore All Tools →</a>
 </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All Rights Reserved.</p>
-<div class="footer-links">
-<a href="index.html">Home</a>
-<a href="about.html">About Us</a>
-<a href="contact.html">Contact Us</a>
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="terms.html">Terms & Conditions</a>
-</div>
+  <div class="footer-brand">Easy<span>Tools</span></div>
+  <p>Simple, useful and free online tools for everyone.</p>
+  <p>© 2027 EasyTools. All Rights Reserved.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms.html">Terms & Conditions</a>
+  </div>
 </footer>
 
 <script>
+/* THEME */
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("easytools-theme");
+const prefersDark = window.matchMedia &&
+  window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.style.colorScheme = theme;
+  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  document.querySelector('meta[name="theme-color"]').content =
+    theme === "dark" ? "#080b12" : "#f5f7fc";
+}
+
+applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+themeToggle.addEventListener("click", function() {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  applyTheme(next);
+  localStorage.setItem("easytools-theme", next);
+});
+
+/* IMAGE RESIZER */
 const imageInput = document.getElementById("imageInput");
 const uploadBox = document.getElementById("uploadBox");
 const fileInfo = document.getElementById("fileInfo");
 const fileName = document.getElementById("fileName");
 const fileDetails = document.getElementById("fileDetails");
+const statusBox = document.getElementById("status");
 
 const widthInput = document.getElementById("widthInput");
 const heightInput = document.getElementById("heightInput");
@@ -828,6 +1178,9 @@ const resetBtn = document.getElementById("resetBtn");
 const result = document.getElementById("result");
 const downloadBtn = document.getElementById("downloadBtn");
 
+const originalPreview = document.getElementById("originalPreview");
+const resizedPreview = document.getElementById("resizedPreview");
+
 let originalImage = null;
 let originalFile = null;
 let originalURL = null;
@@ -836,6 +1189,7 @@ let resizedURL = null;
 let originalWidth = 0;
 let originalHeight = 0;
 let updatingDimension = false;
+let processing = false;
 
 function formatBytes(bytes) {
   if (bytes < 1024) return bytes + " B";
@@ -843,33 +1197,70 @@ function formatBytes(bytes) {
   return (bytes / (1024 * 1024)).toFixed(2) + " MB";
 }
 
-function loadImage(file) {
-  if (!file) return;
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = "status " + type;
+}
 
+function clearStatus() {
+  statusBox.textContent = "";
+  statusBox.className = "status";
+}
+
+function isSupportedImage(file) {
   const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+  const extension = file.name.split(".").pop().toLowerCase();
+  const allowedExtensions = ["jpg", "jpeg", "png", "webp"];
 
-  if (!allowedTypes.includes(file.type)) {
-    alert("Please select a JPG, PNG or WebP image.");
+  return allowedTypes.includes(file.type) ||
+    (!file.type && allowedExtensions.includes(extension));
+}
+
+function clearResizedResult() {
+  if (resizedURL) {
+    URL.revokeObjectURL(resizedURL);
+    resizedURL = null;
+  }
+
+  resizedBlob = null;
+  resizedPreview.removeAttribute("src");
+  result.style.display = "none";
+}
+
+function invalidateResult() {
+  if (resizedBlob) {
+    clearResizedResult();
+    showStatus("Settings changed. Resize the image again to create an updated result.", "info");
+  }
+}
+
+function loadImage(file) {
+  if (!file || processing) return;
+
+  if (!isSupportedImage(file)) {
+    showStatus("Please select a JPG, PNG or WebP image.", "error");
+    imageInput.value = "";
     return;
   }
 
   if (file.size > 15 * 1024 * 1024) {
-    alert("Image size must be less than 15 MB.");
+    showStatus("Image size must be 15 MB or less.", "error");
+    imageInput.value = "";
     return;
   }
 
   const url = URL.createObjectURL(file);
   const img = new Image();
 
+  showStatus("Loading your image...", "info");
+
   img.onload = function() {
     if (originalURL) URL.revokeObjectURL(originalURL);
-    if (resizedURL) URL.revokeObjectURL(resizedURL);
+    clearResizedResult();
 
     originalFile = file;
     originalImage = img;
     originalURL = url;
-    resizedURL = null;
-    resizedBlob = null;
 
     originalWidth = img.naturalWidth;
     originalHeight = img.naturalHeight;
@@ -880,16 +1271,19 @@ function loadImage(file) {
 
     fileName.textContent = file.name;
     fileDetails.textContent =
-      originalWidth + " × " + originalHeight + " · " + formatBytes(file.size);
+      originalWidth + " × " + originalHeight + " pixels · " + formatBytes(file.size);
 
     fileInfo.style.display = "flex";
     resizeBtn.disabled = false;
-    result.style.display = "none";
+
+    showStatus("Image loaded successfully. Choose your new dimensions and resize.", "success");
+    imageInput.value = "";
   };
 
   img.onerror = function() {
     URL.revokeObjectURL(url);
-    alert("Unable to read this image. Please try another file.");
+    showStatus("Unable to read this image. Please try another file.", "error");
+    imageInput.value = "";
   };
 
   img.src = url;
@@ -903,7 +1297,7 @@ imageInput.addEventListener("change", function() {
 
 uploadBox.addEventListener("dragover", function(e) {
   e.preventDefault();
-  uploadBox.classList.add("dragover");
+  if (!processing) uploadBox.classList.add("dragover");
 });
 
 uploadBox.addEventListener("dragleave", function() {
@@ -914,11 +1308,12 @@ uploadBox.addEventListener("drop", function(e) {
   e.preventDefault();
   uploadBox.classList.remove("dragover");
 
-  if (e.dataTransfer.files.length) {
+  if (e.dataTransfer.files.length && !processing) {
     loadImage(e.dataTransfer.files[0]);
   }
 });
 
+/* DIMENSION CONTROLS */
 function updateFromWidth() {
   if (!originalImage || updatingDimension) return;
 
@@ -933,6 +1328,7 @@ function updateFromWidth() {
   }
 
   scaleInput.value = "100";
+  invalidateResult();
 }
 
 function updateFromHeight() {
@@ -949,6 +1345,7 @@ function updateFromHeight() {
   }
 
   scaleInput.value = "100";
+  invalidateResult();
 }
 
 widthInput.addEventListener("input", updateFromWidth);
@@ -961,12 +1358,17 @@ scaleInput.addEventListener("change", function() {
 
   widthInput.value = Math.max(1, Math.round(originalWidth * scale));
   heightInput.value = Math.max(1, Math.round(originalHeight * scale));
+
+  invalidateResult();
 });
 
+formatInput.addEventListener("change", invalidateResult);
+
+/* QUICK PRESETS */
 document.querySelectorAll(".preset").forEach(function(button) {
   button.addEventListener("click", function() {
     if (!originalImage) {
-      alert("Please upload an image first.");
+      showStatus("Please upload an image first.", "error");
       return;
     }
 
@@ -990,6 +1392,8 @@ document.querySelectorAll(".preset").forEach(function(button) {
     }
 
     scaleInput.value = "100";
+    invalidateResult();
+    showStatus("Preset applied. Click Resize Image to continue.", "info");
   });
 });
 
@@ -999,59 +1403,86 @@ function getOutputExtension(type) {
   return "jpg";
 }
 
-resizeBtn.addEventListener("click", function() {
-  if (!originalImage) return;
+function canvasToBlob(canvas, type, quality) {
+  return new Promise(function(resolve, reject) {
+    try {
+      canvas.toBlob(function(blob) {
+        if (!blob) {
+          reject(new Error("The browser could not create the resized image."));
+          return;
+        }
+        resolve(blob);
+      }, type, quality);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
+/* RESIZE IMAGE */
+resizeBtn.addEventListener("click", async function() {
+  if (!originalImage || processing) return;
 
   const width = Number(widthInput.value);
   const height = Number(heightInput.value);
 
   if (!Number.isInteger(width) || !Number.isInteger(height) ||
       width < 1 || height < 1 || width > 12000 || height > 12000) {
-    alert("Please enter valid dimensions between 1 and 12000 pixels.");
-    return;
-  }
-
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-
-  const ctx = canvas.getContext("2d");
-
-  if (!ctx) {
-    alert("Your browser could not process this image.");
+    showStatus("Please enter valid dimensions between 1 and 12,000 pixels.", "error");
     return;
   }
 
   const requestedType = formatInput.value;
 
-  if (requestedType === "image/jpeg") {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
+  if (!["image/jpeg", "image/png", "image/webp"].includes(requestedType)) {
+    showStatus("Please choose a supported output format.", "error");
+    return;
   }
 
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(originalImage, 0, 0, width, height);
-
+  processing = true;
   resizeBtn.disabled = true;
+  resetBtn.disabled = true;
   resizeBtn.textContent = "Processing...";
 
-  canvas.toBlob(function(blob) {
-    resizeBtn.disabled = false;
-    resizeBtn.textContent = "Resize Image";
+  try {
+    clearResizedResult();
 
-    if (!blob) {
-      alert("Unable to resize this image. Please try smaller dimensions.");
-      return;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+      throw new Error("Your browser could not process this image.");
     }
 
-    if (resizedURL) URL.revokeObjectURL(resizedURL);
+    if (requestedType === "image/jpeg") {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(originalImage, 0, 0, width, height);
+
+    showStatus("Resizing your image. Please wait...", "info");
+
+    const blob = await canvasToBlob(
+      canvas,
+      requestedType,
+      requestedType === "image/png" ? undefined : 0.92
+    );
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(blob.type)) {
+      throw new Error("Your browser could not create the selected output format. Try another format.");
+    }
 
     resizedBlob = blob;
     resizedURL = URL.createObjectURL(blob);
 
-    document.getElementById("originalPreview").src = originalURL;
-    document.getElementById("resizedPreview").src = resizedURL;
+    originalPreview.src = originalURL;
+    resizedPreview.src = resizedURL;
 
     document.getElementById("originalMeta").textContent =
       originalWidth + " × " + originalHeight + " pixels";
@@ -1071,21 +1502,29 @@ resizeBtn.addEventListener("click", function() {
     document.getElementById("successMsg").style.display = "block";
     result.style.display = "block";
 
-    downloadBtn.textContent = "⬇ Download Resized Image";
+    showStatus("Your image has been resized successfully!", "success");
 
-    result.scrollIntoView({ behavior: "smooth", block: "start" });
+    result.scrollIntoView({behavior:"smooth",block:"start"});
 
-  }, requestedType, requestedType === "image/png" ? undefined : 0.92);
+  } catch (error) {
+    showStatus(error.message || "Unable to resize this image. Please try again.", "error");
+    clearResizedResult();
+  } finally {
+    processing = false;
+    resizeBtn.disabled = !originalImage;
+    resizeBtn.textContent = "✨ Resize Image";
+    resetBtn.disabled = false;
+  }
 });
 
+/* DOWNLOAD */
 downloadBtn.addEventListener("click", function() {
-  if (!resizedBlob || !resizedURL) return;
+  if (!resizedBlob || !resizedURL || !originalFile) return;
 
   const extension = getOutputExtension(resizedBlob.type);
-  const link = document.createElement("a");
-
   const baseName = originalFile.name.replace(/\.[^/.]+$/, "");
 
+  const link = document.createElement("a");
   link.href = resizedURL;
   link.download = baseName + "-resized." + extension;
 
@@ -1094,15 +1533,21 @@ downloadBtn.addEventListener("click", function() {
   link.remove();
 });
 
+/* RESET */
 resetBtn.addEventListener("click", function() {
-  if (originalURL) URL.revokeObjectURL(originalURL);
-  if (resizedURL) URL.revokeObjectURL(resizedURL);
+  if (processing) return;
+
+  if (originalURL) {
+    URL.revokeObjectURL(originalURL);
+    originalURL = null;
+  }
+
+  clearResizedResult();
 
   originalImage = null;
   originalFile = null;
-  originalURL = null;
-  resizedBlob = null;
-  resizedURL = null;
+  originalWidth = 0;
+  originalHeight = 0;
 
   imageInput.value = "";
   widthInput.value = "";
@@ -1111,10 +1556,17 @@ resetBtn.addEventListener("click", function() {
   formatInput.value = "image/jpeg";
   aspectLock.checked = true;
 
+  fileName.textContent = "";
+  fileDetails.textContent = "";
   fileInfo.style.display = "none";
-  result.style.display = "none";
+
+  originalPreview.removeAttribute("src");
+  document.getElementById("successMsg").style.display = "none";
+
   resizeBtn.disabled = true;
-  resizeBtn.textContent = "Resize Image";
+  resizeBtn.textContent = "✨ Resize Image";
+
+  clearStatus();
 });
 
 window.addEventListener("beforeunload", function() {
