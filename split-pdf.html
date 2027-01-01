@@ -654,6 +654,10 @@ Example: Enter 1-3, 5, 8 to extract pages 1, 2, 3, 5 and 8. Page numbers must be
 </div>
 
 <div class="status" id="status" role="status" aria-live="polite"></div>
+<div id="downloadArea" style="display:none;margin-top:14px;text-align:center">
+<a id="downloadLink" class="primary" href="#" download="easytools-split-pages.pdf" style="display:inline-block;text-decoration:none;padding:14px 20px;border-radius:12px">⬇️ Download Extracted PDF</a>
+<p class="hint">If the download does not start automatically, tap the button above.</p>
+</div>
 
 </section>
 
@@ -782,6 +786,10 @@ const splitBtn = document.getElementById("splitBtn");
 const statusBox = document.getElementById("status");
 const allPagesBtn = document.getElementById("allPagesBtn");
 const clearPagesBtn = document.getElementById("clearPagesBtn");
+const downloadArea = document.getElementById("downloadArea");
+const downloadLink = document.getElementById("downloadLink");
+
+let currentDownloadUrl = null;
 
 let selectedFile = null;
 let totalPages = 0;
@@ -812,6 +820,13 @@ const requestId = ++loadRequest;
 
 selectedFile = null;
 totalPages = 0;
+
+if(currentDownloadUrl){
+URL.revokeObjectURL(currentDownloadUrl);
+currentDownloadUrl = null;
+}
+downloadArea.style.display = "none";
+downloadLink.removeAttribute("href");
 
 extractSection.style.display = "none";
 fileInfo.style.display = "none";
@@ -854,7 +869,7 @@ try{
 
 const bytes = await file.arrayBuffer();
 
-const pdf = await PDFLib.PDFDocument.load(bytes);
+const pdf = await PDFLib.PDFDocument.load(bytes, { updateMetadata:false });
 
 if(requestId !== loadRequest) return;
 
@@ -1017,7 +1032,7 @@ try{
 showStatus("Reading your PDF document...","");
 
 const bytes = await selectedFile.arrayBuffer();
-const sourcePdf = await PDFLib.PDFDocument.load(bytes);
+const sourcePdf = await PDFLib.PDFDocument.load(bytes, { updateMetadata:false });
 const newPdf = await PDFLib.PDFDocument.create();
 
 showStatus("Extracting " + pageIndices.length + " selected page(s)...","");
@@ -1030,23 +1045,27 @@ newPdf.addPage(page);
 
 const pdfBytes = await newPdf.save();
 const blob = new Blob([pdfBytes],{type:"application/pdf"});
-const url = URL.createObjectURL(blob);
+if(currentDownloadUrl){
+URL.revokeObjectURL(currentDownloadUrl);
+}
 
+currentDownloadUrl = URL.createObjectURL(blob);
+downloadLink.href = currentDownloadUrl;
+downloadLink.download = "easytools-split-pages.pdf";
+downloadArea.style.display = "block";
+
+// Attempt automatic download; keep a visible fallback for mobile browsers.
 const link = document.createElement("a");
-link.href = url;
+link.href = currentDownloadUrl;
 link.download = "easytools-split-pages.pdf";
-
+link.style.display = "none";
 document.body.appendChild(link);
 link.click();
 link.remove();
 
-setTimeout(function(){
-URL.revokeObjectURL(url);
-},10000);
-
 showStatus(
-"Success! Your new PDF containing " + pageIndices.length +
-" selected page(s) has been downloaded.",
+"Your PDF is ready with " + pageIndices.length +
+" selected page(s). If it did not download automatically, tap the Download Extracted PDF button below.",
 "success"
 );
 
