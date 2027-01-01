@@ -942,7 +942,9 @@ const progressText = document.getElementById("progressText");
 const progressPercent = document.getElementById("progressPercent");
 
 const maxFileSize = 15 * 1024 * 1024;
+const maxTotalSize = 60 * 1024 * 1024;
 const maxFiles = 20;
+const maxImagePixels = 40000000;
 
 let selectedFiles = [];
 let previewURLs = [];
@@ -1074,13 +1076,22 @@ function addFiles(fileList){
  }
 
  const remaining = maxFiles-selectedFiles.length;
+ const currentTotal = selectedFiles.reduce((sum,file)=>sum+file.size,0);
+ let totalAvailable = Math.max(0,maxTotalSize-currentTotal);
+ const withinTotalLimit=[];
+ acceptedLoop: for(const file of validFiles){
+  if(withinTotalLimit.length>=remaining)break;
+  if(file.size>totalAvailable){errors.push(file.name+': adding this file would exceed the 60 MB total limit.');continue acceptedLoop;}
+  withinTotalLimit.push(file);totalAvailable-=file.size;
+ }
+ if(errors.length){showStatus(errors.slice(0,5).join(' ')+(errors.length>5?' Some additional files were rejected.':''),'error');}
 
  if(remaining<=0){
   showStatus("You have already selected the maximum of 20 images.","error");
   return;
  }
 
- const accepted = validFiles.slice(0,remaining);
+ const accepted = withinTotalLimit;
 
  if(validFiles.length>remaining){
   showStatus("Only "+remaining+" more image(s) can be added. Maximum limit is 20.","error");
@@ -1224,6 +1235,9 @@ convertBtn.addEventListener("click",async()=>{
 
    if(!img.naturalWidth || !img.naturalHeight){
     throw new Error("Invalid image dimensions in "+file.name);
+   }
+   if(img.naturalWidth*img.naturalHeight>maxImagePixels){
+    throw new Error(file.name+" is too large to process safely. Choose an image with 40 megapixels or fewer.");
    }
 
    const dimensions = getPageDimensions(
