@@ -6,152 +6,607 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Discount Calculator - Calculate Sale Price & Savings | EasyTools</title>
-<meta name="description" content="Calculate discount amount, final sale price and total savings instantly with our free online Discount Calculator.">
+<meta name="description" content="Calculate discount amount, final sale price and total savings instantly with the free EasyTools Discount Calculator. Apply multiple discounts and compare prices.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/discount-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
 
-<!-- Google Analytics 4 - EasyTools -->
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
-function gtag(){gtag('js', new Date());}
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
 gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
+:root{
+ --bg:#f5f7fc;
+ --surface:#fff;
+ --text:#151a30;
+ --muted:#788198;
+ --border:#e8ebf3;
+ --soft:#f0f3fa;
+ --accent:#3867f5;
+ --accent2:#7657ee;
+ --shadow:0 8px 28px rgba(28,45,90,.055);
+}
+
+body.dark{
+ --bg:#080b12;
+ --surface:#111621;
+ --text:#f5f7ff;
+ --muted:#9ba5b9;
+ --border:#252e40;
+ --soft:#1a2231;
+ --accent:#8caaff;
+ --accent2:#b09aff;
+ --shadow:0 8px 28px rgba(0,0,0,.25);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:100px;
+}
+
 body{
-font-family:Arial,sans-serif;
-background:#f5f7fb;
-color:#172033;
-line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ line-height:1.6;
+ transition:background .25s,color .25s;
 }
+
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+
+/* HEADER */
+
 header{
-background:white;
-padding:17px 5%;
-box-shadow:0 2px 12px rgba(0,0,0,.05);
+ width:94%;
+ max-width:1200px;
+ margin:12px auto;
+ padding:7px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:50px;
+ box-shadow:var(--shadow);
+ position:sticky;
+ top:8px;
+ z-index:100;
+ backdrop-filter:blur(18px);
 }
-.header-inner{
-max-width:1050px;
-margin:auto;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
+
 .logo{
-font-size:25px;
-font-weight:800;
-color:#2563eb;
-text-decoration:none;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:-1px;
+ white-space:nowrap;
 }
+
+.logo img{
+ width:65px;
+ height:65px;
+ object-fit:contain;
+}
+
+.logo span{color:#3867f5}
+body.dark .logo span{color:#a4baff}
+
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:18px;
+}
+
 .home-link{
-text-decoration:none;
-color:#334155;
-font-weight:600;
+ font-size:14px;
+ font-weight:800;
+ color:var(--text);
 }
+
+.home-link:hover{color:var(--accent)}
+
+.theme-toggle{
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ border-radius:30px;
+ padding:4px;
+ display:flex;
+ gap:4px;
+ cursor:pointer;
+}
+
+.theme-toggle span{
+ width:32px;
+ height:32px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ font-size:16px;
+}
+
+.theme-toggle .active{
+ background:linear-gradient(135deg,#3867f5,#7657ee);
+ color:white;
+}
+
+/* MAIN */
+
 .container{
-max-width:850px;
-margin:35px auto;
-padding:0 16px;
+ width:92%;
+ max-width:1050px;
+ margin:28px auto 45px;
 }
-.intro{text-align:center;margin-bottom:25px}
-.intro h1{font-size:32px;margin-bottom:8px}
-.intro p{color:#64748b}
+
+.breadcrumb{
+ display:flex;
+ gap:8px;
+ align-items:center;
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:18px;
+ flex-wrap:wrap;
+}
+
+.breadcrumb a{
+ color:var(--accent);
+ font-weight:750;
+}
+
+/* HERO */
+
+.hero{
+ background:
+ radial-gradient(circle at 90% 15%,rgba(125,155,255,.17),transparent 35%),
+ var(--surface);
+ border:1px solid var(--border);
+ border-radius:27px;
+ padding:30px;
+ margin-bottom:22px;
+ box-shadow:var(--shadow);
+}
+
+.hero-tag{
+ display:inline-block;
+ background:rgba(56,103,245,.10);
+ color:var(--accent);
+ padding:6px 13px;
+ border-radius:30px;
+ font-size:11px;
+ font-weight:850;
+ letter-spacing:.6px;
+ margin-bottom:13px;
+}
+
+.hero h1{
+ font-size:clamp(30px,5vw,43px);
+ line-height:1.2;
+ letter-spacing:-1.5px;
+ font-weight:950;
+ margin-bottom:10px;
+}
+
+.hero h1 span{
+ background:linear-gradient(110deg,#2865f4,#8661ef);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.hero p{
+ color:var(--muted);
+ font-size:15px;
+ max-width:700px;
+}
+
+/* CALCULATOR */
+
 .calculator{
-background:white;
-padding:27px;
-border-radius:16px;
-box-shadow:0 5px 25px rgba(0,0,0,.06);
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:25px;
+ padding:27px;
+ box-shadow:var(--shadow);
+ margin-bottom:22px;
 }
-.field{margin-bottom:18px}
+
+.card-heading{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin-bottom:22px;
+}
+
+.heading-icon{
+ width:52px;
+ height:52px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(145deg,#d8eeff,#8cbcff);
+ border-radius:17px;
+ font-size:28px;
+ box-shadow:0 5px 13px #3867f522;
+}
+
+.card-heading h2{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:-.5px;
+}
+
+.card-heading p{
+ font-size:12px;
+ color:var(--muted);
+}
+
 .field label{
-display:block;
-font-weight:700;
-margin-bottom:7px;
-font-size:14px;
+ display:block;
+ font-size:13px;
+ font-weight:850;
+ margin-bottom:8px;
 }
-.field input,.field select{
-width:100%;
-padding:13px;
-border:1px solid #cbd5e1;
-border-radius:9px;
-font-size:16px;
-background:white;
-outline:none;
+
+.field input,
+.field select{
+ width:100%;
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ outline:none;
+ background:var(--bg);
+ color:var(--text);
+ font-size:16px;
+ font-weight:700;
+ transition:.2s;
 }
-.field input:focus,.field select:focus{border-color:#2563eb}
+
+.field input:focus,
+.field select:focus{
+ border-color:var(--accent);
+ box-shadow:0 0 0 4px rgba(56,103,245,.10);
+}
+
+.field select{
+ cursor:pointer;
+}
+
+.field select option{
+ background:var(--surface);
+ color:var(--text);
+}
+
 .grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
 }
-.calculate{
-width:100%;
-margin-top:5px;
-padding:15px;
-border:0;
-border-radius:10px;
-background:#2563eb;
-color:white;
-font-size:17px;
-font-weight:700;
-cursor:pointer;
+
+.field{margin-bottom:18px}
+
+.hint{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:7px;
 }
-.calculate:hover{background:#1d4ed8}
+
+.calculate-btn{
+ width:100%;
+ padding:15px;
+ margin-top:5px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(120deg,#397af7,#594de8);
+ color:white;
+ font-size:15px;
+ font-weight:900;
+ cursor:pointer;
+ box-shadow:0 7px 18px #3867f533;
+ transition:.2s;
+}
+
+.calculate-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 10px 23px #3867f544;
+}
+
+.calculate-btn:active{transform:scale(.99)}
+
+/* RESULT */
+
 .result{
-display:none;
-margin-top:25px;
-padding:22px;
-background:#eff6ff;
-border:1px solid #bfdbfe;
-border-radius:12px;
-text-align:center;
+ display:none;
+ margin-top:23px;
+ padding:22px;
+ border:1px solid var(--border);
+ border-radius:19px;
+ background:var(--soft);
 }
-.result h2{font-size:20px;color:#1e40af}
+
+.result-top{
+ text-align:center;
+}
+
+.result-label{
+ font-size:12px;
+ color:var(--muted);
+ font-weight:800;
+}
+
 .final-price{
-font-size:40px;
-font-weight:800;
-color:#2563eb;
-margin:8px 0;
-overflow-wrap:anywhere;
+ font-size:43px;
+ line-height:1.2;
+ font-weight:950;
+ letter-spacing:-1px;
+ margin:8px 0;
+ overflow-wrap:anywhere;
 }
+
+.result-subtitle{
+ font-size:12px;
+ color:var(--muted);
+}
+
+.savings-badge{
+ display:inline-block;
+ padding:7px 14px;
+ margin-top:12px;
+ border-radius:30px;
+ background:#d9f8e5;
+ color:#147c45;
+ font-size:12px;
+ font-weight:900;
+}
+
+body.dark .savings-badge{
+ background:#163e2b;
+ color:#8be0ae;
+}
+
 .result-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-top:18px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:20px;
 }
+
 .detail{
-background:white;
-padding:14px;
-border-radius:9px;
+ background:var(--surface);
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ text-align:center;
+ min-width:0;
 }
+
 .detail strong{
-display:block;
-font-size:20px;
-color:#1e40af;
+ display:block;
+ font-size:19px;
+ font-weight:900;
+ color:var(--accent);
+ overflow-wrap:anywhere;
+ margin-bottom:3px;
 }
-.info{
-background:white;
-margin-top:25px;
-padding:25px;
-border-radius:14px;
+
+.detail small{
+ font-size:11px;
+ color:var(--muted);
+ font-weight:750;
 }
-.info h2{font-size:21px;margin-bottom:12px}
-.info p,.info li{color:#475569;margin-bottom:10px}
-.info ul{padding-left:20px}
+
+.result-note{
+ margin-top:17px;
+ font-size:12px;
+ color:var(--muted);
+ text-align:center;
+}
+
+/* ERROR */
+
+.error{
+ display:none;
+ margin-top:15px;
+ padding:12px 15px;
+ background:#ffe8e8;
+ color:#b42332;
+ border-radius:10px;
+ font-size:13px;
+ font-weight:750;
+}
+
+/* CONTENT */
+
+.content{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:23px;
+ padding:27px;
+ box-shadow:var(--shadow);
+ margin-bottom:20px;
+}
+
+.content h2{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:-.5px;
+ margin:23px 0 9px;
+}
+
+.content h2:first-child{margin-top:0}
+
+.content h3{
+ font-size:15px;
+ margin:17px 0 5px;
+ font-weight:850;
+}
+
+.content p{
+ font-size:14px;
+ line-height:1.8;
+ color:var(--muted);
+ margin-bottom:11px;
+}
+
+.content ul{
+ padding-left:20px;
+ margin-bottom:12px;
+}
+
+.content li{
+ font-size:14px;
+ line-height:1.8;
+ color:var(--muted);
+}
+
+.formula{
+ background:var(--soft);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:16px;
+ font-size:15px;
+ font-weight:850;
+ text-align:center;
+ margin:15px 0;
+ overflow-wrap:anywhere;
+}
+
+.disclaimer{
+ padding:15px;
+ border-radius:13px;
+ background:var(--soft);
+ border-left:4px solid var(--accent);
+ font-size:12px!important;
+}
+
+/* CTA */
+
+.cta{
+ background:linear-gradient(120deg,#397af7,#594de8);
+ color:white;
+ border-radius:20px;
+ padding:25px;
+ text-align:center;
+ margin-bottom:25px;
+}
+
+.cta h2{font-size:21px;margin-bottom:7px}
+.cta p{font-size:13px;opacity:.9;margin-bottom:16px}
+
+.cta a{
+ display:inline-block;
+ background:white;
+ color:#315bd9;
+ padding:11px 20px;
+ border-radius:30px;
+ font-size:13px;
+ font-weight:900;
+}
+
+/* FOOTER */
+
 footer{
-text-align:center;
-padding:30px 15px;
-color:#64748b;
-font-size:14px;
+ background:var(--surface);
+ border-top:1px solid var(--border);
+ padding:27px 15px;
+ text-align:center;
+ color:var(--muted);
 }
-footer a{color:#2563eb;text-decoration:none}
+
+footer p{font-size:12px;margin-bottom:13px}
+
+.footer-links{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:18px;
+ font-size:12px;
+ font-weight:750;
+}
+
+.footer-links a:hover{color:var(--accent)}
+
 @media(max-width:600px){
-.grid{grid-template-columns:1fr}
-.intro h1{font-size:26px}
-.calculator{padding:20px}
-.final-price{font-size:34px}
+
+ header{
+  width:96%;
+  padding:5px 10px;
+  margin:7px auto;
+ }
+
+ .logo{font-size:19px;gap:5px}
+ .logo img{width:55px;height:55px}
+
+ .header-right{gap:10px}
+ .home-link{font-size:12px}
+
+ .theme-toggle span{
+  width:27px;
+  height:27px;
+  font-size:14px;
+ }
+
+ .container{
+  width:94%;
+  margin-top:19px;
+ }
+
+ .hero{
+  padding:21px 18px;
+  border-radius:21px;
+ }
+
+ .hero h1{font-size:29px}
+ .hero p{font-size:13px}
+
+ .calculator{
+  padding:19px 15px;
+  border-radius:20px;
+ }
+
+ .card-heading h2{font-size:18px}
+
+ .grid{grid-template-columns:1fr;gap:0}
+
+ .field input,
+ .field select{
+  padding:14px 13px;
+ }
+
+ .result{padding:17px}
+ .final-price{font-size:35px}
+
+ .content{
+  padding:20px 16px;
+  border-radius:19px;
+ }
+
+ .content h2{font-size:19px}
+ .content p,.content li{font-size:13px}
+
+ .detail{padding:12px 7px}
+ .detail strong{font-size:16px}
+
+ .footer-links{gap:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
@@ -159,185 +614,399 @@ footer a{color:#2563eb;text-decoration:none}
 <body>
 
 <header>
-<div class="header-inner">
-<a class="logo" href="index.html">EasyTools</a>
-<a class="home-link" href="index.html">Home</a>
-</div>
+ <a href="index.html" class="logo">
+  <img src="logo.svg" alt="EasyTools Logo">
+  <span>EasyTools</span>
+ </a>
+
+ <div class="header-right">
+  <a href="index.html" class="home-link">⌂ Home</a>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Change theme">
+   <span id="lightButton" class="active">☀️</span>
+   <span id="darkButton">🌙</span>
+  </button>
+ </div>
 </header>
 
 <main class="container">
 
-<div class="intro">
-<h1>Discount Calculator</h1>
-<p>Calculate your final sale price and savings instantly.</p>
+<div class="breadcrumb">
+ <a href="index.html">Home</a>
+ <span>›</span>
+ <span>Calculators</span>
+ <span>›</span>
+ <span>Discount Calculator</span>
 </div>
+
+<section class="hero">
+ <span class="hero-tag">🏷️ FREE ONLINE CALCULATOR</span>
+ <h1>Calculate Your <span>Discount</span></h1>
+ <p>Find your final sale price, discount amount and total savings instantly. Apply multiple discounts and make smarter shopping decisions.</p>
+</section>
 
 <section class="calculator">
 
-<div class="field">
-<label for="currency">Select Currency</label>
-<select id="currency">
-<option value="₹">Indian Rupee (₹)</option>
-<option value="$">US Dollar ($)</option>
-<option value="€">Euro (€)</option>
-<option value="£">British Pound (£)</option>
-</select>
-</div>
+ <div class="card-heading">
+  <div class="heading-icon">🏷️</div>
+  <div>
+   <h2>Discount Calculator</h2>
+   <p>Enter your price and discount details below</p>
+  </div>
+ </div>
 
-<div class="grid">
-<div class="field">
-<label for="price">Original Price</label>
-<input type="number" id="price" min="0" step="0.01" placeholder="e.g. 2000">
-</div>
+ <div class="field">
+  <label for="currency">Select Currency</label>
+  <select id="currency">
+   <option value="₹">Indian Rupee (₹)</option>
+   <option value="$">US Dollar ($)</option>
+   <option value="€">Euro (€)</option>
+   <option value="£">British Pound (£)</option>
+  </select>
+  <p class="hint">Choose the currency of your product price.</p>
+ </div>
 
-<div class="field">
-<label for="discount">Discount (%)</label>
-<input type="number" id="discount" min="0" max="100" step="0.01" placeholder="e.g. 25">
-</div>
-</div>
+ <div class="grid">
 
-<div class="field">
-<label for="extra">Additional Discount (%) - Optional</label>
-<input type="number" id="extra" min="0" max="100" step="0.01" placeholder="e.g. 10">
-</div>
+  <div class="field">
+   <label for="price">Original Price</label>
+   <input type="number" id="price" min="0.01" step="any" placeholder="Example: 2000">
+   <p class="hint">Enter the original product price.</p>
+  </div>
 
-<button class="calculate" onclick="calculateDiscount()">Calculate Discount</button>
+  <div class="field">
+   <label for="discount">Discount (%)</label>
+   <input type="number" id="discount" min="0" max="100" step="any" placeholder="Example: 25">
+   <p class="hint">Enter the first discount percentage.</p>
+  </div>
 
-<div class="result" id="result">
-<h2>Final Price</h2>
-<div class="final-price" id="finalPrice">₹0</div>
-<p>Price after all discounts</p>
+ </div>
 
-<div class="result-grid">
-<div class="detail">
-<strong id="saving">₹0</strong>
-<small>Total Savings</small>
-</div>
-<div class="detail">
-<strong id="discountAmount">₹0</strong>
-<small>First Discount</small>
-</div>
-<div class="detail">
-<strong id="extraAmount">₹0</strong>
-<small>Additional Discount</small>
-</div>
-<div class="detail">
-<strong id="totalPercent">0%</strong>
-<small>Effective Discount</small>
-</div>
-</div>
+ <div class="field">
+  <label for="extra">Additional Discount (%) - Optional</label>
+  <input type="number" id="extra" min="0" max="100" step="any" placeholder="Example: 10">
+  <p class="hint">Applied after the first discount.</p>
+ </div>
 
-<p id="summary" style="margin-top:18px;font-weight:600"></p>
-</div>
+ <div class="error" id="error" role="alert"></div>
+
+ <button class="calculate-btn" id="calculateButton" type="button">
+  Calculate My Discount →
+ </button>
+
+ <div class="result" id="result" aria-live="polite">
+
+  <div class="result-top">
+   <div class="result-label">YOUR FINAL SALE PRICE</div>
+   <div class="final-price" id="finalPrice">₹0.00</div>
+   <div class="result-subtitle">Price after applying all discounts</div>
+   <span class="savings-badge" id="savingsBadge">You save ₹0.00</span>
+  </div>
+
+  <div class="result-grid">
+
+   <div class="detail">
+    <strong id="saving">₹0.00</strong>
+    <small>Total Savings</small>
+   </div>
+
+   <div class="detail">
+    <strong id="discountAmount">₹0.00</strong>
+    <small>First Discount</small>
+   </div>
+
+   <div class="detail">
+    <strong id="extraAmount">₹0.00</strong>
+    <small>Additional Discount</small>
+   </div>
+
+   <div class="detail">
+    <strong id="totalPercent">0%</strong>
+    <small>Effective Discount</small>
+   </div>
+
+  </div>
+
+  <p class="result-note" id="summary"></p>
+
+ </div>
 
 </section>
 
-<section class="info">
+<section class="content">
 
-<h2>What Is a Discount Calculator?</h2>
-<p>A discount calculator helps you find the amount saved and the final price after applying a percentage discount.</p>
+ <h2>What Is a Discount Calculator?</h2>
 
-<h2>How to Calculate a Discount</h2>
-<ul>
-<li>Enter the original product price.</li>
-<li>Enter the discount percentage.</li>
-<li>Optionally enter an additional discount.</li>
-<li>Click Calculate Discount to see your final price.</li>
-</ul>
+ <p>A discount calculator helps you calculate how much money you save when purchasing a product at a reduced price. It shows the discount amount and the final price you need to pay after applying one or more discounts.</p>
 
-<h2>Discount Formula</h2>
-<p><strong>Discount Amount = Original Price × Discount Percentage ÷ 100</strong></p>
-<p><strong>Final Price = Original Price − Discount Amount</strong></p>
-<p>When two successive discounts apply, the second discount is calculated on the reduced price, not the original price.</p>
+ <h2>How to Use This Discount Calculator</h2>
 
-<h2>Example</h2>
-<p>If a product costs ₹2,000 and has a 20% discount, you save ₹400 and pay ₹1,600.</p>
+ <p>Follow these simple steps to calculate your savings:</p>
 
-<h2>Important Note</h2>
-<p>This calculator estimates discounts before any applicable taxes, shipping charges or additional fees. Actual checkout prices may differ.</p>
+ <ul>
+  <li>Select your preferred currency.</li>
+  <li>Enter the original product price.</li>
+  <li>Enter the discount percentage.</li>
+  <li>Optionally enter an additional discount percentage.</li>
+  <li>Click Calculate My Discount to see your results.</li>
+ </ul>
 
+ <h2>Discount Formula</h2>
+
+ <p>The discount amount is calculated by multiplying the original price by the discount percentage and dividing the result by 100.</p>
+
+ <div class="formula">
+  Discount Amount = Original Price × Discount (%) ÷ 100
+ </div>
+
+ <div class="formula">
+  Final Price = Original Price − Discount Amount
+ </div>
+
+ <p>When two successive discounts are applied, the second discount is calculated on the reduced price rather than the original price.</p>
+
+ <h2>Example of Discount Calculation</h2>
+
+ <p>Suppose a product costs ₹2,000 and you receive a 20% discount followed by an additional 10% discount.</p>
+
+ <div class="formula">
+  First Discount = ₹2,000 × 20% = ₹400
+ </div>
+
+ <div class="formula">
+  Price After First Discount = ₹1,600
+ </div>
+
+ <div class="formula">
+  Additional Discount = ₹1,600 × 10% = ₹160
+ </div>
+
+ <div class="formula">
+  Final Price = ₹1,440
+ </div>
+
+ <p>Your total savings are ₹560, which is an effective discount of 28%.</p>
+
+ <h2>Why Use an Online Discount Calculator?</h2>
+
+ <p>An online discount calculator makes shopping calculations easier. It helps you compare sale prices, understand actual savings and avoid confusion when multiple discounts are offered.</p>
+
+ <h2>Frequently Asked Questions</h2>
+
+ <h3>1. Is this Discount Calculator free?</h3>
+ <p>Yes. The EasyTools Discount Calculator is completely free to use and does not require registration.</p>
+
+ <h3>2. Can I calculate two successive discounts?</h3>
+ <p>Yes. Enter the first discount and the optional additional discount. The second discount is calculated on the reduced price.</p>
+
+ <h3>3. How is the effective discount calculated?</h3>
+ <p>The effective discount is calculated by dividing total savings by the original price and multiplying by 100.</p>
+
+ <h3>4. Can I change the currency?</h3>
+ <p>Yes. You can choose Indian Rupee, US Dollar, Euro or British Pound from the currency selection field.</p>
+
+ <h3>5. Does an additional discount apply to the original price?</h3>
+ <p>No. The additional discount is applied to the price remaining after the first discount.</p>
+
+ <h3>6. Does this calculator include taxes and shipping?</h3>
+ <p>No. It calculates discounts before applicable taxes, shipping charges or other fees. Your final checkout price may differ.</p>
+
+ <h2>About EasyTools</h2>
+
+ <p>EasyTools provides free online calculators, PDF utilities, image tools and other useful digital tools to make everyday tasks easier.</p>
+
+ <p class="disclaimer">
+  <strong>Note:</strong> This calculator provides estimated discount amounts and sale prices based on the information entered. Actual prices may vary depending on store policies, taxes, shipping charges and other applicable fees.
+ </p>
+
+</section>
+
+<section class="cta">
+ <h2>Explore More Free Tools 🚀</h2>
+ <p>Discover useful calculators and online tools on EasyTools.</p>
+ <a href="index.html">Explore EasyTools →</a>
 </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All Rights Reserved.</p>
-<p>
-<a href="about.html">About</a> |
-<a href="contact.html">Contact</a> |
-<a href="privacy-policy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a>
-</p>
+ <p>© 2027 EasyTools. All Rights Reserved.</p>
+
+ <div class="footer-links">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms &amp; Conditions</a>
+ </div>
 </footer>
 
 <script>
+
+/* THEME */
+
+const lightButton=document.getElementById("lightButton");
+const darkButton=document.getElementById("darkButton");
+
+function setTheme(theme){
+
+ document.body.classList.toggle("dark",theme==="dark");
+
+ lightButton.classList.toggle("active",theme==="light");
+ darkButton.classList.toggle("active",theme==="dark");
+
+ document.querySelector('meta[name="theme-color"]').content=
+  theme==="dark"?"#080b12":"#f5f7fc";
+
+ try{
+  localStorage.setItem("easytools-theme",theme);
+ }catch(e){}
+}
+
+let savedTheme="light";
+
+try{
+ savedTheme=localStorage.getItem("easytools-theme")||"light";
+}catch(e){}
+
+setTheme(savedTheme);
+
+lightButton.addEventListener("click",function(){
+ setTheme("light");
+});
+
+darkButton.addEventListener("click",function(){
+ setTheme("dark");
+});
+
+/* DISCOUNT CALCULATOR */
+
+const priceInput=document.getElementById("price");
+const discountInput=document.getElementById("discount");
+const extraInput=document.getElementById("extra");
+const currencyInput=document.getElementById("currency");
+const result=document.getElementById("result");
+const error=document.getElementById("error");
+
 function calculateDiscount(){
 
-const price = Number(document.getElementById("price").value);
-const discount = Number(document.getElementById("discount").value);
-const extraInput = document.getElementById("extra").value.trim();
-const extra = extraInput === "" ? 0 : Number(extraInput);
-const currency = document.getElementById("currency").value;
+ const price=Number(priceInput.value);
+ const discount=Number(discountInput.value);
 
-if(document.getElementById("price").value.trim()==="" ||
-!Number.isFinite(price) || price <= 0){
-alert("Please enter a valid original price greater than zero.");
-return;
+ const extraValue=extraInput.value.trim();
+ const extra=extraValue===""?0:Number(extraValue);
+
+ const currency=currencyInput.value;
+
+ result.style.display="none";
+ error.style.display="none";
+
+ if(
+  priceInput.value.trim()==="" ||
+  !Number.isFinite(price) ||
+  price<=0
+ ){
+  showError("Please enter a valid original price greater than zero.");
+  priceInput.focus();
+  return;
+ }
+
+ if(
+  discountInput.value.trim()==="" ||
+  !Number.isFinite(discount) ||
+  discount<0 ||
+  discount>100
+ ){
+  showError("Please enter a discount between 0 and 100.");
+  discountInput.focus();
+  return;
+ }
+
+ if(
+  !Number.isFinite(extra) ||
+  extra<0 ||
+  extra>100
+ ){
+  showError("Please enter an additional discount between 0 and 100.");
+  extraInput.focus();
+  return;
+ }
+
+ const firstDiscount=price*discount/100;
+
+ const priceAfterFirst=price-firstDiscount;
+
+ const extraDiscount=priceAfterFirst*extra/100;
+
+ const finalPrice=priceAfterFirst-extraDiscount;
+
+ const totalSavings=price-finalPrice;
+
+ const effectiveDiscount=(totalSavings/price)*100;
+
+ function formatMoney(value){
+
+  return currency+value.toLocaleString("en-IN",{
+   minimumFractionDigits:2,
+   maximumFractionDigits:2
+  });
+
+ }
+
+ document.getElementById("finalPrice").textContent=
+  formatMoney(finalPrice);
+
+ document.getElementById("saving").textContent=
+  formatMoney(totalSavings);
+
+ document.getElementById("discountAmount").textContent=
+  formatMoney(firstDiscount);
+
+ document.getElementById("extraAmount").textContent=
+  formatMoney(extraDiscount);
+
+ document.getElementById("totalPercent").textContent=
+  effectiveDiscount.toFixed(2)+"%";
+
+ document.getElementById("savingsBadge").textContent=
+  "You save "+formatMoney(totalSavings);
+
+ document.getElementById("summary").textContent=
+  "You save "+formatMoney(totalSavings)+
+  " on this purchase with an effective discount of "+
+  effectiveDiscount.toFixed(2)+"%.";
+
+ result.style.display="block";
+
+ result.scrollIntoView({
+  behavior:"smooth",
+  block:"nearest"
+ });
+
 }
 
-if(document.getElementById("discount").value.trim()==="" ||
-!Number.isFinite(discount) || discount < 0 || discount > 100){
-alert("Please enter a discount between 0 and 100.");
-return;
+function showError(message){
+
+ error.textContent="⚠️ "+message;
+ error.style.display="block";
+
 }
 
-if(!Number.isFinite(extra) || extra < 0 || extra > 100){
-alert("Please enter an additional discount between 0 and 100.");
-return;
-}
+document.getElementById("calculateButton")
+ .addEventListener("click",calculateDiscount);
 
-const firstDiscount = price * discount / 100;
-const priceAfterFirst = price - firstDiscount;
+[priceInput,discountInput,extraInput].forEach(function(input){
 
-const extraDiscount = priceAfterFirst * extra / 100;
-const finalPrice = priceAfterFirst - extraDiscount;
+ input.addEventListener("keydown",function(event){
 
-const totalSavings = price - finalPrice;
-const effectiveDiscount = (totalSavings / price) * 100;
+  if(event.key==="Enter"){
+   calculateDiscount();
+  }
 
-function formatMoney(value){
-return currency + value.toLocaleString("en-IN",{
-minimumFractionDigits:2,
-maximumFractionDigits:2
+ });
+
 });
-}
 
-document.getElementById("finalPrice").textContent =
-formatMoney(finalPrice);
-
-document.getElementById("saving").textContent =
-formatMoney(totalSavings);
-
-document.getElementById("discountAmount").textContent =
-formatMoney(firstDiscount);
-
-document.getElementById("extraAmount").textContent =
-formatMoney(extraDiscount);
-
-document.getElementById("totalPercent").textContent =
-effectiveDiscount.toFixed(2) + "%";
-
-document.getElementById("summary").textContent =
-"You save " + formatMoney(totalSavings) + " on this purchase.";
-
-document.getElementById("result").style.display="block";
-
-document.getElementById("result").scrollIntoView({
-behavior:"smooth",
-block:"nearest"
-});
-
-}
 </script>
 
 </body>
