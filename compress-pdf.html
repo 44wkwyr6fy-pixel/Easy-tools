@@ -1076,6 +1076,22 @@ high:{scale:0.85,quality:0.45}
 return settings[choice];
 }
 
+function canvasToJpegBytes(canvas,quality){
+return new Promise(function(resolve,reject){
+canvas.toBlob(async function(blob){
+if(!blob){
+reject(new Error("Unable to create a compressed page image. Please try a lower compression setting."));
+return;
+}
+try{
+resolve(new Uint8Array(await blob.arrayBuffer()));
+}catch(error){
+reject(new Error("Unable to read the compressed page image."));
+}
+},"image/jpeg",quality);
+});
+}
+
 async function createCompressedPDF(file,scale,quality,attempt,totalAttempts){
 
 let pdf = null;
@@ -1105,22 +1121,32 @@ const page = await pdf.getPage(pageNumber);
 const originalViewport = page.getViewport({scale:1});
 const renderViewport = page.getViewport({scale:scale});
 
+// Limit canvas memory use on phones and tablets.
+const maxCanvasPixels = 16000000;
+const requestedPixels = renderViewport.width * renderViewport.height;
+const safeScale = requestedPixels > maxCanvasPixels
+? scale * Math.sqrt(maxCanvasPixels / requestedPixels)
+: scale;
+const safeViewport = safeScale === scale
+? renderViewport
+: page.getViewport({scale:safeScale});
+
 const canvas = document.createElement("canvas");
-const context = canvas.getContext("2d");
+const context = canvas.getContext("2d",{alpha:false});
 
 if(!context){
 throw new Error("Unable to create canvas for PDF processing.");
 }
 
-canvas.width = Math.ceil(renderViewport.width);
-canvas.height = Math.ceil(renderViewport.height);
+canvas.width = Math.ceil(safeViewport.width);
+canvas.height = Math.ceil(safeViewport.height);
 
 await page.render({
 canvasContext:context,
-viewport:renderViewport
+viewport:safeViewport
 }).promise;
 
-const imageData = canvas.toDataURL("image/jpeg",quality);
+const imageData = await canvasToJpegBytes(canvas,quality);
 
 const pageWidth = originalViewport.width;
 const pageHeight = originalViewport.height;
