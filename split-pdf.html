@@ -9,8 +9,9 @@
 <meta name="description" content="Split PDF files online for free. Extract selected pages from a PDF and download them as a separate PDF document using EasyTools.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/split-pdf.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f7fc">
 
-<!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -22,140 +23,543 @@ gtag('config', 'G-RPQXW31MB6');
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 
 <style>
+:root{
+--bg:#f5f7fc;
+--surface:#ffffff;
+--text:#151a30;
+--muted:#788198;
+--border:#e8ebf3;
+--soft:#f0f3fa;
+--accent:#3867f5;
+--accent2:#7657ee;
+--shadow:0 10px 35px rgba(30,45,90,.07);
+--success-bg:#eafaf2;
+--success:#087c50;
+--error-bg:#fff0f0;
+--error:#c52c38;
+--upload-bg:#f5f8ff;
+--upload-border:#a9bdf8;
+--input-bg:#ffffff;
+}
+
+body.dark{
+--bg:#080b12;
+--surface:#111621;
+--text:#f5f7ff;
+--muted:#9ba5b9;
+--border:#252e40;
+--soft:#1a2231;
+--accent:#8caaff;
+--accent2:#b09aff;
+--shadow:0 10px 35px rgba(0,0,0,.2);
+--success-bg:#102c23;
+--success:#6be0ae;
+--error-bg:#321b22;
+--error:#ff929b;
+--upload-bg:#151f31;
+--upload-border:#425b91;
+--input-bg:#111621;
+}
+
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
 body{
- margin:0;
- font-family:Arial,Helvetica,sans-serif;
- background:#f5f7fb;
- color:#202938;
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:background .25s,color .25s;
 }
+
 header{
- background:#fff;
- padding:18px 6%;
- box-shadow:0 2px 10px rgba(0,0,0,.05);
+position:sticky;
+top:0;
+z-index:100;
+padding:12px 16px;
+background:var(--bg);
 }
-.logo{
- font-size:25px;
- font-weight:800;
- color:#2563eb;
- text-decoration:none;
+
+.header-inner{
+max-width:1100px;
+margin:auto;
+padding:10px 17px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:18px;
+box-shadow:var(--shadow);
 }
-nav{margin-top:10px}
+
+.brand{
+display:flex;
+align-items:center;
+gap:9px;
+text-decoration:none;
+font-size:23px;
+font-weight:800;
+letter-spacing:-.7px;
+color:var(--accent);
+}
+
+.brand img{
+width:43px;
+height:43px;
+object-fit:contain;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:17px;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:17px;
+}
+
 nav a{
- color:#475569;
- text-decoration:none;
- margin-right:16px;
- font-size:14px;
+font-size:13px;
+font-weight:600;
+text-decoration:none;
+color:var(--muted);
 }
+
+nav a:hover{color:var(--accent)}
+
+.theme-toggle{
+width:40px;
+height:40px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--soft);
+color:var(--text);
+font-size:19px;
+cursor:pointer;
+display:grid;
+place-items:center;
+}
+
 .container{
- max-width:850px;
- margin:35px auto;
- padding:0 16px;
+max-width:1050px;
+margin:25px auto 55px;
+padding:0 16px;
 }
-.card{
- background:#fff;
- padding:28px;
- border-radius:16px;
- box-shadow:0 5px 25px rgba(0,0,0,.06);
+
+.breadcrumb{
+font-size:13px;
+color:var(--muted);
+margin:0 0 18px 3px;
 }
-h1{
- text-align:center;
- font-size:30px;
- margin:0 0 12px;
+
+.breadcrumb a{
+color:var(--accent);
+text-decoration:none;
 }
-.subtitle{
- text-align:center;
- color:#64748b;
- line-height:1.6;
- margin-bottom:25px;
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:38px 25px;
+border-radius:25px;
+text-align:center;
+background:
+radial-gradient(circle at 10% 15%,rgba(118,87,238,.12),transparent 35%),
+radial-gradient(circle at 90% 85%,rgba(56,103,245,.13),transparent 35%),
+var(--surface);
+border:1px solid var(--border);
+box-shadow:var(--shadow);
 }
+
+.hero-tag{
+display:inline-block;
+padding:7px 13px;
+border-radius:30px;
+background:var(--soft);
+color:var(--accent);
+font-size:12px;
+font-weight:700;
+letter-spacing:.5px;
+margin-bottom:14px;
+}
+
+.hero h1{
+margin:0 0 13px;
+font-size:clamp(29px,5vw,43px);
+line-height:1.15;
+letter-spacing:-1.4px;
+background:linear-gradient(110deg,var(--accent),var(--accent2));
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hero p{
+max-width:650px;
+margin:auto;
+font-size:15px;
+line-height:1.8;
+color:var(--muted);
+}
+
+.tool-card{
+margin-top:25px;
+padding:30px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:25px;
+box-shadow:var(--shadow);
+}
+
+.tool-heading{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:24px;
+}
+
+.tool-icon{
+width:58px;
+height:58px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border-radius:18px;
+font-size:29px;
+background:linear-gradient(140deg,#e5eaff,#f0e7ff);
+box-shadow:inset 0 2px 5px rgba(255,255,255,.8);
+}
+
+body.dark .tool-icon{
+background:linear-gradient(140deg,#27385e,#3a2b5a);
+}
+
+.tool-heading h2{
+font-size:21px;
+margin:0 0 5px;
+}
+
+.tool-heading p{
+margin:0;
+font-size:13px;
+color:var(--muted);
+line-height:1.5;
+}
+
 .upload{
- display:block;
- border:2px dashed #93b4f5;
- background:#f5f8ff;
- border-radius:13px;
- padding:35px 15px;
- text-align:center;
- cursor:pointer;
+display:block;
+border:2px dashed var(--upload-border);
+background:var(--upload-bg);
+border-radius:20px;
+padding:35px 18px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
 }
-.upload:hover{background:#edf3ff}
-.upload-icon{font-size:42px}
-.upload h3{margin:10px 0 6px}
-.upload p{color:#64748b;font-size:14px}
-input[type=file]{display:none}
+
+.upload:hover,.upload:focus-within{
+background:var(--soft);
+border-color:var(--accent);
+}
+
+.upload-icon{
+width:70px;
+height:70px;
+margin:0 auto 12px;
+border-radius:22px;
+display:grid;
+place-items:center;
+font-size:36px;
+background:var(--surface);
+box-shadow:var(--shadow);
+}
+
+.upload h3{
+margin:10px 0 7px;
+font-size:19px;
+}
+
+.upload p{
+color:var(--muted);
+font-size:13px;
+line-height:1.6;
+margin:6px 0;
+}
+
 button{
- border:0;
- border-radius:9px;
- padding:12px 17px;
- cursor:pointer;
- font-size:14px;
- font-weight:600;
+font-family:inherit;
+border:0;
+border-radius:12px;
+padding:12px 17px;
+cursor:pointer;
+font-size:13px;
+font-weight:700;
+transition:transform .15s,opacity .15s,filter .15s;
 }
-.primary{background:#2563eb;color:white}
-.primary:hover{background:#1d4ed8}
-.secondary{background:#e8efff;color:#1d4ed8}
-button:disabled{opacity:.5;cursor:not-allowed}
+
+button:hover:not(:disabled){
+filter:brightness(1.05);
+transform:translateY(-1px);
+}
+
+button:disabled{
+opacity:.45;
+cursor:not-allowed;
+}
+
+.primary{
+background:linear-gradient(110deg,var(--accent),var(--accent2));
+color:white;
+box-shadow:0 5px 15px rgba(70,95,220,.2);
+}
+
+.secondary{
+background:var(--soft);
+color:var(--accent);
+border:1px solid var(--border);
+}
+
+.choose-btn{
+margin:12px 0 8px;
+padding:14px 25px;
+font-size:14px;
+}
+
+.file-input{
+position:absolute;
+width:1px;
+height:1px;
+opacity:0;
+overflow:hidden;
+}
+
 .file-info{
- margin-top:22px;
- padding:15px;
- background:#eff6ff;
- border-radius:10px;
- display:none;
- line-height:1.6;
- font-size:14px;
+display:none;
+margin-top:20px;
+padding:16px;
+background:var(--soft);
+border:1px solid var(--border);
+border-radius:15px;
+font-size:13px;
+line-height:1.8;
+overflow-wrap:anywhere;
 }
-.extract-section{margin-top:24px;display:none}
-.extract-section h3{font-size:18px}
-.extract-section p{font-size:14px;color:#64748b;line-height:1.6}
-input[type=text]{
- width:100%;
- padding:14px;
- border:1px solid #cbd5e1;
- border-radius:9px;
- font-size:15px;
- margin:8px 0 12px;
+
+.file-info strong{
+color:var(--text);
 }
+
+.file-info .file-detail{
+color:var(--muted);
+margin-top:5px;
+}
+
+.extract-section{
+display:none;
+margin-top:27px;
+}
+
+.extract-section h3{
+font-size:18px;
+margin:0 0 8px;
+}
+
+.extract-section p{
+font-size:13px;
+color:var(--muted);
+line-height:1.7;
+}
+
+.field-label{
+display:block;
+font-size:13px;
+font-weight:700;
+margin-top:20px;
+}
+
+.page-input{
+width:100%;
+padding:15px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--input-bg);
+color:var(--text);
+font-size:15px;
+font-family:inherit;
+margin-top:9px;
+outline:none;
+transition:border .2s,box-shadow .2s;
+}
+
+.page-input:focus{
+border-color:var(--accent);
+box-shadow:0 0 0 3px rgba(56,103,245,.12);
+}
+
+.page-input::placeholder{
+color:var(--muted);
+}
+
 .hint{
- font-size:12px!important;
- color:#64748b;
+font-size:12px!important;
+color:var(--muted);
+margin-top:9px;
 }
-.action-btn{width:100%;margin-top:15px;padding:15px;font-size:16px}
+
+.page-actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:17px;
+}
+
+.action-btn{
+width:100%;
+margin-top:19px;
+padding:16px;
+font-size:15px;
+border-radius:14px;
+}
+
 .status{
- display:none;
- margin-top:18px;
- padding:13px;
- border-radius:9px;
- background:#eff6ff;
- color:#1d4ed8;
- line-height:1.5;
- font-size:14px;
+display:none;
+margin-top:20px;
+padding:14px 16px;
+border-radius:13px;
+background:var(--soft);
+color:var(--accent);
+font-size:13px;
+line-height:1.6;
+overflow-wrap:anywhere;
 }
-.status.error{background:#fef2f2;color:#b91c1c}
-.status.success{background:#ecfdf5;color:#047857}
+
+.status.error{
+background:var(--error-bg);
+color:var(--error);
+}
+
+.status.success{
+background:var(--success-bg);
+color:var(--success);
+}
+
 .info{
- margin-top:30px;
- background:#fff;
- padding:24px;
- border-radius:14px;
- line-height:1.7;
+margin-top:25px;
+padding:29px;
+border-radius:23px;
+background:var(--surface);
+border:1px solid var(--border);
+box-shadow:var(--shadow);
+line-height:1.8;
 }
-.info h2{font-size:21px}
-.info h3{font-size:17px;margin-top:20px}
-.info p,.info li{color:#526174;font-size:14px}
+
+.info h2{
+font-size:22px;
+margin:0 0 13px;
+}
+
+.info h3{
+font-size:16px;
+margin:23px 0 7px;
+}
+
+.info p,.info li{
+color:var(--muted);
+font-size:14px;
+}
+
+.info ol{
+padding-left:22px;
+}
+
+.info li{padding:3px 0}
+
+.info strong{color:var(--text)}
+
+.tip-box{
+margin-top:18px;
+padding:15px;
+border-radius:13px;
+background:var(--soft);
+font-size:13px;
+color:var(--muted);
+line-height:1.7;
+}
+
+.cta{
+margin-top:25px;
+padding:27px;
+text-align:center;
+border-radius:22px;
+background:linear-gradient(115deg,#3867f5,#7657ee);
+color:white;
+}
+
+.cta h2{
+margin:0 0 8px;
+font-size:22px;
+}
+
+.cta p{
+margin:0;
+font-size:13px;
+line-height:1.7;
+opacity:.9;
+}
+
 footer{
- text-align:center;
- padding:25px 15px;
- color:#64748b;
- font-size:13px;
+text-align:center;
+padding:27px 15px 35px;
+color:var(--muted);
+font-size:12px;
+line-height:2;
 }
+
 footer a{
- color:#2563eb;
- text-decoration:none;
- margin:0 7px;
+color:var(--accent);
+text-decoration:none;
+margin:0 7px;
 }
-@media(max-width:600px){
- .card{padding:19px}
- h1{font-size:25px}
+
+@media(max-width:650px){
+header{padding:9px 10px}
+.header-inner{padding:9px 12px}
+.brand{font-size:20px}
+.brand img{width:37px;height:37px}
+.header-right{gap:10px}
+nav{gap:11px}
+nav a{font-size:11px}
+.theme-toggle{width:36px;height:36px}
+.container{margin-top:17px;padding:0 12px}
+.hero{padding:29px 17px;border-radius:21px}
+.hero p{font-size:13px}
+.tool-card{padding:19px;border-radius:21px}
+.tool-heading{gap:11px}
+.tool-icon{width:50px;height:50px;font-size:25px;border-radius:15px}
+.tool-heading h2{font-size:18px}
+.upload{padding:27px 12px}
+.upload h3{font-size:17px}
+.info{padding:21px;border-radius:20px}
+.info h2{font-size:20px}
+.info p,.info li{font-size:13px}
+}
+
+@media(max-width:380px){
+nav{gap:8px}
+nav a{font-size:10px}
+.brand{font-size:18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+scroll-behavior:auto!important;
+transition:none!important;
+}
 }
 </style>
 </head>
@@ -163,33 +567,58 @@ footer a{
 <body>
 
 <header>
-<a class="logo" href="index.html">EasyTools</a>
+<div class="header-inner">
+
+<a class="brand" href="index.html">
+<img src="logo.svg" alt="EasyTools Logo">
+<span>EasyTools</span>
+</a>
+
+<div class="header-right">
 <nav>
 <a href="index.html">Home</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
 </nav>
+
+<button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+</div>
+
+</div>
 </header>
 
 <main class="container">
 
-<div class="card">
+<div class="breadcrumb">
+<a href="index.html">Home</a> / PDF Tools / Split PDF
+</div>
 
-<h1>Split PDF Online</h1>
+<section class="hero">
+<div class="hero-tag">FREE ONLINE PDF TOOL</div>
+<h1>Split PDF Files Online</h1>
+<p>Extract specific pages from your PDF and save them as a separate document. Select individual pages or multiple page ranges in seconds.</p>
+</section>
 
-<p class="subtitle">
-Extract selected pages from your PDF and save them as a separate PDF document for free.
-</p>
+<section class="tool-card">
+
+<div class="tool-heading">
+<div class="tool-icon">✂️</div>
+<div>
+<h2>PDF Page Extractor</h2>
+<p>Upload a PDF and choose exactly which pages you need.</p>
+</div>
+</div>
 
 <label class="upload" for="pdfInput">
 <div class="upload-icon">📄</div>
 <h3>Select PDF File</h3>
-<p>Choose a PDF document from your device</p>
-<button type="button" class="primary">Choose PDF</button>
+<p>Choose a PDF document from your device.</p>
+<span class="primary choose-btn" style="display:inline-block">Choose PDF</span>
 <p>Maximum file size: 20 MB</p>
+<p>Your PDF is processed locally in your browser.</p>
 </label>
 
-<input type="file" id="pdfInput" accept="application/pdf,.pdf">
+<input type="file" id="pdfInput" class="file-input" accept="application/pdf,.pdf">
 
 <div class="file-info" id="fileInfo"></div>
 
@@ -197,41 +626,43 @@ Extract selected pages from your PDF and save them as a separate PDF document fo
 
 <h3>Select Pages to Extract</h3>
 
-<p>
-Enter the page numbers or page ranges you want to extract.
-</p>
+<p>Enter the page numbers or page ranges you want in your new PDF.</p>
 
-<label for="pageInput"><strong>Page numbers</strong></label>
+<label class="field-label" for="pageInput">Page numbers or ranges</label>
 
 <input
 type="text"
 id="pageInput"
+class="page-input"
 placeholder="Example: 1-3, 5, 8"
 autocomplete="off"
+spellcheck="false"
 >
 
 <p class="hint">
-Example: Enter 1-3, 5, 8 to extract pages 1, 2, 3, 5 and 8.
-Page numbers must be within the total number of pages.
+Example: Enter 1-3, 5, 8 to extract pages 1, 2, 3, 5 and 8. Page numbers must be within the total number of pages.
 </p>
 
-<button class="secondary" id="allPagesBtn">
-Select All Pages
-</button>
+<div class="page-actions">
+<button type="button" class="secondary" id="allPagesBtn">Select All Pages</button>
+<button type="button" class="secondary" id="clearPagesBtn">Clear Selection</button>
+</div>
 
-<button class="primary action-btn" id="splitBtn">
-Split PDF & Download
+<button type="button" class="primary action-btn" id="splitBtn">
+✂️ Split PDF & Download
 </button>
 
 </div>
 
-<div class="status" id="status"></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
 
-</div>
+</section>
 
 <section class="info">
 
 <h2>How to Split PDF Files Online</h2>
+
+<p>Extract the pages you need from a PDF document with these simple steps:</p>
 
 <ol>
 <li>Upload your PDF document.</li>
@@ -242,23 +673,18 @@ Split PDF & Download
 </ol>
 
 <h3>Free PDF Page Extractor</h3>
+<p>EasyTools makes it easy to extract selected pages from a PDF document. Choose individual pages or page ranges and create a separate PDF file without changing the original document.</p>
 
-<p>
-EasyTools makes it simple to extract selected pages from a PDF.
-Choose individual pages or page ranges and create a separate PDF file.
-</p>
+<h3>How Do Page Ranges Work?</h3>
+<p>You can enter individual page numbers and ranges separated by commas. For example, <strong>1-3, 5, 8</strong> extracts pages 1, 2, 3, 5 and 8. The extracted pages appear in the same order as your selection.</p>
 
-<h3>Are my PDF files uploaded?</h3>
-
-<p>
-Your PDF is processed locally in your browser. It is not sent to an EasyTools server.
-The PDF processing library is loaded from a third-party CDN.
-</p>
+<h3>Are My PDF Files Uploaded?</h3>
+<p>Your PDF is processed locally in your browser. It is not sent to an EasyTools server. The PDF processing library is loaded from a third-party CDN, so an internet connection is required to load the tool.</p>
 
 <h3>Frequently Asked Questions</h3>
 
 <h3>1. Is this PDF splitter free?</h3>
-<p>Yes, you can split PDF files for free using EasyTools.</p>
+<p>Yes. You can split PDF files for free using EasyTools.</p>
 
 <h3>2. Can I extract specific pages?</h3>
 <p>Yes. Enter individual page numbers or ranges such as 1-3, 5, 8.</p>
@@ -266,225 +692,389 @@ The PDF processing library is loaded from a third-party CDN.
 <h3>3. Can I extract multiple page ranges?</h3>
 <p>Yes. You can enter multiple page numbers and ranges separated by commas.</p>
 
-<h3>4. Do I need to install software?</h3>
-<p>No. This tool works directly in your browser.</p>
+<h3>4. Can I extract all pages?</h3>
+<p>Yes. Use the Select All Pages button to select the entire PDF document.</p>
 
+<h3>5. Do I need to install software?</h3>
+<p>No. This tool works directly in your browser. You do not need to install a separate PDF application.</p>
+
+<h3>6. Does splitting reduce PDF quality?</h3>
+<p>No. The tool copies the selected PDF pages into a new document instead of converting them into images. The original page content is preserved as supported by the PDF library.</p>
+
+<div class="tip-box">
+<strong>Privacy tip:</strong> Your PDF is processed in your browser. Avoid using shared or public devices for confidential documents, and close the page when you finish.
+</div>
+
+</section>
+
+<section class="cta">
+<h2>More Useful Tools, One Place</h2>
+<p>Explore EasyTools for free online calculators, PDF tools and other useful utilities.</p>
 </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All rights reserved.</p>
+<p>© 2027 EasyTools. All rights reserved.</p>
+<div>
 <a href="index.html">Home</a>
 <a href="about.html">About</a>
 <a href="privacy-policy.html">Privacy Policy</a>
 <a href="terms.html">Terms</a>
 <a href="contact.html">Contact</a>
+</div>
 </footer>
 
 <script>
+(function(){
+
+// THEME
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme){
+document.body.classList.toggle("dark",theme==="dark");
+themeToggle.textContent = theme==="dark" ? "☀️" : "🌙";
+}
+
+let savedTheme = "light";
+
+try{
+savedTheme = localStorage.getItem("easytools-theme") || "light";
+}catch(error){}
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click",function(){
+
+const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
+
+applyTheme(nextTheme);
+
+try{
+localStorage.setItem("easytools-theme",nextTheme);
+}catch(error){}
+
+});
+
+// ELEMENTS
 const pdfInput = document.getElementById("pdfInput");
 const fileInfo = document.getElementById("fileInfo");
 const extractSection = document.getElementById("extractSection");
 const pageInput = document.getElementById("pageInput");
 const splitBtn = document.getElementById("splitBtn");
 const statusBox = document.getElementById("status");
+const allPagesBtn = document.getElementById("allPagesBtn");
+const clearPagesBtn = document.getElementById("clearPagesBtn");
 
 let selectedFile = null;
 let totalPages = 0;
+let isProcessing = false;
+let loadRequest = 0;
 
+const MAX_SIZE = 20 * 1024 * 1024;
+
+// STATUS
 function showStatus(message,type=""){
- statusBox.textContent = message;
- statusBox.className = "status " + type;
- statusBox.style.display = "block";
+statusBox.textContent = message;
+statusBox.className = "status " + type;
+statusBox.style.display = "block";
 }
 
 function hideStatus(){
- statusBox.style.display = "none";
+statusBox.style.display = "none";
+statusBox.textContent = "";
 }
 
+// SIZE
 function formatSize(bytes){
- return (bytes/(1024*1024)).toFixed(2)+" MB";
+return (bytes / (1024 * 1024)).toFixed(2) + " MB";
 }
 
-pdfInput.addEventListener("change",async()=>{
- const file = pdfInput.files[0];
+// FILE UPLOAD
+pdfInput.addEventListener("change",async function(){
 
- selectedFile = null;
- totalPages = 0;
- extractSection.style.display = "none";
- fileInfo.style.display = "none";
- hideStatus();
+const file = this.files[0];
+const requestId = ++loadRequest;
 
- if(!file)return;
+selectedFile = null;
+totalPages = 0;
 
- const isPdf = file.type === "application/pdf" ||
-               file.name.toLowerCase().endsWith(".pdf");
+extractSection.style.display = "none";
+fileInfo.style.display = "none";
+hideStatus();
 
- if(!isPdf){
-  showStatus("Please select a valid PDF file.","error");
-  pdfInput.value = "";
-  return;
- }
+if(!file) return;
 
- if(file.size > 20*1024*1024){
-  showStatus("File size exceeds the 20 MB limit.","error");
-  pdfInput.value = "";
-  return;
- }
+const isPdf =
+file.type === "application/pdf" ||
+file.name.toLowerCase().endsWith(".pdf");
 
- if(typeof PDFLib === "undefined"){
-  showStatus("PDF library could not load. Please check your internet connection.","error");
-  return;
- }
+if(!isPdf){
+showStatus("Please select a valid PDF file.","error");
+this.value = "";
+return;
+}
 
- selectedFile = file;
- fileInfo.style.display = "block";
- fileInfo.textContent = "Reading PDF document...";
+if(file.size === 0){
+showStatus("The selected PDF file is empty. Please choose another file.","error");
+this.value = "";
+return;
+}
 
- try{
-  const bytes = await file.arrayBuffer();
-  const pdf = await PDFLib.PDFDocument.load(bytes);
-  totalPages = pdf.getPageCount();
+if(file.size > MAX_SIZE){
+showStatus("File size exceeds the 20 MB limit. Please choose a smaller PDF.","error");
+this.value = "";
+return;
+}
 
-  fileInfo.textContent =
-   "File: " + file.name +
-   " | Size: " + formatSize(file.size) +
-   " | Total pages: " + totalPages;
+if(typeof PDFLib === "undefined"){
+showStatus("PDF library could not load. Please check your internet connection and reload the page.","error");
+this.value = "";
+return;
+}
 
-  pageInput.value = "";
-  extractSection.style.display = "block";
+fileInfo.style.display = "block";
+fileInfo.textContent = "Reading PDF document...";
 
- }catch(error){
-  console.error(error);
-  selectedFile = null;
-  fileInfo.textContent = "Unable to read this PDF. It may be damaged or password-protected.";
-  showStatus("Could not open this PDF. Please select another file.","error");
- }
+try{
+
+const bytes = await file.arrayBuffer();
+
+const pdf = await PDFLib.PDFDocument.load(bytes);
+
+if(requestId !== loadRequest) return;
+
+totalPages = pdf.getPageCount();
+
+if(totalPages < 1){
+throw new Error("This PDF does not contain any pages.");
+}
+
+selectedFile = file;
+
+fileInfo.innerHTML = "";
+
+const fileName = document.createElement("div");
+fileName.innerHTML = "<strong>Selected PDF</strong>";
+
+const fileDetail = document.createElement("div");
+fileDetail.className = "file-detail";
+fileDetail.textContent =
+file.name + " · " + formatSize(file.size) + " · " + totalPages + " pages";
+
+fileInfo.appendChild(fileName);
+fileInfo.appendChild(fileDetail);
+
+pageInput.value = "";
+extractSection.style.display = "block";
+
+showStatus("PDF loaded successfully. Enter the pages you want to extract.","success");
+
+}catch(error){
+
+console.error(error);
+
+if(requestId !== loadRequest) return;
+
+selectedFile = null;
+totalPages = 0;
+
+fileInfo.textContent = "Unable to read this PDF. It may be damaged or password-protected.";
+
+showStatus("Could not open this PDF. Please select another file.","error");
+
+}
+
+this.value = "";
+
 });
 
-document.getElementById("allPagesBtn").addEventListener("click",()=>{
- if(totalPages > 0){
-  pageInput.value = "1-" + totalPages;
-  hideStatus();
- }
+// SELECT ALL
+allPagesBtn.addEventListener("click",function(){
+
+if(totalPages > 0){
+pageInput.value = "1-" + totalPages;
+hideStatus();
+}
+
 });
 
+// CLEAR PAGE SELECTION
+clearPagesBtn.addEventListener("click",function(){
+
+pageInput.value = "";
+hideStatus();
+pageInput.focus();
+
+});
+
+// PAGE PARSER
 function parsePages(input,maxPages){
- const parts = input.split(",");
- const pages = [];
- const seen = new Set();
 
- if(!input.trim())throw new Error("Please enter page numbers.");
+const parts = input.split(",");
+const pages = [];
+const seen = new Set();
 
- for(const part of parts){
-  const value = part.trim();
-
-  if(!value)throw new Error("Please check your page range.");
-
-  const match = value.match(/^(\d+)\s*(?:-\s*(\d+))?$/);
-
-  if(!match)throw new Error("Invalid format. Use a format like 1-3, 5, 8.");
-
-  const start = Number(match[1]);
-  const end = match[2] ? Number(match[2]) : start;
-
-  if(start < 1 || end < 1 || start > maxPages || end > maxPages){
-   throw new Error("Page numbers must be between 1 and " + maxPages + ".");
-  }
-
-  if(start > end){
-   throw new Error("Please enter page ranges in ascending order, such as 2-5.");
-  }
-
-  for(let page=start;page<=end;page++){
-   if(!seen.has(page)){
-    seen.add(page);
-    pages.push(page-1);
-   }
-  }
- }
-
- return pages;
+if(!input.trim()){
+throw new Error("Please enter the page numbers you want to extract.");
 }
 
-splitBtn.addEventListener("click",async()=>{
- if(!selectedFile || !totalPages){
-  showStatus("Please upload a PDF file first.","error");
-  return;
- }
+for(const part of parts){
 
- let pageIndices;
+const value = part.trim();
 
- try{
-  pageIndices = parsePages(pageInput.value,totalPages);
- }catch(error){
-  showStatus(error.message,"error");
-  return;
- }
+if(!value){
+throw new Error("Please check your page range. Empty entries are not allowed.");
+}
 
- if(!pageIndices.length){
-  showStatus("Please select at least one page.","error");
-  return;
- }
+const match = value.match(/^(\d+)\s*(?:-\s*(\d+))?$/);
 
- if(typeof PDFLib === "undefined"){
-  showStatus("PDF library is unavailable. Please refresh and try again.","error");
-  return;
- }
+if(!match){
+throw new Error("Invalid format. Use a format like 1-3, 5, 8.");
+}
 
- splitBtn.disabled = true;
- splitBtn.textContent = "Processing PDF...";
+const start = Number(match[1]);
+const end = match[2] ? Number(match[2]) : start;
 
- try{
-  showStatus("Extracting selected pages...");
+if(!Number.isSafeInteger(start) || !Number.isSafeInteger(end)){
+throw new Error("Please enter valid page numbers.");
+}
 
-  const bytes = await selectedFile.arrayBuffer();
-  const sourcePdf = await PDFLib.PDFDocument.load(bytes);
+if(start < 1 || end < 1 || start > maxPages || end > maxPages){
+throw new Error("Page numbers must be between 1 and " + maxPages + ".");
+}
 
-  const newPdf = await PDFLib.PDFDocument.create();
+if(start > end){
+throw new Error("Please enter page ranges in ascending order, such as 2-5.");
+}
 
-  const copiedPages = await newPdf.copyPages(sourcePdf,pageIndices);
+for(let page = start; page <= end; page++){
 
-  copiedPages.forEach(page=>{
-   newPdf.addPage(page);
-  });
+if(!seen.has(page)){
+seen.add(page);
+pages.push(page - 1);
+}
 
-  const pdfBytes = await newPdf.save();
+}
 
-  const blob = new Blob([pdfBytes],{
-   type:"application/pdf"
-  });
+}
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
+return pages;
 
-  link.href = url;
-  link.download = "easytools-split-pages.pdf";
+}
 
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+// SPLIT PDF
+splitBtn.addEventListener("click",async function(){
 
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+if(isProcessing) return;
 
-  showStatus(
-   "Success! Your PDF with " + pageIndices.length +
-   " selected page(s) has been downloaded.",
-   "success"
-  );
+if(!selectedFile || !totalPages){
+showStatus("Please upload a PDF file first.","error");
+return;
+}
 
- }catch(error){
-  console.error(error);
-  showStatus(
-   "Unable to split this PDF. It may be damaged, encrypted or unsupported.",
-   "error"
-  );
- }finally{
-  splitBtn.disabled = false;
-  splitBtn.textContent = "Split PDF & Download";
- }
+let pageIndices;
+
+try{
+pageIndices = parsePages(pageInput.value,totalPages);
+}catch(error){
+showStatus(error.message,"error");
+return;
+}
+
+if(!pageIndices.length){
+showStatus("Please select at least one page.","error");
+return;
+}
+
+if(typeof PDFLib === "undefined"){
+showStatus("PDF library is unavailable. Please refresh and try again.","error");
+return;
+}
+
+isProcessing = true;
+
+splitBtn.disabled = true;
+splitBtn.textContent = "Processing PDF...";
+
+allPagesBtn.disabled = true;
+clearPagesBtn.disabled = true;
+pdfInput.disabled = true;
+
+try{
+
+showStatus("Reading your PDF document...","");
+
+const bytes = await selectedFile.arrayBuffer();
+
+const sourcePdf = await PDFLib.PDFDocument.load(bytes);
+
+const newPdf = await PDFLib.PDFDocument.create();
+
+showStatus("Extracting " + pageIndices.length + " selected page(s)...","");
+
+const copiedPages = await newPdf.copyPages(
+sourcePdf,
+pageIndices
+);
+
+copiedPages.forEach(function(page){
+newPdf.addPage(page);
 });
+
+const pdfBytes = await newPdf.save();
+
+const blob = new Blob(
+[pdfBytes],
+{type:"application/pdf"}
+);
+
+const url = URL.createObjectURL(blob);
+
+const link = document.createElement("a");
+
+link.href = url;
+link.download = "easytools-split-pages.pdf";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+setTimeout(function(){
+URL.revokeObjectURL(url);
+},3000);
+
+showStatus(
+"Success! Your new PDF containing " + pageIndices.length +
+" selected page(s) has been downloaded.",
+"success"
+);
+
+}catch(error){
+
+console.error(error);
+
+showStatus(
+"Unable to split this PDF. It may be damaged, encrypted or unsupported. Please try another PDF.",
+"error"
+);
+
+}finally{
+
+isProcessing = false;
+
+splitBtn.disabled = false;
+splitBtn.textContent = "✂️ Split PDF & Download";
+
+allPagesBtn.disabled = false;
+clearPagesBtn.disabled = false;
+pdfInput.disabled = false;
+
+}
+
+});
+
+// INITIAL STATE
 </script>
 
 </body>
