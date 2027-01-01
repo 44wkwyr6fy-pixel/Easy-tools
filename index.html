@@ -856,6 +856,66 @@ footer p{font-size:12px;margin-bottom:13px}
   transition-duration:.01ms!important;
  }
 }
+
+/* MOBILE POLISH — touch targets, compact header and narrow screens */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,canvas,video{max-width:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+@media(max-width:650px){
+ header{min-height:50px;padding:5px 9px;gap:6px}
+ .logo{font-size:17px;gap:4px}
+ .logo-image{width:38px;height:38px;object-fit:contain}
+ nav{flex:1;justify-content:center;gap:5px;min-width:0}
+ nav a{width:36px;height:38px;min-width:36px;justify-content:center;border-radius:10px}
+ nav a span{font-size:17px}
+ .theme-toggle{flex-shrink:0}
+ .theme-toggle span{width:30px;height:30px}
+ .hero{width:100%;min-width:0;align-items:center}
+ .hero-content{min-width:0;max-width:100%}
+ .hero h1{overflow-wrap:anywhere}
+ .hero-actions a{min-height:38px}
+ .hero-shortcuts a{min-height:30px;display:inline-flex;align-items:center}
+ .trust-strip>div{min-width:0}
+ .trust-strip strong,.trust-strip small{overflow-wrap:anywhere}
+ .search-box{min-width:0}
+ .search-box input{min-width:0}
+ .search-box button{min-height:40px;flex-shrink:0}
+ .category-link{min-height:72px}
+ .tool-card{min-height:104px;justify-content:flex-start}
+ .tool-name{overflow-wrap:anywhere}
+ .footer-links a{display:inline-flex;align-items:center;min-height:36px;padding:4px}
+}
+@media(max-width:420px){
+ .hero{min-height:0;padding:20px 15px}
+ .hero-art{display:none}
+ .hero-content{width:100%}
+ .hero h1{font-size:clamp(25px,8vw,31px);max-width:100%}
+ .hero p{font-size:12px;max-width:100%}
+ .hero-tag{font-size:9px}
+ .hero-shortcuts{row-gap:6px}
+ .trust-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .trust-strip small{display:none}
+ .trust-strip strong{font-size:9px}
+ .search-box{padding-left:9px}
+ .search-symbol{font-size:19px}
+ .search-box input{font-size:12px;padding:8px 6px}
+ .search-box button{padding:8px 10px}
+ .section-heading h2{font-size:15px}
+ .tool-grid{gap:8px 3px}
+ .tool-card{min-height:98px}
+}
+@media(max-width:340px){
+ nav{gap:2px}
+ nav a{width:32px;min-width:32px}
+ .logo-image{width:34px;height:34px}
+ .logo{font-size:15px}
+ .theme-toggle span{width:26px;height:26px}
+ .category-list{gap:2px!important}
+ .category-link{font-size:8px!important}
+ .tool-name{font-size:9px}
+}
+
 </style>
 </head>
 
