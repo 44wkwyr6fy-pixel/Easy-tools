@@ -892,6 +892,7 @@ const downloadBtn = document.getElementById("downloadBtn");
 let selectedFile = null;
 let outputUrl = null;
 let isProcessing = false;
+let selectionId = 0;
 
 const MAX_SIZE = 20 * 1024 * 1024;
 const MAX_PAGES = 50;
@@ -948,6 +949,7 @@ pdfInput.addEventListener("change",async()=>{
 
 if(isProcessing)return;
 
+const currentSelection = ++selectionId;
 const file = pdfInput.files[0];
 
 selectedFile = null;
@@ -965,6 +967,12 @@ file.name.toLowerCase().endsWith(".pdf");
 
 if(!isPdf){
 showStatus("Please select a valid PDF file.","error");
+pdfInput.value = "";
+return;
+}
+
+if(file.size === 0){
+showStatus("The selected PDF file is empty. Please choose another file.","error");
 pdfInput.value = "";
 return;
 }
@@ -996,10 +1004,17 @@ data:new Uint8Array(bytes)
 
 const pages = pdf.numPages;
 
+if(currentSelection !== selectionId)return;
+
+if(!pages){
+throw new Error("This PDF does not contain any pages.");
+}
+
 if(pages > MAX_PAGES){
 throw new Error("This tool supports PDFs with up to 50 pages. Your PDF has "+pages+" pages.");
 }
 
+if(currentSelection !== selectionId)return;
 selectedFile = file;
 
 fileInfo.innerHTML =
@@ -1013,6 +1028,7 @@ options.style.display = "block";
 }catch(error){
 
 console.error(error);
+if(currentSelection !== selectionId)return;
 selectedFile = null;
 fileInfo.style.display = "none";
 targetBox.style.display = "none";
