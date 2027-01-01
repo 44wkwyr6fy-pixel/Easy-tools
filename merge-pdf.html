@@ -687,7 +687,7 @@ transition:none!important;
 Choose PDF Files
 </button>
 
-<p>Maximum 10 files · 20 MB per file</p>
+<p>Maximum 10 files · 20 MB per file · 100 MB total</p>
 <p>PDF files are processed locally in your browser.</p>
 </div>
 
@@ -759,7 +759,7 @@ Merge PDF Files
 <p>Your selected PDF documents are processed locally in your browser. They are not sent to an EasyTools server. The PDF processing library is loaded from a third-party CDN, so an internet connection is required to load the tool.</p>
 
 <h3>Is There a File Size Limit?</h3>
-<p>You can select up to 10 PDF documents. Each individual PDF file can be up to 20 MB. Very large or complex documents may take longer to process depending on your device.</p>
+<p>You can select up to 10 PDF documents. Each file can be up to 20 MB, and the combined size of all selected files cannot exceed 100 MB. Very large or complex documents may take longer to process depending on your device.</p>
 
 <h3>Frequently Asked Questions</h3>
 
@@ -767,7 +767,7 @@ Merge PDF Files
 <p>Yes. You can merge PDF files online for free using EasyTools.</p>
 
 <h3>2. How many PDF files can I merge?</h3>
-<p>You can merge up to 10 PDF files in one session. Each file must be 20 MB or smaller.</p>
+<p>You can merge up to 10 PDF files in one session. Each file must be 20 MB or smaller, and the combined size must not exceed 100 MB.</p>
 
 <h3>3. Can I change the order of PDF files?</h3>
 <p>Yes. Use the up and down arrow buttons beside each file to arrange the documents in your preferred order.</p>
@@ -853,6 +853,7 @@ let isMerging = false;
 
 const MAX_FILES = 10;
 const MAX_SIZE = 20 * 1024 * 1024;
+const MAX_TOTAL_SIZE = 100 * 1024 * 1024;
 
 // STATUS
 function showStatus(message,type){
@@ -1045,7 +1046,7 @@ continue;
 }
 
 if(file.size > MAX_SIZE){
-messages.push(file.name + " exceeds the 20 MB limit.");
+messages.push(file.name + " exceeds the 20 MB per-file limit.");
 continue;
 }
 
@@ -1057,6 +1058,15 @@ existing.lastModified === file.lastModified;
 });
 
 if(alreadyAdded){
+continue;
+}
+
+const currentTotal = selectedFiles.reduce(function(total, existing){
+return total + existing.size;
+}, 0);
+
+if(currentTotal + file.size > MAX_TOTAL_SIZE){
+messages.push(file.name + " would take the combined file size above 100 MB.");
 continue;
 }
 
@@ -1122,6 +1132,21 @@ addFiles(event.dataTransfer.files);
 
 });
 
+// FRIENDLY PDF ERROR MESSAGES
+function getMergeErrorMessage(error){
+const message = String(error && error.message ? error.message : error).toLowerCase();
+if(message.includes("encrypted") || message.includes("password")){
+return "One of the selected PDFs is password-protected or encrypted. Remove its password protection first, then try again.";
+}
+if(message.includes("invalid pdf") || message.includes("failed to parse") || message.includes("no pdf header") || message.includes("end of central directory")){
+return "One of the selected files is not a valid or readable PDF. Open the file on your device to check it, then select a valid PDF.";
+}
+if(message.includes("memory") || message.includes("out of memory")){
+return "Your device ran out of memory while merging these files. Try fewer or smaller PDFs.";
+}
+return "Unable to merge the selected PDFs. One file may be damaged, unsupported or password-protected. Try opening each PDF and then select the files again.";
+}
+
 // MERGE PDF
 mergeBtn.addEventListener("click",async function(){
 
@@ -1164,7 +1189,7 @@ showStatus(
 
 const bytes = await file.arrayBuffer();
 
-const sourcePdf = await PDFLib.PDFDocument.load(bytes);
+const sourcePdf = await PDFLib.PDFDocument.load(bytes, { updateMetadata:false });
 
 const pages = await mergedPdf.copyPages(
 sourcePdf,
@@ -1211,7 +1236,7 @@ block:"center"
 console.error(error);
 
 showStatus(
-"Unable to merge the selected PDFs. A file may be damaged, encrypted or password-protected. Please check your files and try again.",
+getMergeErrorMessage(error),
 "error"
 );
 
