@@ -10,7 +10,54 @@
 <main><div class="crumb"><a href="index.html">Home</a> › <a href="index.html#pdf-tools">PDF Tools</a> › Add Blank Page to PDF</div>
 <section class="hero"><span class="tag">FREE ONLINE PDF TOOL</span><h1>➕ Add Blank Page to PDF</h1><p>Insert a blank page at any position in your PDF. Your files are processed locally in your browser and are not uploaded to our server.</p></section>
 <section class="card"><h2>Select your PDF file</h2><label class="upload"><strong>📄 Choose a PDF file</strong><span>Tap to browse or select a file from your device</span><input id="file" type="file" accept="application/pdf,.pdf"></label><div class="file" id="fileInfo"></div><div class="field"><label for="position">Insert blank page before page number</label><input id="position" type="number" min="1" value="1"><small>Enter the page number where the blank page should appear. Use total pages + 1 to add it at the end.</small></div><button class="action" id="run" disabled>Add Blank Page to PDF</button><div class="status" id="status" role="status"></div></section>
-<section class="info"><h2>How to use this tool</h2><p>1. Select a PDF from your device. 2. Enter the settings. 3. Tap the button to process and download your new PDF. Processing happens locally in your browser.</p></section></main><footer>© 2027 EasyTools · <a href="privacy-policy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></footer>
+<section class="info"><h2>How to use this tool</h2><p>1. Select a PDF from your device. 2. Enter the settings. 3. Tap the button to process and download your new PDF. Processing happens locally in your browser.</p></section>
+<section class="info">
+<h2>What does an Add Blank Page to PDF tool do?</h2>
+<p>This free PDF tool lets you insert an empty page into an existing PDF document without rebuilding the document from scratch. Choose where the new page should appear, and EasyTools creates a new PDF with the blank page in that position. The original file on your device is not changed.</p>
+<h2>When should you add a blank PDF page?</h2>
+<p>You may need an empty page to add handwritten notes after printing, separate two sections, leave space for a signature, or make a document easier to organise. You can place the blank page near the beginning, between existing pages, or at the end of the document.</p>
+<h2>How to insert a blank page into a PDF</h2>
+<ol>
+<li>Tap <strong>Choose a PDF file</strong> and select a PDF from your device.</li>
+<li>Check the selected file name and size shown below the upload area.</li>
+<li>In the page position field, enter the page number before which the blank page should be inserted.</li>
+<li>To add a blank page at the end, enter one more than the current total number of pages.</li>
+<li>Tap <strong>Add Blank Page to PDF</strong> and wait for processing to finish.</li>
+<li>Download the new PDF using the automatic download or the fallback download link.</li>
+</ol>
+<h2>Examples of page positions</h2>
+<ul>
+<li><strong>Position 1:</strong> adds a blank page at the beginning of the PDF.</li>
+<li><strong>Position 3:</strong> adds a blank page before the existing third page.</li>
+<li><strong>Last page + 1:</strong> adds a blank page after all existing pages.</li>
+</ul>
+<h2>Tips for best results</h2>
+<ul>
+<li>Use a valid, readable PDF file. The current maximum supported file size is 20 MB.</li>
+<li>Enter a whole page number between 1 and the total page count plus 1.</li>
+<li>If the PDF is password-protected or damaged, try an unlocked or repaired copy.</li>
+<li>Keep the browser open until the new PDF has finished processing and downloading.</li>
+</ul>
+<h2>Privacy and file processing</h2>
+<p>Your selected PDF is processed locally in your browser using the PDF processing library. EasyTools does not upload the selected document to its own server for this operation. Your browser may still load the tool's required library from its external content delivery network. Do not use a shared device for confidential documents unless you trust that device.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I add a blank page at the beginning of a PDF?</h3>
+<p>Yes. Select your PDF and enter 1 as the page position. The new empty page will appear before the current first page.</p>
+<h3>Can I add a blank page between two PDF pages?</h3>
+<p>Yes. Enter the number of the page that should come after the blank page. For example, entering 4 inserts an empty page before the current fourth page.</p>
+<h3>How do I add a blank page at the end?</h3>
+<p>Enter the current total number of pages plus 1. For example, if your PDF has 8 pages, enter 9.</p>
+<h3>Will this change my original PDF?</h3>
+<p>No. The tool creates a separate processed PDF for download. Your original file remains on your device unchanged.</p>
+<h3>Is this Add Blank Page to PDF tool free?</h3>
+<p>Yes. You can use this browser-based tool without creating an account.</p>
+<h3>What if the PDF does not process?</h3>
+<p>Check that the file is a valid PDF and is no larger than 20 MB. If the processing library cannot load, check your internet connection and refresh the page.</p>
+<h2>Explore more PDF tools</h2>
+<p>Continue working with your document using <a href="merge-pdf.html">Merge PDF</a>, <a href="split-pdf.html">Split PDF</a>, <a href="compress-pdf.html">Compress PDF</a>, <a href="rotate-pdf.html">Rotate PDF</a>, or <a href="add-page-numbers-pdf.html">Add Page Numbers to PDF</a>.</p>
+</section>
+
+</main><footer>© 2027 EasyTools · <a href="privacy-policy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></footer>
 <script>
 const fileInput=document.getElementById('file'),run=document.getElementById('run'),statusBox=document.getElementById('status');let selected=null,activeDownloadUrl=null;
 document.getElementById('theme').addEventListener('click',()=>{document.body.classList.toggle('dark');document.getElementById('theme').textContent=document.body.classList.contains('dark')?'☀️':'🌙';});
