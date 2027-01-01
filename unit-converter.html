@@ -6,11 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Unit Converter - Length, Weight & Temperature | EasyTools</title>
-<meta name="description" content="Convert length, weight and temperature units instantly with our free online Unit Converter. Simple, fast and accurate conversions.">
+<meta name="description" content="Convert length, weight and temperature units instantly with our free online Unit Converter. Convert metres, kilometres, kilograms, pounds, Celsius, Fahrenheit and more.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/unit-converter.html">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 
-<!-- Google Analytics 4 - EasyTools -->
+<meta property="og:title" content="Unit Converter - EasyTools">
+<meta property="og:description" content="Convert length, weight and temperature units instantly with our free Unit Converter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://44wkwyr6fy-pixel.github.io/Easy-tools/unit-converter.html">
+
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -19,223 +26,755 @@ gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
+:root{
+--bg:#f5f7fc;
+--surface:#ffffff;
+--text:#151a30;
+--muted:#788198;
+--border:#e8ebf3;
+--soft:#f0f3fa;
+--accent:#3867f5;
+--accent2:#7657ee;
+--shadow:0 12px 35px rgba(30,50,100,.07);
+}
+
+[data-theme="dark"]{
+--bg:#080b12;
+--surface:#111621;
+--text:#f5f7ff;
+--muted:#9ba5b9;
+--border:#252e40;
+--soft:#1a2231;
+--accent:#8caaff;
+--accent2:#b09aff;
+--shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
 body{
-font-family:Arial,sans-serif;
-background:#f5f7fb;
-color:#172033;
-line-height:1.6;
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.65;
+transition:background .25s,color .25s;
 }
-header{
-background:white;
-padding:17px 5%;
-box-shadow:0 2px 12px rgba(0,0,0,.05);
+
+a{text-decoration:none;color:inherit}
+
+.header{
+position:sticky;
+top:0;
+z-index:100;
+padding:12px 16px;
+background:var(--bg);
+border-bottom:1px solid var(--border);
 }
+
 .header-inner{
 max-width:1050px;
 margin:auto;
 display:flex;
-justify-content:space-between;
 align-items:center;
+justify-content:space-between;
+gap:12px;
 }
-.logo{
-font-size:25px;
-font-weight:800;
-color:#2563eb;
-text-decoration:none;
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:24px;
+font-weight:900;
+color:var(--accent);
 }
+
+.brand img{
+width:48px;
+height:48px;
+object-fit:contain;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
 .home-link{
-text-decoration:none;
-color:#334155;
-font-weight:600;
+font-weight:700;
+font-size:14px;
+color:var(--text);
+padding:9px 15px;
+border:1px solid var(--border);
+border-radius:30px;
 }
+
+.theme-toggle{
+width:42px;
+height:42px;
+border:1px solid var(--border);
+border-radius:50%;
+background:var(--surface);
+color:var(--text);
+font-size:19px;
+cursor:pointer;
+}
+
 .container{
-max-width:850px;
-margin:35px auto;
-padding:0 16px;
+max-width:1050px;
+margin:30px auto 55px;
+padding:0 17px;
 }
-.intro{text-align:center;margin-bottom:25px}
-.intro h1{font-size:32px;margin-bottom:8px}
-.intro p{color:#64748b}
-.converter{
-background:white;
-padding:27px;
-border-radius:16px;
-box-shadow:0 5px 25px rgba(0,0,0,.06);
+
+.breadcrumb{
+font-size:13px;
+color:var(--muted);
+margin-bottom:18px;
 }
-.field{margin-bottom:18px}
+
+.breadcrumb a{color:var(--accent)}
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:38px 30px;
+border:1px solid var(--border);
+border-radius:25px;
+background:
+radial-gradient(circle at 90% 10%,rgba(118,87,238,.15),transparent 35%),
+radial-gradient(circle at 5% 90%,rgba(56,103,245,.12),transparent 35%),
+var(--surface);
+margin-bottom:25px;
+}
+
+.hero-tag{
+display:inline-block;
+background:var(--soft);
+color:var(--accent);
+padding:6px 13px;
+border-radius:30px;
+font-size:12px;
+font-weight:800;
+letter-spacing:.5px;
+margin-bottom:13px;
+}
+
+.hero h1{
+font-size:clamp(30px,5vw,44px);
+line-height:1.2;
+font-weight:900;
+margin-bottom:12px;
+background:linear-gradient(100deg,#3867f5,#7657ee);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hero p{
+max-width:680px;
+color:var(--muted);
+font-size:16px;
+}
+
+.calculator-card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:25px;
+padding:28px;
+box-shadow:var(--shadow);
+}
+
+.card-heading{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.tool-icon{
+width:62px;
+height:62px;
+flex-shrink:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:31px;
+border-radius:19px;
+background:linear-gradient(135deg,#e2efff,#eee5ff);
+}
+
+.card-heading h2{
+font-size:23px;
+font-weight:850;
+}
+
+.card-heading p{
+font-size:13px;
+color:var(--muted);
+}
+
+.field{
+margin-bottom:20px;
+}
+
 .field label{
 display:block;
-font-weight:700;
-margin-bottom:7px;
 font-size:14px;
+font-weight:750;
+margin-bottom:8px;
 }
-.field input,.field select{
+
+.field input,
+.field select{
 width:100%;
-padding:13px;
-border:1px solid #cbd5e1;
-border-radius:9px;
-font-size:16px;
-background:white;
+min-height:49px;
+padding:12px 14px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--soft);
+color:var(--text);
+font-size:15px;
 outline:none;
+transition:.2s;
 }
-.field input:focus,.field select:focus{
-border-color:#2563eb;
+
+.field input:focus,
+.field select:focus{
+border-color:var(--accent);
+box-shadow:0 0 0 3px rgba(56,103,245,.12);
 }
-.grid{
+
+.field select option{
+background:var(--surface);
+color:var(--text);
+}
+
+.hint{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-top:5px;
+}
+
+.unit-grid{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:15px;
 }
-.swap{
-display:block;
-margin:0 auto 18px;
-padding:10px 20px;
-border:1px solid #bfdbfe;
-border-radius:8px;
-background:#eff6ff;
-color:#2563eb;
-font-size:15px;
-font-weight:700;
-cursor:pointer;
+
+.swap-area{
+display:flex;
+justify-content:center;
+margin:0 0 20px;
 }
+
+.swap-btn{
+display:flex;
+align-items:center;
+gap:9px;
+padding:11px 21px;
+border:1px solid var(--border);
+border-radius:30px;
+background:var(--soft);
+color:var(--accent);
+font-size:14px;
+font-weight:800;
+cursor:pointer;
+transition:.2s;
+}
+
+.swap-btn:hover{
+background:var(--accent);
+color:white;
+transform:translateY(-2px);
+}
+
 .result{
 margin-top:22px;
-padding:20px;
-border-radius:12px;
-background:#eff6ff;
-border:1px solid #bfdbfe;
+padding:25px 18px;
+border-radius:18px;
+background:var(--soft);
+border:1px solid var(--border);
 text-align:center;
 }
-.result h2{font-size:18px;color:#1e40af}
+
+.result-label{
+font-size:13px;
+font-weight:700;
+color:var(--muted);
+}
+
+.result h2{
+font-size:20px;
+margin-top:5px;
+}
+
 .result-number{
-font-size:32px;
-font-weight:800;
-color:#2563eb;
-margin-top:8px;
+font-size:clamp(28px,6vw,43px);
+font-weight:900;
+margin:12px 0;
+overflow-wrap:anywhere;
+background:linear-gradient(100deg,#3867f5,#7657ee);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.result small{
+color:var(--muted);
+font-size:13px;
+}
+
+.copy-btn{
+margin-top:16px;
+padding:10px 20px;
+border:1px solid var(--border);
+border-radius:30px;
+background:var(--surface);
+color:var(--accent);
+font-size:13px;
+font-weight:750;
+cursor:pointer;
+}
+
+.copy-btn:hover{
+background:var(--accent);
+color:white;
+}
+
+.error{
+display:none;
+margin-top:15px;
+padding:12px 15px;
+border-radius:11px;
+background:#fff0f0;
+color:#c62828;
+font-size:13px;
+font-weight:600;
+}
+
+[data-theme="dark"] .error{
+background:#351d25;
+color:#ffaaaa;
+}
+
+.info-card{
+margin-top:25px;
+padding:28px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:22px;
+box-shadow:var(--shadow);
+}
+
+.info-card h2{
+font-size:22px;
+margin:25px 0 10px;
+}
+
+.info-card h2:first-child{margin-top:0}
+
+.info-card h3{
+font-size:17px;
+margin:18px 0 8px;
+}
+
+.info-card p,
+.info-card li{
+font-size:14px;
+color:var(--muted);
+margin-bottom:10px;
+}
+
+.info-card ul,
+.info-card ol{padding-left:22px}
+
+.formula{
+padding:16px;
+margin:13px 0;
+border-radius:12px;
+background:var(--soft);
+border:1px solid var(--border);
+font-size:14px;
+font-weight:700;
+color:var(--accent);
 overflow-wrap:anywhere;
 }
-.result small{color:#64748b}
-.info{
-background:white;
+
+.example-table{
+width:100%;
+border-collapse:collapse;
+margin:15px 0;
+font-size:13px;
+}
+
+.example-table th,
+.example-table td{
+padding:12px;
+border:1px solid var(--border);
+text-align:left;
+}
+
+.example-table th{
+background:var(--soft);
+color:var(--text);
+}
+
+.example-table td{color:var(--muted)}
+
+.faq-item{
+padding:16px 0;
+border-bottom:1px solid var(--border);
+}
+
+.faq-item:last-child{border-bottom:0}
+
+.faq-item h3{
+font-size:15px;
+margin:0 0 7px;
+}
+
+.faq-item p{margin:0}
+
+.cta{
 margin-top:25px;
-padding:25px;
-border-radius:14px;
-}
-.info h2{font-size:21px;margin-bottom:12px}
-.info p,.info li{color:#475569;margin-bottom:10px}
-.info ul{padding-left:20px}
-footer{
+padding:27px;
+border-radius:22px;
+background:linear-gradient(110deg,#3867f5,#7657ee);
+color:white;
 text-align:center;
-padding:30px 15px;
-color:#64748b;
-font-size:14px;
 }
-footer a{color:#2563eb;text-decoration:none}
+
+.cta h2{
+font-size:23px;
+margin-bottom:7px;
+}
+
+.cta p{
+font-size:14px;
+opacity:.9;
+margin-bottom:16px;
+}
+
+.cta a{
+display:inline-block;
+padding:11px 21px;
+background:white;
+color:#365ee7;
+border-radius:30px;
+font-weight:800;
+font-size:13px;
+}
+
+footer{
+padding:30px 16px;
+text-align:center;
+color:var(--muted);
+font-size:13px;
+border-top:1px solid var(--border);
+}
+
+.footer-links{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px 18px;
+margin-top:12px;
+}
+
+.footer-links a{color:var(--accent)}
+
 @media(max-width:600px){
-.grid{grid-template-columns:1fr}
-.intro h1{font-size:26px}
-.converter{padding:20px}
-.result-number{font-size:27px}
+.header{padding:9px 12px}
+.brand{font-size:21px}
+.brand img{width:41px;height:41px}
+.header-right{gap:7px}
+.home-link{padding:8px 12px;font-size:13px}
+.theme-toggle{width:38px;height:38px}
+.container{margin:20px auto 40px;padding:0 13px}
+.hero{padding:27px 20px;border-radius:20px}
+.hero p{font-size:14px}
+.calculator-card{padding:20px;border-radius:20px}
+.card-heading h2{font-size:20px}
+.tool-icon{width:53px;height:53px;font-size:26px}
+.unit-grid{grid-template-columns:1fr;gap:0}
+.result{padding:20px 13px}
+.info-card{padding:21px;border-radius:19px}
+.example-table{font-size:12px}
+.example-table th,.example-table td{padding:9px 7px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<header class="header">
 <div class="header-inner">
-<a class="logo" href="index.html">EasyTools</a>
-<a class="home-link" href="index.html">Home</a>
+
+<a class="brand" href="index.html">
+<img src="logo.svg" alt="EasyTools Logo">
+<span>EasyTools</span>
+</a>
+
+<div class="header-right">
+<a href="index.html" class="home-link">Home</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+</div>
+
 </div>
 </header>
 
 <main class="container">
 
-<div class="intro">
-<h1>Unit Converter</h1>
-<p>Convert length, weight and temperature units instantly.</p>
+<div class="breadcrumb">
+<a href="index.html">Home</a> / Conversion Tools / Unit Converter
 </div>
 
-<section class="converter">
+<section class="hero">
+<span class="hero-tag">FREE ONLINE CONVERSION TOOL</span>
+<h1>Unit Converter</h1>
+<p>Convert measurements between different units instantly. Easily convert length, weight and temperature with accurate results and a simple, user-friendly interface.</p>
+</section>
+
+<section class="calculator-card">
+
+<div class="card-heading">
+<div class="tool-icon">📏</div>
+<div>
+<h2>Convert Your Units</h2>
+<p>Choose a category, enter a value and get an instant result.</p>
+</div>
+</div>
 
 <div class="field">
-<label for="category">Select Conversion Category</label>
-<select id="category" onchange="updateUnits()">
-<option value="length">Length</option>
-<option value="weight">Weight</option>
-<option value="temperature">Temperature</option>
+<label for="category">Conversion Category</label>
+<select id="category">
+<option value="length">📏 Length</option>
+<option value="weight">⚖️ Weight</option>
+<option value="temperature">🌡️ Temperature</option>
 </select>
+<span class="hint">Select the type of measurement you want to convert.</span>
 </div>
 
 <div class="field">
 <label for="amount">Enter Value</label>
-<input type="number" id="amount" placeholder="Enter a number" step="any" oninput="convert()">
+<input type="number" id="amount" placeholder="Enter a number" step="any">
+<span class="hint">You can enter whole numbers or decimal values.</span>
 </div>
 
-<div class="grid">
+<div class="unit-grid">
 
 <div class="field">
 <label for="fromUnit">From</label>
-<select id="fromUnit" onchange="convert()"></select>
+<select id="fromUnit"></select>
 </div>
 
 <div class="field">
 <label for="toUnit">To</label>
-<select id="toUnit" onchange="convert()"></select>
+<select id="toUnit"></select>
 </div>
 
 </div>
 
-<button class="swap" onclick="swapUnits()">⇄ Swap Units</button>
+<div class="swap-area">
+<button class="swap-btn" id="swapBtn" type="button">
+<span>⇄</span> Swap Units
+</button>
+</div>
 
-<div class="result">
-<h2>Conversion Result</h2>
+<div class="error" id="error" role="alert"></div>
+
+<div class="result" aria-live="polite">
+<span class="result-label">CONVERSION RESULT</span>
+<h2>Your Converted Value</h2>
 <div class="result-number" id="result">0</div>
 <small id="formula">Enter a value to convert.</small>
+<br>
+<button class="copy-btn" id="copyBtn" type="button">📋 Copy Result</button>
 </div>
 
 </section>
 
-<section class="info">
+<section class="info-card">
 
 <h2>What Is a Unit Converter?</h2>
-<p>A unit converter helps you convert measurements from one unit to another quickly and accurately.</p>
 
-<h2>Supported Conversions</h2>
+<p>A unit converter is an online tool that helps you change a measurement from one unit to another. It makes everyday calculations easier by converting measurements quickly without manual calculations.</p>
+
+<h2>Supported Conversion Categories</h2>
+
+<h3>📏 Length Conversion</h3>
+<p>Convert distances and measurements between metric and imperial units.</p>
 <ul>
-<li><strong>Length:</strong> Millimetres, centimetres, metres, kilometres, inches, feet, yards and miles.</li>
-<li><strong>Weight:</strong> Milligrams, grams, kilograms, pounds and ounces.</li>
-<li><strong>Temperature:</strong> Celsius, Fahrenheit and Kelvin.</li>
+<li>Millimetres (mm)</li>
+<li>Centimetres (cm)</li>
+<li>Metres (m)</li>
+<li>Kilometres (km)</li>
+<li>Inches (in)</li>
+<li>Feet (ft)</li>
+<li>Yards (yd)</li>
+<li>Miles (mi)</li>
 </ul>
 
-<h2>How to Use This Tool</h2>
+<h3>⚖️ Weight Conversion</h3>
+<p>Convert weight and mass measurements between commonly used units.</p>
 <ul>
-<li>Select a conversion category.</li>
+<li>Milligrams (mg)</li>
+<li>Grams (g)</li>
+<li>Kilograms (kg)</li>
+<li>Pounds (lb)</li>
+<li>Ounces (oz)</li>
+</ul>
+
+<h3>🌡️ Temperature Conversion</h3>
+<p>Convert temperature measurements between Celsius, Fahrenheit and Kelvin.</p>
+<ul>
+<li>Celsius (°C)</li>
+<li>Fahrenheit (°F)</li>
+<li>Kelvin (K)</li>
+</ul>
+
+<h2>How to Use This Unit Converter</h2>
+
+<ol>
+<li>Select the conversion category: Length, Weight or Temperature.</li>
 <li>Enter the value you want to convert.</li>
-<li>Select the original and target units.</li>
-<li>See your result instantly.</li>
-</ul>
+<li>Select your original unit in the From dropdown.</li>
+<li>Select the target unit in the To dropdown.</li>
+<li>View the converted result instantly.</li>
+<li>Use Swap Units to reverse the conversion.</li>
+</ol>
+
+<h2>Common Unit Conversion Examples</h2>
+
+<table class="example-table">
+<thead>
+<tr>
+<th>Conversion</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1 Kilometre</td><td>1,000 Metres</td></tr>
+<tr><td>1 Metre</td><td>100 Centimetres</td></tr>
+<tr><td>1 Inch</td><td>2.54 Centimetres</td></tr>
+<tr><td>1 Kilogram</td><td>1,000 Grams</td></tr>
+<tr><td>1 Pound</td><td>453.59237 Grams</td></tr>
+<tr><td>0°C</td><td>32°F</td></tr>
+<tr><td>100°C</td><td>212°F</td></tr>
+</tbody>
+</table>
+
+<h2>How Are Units Converted?</h2>
+
+<p>Length and weight conversions use standard conversion factors. Temperature conversions use mathematical formulas because the scales have different zero points.</p>
+
+<div class="formula">
+Length / Weight: Converted Value = Original Value × From Factor ÷ To Factor
+</div>
+
+<div class="formula">
+Celsius to Fahrenheit: (°C × 9/5) + 32
+</div>
+
+<div class="formula">
+Fahrenheit to Celsius: (°F − 32) × 5/9
+</div>
+
+<div class="formula">
+Celsius to Kelvin: °C + 273.15
+</div>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<h3>1. Is this Unit Converter free?</h3>
+<p>Yes. EasyTools provides this unit conversion tool free to use without registration.</p>
+</div>
+
+<div class="faq-item">
+<h3>2. Which units can I convert?</h3>
+<p>You can convert length, weight and temperature units, including metres, kilometres, kilograms, pounds, Celsius, Fahrenheit and Kelvin.</p>
+</div>
+
+<div class="faq-item">
+<h3>3. Can I convert kilometres to miles?</h3>
+<p>Yes. Select Length, choose Kilometre as the original unit and Mile as the target unit.</p>
+</div>
+
+<div class="faq-item">
+<h3>4. Can I convert kilograms to pounds?</h3>
+<p>Yes. Select Weight, choose Kilogram in the From field and Pound in the To field.</p>
+</div>
+
+<div class="faq-item">
+<h3>5. Does the converter work on mobile devices?</h3>
+<p>Yes. The converter is designed to work on mobile phones, tablets and desktop computers.</p>
+</div>
+
+<div class="faq-item">
+<h3>6. Are conversions performed online or in my browser?</h3>
+<p>All calculations are performed directly in your browser. Your entered values are not uploaded to our server.</p>
+</div>
 
 <h2>Privacy</h2>
-<p>All conversions are performed directly in your browser. Your entered values are not uploaded to our server.</p>
 
+<p>Your conversion calculations happen locally in your browser. This tool does not require an account or upload your entered measurement values to a server.</p>
+
+</section>
+
+<section class="cta">
+<h2>Explore More Free Tools</h2>
+<p>Discover useful calculators and online tools on EasyTools.</p>
+<a href="index.html">Explore EasyTools →</a>
 </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All Rights Reserved.</p>
-<p>
-<a href="about.html">About</a> |
-<a href="contact.html">Contact</a> |
-<a href="privacy-policy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a>
-</p>
+<p>© 2027 EasyTools. All Rights Reserved.</p>
+
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+</div>
 </footer>
 
 <script>
 
+// Theme management
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme){
+document.documentElement.setAttribute("data-theme",theme);
+themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+
+document.querySelector('meta[name="theme-color"]').setAttribute(
+"content",theme === "dark" ? "#080b12" : "#f5f7fc"
+);
+}
+
+const savedTheme = localStorage.getItem("easytools-theme") || "light";
+setTheme(savedTheme);
+
+themeToggle.addEventListener("click",function(){
+const currentTheme = document.documentElement.getAttribute("data-theme");
+const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+setTheme(newTheme);
+localStorage.setItem("easytools-theme",newTheme);
+});
+
+// Unit conversion data
 const units = {
 
 length:{
@@ -265,16 +804,26 @@ temperature:{
 
 };
 
+const category = document.getElementById("category");
+const amountInput = document.getElementById("amount");
+const fromUnit = document.getElementById("fromUnit");
+const toUnit = document.getElementById("toUnit");
+const result = document.getElementById("result");
+const formula = document.getElementById("formula");
+const error = document.getElementById("error");
+const copyBtn = document.getElementById("copyBtn");
+
+let lastResult = "";
+
+// Populate unit dropdowns
 function updateUnits(){
 
-const category = document.getElementById("category").value;
-const from = document.getElementById("fromUnit");
-const to = document.getElementById("toUnit");
+const selectedCategory = category.value;
 
-from.innerHTML="";
-to.innerHTML="";
+fromUnit.innerHTML="";
+toUnit.innerHTML="";
 
-Object.keys(units[category]).forEach((unit,index)=>{
+Object.keys(units[selectedCategory]).forEach((unit)=>{
 
 const option1 = document.createElement("option");
 option1.value=unit;
@@ -284,44 +833,61 @@ const option2 = document.createElement("option");
 option2.value=unit;
 option2.textContent=unit;
 
-from.appendChild(option1);
-to.appendChild(option2);
+fromUnit.appendChild(option1);
+toUnit.appendChild(option2);
 
 });
 
-if(category==="length"){
-to.selectedIndex=2;
-}else if(category==="weight"){
-to.selectedIndex=2;
+if(selectedCategory==="length"){
+toUnit.selectedIndex=2;
+}else if(selectedCategory==="weight"){
+toUnit.selectedIndex=2;
 }else{
-to.selectedIndex=1;
+toUnit.selectedIndex=1;
 }
 
 convert();
 
 }
 
+// Format result
+function formatNumber(number){
+
+return Number(number.toPrecision(10)).toLocaleString("en-US",{
+maximumFractionDigits:8
+});
+
+}
+
+// Convert values
 function convert(){
 
-const amount = Number(document.getElementById("amount").value);
-const category = document.getElementById("category").value;
-const from = document.getElementById("fromUnit").value;
-const to = document.getElementById("toUnit").value;
+error.style.display="none";
 
-if(document.getElementById("amount").value.trim()===""){
-document.getElementById("result").textContent="0";
-document.getElementById("formula").textContent="Enter a value to convert.";
+const rawValue=amountInput.value.trim();
+const selectedCategory=category.value;
+const from=fromUnit.value;
+const to=toUnit.value;
+
+if(rawValue===""){
+result.textContent="0";
+formula.textContent="Enter a value to convert.";
+lastResult="";
 return;
 }
 
+const amount=Number(rawValue);
+
 if(!Number.isFinite(amount)){
-document.getElementById("result").textContent="Invalid value";
+result.textContent="Invalid value";
+formula.textContent="Please enter a valid number.";
+lastResult="";
 return;
 }
 
 let answer;
 
-if(category==="temperature"){
+if(selectedCategory==="temperature"){
 
 let celsius;
 
@@ -343,39 +909,68 @@ answer=celsius+273.15;
 
 }else{
 
-const baseValue=amount*units[category][from];
-answer=baseValue/units[category][to];
+const baseValue=amount*units[selectedCategory][from];
+answer=baseValue/units[selectedCategory][to];
 
 }
 
 if(!Number.isFinite(answer)){
-document.getElementById("result").textContent="Invalid conversion";
+result.textContent="Invalid conversion";
+formula.textContent="Please check your selected units.";
+lastResult="";
 return;
 }
 
-const formatted=Number(answer.toPrecision(10)).toLocaleString("en-US",{
-maximumFractionDigits:8
-});
+const formatted=formatNumber(answer);
 
-document.getElementById("result").textContent=formatted+" "+to;
-document.getElementById("formula").textContent=
+result.textContent=formatted+" "+to;
+
+formula.textContent=
 amount+" "+from+" = "+formatted+" "+to;
+
+lastResult=formatted+" "+to;
 
 }
 
-function swapUnits(){
+// Swap units
+document.getElementById("swapBtn").addEventListener("click",function(){
 
-const from=document.getElementById("fromUnit");
-const to=document.getElementById("toUnit");
+const oldFrom=fromUnit.value;
 
-const oldFrom=from.value;
-from.value=to.value;
-to.value=oldFrom;
+fromUnit.value=toUnit.value;
+toUnit.value=oldFrom;
 
 convert();
 
+});
+
+// Copy result
+copyBtn.addEventListener("click",async function(){
+
+if(!lastResult){
+return;
 }
 
+try{
+await navigator.clipboard.writeText(lastResult);
+copyBtn.textContent="✓ Copied!";
+}catch(e){
+copyBtn.textContent="Copy not available";
+}
+
+setTimeout(()=>{
+copyBtn.textContent="📋 Copy Result";
+},1800);
+
+});
+
+// Event listeners
+category.addEventListener("change",updateUnits);
+amountInput.addEventListener("input",convert);
+fromUnit.addEventListener("change",convert);
+toUnit.addEventListener("change",convert);
+
+// Initial setup
 updateUnits();
 
 </script>
