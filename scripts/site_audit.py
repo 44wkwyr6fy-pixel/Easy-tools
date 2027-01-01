@@ -15,6 +15,10 @@ class PageAudit(HTMLParser):
         self.title_seen = False
         self.in_title = False
         self.viewport_seen = False
+        self.description_seen = False
+        self.canonical_seen = False
+        self.h1_count = 0
+        self.noindex = False
         self.references = []
         self.inline_scripts = []
         self.in_script = False
@@ -25,8 +29,18 @@ class PageAudit(HTMLParser):
         attrs = dict(attrs)
         if tag == "title":
             self.in_title = True
-        if tag == "meta" and attrs.get("name", "").lower() == "viewport":
-            self.viewport_seen = True
+        if tag == "meta":
+            name = attrs.get("name", "").lower()
+            if name == "viewport":
+                self.viewport_seen = True
+            elif name == "description" and attrs.get("content", "").strip():
+                self.description_seen = True
+            elif name == "robots" and "noindex" in attrs.get("content", "").lower():
+                self.noindex = True
+        if tag == "link" and attrs.get("rel", "").lower() == "canonical" and attrs.get("href", "").strip():
+            self.canonical_seen = True
+        if tag == "h1":
+            self.h1_count += 1
         if tag == "script":
             self.in_script = True
             self.current_script = []
@@ -94,6 +108,13 @@ def main():
             errors.append(f"{rel}: missing or empty <title>")
         if not parser.viewport_seen:
             errors.append(f"{rel}: missing responsive viewport meta")
+        if not parser.noindex:
+            if not parser.description_seen:
+                errors.append(f"{rel}: missing meta description")
+            if not parser.canonical_seen:
+                errors.append(f"{rel}: missing canonical URL")
+            if parser.h1_count != 1:
+                errors.append(f"{rel}: expected exactly one H1, found {parser.h1_count}")
         for script in parser.inline_scripts:
             checked_scripts += 1
             with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as temp:
@@ -112,11 +133,11 @@ def main():
             if not target.exists():
                 errors.append(f"{rel}: broken local reference '{reference}'")
 
-    print(f"Audited {len(pages)} HTML pages, {checked_refs} local references, and {checked_scripts} inline JavaScript blocks.")
+    print(f"Audited {len(pages)} HTML pages, {checked_refs} local references, and {checked_scripts} inline JavaScript blocks; checked SEO descriptions, canonicals, and H1 structure on indexable pages.")
     if errors:
         print("\n".join(f"ERROR: {item}" for item in errors))
         return 1
-    print("PASS: titles, viewport metadata, local references, and inline JavaScript syntax are valid.")
+    print("PASS: titles, viewport metadata, indexable-page SEO metadata, local references, and inline JavaScript syntax are valid.")
     return 0
 
 if __name__ == "__main__":
