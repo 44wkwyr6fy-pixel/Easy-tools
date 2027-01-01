@@ -5,12 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Character Counter - Count Characters Online | EasyTools</title>
-<meta name="description" content="Free online Character Counter to count characters, letters, numbers, spaces, words and lines instantly.">
+<title>Character Counter - Count Characters, Letters & Words | EasyTools</title>
+<meta name="description" content="Free online Character Counter to count characters, letters, numbers, spaces, words and lines instantly. Fast, accurate and private text counting.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/character-counter.html">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 
-<!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -20,221 +21,514 @@ gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
+:root{
+--bg:#f5f7fc;
+--surface:#ffffff;
+--text:#151a30;
+--muted:#788198;
+--border:#e8ebf3;
+--soft:#f0f3fa;
+--accent:#3867f5;
+--accent2:#7657ee;
+--shadow:0 12px 35px rgba(28,45,90,.07);
+}
+[data-theme="dark"]{
+--bg:#080b12;
+--surface:#111621;
+--text:#f5f7ff;
+--muted:#9ba5b9;
+--border:#252e40;
+--soft:#1a2231;
+--accent:#8caaff;
+--accent2:#b09aff;
+--shadow:0 12px 35px rgba(0,0,0,.2);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
-header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
-header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
-.container{max-width:850px;margin:30px auto;padding:0 16px}
-.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
-h1{font-size:27px;margin-bottom:10px}
-.intro{color:#64748b;margin-bottom:20px}
-textarea{width:100%;min-height:230px;padding:16px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;line-height:1.6;resize:vertical;font-family:Arial,sans-serif}
-textarea:focus{outline:2px solid #93c5fd;border-color:#1769e0}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-button{flex:1;min-width:120px;padding:12px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:15px;font-weight:bold;cursor:pointer}
-button:hover{background:#1055bd}
-button.secondary{background:#64748b}
-button.secondary:hover{background:#475569}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.stat{background:#eff6ff;padding:17px 10px;border-radius:10px;text-align:center}
-.stat strong{display:block;font-size:25px;color:#1455b8}
-.stat span{font-size:13px;color:#475569}
-section{background:white;padding:22px;border-radius:13px;margin-top:20px}
-section h2{font-size:21px;margin-bottom:10px}
-section p,section li{color:#475569;margin-bottom:9px}
-section ul{padding-left:20px}
-footer{text-align:center;padding:25px 15px;color:#64748b}
-footer a{color:#1769e0;text-decoration:none;margin:0 7px}
-@media(max-width:550px){
-.card{padding:18px}
-h1{font-size:23px}
-.stats{grid-template-columns:repeat(2,1fr)}
-.actions button{min-width:100%}
+html{scroll-behavior:smooth}
+body{
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.65;
+transition:background .25s,color .25s;
+}
+a{color:inherit;text-decoration:none}
+button,textarea{font:inherit}
+.site-header{
+position:sticky;top:0;z-index:50;
+padding:12px 16px;
+background:var(--bg);
+border-bottom:1px solid var(--border);
+}
+.nav{
+max-width:1100px;margin:auto;
+display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.7px}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand span{background:linear-gradient(110deg,#3867f5,#7657ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:14px;font-weight:650;color:var(--muted)}
+.nav-links a:hover{color:var(--accent)}
+.theme-toggle{
+width:42px;height:42px;border:1px solid var(--border);
+border-radius:13px;background:var(--surface);color:var(--text);
+cursor:pointer;font-size:19px;display:grid;place-items:center;
+}
+.container{max-width:1050px;margin:30px auto 65px;padding:0 18px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:17px}
+.breadcrumb a:hover{color:var(--accent)}
+.hero{
+position:relative;overflow:hidden;
+padding:34px 32px;border:1px solid var(--border);
+border-radius:27px;
+background:
+radial-gradient(circle at 90% 5%,rgba(118,87,238,.13),transparent 32%),
+radial-gradient(circle at 5% 100%,rgba(56,103,245,.10),transparent 35%),
+var(--surface);
+box-shadow:var(--shadow);
+margin-bottom:23px;
+}
+.hero-tag{
+display:inline-flex;align-items:center;gap:7px;
+padding:6px 12px;border-radius:30px;
+background:var(--soft);color:var(--accent);
+font-size:12px;font-weight:800;letter-spacing:.5px;
+text-transform:uppercase;
+}
+.hero h1{
+font-size:clamp(29px,5vw,43px);
+line-height:1.18;letter-spacing:-1.5px;
+margin:17px 0 12px;font-weight:850;
+}
+.gradient-text{
+background:linear-gradient(110deg,#3867f5,#7657ee);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:690px;color:var(--muted);font-size:16px}
+.tool-card{
+background:var(--surface);border:1px solid var(--border);
+border-radius:25px;padding:27px;box-shadow:var(--shadow);
+}
+.tool-heading{display:flex;align-items:center;gap:13px;margin-bottom:19px}
+.tool-icon{
+width:52px;height:52px;flex-shrink:0;border-radius:17px;
+display:grid;place-items:center;font-size:26px;
+background:linear-gradient(145deg,#e4edff,#eee7ff);
+}
+.tool-heading h2{font-size:21px;letter-spacing:-.4px}
+.tool-heading p{font-size:13px;color:var(--muted)}
+textarea{
+width:100%;min-height:245px;resize:vertical;
+padding:18px;border:1px solid var(--border);
+border-radius:17px;background:var(--bg);color:var(--text);
+font-size:16px;line-height:1.7;outline:none;
+transition:border .2s,box-shadow .2s;
+}
+textarea::placeholder{color:var(--muted)}
+textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(56,103,245,.12)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.btn{
+border:0;border-radius:12px;padding:12px 19px;
+font-size:14px;font-weight:750;cursor:pointer;
+transition:transform .2s,opacity .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(110deg,#3867f5,#7657ee);color:#fff}
+.btn-secondary{background:var(--soft);color:var(--text);border:1px solid var(--border)}
+.status{
+display:none;margin-top:13px;padding:11px 14px;
+border-radius:11px;background:var(--soft);
+color:var(--muted);font-size:13px;
+}
+.status.show{display:block}
+.stats-title{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;margin:27px 0 13px;
+}
+.stats-title h3{font-size:17px}
+.stats-title span{font-size:12px;color:var(--muted)}
+.stats{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+}
+.stat{
+padding:18px 12px;text-align:center;
+border:1px solid var(--border);border-radius:16px;
+background:var(--soft);min-width:0;
+}
+.stat strong{
+display:block;font-size:clamp(22px,3vw,28px);
+line-height:1.25;font-weight:850;color:var(--accent);
+overflow-wrap:anywhere;
+}
+.stat span{display:block;font-size:12px;color:var(--muted);margin-top:5px;font-weight:650}
+.content-card{
+margin-top:20px;padding:25px 27px;
+background:var(--surface);border:1px solid var(--border);
+border-radius:21px;box-shadow:var(--shadow);
+}
+.content-card h2{font-size:21px;letter-spacing:-.4px;margin-bottom:12px}
+.content-card h3{font-size:16px;margin:18px 0 5px}
+.content-card p,.content-card li{color:var(--muted);font-size:14px;margin-bottom:9px}
+.content-card ul{padding-left:21px}
+.content-card li::marker{color:var(--accent)}
+.faq-item{padding:13px 0;border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:0;padding-bottom:0}
+.faq-item h3{margin:0 0 5px}
+.faq-item p{margin:0}
+.cta{
+margin-top:22px;padding:27px;border-radius:22px;
+background:linear-gradient(115deg,#3867f5,#7657ee);
+color:white;display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.cta h2{font-size:21px;margin-bottom:5px}
+.cta p{font-size:13px;opacity:.88}
+.cta a{
+background:#fff;color:#315bd5;padding:11px 17px;
+border-radius:11px;font-weight:800;font-size:13px;white-space:nowrap;
+}
+footer{padding:27px 16px;text-align:center;color:var(--muted);font-size:13px}
+.footer-links{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin-top:10px}
+.footer-links a:hover{color:var(--accent)}
+@media(max-width:700px){
+.nav-links{gap:12px}
+.nav-links a{font-size:12px}
+.brand{font-size:19px}
+.brand img{width:38px;height:38px}
+.container{margin-top:20px}
+.hero{padding:27px 21px;border-radius:21px}
+.tool-card{padding:20px;border-radius:21px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.content-card{padding:21px}
+}
+@media(max-width:430px){
+.nav-links{gap:9px}
+.nav-links a{font-size:11px}
+.brand{gap:6px;font-size:17px}
+.brand img{width:34px;height:34px}
+.theme-toggle{width:37px;height:37px}
+.actions .btn{flex:1;min-width:100%}
+.cta{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<a href="index.html">EasyTools</a>
+<header class="site-header">
+<nav class="nav">
+<a class="brand" href="index.html" aria-label="EasyTools Home">
+<img src="logo.svg" alt="EasyTools logo">
+<span>EasyTools</span>
+</a>
+<div class="nav-right">
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="index.html#tools">Tools</a>
+<a href="about.html">About</a>
+</div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+</div>
+</nav>
 </header>
 
 <main class="container">
 
-<div class="card">
-<h1>Online Character Counter</h1>
-<p class="intro">
-Count characters, letters, numbers, spaces, words and lines instantly.
-</p>
+<div class="breadcrumb">
+<a href="index.html">Home</a> / <a href="index.html#tools">Text Tools</a> / Character Counter
+</div>
 
-<textarea id="textInput" placeholder="Type or paste your text here..." aria-label="Enter text to count"></textarea>
+<section class="hero">
+<div class="hero-tag">✦ Free Online Text Tool</div>
+<h1>Online <span class="gradient-text">Character Counter</span></h1>
+<p>
+Count characters, letters, numbers, spaces, words and lines instantly.
+A simple and accurate tool for social media posts, essays, messages and online forms.
+</p>
+</section>
+
+<section class="tool-card">
+<div class="tool-heading">
+<div class="tool-icon">🔤</div>
+<div>
+<h2>Character Counter Tool</h2>
+<p>Start typing or paste your text below.</p>
+</div>
+</div>
+
+<textarea id="textInput" placeholder="Type or paste your text here..." aria-label="Enter your text to count"></textarea>
 
 <div class="actions">
-<button class="secondary" onclick="copyText()">Copy Text</button>
-<button class="secondary" onclick="downloadText()">Download Text</button>
-<button onclick="clearText()">Clear Text</button>
+<button class="btn btn-secondary" id="copyBtn" type="button">📋 Copy Text</button>
+<button class="btn btn-secondary" id="downloadBtn" type="button">⬇ Download Text</button>
+<button class="btn btn-primary" id="clearBtn" type="button">✕ Clear Text</button>
+</div>
+
+<div class="status" id="statusMessage" role="status" aria-live="polite"></div>
+
+<div class="stats-title">
+<h3>Live Text Statistics</h3>
+<span>Updates automatically as you type</span>
 </div>
 
 <div class="stats">
-
 <div class="stat">
 <strong id="characters">0</strong>
 <span>Total Characters</span>
 </div>
-
 <div class="stat">
 <strong id="noSpaces">0</strong>
-<span>Without Spaces</span>
+<span>Without Whitespace</span>
 </div>
-
 <div class="stat">
 <strong id="letters">0</strong>
 <span>Letters</span>
 </div>
-
 <div class="stat">
 <strong id="numbers">0</strong>
 <span>Numbers</span>
 </div>
-
 <div class="stat">
 <strong id="spaces">0</strong>
 <span>Spaces</span>
 </div>
-
 <div class="stat">
 <strong id="words">0</strong>
 <span>Words</span>
 </div>
-
 <div class="stat">
 <strong id="lines">0</strong>
 <span>Lines</span>
 </div>
-
 </div>
-</div>
+</section>
 
-<section>
-<h2>What is a Character Counter?</h2>
+<section class="content-card">
+<h2>What Is a Character Counter?</h2>
 <p>
-A Character Counter is a tool that calculates the number of characters in a text. It is useful for social media posts, messages, essays, descriptions and online forms.
+A Character Counter is an online tool that calculates how many characters are present in a text. It can count total characters, letters, numbers, spaces, words and lines.
+</p>
+<p>
+It is useful when writing social media captions, website descriptions, essays, emails, messages and content with character limits.
 </p>
 </section>
 
-<section>
+<section class="content-card">
 <h2>How to Use the Character Counter</h2>
 <ul>
 <li>Type or paste your text into the text box.</li>
-<li>View the character count instantly.</li>
-<li>Check letters, numbers, spaces, words and lines.</li>
-<li>Copy or download your text when finished.</li>
+<li>View the total character count instantly.</li>
+<li>Check letters, numbers, spaces, words and lines separately.</li>
+<li>Use Copy Text to copy your content.</li>
+<li>Use Download Text to save your content as a text file.</li>
+<li>Press Clear Text to start again.</li>
 </ul>
 </section>
 
-<section>
+<section class="content-card">
+<h2>Why Use an Online Character Counter?</h2>
+<p>
+Character limits are common across social media platforms, online forms, advertisements and website descriptions. This tool helps you understand the length of your text before submitting or publishing it.
+</p>
+<p>
+It also counts Unicode letters and numbers, making it useful for text written in different languages.
+</p>
+</section>
+
+<section class="content-card">
 <h2>Frequently Asked Questions</h2>
 
+<div class="faq-item">
 <h3>1. Is this Character Counter free?</h3>
-<p>Yes, it is free to use.</p>
+<p>Yes. The EasyTools Character Counter is free to use.</p>
+</div>
 
+<div class="faq-item">
 <h3>2. Does it count spaces?</h3>
-<p>Yes. It displays total characters including spaces and characters without whitespace.</p>
+<p>Yes. It displays total characters, including spaces, and a separate count excluding all whitespace.</p>
+</div>
 
-<h3>3. Can I count characters for social media?</h3>
-<p>Yes. You can use it to check the length of captions, posts and descriptions.</p>
+<div class="faq-item">
+<h3>3. Does it count letters and numbers separately?</h3>
+<p>Yes. Letters and numbers are counted separately, including supported characters from different writing systems.</p>
+</div>
 
-<h3>4. Is my text stored online?</h3>
-<p>No. Counting happens directly in your browser. The text is not uploaded to our server.</p>
+<div class="faq-item">
+<h3>4. Can I use it for social media captions?</h3>
+<p>Yes. You can check the length of captions, posts, descriptions and other text before publishing them.</p>
+</div>
+
+<div class="faq-item">
+<h3>5. Does it count line breaks?</h3>
+<p>Line breaks are used to calculate the number of lines. An empty text shows zero lines.</p>
+</div>
+
+<div class="faq-item">
+<h3>6. Is my text stored online?</h3>
+<p>No. Text counting happens directly in your browser. Your text is not uploaded to our server.</p>
+</div>
+</section>
+
+<section class="cta">
+<div>
+<h2>Explore More Free Tools</h2>
+<p>Discover useful calculators and online tools on EasyTools.</p>
+</div>
+<a href="index.html#tools">Explore Tools →</a>
 </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All rights reserved.</p>
-<p>
+<p>© 2027 EasyTools. All rights reserved.</p>
+<div class="footer-links">
 <a href="index.html">Home</a>
-<a href="about.html">About</a>
+<a href="about.html">About Us</a>
 <a href="contact.html">Contact</a>
-<a href="privacy-policy.html">Privacy</a>
+<a href="privacy-policy.html">Privacy Policy</a>
 <a href="terms.html">Terms</a>
-</p>
+</div>
 </footer>
 
 <script>
 const textInput = document.getElementById("textInput");
+const statusMessage = document.getElementById("statusMessage");
 
 function updateCount(){
+    const text = textInput.value;
 
-const text = textInput.value;
+    // Count Unicode code points instead of UTF-16 code units.
+    const characters = Array.from(text).length;
+    const noSpaces = Array.from(text.replace(/\s/g, "")).length;
 
-const characters = [...text].length;
-const noSpaces = [...text.replace(/\s/g,"")].length;
+    // Unicode-aware letter and number counts.
+    const letters = (text.match(/\p{L}/gu) || []).length;
+    const numbers = (text.match(/\p{N}/gu) || []).length;
 
-const letters = (text.match(/\p{L}/gu) || []).length;
-const numbers = (text.match(/\p{N}/gu) || []).length;
-const spaces = (text.match(/ /g) || []).length;
+    // Counts ordinary space characters, matching the original tool.
+    const spaces = (text.match(/ /g) || []).length;
 
-const trimmed = text.trim();
-const words = trimmed === "" ? 0 : trimmed.split(/\s+/u).length;
+    const trimmed = text.trim();
+    const words = trimmed === "" ? 0 : trimmed.split(/\s+/u).length;
 
-const lines = text === "" ? 0 : text.split(/\r\n|\r|\n/).length;
+    const lines = text === "" ? 0 : text.split(/\r\n|\r|\n/).length;
 
-document.getElementById("characters").textContent = characters.toLocaleString("en-IN");
-document.getElementById("noSpaces").textContent = noSpaces.toLocaleString("en-IN");
-document.getElementById("letters").textContent = letters.toLocaleString("en-IN");
-document.getElementById("numbers").textContent = numbers.toLocaleString("en-IN");
-document.getElementById("spaces").textContent = spaces.toLocaleString("en-IN");
-document.getElementById("words").textContent = words.toLocaleString("en-IN");
-document.getElementById("lines").textContent = lines.toLocaleString("en-IN");
+    document.getElementById("characters").textContent = characters.toLocaleString("en-IN");
+    document.getElementById("noSpaces").textContent = noSpaces.toLocaleString("en-IN");
+    document.getElementById("letters").textContent = letters.toLocaleString("en-IN");
+    document.getElementById("numbers").textContent = numbers.toLocaleString("en-IN");
+    document.getElementById("spaces").textContent = spaces.toLocaleString("en-IN");
+    document.getElementById("words").textContent = words.toLocaleString("en-IN");
+    document.getElementById("lines").textContent = lines.toLocaleString("en-IN");
 }
 
-function clearText(){
-textInput.value = "";
-updateCount();
-textInput.focus();
+function showStatus(message){
+    statusMessage.textContent = message;
+    statusMessage.classList.add("show");
 }
 
-function copyText(){
-if(!textInput.value){
-alert("Please enter some text first.");
-return;
+function clearStatus(){
+    statusMessage.textContent = "";
+    statusMessage.classList.remove("show");
 }
 
-if(navigator.clipboard && window.isSecureContext){
-navigator.clipboard.writeText(textInput.value)
-.then(() => alert("Text copied successfully!"))
-.catch(() => alert("Unable to copy text. Please copy manually."));
-}else{
-textInput.select();
-try{
-document.execCommand("copy");
-alert("Text copied successfully!");
-}catch(error){
-alert("Unable to copy text. Please copy manually.");
-}
-}
+async function copyText(){
+    const text = textInput.value;
+
+    if(!text){
+        showStatus("Please enter some text before copying.");
+        return;
+    }
+
+    try{
+        if(navigator.clipboard && window.isSecureContext){
+            await navigator.clipboard.writeText(text);
+        }else{
+            textInput.focus();
+            textInput.select();
+            const copied = document.execCommand("copy");
+            textInput.setSelectionRange(text.length, text.length);
+
+            if(!copied){
+                throw new Error("Copy command failed");
+            }
+        }
+
+        showStatus("✓ Text copied successfully!");
+    }catch(error){
+        showStatus("Unable to copy automatically. Please select and copy your text manually.");
+    }
 }
 
 function downloadText(){
-if(!textInput.value){
-alert("Please enter some text first.");
-return;
+    const text = textInput.value;
+
+    if(!text){
+        showStatus("Please enter some text before downloading.");
+        return;
+    }
+
+    const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "easytools-text.txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showStatus("✓ Your text file download has started.");
 }
 
-const blob = new Blob([textInput.value],{type:"text/plain;charset=utf-8"});
-const url = URL.createObjectURL(blob);
-const link = document.createElement("a");
-
-link.href = url;
-link.download = "easytools-text.txt";
-link.click();
-
-setTimeout(() => URL.revokeObjectURL(url),1000);
+function clearText(){
+    textInput.value = "";
+    updateCount();
+    clearStatus();
+    textInput.focus();
 }
 
-textInput.addEventListener("input",updateCount);
+textInput.addEventListener("input", () => {
+    updateCount();
+    clearStatus();
+});
+
+document.getElementById("copyBtn").addEventListener("click", copyText);
+document.getElementById("downloadBtn").addEventListener("click", downloadText);
+document.getElementById("clearBtn").addEventListener("click", clearText);
+
+// Light and dark theme
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("easytools-theme");
+
+if(savedTheme === "dark"){
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeToggle.textContent = "☀️";
+}else{
+    document.documentElement.removeAttribute("data-theme");
+    themeToggle.textContent = "🌙";
+}
+
+themeToggle.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+    if(isDark){
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("easytools-theme", "light");
+        themeToggle.textContent = "🌙";
+    }else{
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("easytools-theme", "dark");
+        themeToggle.textContent = "☀️";
+    }
+});
+
 updateCount();
 </script>
 
