@@ -6,11 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>PDF to Word Converter Online Free | EasyTools</title>
-<meta name="description" content="Convert PDF files to editable Word documents online for free. Extract text from PDF and download as DOCX using EasyTools.">
+<meta name="description" content="Convert PDF files into editable Word documents online for free. Extract text from PDF and download as DOCX with EasyTools.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/pdf-to-word.html">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 
-<!-- Google Analytics 4 -->
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -19,259 +21,747 @@ gtag('js', new Date());
 gtag('config', 'G-RPQXW31MB6');
 </script>
 
+<!-- PDF.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<!-- DOCX -->
 <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 
 <style>
+:root{
+ --bg:#f5f7fc;
+ --surface:#ffffff;
+ --text:#151a30;
+ --muted:#788198;
+ --border:#e8ebf3;
+ --soft:#f0f3fa;
+ --accent:#3867f5;
+ --accent2:#7657ee;
+ --success:#059669;
+ --danger:#dc4444;
+ --shadow:0 12px 35px rgba(25,40,80,.07);
+}
+
+body.dark{
+ --bg:#080b12;
+ --surface:#111621;
+ --text:#f5f7ff;
+ --muted:#9ba5b9;
+ --border:#252e40;
+ --soft:#1a2231;
+ --accent:#8caaff;
+ --accent2:#b09aff;
+ --success:#34d399;
+ --danger:#fb7777;
+ --shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
 *{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
 body{
  margin:0;
- font-family:Arial,Helvetica,sans-serif;
- background:#f5f7fb;
- color:#202938;
-}
-header{
- background:#fff;
- padding:18px 6%;
- box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
-.logo{
- font-size:25px;
- font-weight:800;
- color:#2563eb;
- text-decoration:none;
-}
-nav{margin-top:10px}
-nav a{
- color:#475569;
- text-decoration:none;
- margin-right:16px;
- font-size:14px;
-}
-.container{
- max-width:850px;
- margin:35px auto;
- padding:0 16px;
-}
-.card{
- background:#fff;
- padding:28px;
- border-radius:16px;
- box-shadow:0 5px 25px rgba(0,0,0,.06);
-}
-h1{
- text-align:center;
- font-size:30px;
- margin:0 0 12px;
-}
-.subtitle{
- text-align:center;
- color:#64748b;
+ font-family:Inter,Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
  line-height:1.6;
- margin-bottom:25px;
+ transition:background .25s,color .25s;
 }
-.upload{
- display:block;
- border:2px dashed #93b4f5;
- background:#f5f8ff;
- border-radius:13px;
- padding:35px 15px;
- text-align:center;
- cursor:pointer;
+
+a{color:inherit}
+
+.header{
+ position:sticky;
+ top:0;
+ z-index:50;
+ background:var(--surface);
+ border-bottom:1px solid var(--border);
 }
-.upload:hover{background:#edf3ff}
-.upload-icon{font-size:42px}
-.upload h3{margin:10px 0 6px}
-.upload p{color:#64748b;font-size:14px}
-input[type=file]{display:none}
-button{
- border:0;
- border-radius:9px;
- padding:12px 17px;
- cursor:pointer;
+
+.header-inner{
+ max-width:1150px;
+ margin:auto;
+ padding:12px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ text-decoration:none;
+ font-size:23px;
+ font-weight:850;
+ letter-spacing:-.8px;
+ color:var(--accent);
+}
+
+.brand img{
+ width:46px;
+ height:46px;
+ object-fit:contain;
+}
+
+.nav{
+ display:flex;
+ align-items:center;
+ gap:19px;
+}
+
+.nav a{
+ text-decoration:none;
  font-size:14px;
+ color:var(--muted);
  font-weight:600;
 }
-.primary{background:#2563eb;color:white}
-.primary:hover{background:#1d4ed8}
-.primary:disabled{opacity:.5;cursor:not-allowed}
-.file-info{
- margin-top:22px;
- padding:15px;
- background:#eff6ff;
- border-radius:10px;
- display:none;
- line-height:1.7;
+
+.nav a:hover{color:var(--accent)}
+
+.theme-toggle{
+ width:42px;
+ height:42px;
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ border-radius:13px;
+ cursor:pointer;
+ font-size:19px;
+ display:grid;
+ place-items:center;
+}
+
+.container{
+ max-width:1050px;
+ margin:30px auto 60px;
+ padding:0 18px;
+}
+
+.breadcrumb{
+ font-size:13px;
+ color:var(--muted);
+ margin-bottom:20px;
+}
+
+.breadcrumb a{
+ text-decoration:none;
+ color:var(--accent);
+}
+
+.hero{
+ text-align:center;
+ padding:42px 22px 35px;
+ border:1px solid var(--border);
+ border-radius:26px;
+ background:
+ radial-gradient(circle at 10% 10%,rgba(56,103,245,.12),transparent 35%),
+ radial-gradient(circle at 90% 90%,rgba(118,87,238,.12),transparent 35%),
+ var(--surface);
+ margin-bottom:25px;
+}
+
+.hero-tag{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:7px 13px;
+ background:var(--soft);
+ border:1px solid var(--border);
+ border-radius:30px;
+ color:var(--accent);
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:.5px;
+ text-transform:uppercase;
+}
+
+.hero h1{
+ font-size:clamp(29px,5vw,43px);
+ line-height:1.15;
+ letter-spacing:-1.5px;
+ margin:17px 0 12px;
+ background:linear-gradient(110deg,var(--accent),var(--accent2));
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.hero p{
+ max-width:650px;
+ margin:0 auto;
+ color:var(--muted);
+ font-size:15px;
+}
+
+.tool-card{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:25px;
+ padding:30px;
+ box-shadow:var(--shadow);
+}
+
+.tool-heading{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ margin-bottom:23px;
+}
+
+.tool-icon{
+ width:60px;
+ height:60px;
+ flex-shrink:0;
+ border-radius:19px;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+ background:linear-gradient(145deg,#e5edff,#f0e8ff);
+ box-shadow:inset 0 2px 5px rgba(255,255,255,.8),0 5px 12px rgba(90,100,180,.1);
+}
+
+body.dark .tool-icon{
+ background:linear-gradient(145deg,#26365a,#392d59);
+}
+
+.tool-heading h2{
+ font-size:22px;
+ margin:0 0 3px;
+ letter-spacing:-.4px;
+}
+
+.tool-heading p{
+ margin:0;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.upload{
+ display:block;
+ border:2px dashed #9bb5f5;
+ background:var(--soft);
+ border-radius:19px;
+ padding:35px 18px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.upload:hover,.upload.dragover{
+ border-color:var(--accent);
+ background:rgba(56,103,245,.08);
+ transform:translateY(-2px);
+}
+
+.upload-icon{
+ width:65px;
+ height:65px;
+ margin:0 auto 12px;
+ display:grid;
+ place-items:center;
+ border-radius:20px;
+ background:linear-gradient(145deg,#dce8ff,#e9e0ff);
+ font-size:32px;
+}
+
+body.dark .upload-icon{
+ background:linear-gradient(145deg,#26365a,#392d59);
+}
+
+.upload h3{
+ margin:0 0 5px;
+ font-size:19px;
+}
+
+.upload p{
+ margin:5px 0;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.choose-btn{
+ display:inline-block;
+ margin-top:12px;
+ padding:11px 21px;
+ border-radius:12px;
+ color:white;
+ background:linear-gradient(110deg,var(--accent),var(--accent2));
  font-size:14px;
+ font-weight:750;
+}
+
+input[type=file]{display:none}
+
+.file-info{
+ display:none;
+ margin-top:18px;
+ padding:15px 17px;
+ border-radius:14px;
+ background:var(--soft);
+ border:1px solid var(--border);
+ font-size:13px;
+ line-height:1.7;
  overflow-wrap:anywhere;
 }
-.action-btn{
- width:100%;
- margin-top:20px;
- padding:15px;
- font-size:16px;
- display:none;
+
+.file-name{
+ font-weight:750;
+ color:var(--text);
 }
+
+.file-meta{color:var(--muted)}
+
+.primary-btn{
+ width:100%;
+ border:0;
+ border-radius:14px;
+ padding:16px 20px;
+ margin-top:20px;
+ background:linear-gradient(110deg,#3867f5,#7657ee);
+ color:white;
+ font-size:16px;
+ font-weight:800;
+ cursor:pointer;
+ box-shadow:0 8px 18px rgba(65,93,220,.2);
+ transition:.2s;
+}
+
+.primary-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 11px 22px rgba(65,93,220,.28);
+}
+
+.primary-btn:disabled{
+ opacity:.55;
+ cursor:not-allowed;
+ transform:none;
+}
+
 .status{
  display:none;
  margin-top:18px;
- padding:13px;
- border-radius:9px;
- background:#eff6ff;
- color:#1d4ed8;
- line-height:1.5;
+ padding:14px 16px;
+ border-radius:13px;
+ background:rgba(56,103,245,.09);
+ color:var(--accent);
+ border:1px solid rgba(56,103,245,.18);
  font-size:14px;
+ line-height:1.6;
+ overflow-wrap:anywhere;
 }
-.status.error{background:#fef2f2;color:#b91c1c}
-.status.success{background:#ecfdf5;color:#047857}
+
+.status.error{
+ background:rgba(220,68,68,.09);
+ border-color:rgba(220,68,68,.2);
+ color:var(--danger);
+}
+
+.status.success{
+ background:rgba(5,150,105,.09);
+ border-color:rgba(5,150,105,.2);
+ color:var(--success);
+}
+
+.progress-wrap{
+ display:none;
+ margin-top:16px;
+}
+
+.progress-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:7px;
+}
+
+.progress-track{
+ height:9px;
+ background:var(--soft);
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progress-bar{
+ height:100%;
+ width:0%;
+ border-radius:20px;
+ background:linear-gradient(90deg,var(--accent),var(--accent2));
+ transition:width .2s;
+}
+
 .result{
  display:none;
- margin-top:20px;
- padding:17px;
- background:#f0fdf4;
- border:1px solid #bbf7d0;
- border-radius:10px;
+ margin-top:22px;
+ padding:22px;
+ border:1px solid rgba(5,150,105,.25);
+ background:rgba(5,150,105,.07);
+ border-radius:17px;
 }
-.result h3{color:#047857;margin-top:0}
-.result p{font-size:14px;line-height:1.6}
+
+.result-top{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:12px;
+}
+
+.result-check{
+ width:42px;
+ height:42px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ background:rgba(5,150,105,.14);
+ color:var(--success);
+ font-size:23px;
+ font-weight:900;
+}
+
+.result h3{
+ margin:0;
+ color:var(--success);
+ font-size:19px;
+}
+
+.result p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+ margin:5px 0 15px;
+}
+
 .download-btn{
  width:100%;
- background:#059669;
+ border:0;
+ border-radius:13px;
+ padding:15px;
+ background:linear-gradient(110deg,#059669,#0d9488);
  color:white;
- padding:14px;
- margin-top:8px;
+ font-size:15px;
+ font-weight:800;
+ cursor:pointer;
 }
-.info{
- margin-top:30px;
- background:#fff;
- padding:24px;
- border-radius:14px;
+
+.download-btn:hover{filter:brightness(1.06)}
+
+.info-card{
+ margin-top:25px;
+ padding:28px;
+ border-radius:22px;
+ border:1px solid var(--border);
+ background:var(--surface);
+ box-shadow:var(--shadow);
+}
+
+.info-card h2{
+ font-size:22px;
+ margin:0 0 14px;
+ letter-spacing:-.4px;
+}
+
+.info-card h3{
+ font-size:17px;
+ margin:24px 0 7px;
+}
+
+.info-card p,.info-card li{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+}
+
+.info-card ol{padding-left:22px}
+
+.info-card li{padding:3px 0}
+
+.tip{
+ margin-top:18px;
+ padding:15px 17px;
+ border-radius:13px;
+ background:var(--soft);
+ border-left:4px solid var(--accent);
+ color:var(--muted);
+ font-size:13px;
  line-height:1.7;
 }
-.info h2{font-size:21px}
-.info h3{font-size:17px;margin-top:20px}
-.info p,.info li{color:#526174;font-size:14px}
-footer{
+
+.related{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:14px;
+}
+
+.related a{
+ text-decoration:none;
+ color:var(--accent);
+ background:var(--soft);
+ border:1px solid var(--border);
+ padding:9px 13px;
+ border-radius:11px;
+ font-size:13px;
+ font-weight:650;
+}
+
+.related a:hover{border-color:var(--accent)}
+
+.cta{
+ margin-top:25px;
+ padding:27px;
+ border-radius:22px;
  text-align:center;
- padding:25px 15px;
- color:#64748b;
+ color:white;
+ background:linear-gradient(115deg,#3867f5,#7657ee);
+}
+
+.cta h2{margin:0 0 7px;font-size:22px}
+.cta p{margin:0;color:rgba(255,255,255,.85);font-size:14px}
+
+footer{
+ border-top:1px solid var(--border);
+ padding:28px 16px;
+ text-align:center;
+ color:var(--muted);
  font-size:13px;
 }
-footer a{
- color:#2563eb;
- text-decoration:none;
- margin:0 7px;
+
+.footer-links{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:17px;
+ margin-top:12px;
 }
-@media(max-width:600px){
- .card{padding:19px}
- h1{font-size:25px}
+
+.footer-links a{
+ color:var(--accent);
+ text-decoration:none;
+}
+
+@media(max-width:650px){
+ .header-inner{padding:10px 14px}
+ .brand{font-size:20px}
+ .brand img{width:39px;height:39px}
+ .nav{gap:11px}
+ .nav a{font-size:12px}
+ .container{margin:20px auto 40px;padding:0 13px}
+ .hero{padding:32px 17px 27px;border-radius:21px}
+ .tool-card{padding:20px 16px;border-radius:20px}
+ .tool-heading h2{font-size:19px}
+ .tool-icon{width:53px;height:53px;font-size:26px}
+ .upload{padding:29px 12px}
+ .info-card{padding:21px 18px}
+ .info-card h2{font-size:20px}
+ .theme-toggle{width:38px;height:38px}
+}
+
+@media(max-width:390px){
+ .nav{gap:8px}
+ .nav a{font-size:11px}
+ .brand{font-size:18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  transition:none!important;
+  animation:none!important;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<a class="logo" href="index.html">EasyTools</a>
-<nav>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-</nav>
+<header class="header">
+ <div class="header-inner">
+
+  <a class="brand" href="index.html">
+   <img src="logo.svg" alt="EasyTools logo">
+   <span>EasyTools</span>
+  </a>
+
+  <nav class="nav">
+   <a href="index.html">Home</a>
+   <a href="about.html">About</a>
+   <a href="contact.html">Contact</a>
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+
+ </div>
 </header>
 
 <main class="container">
 
-<div class="card">
+ <div class="breadcrumb">
+  <a href="index.html">Home</a> / PDF Tools / PDF to Word
+ </div>
 
-<h1>PDF to Word Converter</h1>
+ <section class="hero">
+  <span class="hero-tag">📄 Free PDF Tool</span>
+  <h1>PDF to Word Converter</h1>
+  <p>
+   Convert your PDF documents into editable Word files.
+   Extract selectable text directly in your browser and download a DOCX document for free.
+  </p>
+ </section>
 
-<p class="subtitle">
-Convert your PDF documents into editable Word files for free.
-</p>
+ <section class="tool-card">
 
-<label class="upload" for="pdfInput">
-<div class="upload-icon">📄</div>
-<h3>Select PDF File</h3>
-<p>Choose a PDF document from your device</p>
-<button type="button" class="primary">Choose PDF</button>
-<p>Maximum file size: 20 MB</p>
-</label>
+  <div class="tool-heading">
+   <div class="tool-icon">📝</div>
+   <div>
+    <h2>Convert PDF to Word</h2>
+    <p>Simple, fast and browser-based conversion</p>
+   </div>
+  </div>
 
-<input type="file" id="pdfInput" accept="application/pdf,.pdf">
+  <label class="upload" id="uploadArea" for="pdfInput">
+   <div class="upload-icon">📄</div>
+   <h3>Select your PDF file</h3>
+   <p>Choose a PDF document from your device</p>
+   <span class="choose-btn">Choose PDF File</span>
+   <p>Maximum file size: 20 MB · Maximum pages: 100</p>
+   <p>You can also drag and drop your PDF here.</p>
+  </label>
 
-<div class="file-info" id="fileInfo"></div>
+  <input type="file" id="pdfInput" accept="application/pdf,.pdf">
 
-<button class="primary action-btn" id="convertBtn">
-Convert to Word
-</button>
+  <div class="file-info" id="fileInfo"></div>
 
-<div class="status" id="status"></div>
+  <button class="primary-btn" id="convertBtn" style="display:none">
+   Convert to Word
+  </button>
 
-<div class="result" id="result">
-<h3>Conversion Complete!</h3>
-<p id="resultDetails"></p>
-<button class="download-btn" id="downloadBtn">
-Download Word Document
-</button>
-</div>
+  <div class="progress-wrap" id="progressWrap">
+   <div class="progress-top">
+    <span id="progressText">Preparing conversion...</span>
+    <span id="progressPercent">0%</span>
+   </div>
+   <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+   </div>
+  </div>
 
-</div>
+  <div class="status" id="status"></div>
 
-<section class="info">
+  <div class="result" id="result">
+   <div class="result-top">
+    <div class="result-check">✓</div>
+    <h3>Conversion Complete!</h3>
+   </div>
+   <p id="resultDetails"></p>
+   <button class="download-btn" id="downloadBtn">
+    ⬇ Download Word Document
+   </button>
+  </div>
 
-<h2>How to Convert PDF to Word</h2>
+ </section>
 
-<ol>
-<li>Upload your PDF document.</li>
-<li>Click the Convert to Word button.</li>
-<li>Wait for text extraction to finish.</li>
-<li>Download your editable Word document.</li>
-</ol>
+ <section class="info-card">
 
-<h3>Free Online PDF to Word Converter</h3>
-<p>
-EasyTools extracts text from PDF documents and converts it into an editable Word file.
-Open the downloaded DOCX file in Microsoft Word or compatible applications.
-</p>
+  <h2>How to Convert PDF to Word</h2>
+  <ol>
+   <li>Select a PDF document from your device.</li>
+   <li>Click the Convert to Word button.</li>
+   <li>Wait while EasyTools extracts text from your PDF pages.</li>
+   <li>Download your editable Word document in DOCX format.</li>
+  </ol>
 
-<h3>Are my PDF files uploaded?</h3>
-<p>
-Your PDF is processed locally in your browser. It is not sent to an EasyTools server.
-Required processing libraries are loaded from third-party CDNs.
-</p>
+  <div class="tip">
+   <strong>Tip:</strong> For the best results, use a PDF containing selectable text.
+   Scanned documents may require OCR software before conversion.
+  </div>
 
-<h3>Important Information</h3>
-<p>
-This tool extracts selectable text from PDF files. It does not perform OCR on scanned documents.
-Original formatting, images, tables, columns and fonts may not be preserved exactly.
-</p>
+  <h3>Free Online PDF to Word Converter</h3>
+  <p>
+   EasyTools extracts selectable text from PDF documents and creates an editable
+   Microsoft Word DOCX file. You can open the downloaded document in Microsoft Word
+   or other compatible word-processing applications.
+  </p>
 
-<h3>Frequently Asked Questions</h3>
+  <h3>Are my PDF files uploaded to a server?</h3>
+  <p>
+   No. Your selected PDF is processed locally in your browser.
+   The document is not sent to an EasyTools server. The required processing
+   libraries are loaded from third-party CDNs.
+  </p>
 
-<h3>1. Is this PDF to Word converter free?</h3>
-<p>Yes, you can use this tool for free.</p>
+  <h3>What are the limitations?</h3>
+  <p>
+   This tool extracts selectable text from PDF files. It does not perform OCR
+   on scanned documents. Images, tables, columns, fonts and complex page layouts
+   may not be preserved. The converted document focuses on making extracted text editable.
+  </p>
 
-<h3>2. Can I edit the converted Word file?</h3>
-<p>Yes. The downloaded DOCX document can be edited in Microsoft Word and compatible applications.</p>
+  <h3>Frequently Asked Questions</h3>
 
-<h3>3. Does it support scanned PDFs?</h3>
-<p>No. Scanned PDFs that contain only images need OCR processing.</p>
+  <h3>1. Is this PDF to Word converter free?</h3>
+  <p>Yes. You can use this PDF to Word converter for free.</p>
 
-<h3>4. Will the original PDF formatting remain the same?</h3>
-<p>Not necessarily. Text is extracted and arranged into paragraphs. Complex formatting may change.</p>
+  <h3>2. Can I edit the converted Word document?</h3>
+  <p>
+   Yes. The downloaded DOCX file can be edited using Microsoft Word
+   and compatible word-processing applications.
+  </p>
 
-</section>
+  <h3>3. Does it support scanned PDF documents?</h3>
+  <p>
+   No. Scanned PDFs usually contain images instead of selectable text.
+   They require OCR (Optical Character Recognition) to extract text.
+  </p>
+
+  <h3>4. Will the original PDF formatting remain exactly the same?</h3>
+  <p>
+   Not necessarily. Text is extracted and arranged into paragraphs.
+   Original images, tables, columns, fonts and complex formatting may not be preserved.
+  </p>
+
+  <h3>5. Is there a file size limit?</h3>
+  <p>
+   Yes. You can select PDF files up to 20 MB and containing up to 100 pages.
+  </p>
+
+  <h3>6. Is my document private?</h3>
+  <p>
+   Your PDF is processed locally in your browser and is not uploaded to an EasyTools server.
+  </p>
+
+  <h3>Explore More PDF and Image Tools</h3>
+  <p>Try other free tools available on EasyTools:</p>
+
+  <div class="related">
+   <a href="merge-pdf.html">Merge PDF</a>
+   <a href="split-pdf.html">Split PDF</a>
+   <a href="compress-pdf.html">Compress PDF</a>
+   <a href="pdf-to-jpg.html">PDF to JPG</a>
+   <a href="jpg-to-pdf.html">JPG to PDF</a>
+   <a href="image-compressor.html">Image Compressor</a>
+  </div>
+
+ </section>
+
+ <section class="cta">
+  <h2>More Useful Tools, One Place</h2>
+  <p>Explore free calculators, PDF tools, image tools and more with EasyTools.</p>
+ </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All rights reserved.</p>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="terms.html">Terms</a>
-<a href="contact.html">Contact</a>
+ <p>© 2027 EasyTools. All rights reserved.</p>
+ <div class="footer-links">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms</a>
+  <a href="contact.html">Contact</a>
+ </div>
 </footer>
 
 <script>
@@ -282,6 +772,12 @@ const statusBox = document.getElementById("status");
 const result = document.getElementById("result");
 const resultDetails = document.getElementById("resultDetails");
 const downloadBtn = document.getElementById("downloadBtn");
+const uploadArea = document.getElementById("uploadArea");
+
+const progressWrap = document.getElementById("progressWrap");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const progressPercent = document.getElementById("progressPercent");
 
 let selectedFile = null;
 let outputUrl = null;
@@ -289,11 +785,39 @@ let outputUrl = null;
 const MAX_SIZE = 20 * 1024 * 1024;
 const MAX_PAGES = 100;
 
+/* Theme */
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme){
+ document.body.classList.toggle("dark",theme==="dark");
+ themeToggle.textContent = theme==="dark" ? "☀️" : "🌙";
+ document.querySelector('meta[name="theme-color"]').content =
+  theme==="dark" ? "#080b12" : "#f5f7fc";
+}
+
+let savedTheme = "light";
+
+try{
+ savedTheme = localStorage.getItem("easytools-theme") || "light";
+}catch(e){}
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click",()=>{
+ const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
+ applyTheme(nextTheme);
+ try{
+  localStorage.setItem("easytools-theme",nextTheme);
+ }catch(e){}
+});
+
+/* PDF.js worker */
 if(window.pdfjsLib){
  pdfjsLib.GlobalWorkerOptions.workerSrc =
  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
 
+/* Helpers */
 function showStatus(message,type=""){
  statusBox.textContent = message;
  statusBox.className = "status " + type;
@@ -302,6 +826,25 @@ function showStatus(message,type=""){
 
 function hideStatus(){
  statusBox.style.display = "none";
+}
+
+function formatSize(bytes){
+ return (bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+function updateProgress(current,total,message){
+ const percent = Math.round((current/total)*100);
+ progressBar.style.width = percent+"%";
+ progressText.textContent = message;
+ progressPercent.textContent = percent+"%";
+ progressWrap.style.display = "block";
+}
+
+function resetProgress(){
+ progressWrap.style.display = "none";
+ progressBar.style.width = "0%";
+ progressText.textContent = "Preparing conversion...";
+ progressPercent.textContent = "0%";
 }
 
 function resetResult(){
@@ -313,18 +856,21 @@ function resetResult(){
  }
 }
 
-function formatSize(bytes){
- return (bytes/(1024*1024)).toFixed(2)+" MB";
-}
-
-pdfInput.addEventListener("change",()=>{
- const file = pdfInput.files[0];
-
+function clearSelection(){
  selectedFile = null;
  fileInfo.style.display = "none";
  convertBtn.style.display = "none";
-
+ convertBtn.disabled = false;
+ convertBtn.textContent = "Convert to Word";
  resetResult();
+ resetProgress();
+}
+
+/* File selection */
+pdfInput.addEventListener("change",()=>{
+ const file = pdfInput.files[0];
+
+ clearSelection();
  hideStatus();
 
  if(!file)return;
@@ -339,26 +885,77 @@ pdfInput.addEventListener("change",()=>{
  }
 
  if(file.size > MAX_SIZE){
-  showStatus("File size exceeds the 20 MB limit.","error");
+  showStatus("File size exceeds the 20 MB limit. Please choose a smaller PDF.","error");
+  pdfInput.value = "";
+  return;
+ }
+
+ if(file.size === 0){
+  showStatus("The selected PDF file is empty. Please choose another file.","error");
   pdfInput.value = "";
   return;
  }
 
  if(!window.pdfjsLib || !window.docx){
   showStatus("Required libraries could not load. Check your internet connection and refresh the page.","error");
+  pdfInput.value = "";
   return;
  }
 
  selectedFile = file;
 
  fileInfo.style.display = "block";
- fileInfo.textContent =
- "Selected file: "+file.name+
- " | Size: "+formatSize(file.size);
+ fileInfo.innerHTML =
+  '<div class="file-name">📄 '+escapeHTML(file.name)+'</div>'+
+  '<div class="file-meta">File size: '+formatSize(file.size)+' · Ready to convert</div>';
 
  convertBtn.style.display = "block";
 });
 
+/* Escape file name before displaying */
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(char){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[char];
+ });
+}
+
+/* Drag and drop */
+["dragenter","dragover"].forEach(eventName=>{
+ uploadArea.addEventListener(eventName,event=>{
+  event.preventDefault();
+  uploadArea.classList.add("dragover");
+ });
+});
+
+["dragleave","drop"].forEach(eventName=>{
+ uploadArea.addEventListener(eventName,event=>{
+  event.preventDefault();
+  uploadArea.classList.remove("dragover");
+ });
+});
+
+uploadArea.addEventListener("drop",event=>{
+ const files = event.dataTransfer.files;
+
+ if(!files || !files.length)return;
+
+ try{
+  const transfer = new DataTransfer();
+  transfer.items.add(files[0]);
+  pdfInput.files = transfer.files;
+  pdfInput.dispatchEvent(new Event("change"));
+ }catch(e){
+  showStatus("Unable to read the dropped file. Please use the Choose PDF File button.","error");
+ }
+});
+
+/* Convert PDF to Word */
 convertBtn.addEventListener("click",async()=>{
 
  if(!selectedFile)return;
@@ -372,6 +969,8 @@ convertBtn.addEventListener("click",async()=>{
  convertBtn.textContent = "Converting PDF...";
 
  resetResult();
+ resetProgress();
+ hideStatus();
 
  let pdf = null;
 
@@ -379,14 +978,20 @@ convertBtn.addEventListener("click",async()=>{
 
   const bytes = await selectedFile.arrayBuffer();
 
-  pdf = await pdfjsLib.getDocument({
+  const loadingTask = pdfjsLib.getDocument({
    data:new Uint8Array(bytes)
-  }).promise;
+  });
+
+  pdf = await loadingTask.promise;
 
   const totalPages = pdf.numPages;
 
+  if(!totalPages){
+   throw new Error("This PDF does not contain any pages.");
+  }
+
   if(totalPages > MAX_PAGES){
-   throw new Error("This tool supports up to 100 PDF pages.");
+   throw new Error("This tool supports up to 100 PDF pages. Your document has "+totalPages+" pages.");
   }
 
   const paragraphs = [];
@@ -394,9 +999,10 @@ convertBtn.addEventListener("click",async()=>{
 
   for(let pageNumber=1;pageNumber<=totalPages;pageNumber++){
 
-   showStatus(
-    "Extracting text from page "+pageNumber+
-    " of "+totalPages+"..."
+   updateProgress(
+    pageNumber-1,
+    totalPages,
+    "Extracting text from page "+pageNumber+" of "+totalPages+"..."
    );
 
    const page = await pdf.getPage(pageNumber);
@@ -407,6 +1013,7 @@ convertBtn.addEventListener("click",async()=>{
    );
 
    if(items.length === 0){
+
     paragraphs.push(
      new docx.Paragraph({
       children:[
@@ -419,6 +1026,7 @@ convertBtn.addEventListener("click",async()=>{
       spacing:{after:200}
      })
     );
+
    }else{
 
     const rows = [];
@@ -490,22 +1098,26 @@ convertBtn.addEventListener("click",async()=>{
    paragraphs.push(
     new docx.Paragraph({
      children:[
-      new docx.TextRun({
-       text:" "
-      })
+      new docx.TextRun({text:" "})
      ],
-     pageBreakBefore: pageNumber < totalPages
+     pageBreakBefore:pageNumber<totalPages
     })
    );
 
    page.cleanup();
+
+   updateProgress(
+    pageNumber,
+    totalPages,
+    "Extracted page "+pageNumber+" of "+totalPages
+   );
   }
 
-  if(extractedCharacters === 0){
-   throw new Error("No selectable text found. This may be a scanned PDF.");
+  if(extractedCharacters===0){
+   throw new Error("No selectable text found. This may be a scanned PDF that requires OCR.");
   }
 
-  showStatus("Creating your Word document...");
+  showStatus("Creating your editable Word document...");
 
   const wordDocument = new docx.Document({
    sections:[{
@@ -522,13 +1134,18 @@ convertBtn.addEventListener("click",async()=>{
 
   resultDetails.textContent =
    "Successfully extracted text from "+totalPages+
-   " PDF page(s). Word document size: "+formatSize(blob.size);
+   " PDF page(s). Extracted "+extractedCharacters.toLocaleString()+
+   " characters. Word document size: "+formatSize(blob.size);
+
+  updateProgress(totalPages,totalPages,"Conversion completed");
 
   showStatus("Your Word document is ready to download.","success");
 
  }catch(error){
 
   console.error(error);
+
+  resetResult();
 
   showStatus(
    error.message || "Unable to convert this PDF. Please try another file.",
@@ -548,6 +1165,7 @@ convertBtn.addEventListener("click",async()=>{
  }
 });
 
+/* Download */
 downloadBtn.addEventListener("click",()=>{
 
  if(!outputUrl)return;
@@ -561,6 +1179,13 @@ downloadBtn.addEventListener("click",()=>{
  link.click();
  link.remove();
 
+});
+
+/* Clean up temporary file URL */
+window.addEventListener("beforeunload",()=>{
+ if(outputUrl){
+  URL.revokeObjectURL(outputUrl);
+ }
 });
 </script>
 
