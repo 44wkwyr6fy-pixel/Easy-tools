@@ -6,11 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Protein Calculator - Daily Protein Requirement | EasyTools</title>
-<meta name="description" content="Calculate your daily protein requirements based on your weight, age, activity level and fitness goal with our free Protein Calculator.">
+<meta name="description" content="Calculate your daily protein needs based on body weight, activity level and fitness goal. Free online Protein Calculator with daily protein range and per-meal estimate.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/protein-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 
-<!-- Google Analytics 4 - EasyTools -->
+<meta property="og:title" content="Protein Calculator - EasyTools">
+<meta property="og:description" content="Calculate your daily protein requirement with our free Protein Calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://44wkwyr6fy-pixel.github.io/Easy-tools/protein-calculator.html">
+
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -20,173 +27,575 @@ gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#f5f7fc;
+--surface:#ffffff;
+--text:#151a30;
+--muted:#788198;
+--border:#e8ebf3;
+--soft:#f0f3fa;
+--accent:#3867f5;
+--accent2:#7657ee;
+--shadow:0 12px 35px rgba(30,50,100,.07);
+}
+
+[data-theme="dark"]{
+--bg:#080b12;
+--surface:#111621;
+--text:#f5f7ff;
+--muted:#9ba5b9;
+--border:#252e40;
+--soft:#1a2231;
+--accent:#8caaff;
+--accent2:#b09aff;
+--shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{scroll-behavior:smooth}
+
 body{
-font-family:Arial,sans-serif;
-background:#f5f7fb;
-color:#172033;
-line-height:1.6;
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.65;
+transition:background .25s,color .25s;
 }
-header{
-background:#fff;
-padding:17px 5%;
-box-shadow:0 2px 12px rgba(0,0,0,.05);
+
+a{text-decoration:none;color:inherit}
+
+.header{
+position:sticky;
+top:0;
+z-index:100;
+padding:12px 16px;
+background:var(--bg);
+border-bottom:1px solid var(--border);
 }
+
 .header-inner{
 max-width:1050px;
 margin:auto;
 display:flex;
-justify-content:space-between;
 align-items:center;
+justify-content:space-between;
+gap:12px;
 }
-.logo{
-font-size:25px;
-font-weight:800;
-color:#2563eb;
-text-decoration:none;
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:24px;
+font-weight:900;
+color:var(--accent);
 }
+
+.brand img{
+width:48px;
+height:48px;
+object-fit:contain;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
 .home-link{
-text-decoration:none;
-color:#334155;
-font-weight:600;
-}
-.container{
-max-width:850px;
-margin:35px auto;
-padding:0 16px;
-}
-.intro{text-align:center;margin-bottom:25px}
-.intro h1{font-size:32px;margin-bottom:8px}
-.intro p{color:#64748b}
-.calculator{
-background:white;
-padding:27px;
-border-radius:16px;
-box-shadow:0 5px 25px rgba(0,0,0,.06);
-}
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:18px;
-}
-.field label{
-display:block;
 font-weight:700;
-margin-bottom:7px;
 font-size:14px;
+color:var(--text);
+padding:9px 15px;
+border:1px solid var(--border);
+border-radius:30px;
 }
-.field input,.field select{
-width:100%;
-padding:13px;
-border:1px solid #cbd5e1;
-border-radius:9px;
-font-size:16px;
-background:white;
-outline:none;
-}
-.field input:focus,.field select:focus{
-border-color:#2563eb;
-}
-.calculate{
-width:100%;
-margin-top:24px;
-padding:15px;
-border:0;
-border-radius:10px;
-background:#2563eb;
-color:white;
-font-size:17px;
-font-weight:700;
+
+.theme-toggle{
+width:42px;
+height:42px;
+border:1px solid var(--border);
+border-radius:50%;
+background:var(--surface);
+color:var(--text);
+font-size:19px;
 cursor:pointer;
 }
-.calculate:hover{background:#1d4ed8}
+
+.container{
+max-width:1050px;
+margin:30px auto 55px;
+padding:0 17px;
+}
+
+.breadcrumb{
+font-size:13px;
+color:var(--muted);
+margin-bottom:18px;
+}
+
+.breadcrumb a{color:var(--accent)}
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:38px 30px;
+border:1px solid var(--border);
+border-radius:25px;
+background:
+radial-gradient(circle at 90% 10%,rgba(118,87,238,.15),transparent 35%),
+radial-gradient(circle at 5% 90%,rgba(56,103,245,.12),transparent 35%),
+var(--surface);
+margin-bottom:25px;
+}
+
+.hero-tag{
+display:inline-block;
+background:var(--soft);
+color:var(--accent);
+padding:6px 13px;
+border-radius:30px;
+font-size:12px;
+font-weight:800;
+letter-spacing:.5px;
+margin-bottom:13px;
+}
+
+.hero h1{
+font-size:clamp(30px,5vw,44px);
+line-height:1.2;
+font-weight:900;
+margin-bottom:12px;
+background:linear-gradient(100deg,#3867f5,#7657ee);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hero p{
+max-width:680px;
+color:var(--muted);
+font-size:16px;
+}
+
+.calculator-card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:25px;
+padding:28px;
+box-shadow:var(--shadow);
+}
+
+.card-heading{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.tool-icon{
+width:62px;
+height:62px;
+flex-shrink:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:31px;
+border-radius:19px;
+background:linear-gradient(135deg,#e2efff,#eee5ff);
+}
+
+.card-heading h2{
+font-size:23px;
+font-weight:850;
+}
+
+.card-heading p{
+font-size:13px;
+color:var(--muted);
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.field label{
+display:block;
+font-size:14px;
+font-weight:750;
+margin-bottom:8px;
+}
+
+.field input,
+.field select{
+width:100%;
+min-height:49px;
+padding:12px 14px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--soft);
+color:var(--text);
+font-size:15px;
+outline:none;
+transition:.2s;
+}
+
+.field input:focus,
+.field select:focus{
+border-color:var(--accent);
+box-shadow:0 0 0 3px rgba(56,103,245,.12);
+}
+
+.field select option{
+background:var(--surface);
+color:var(--text);
+}
+
+.hint{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-top:5px;
+}
+
+.calculate-btn{
+width:100%;
+padding:16px;
+margin-top:25px;
+border:0;
+border-radius:13px;
+background:linear-gradient(100deg,#3867f5,#7657ee);
+color:white;
+font-size:16px;
+font-weight:800;
+cursor:pointer;
+box-shadow:0 7px 18px rgba(75,91,220,.22);
+transition:transform .2s,opacity .2s;
+}
+
+.calculate-btn:hover{
+transform:translateY(-2px);
+opacity:.94;
+}
+
+.error{
+display:none;
+margin-top:16px;
+padding:12px 15px;
+border-radius:11px;
+background:#fff0f0;
+color:#c62828;
+font-size:13px;
+font-weight:600;
+}
+
+[data-theme="dark"] .error{
+background:#351d25;
+color:#ffaaaa;
+}
+
 .result{
 display:none;
 margin-top:25px;
-padding:22px;
-background:#eff6ff;
-border:1px solid #bfdbfe;
-border-radius:12px;
+padding:24px;
+border-radius:18px;
+background:var(--soft);
+border:1px solid var(--border);
 text-align:center;
+animation:appear .35s ease;
 }
-.result h2{font-size:20px;color:#1e40af}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.result-label{
+font-size:14px;
+font-weight:700;
+color:var(--muted);
+}
+
+.result h2{
+font-size:21px;
+margin-top:4px;
+}
+
 .protein-number{
-font-size:43px;
-font-weight:800;
-color:#2563eb;
-margin:8px 0;
+font-size:clamp(42px,8vw,58px);
+font-weight:900;
+line-height:1.25;
+margin:12px 0;
+background:linear-gradient(100deg,#3867f5,#7657ee);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
 }
-.result p{color:#334155}
+
+.protein-number small{
+font-size:23px;
+}
+
+.result-subtitle{
+font-size:13px;
+color:var(--muted);
+}
+
 .result-details{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:12px;
-margin-top:18px;
+gap:13px;
+margin-top:22px;
 }
+
 .detail{
-background:white;
-padding:13px;
-border-radius:9px;
+padding:17px 12px;
+border-radius:13px;
+background:var(--surface);
+border:1px solid var(--border);
 }
-.detail strong{display:block;font-size:19px;color:#1e40af}
-.info{
-background:white;
+
+.detail strong{
+display:block;
+font-size:23px;
+color:var(--accent);
+}
+
+.detail span{
+font-size:12px;
+color:var(--muted);
+}
+
+.result-note{
+margin-top:17px;
+font-size:12px;
+color:var(--muted);
+}
+
+.info-card{
 margin-top:25px;
-padding:25px;
-border-radius:14px;
+padding:28px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:22px;
+box-shadow:var(--shadow);
 }
-.info h2{font-size:21px;margin-bottom:12px}
-.info p,.info li{color:#475569;margin-bottom:10px}
-.info ul{padding-left:20px}
-footer{
-text-align:center;
-padding:30px 15px;
-color:#64748b;
+
+.info-card h2{
+font-size:22px;
+margin:25px 0 10px;
+}
+
+.info-card h2:first-child{margin-top:0}
+
+.info-card h3{
+font-size:17px;
+margin:18px 0 8px;
+}
+
+.info-card p,
+.info-card li{
 font-size:14px;
+color:var(--muted);
+margin-bottom:10px;
 }
-footer a{color:#2563eb;text-decoration:none}
+
+.info-card ul,
+.info-card ol{
+padding-left:22px;
+}
+
+.formula{
+padding:16px;
+margin:13px 0;
+border-radius:12px;
+background:var(--soft);
+border:1px solid var(--border);
+font-size:14px;
+font-weight:700;
+color:var(--accent);
+overflow-wrap:anywhere;
+}
+
+.example-table{
+width:100%;
+border-collapse:collapse;
+margin:15px 0;
+font-size:13px;
+}
+
+.example-table th,
+.example-table td{
+padding:12px;
+border:1px solid var(--border);
+text-align:left;
+}
+
+.example-table th{
+background:var(--soft);
+color:var(--text);
+}
+
+.example-table td{color:var(--muted)}
+
+.faq-item{
+padding:16px 0;
+border-bottom:1px solid var(--border);
+}
+
+.faq-item:last-child{border-bottom:0}
+
+.faq-item h3{
+font-size:15px;
+margin:0 0 7px;
+}
+
+.faq-item p{margin:0}
+
+.cta{
+margin-top:25px;
+padding:27px;
+border-radius:22px;
+background:linear-gradient(110deg,#3867f5,#7657ee);
+color:white;
+text-align:center;
+}
+
+.cta h2{
+font-size:23px;
+margin-bottom:7px;
+}
+
+.cta p{
+font-size:14px;
+opacity:.9;
+margin-bottom:16px;
+}
+
+.cta a{
+display:inline-block;
+padding:11px 21px;
+background:white;
+color:#365ee7;
+border-radius:30px;
+font-weight:800;
+font-size:13px;
+}
+
+footer{
+padding:30px 16px;
+text-align:center;
+color:var(--muted);
+font-size:13px;
+border-top:1px solid var(--border);
+}
+
+.footer-links{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px 18px;
+margin-top:12px;
+}
+
+.footer-links a{color:var(--accent)}
+
 @media(max-width:600px){
-.grid{grid-template-columns:1fr}
-.intro h1{font-size:26px}
-.calculator{padding:20px}
-.result-details{grid-template-columns:1fr 1fr}
+.header{padding:9px 12px}
+.brand{font-size:21px}
+.brand img{width:41px;height:41px}
+.header-right{gap:7px}
+.home-link{padding:8px 12px;font-size:13px}
+.theme-toggle{width:38px;height:38px}
+.container{margin:20px auto 40px;padding:0 13px}
+.hero{padding:27px 20px;border-radius:20px}
+.hero p{font-size:14px}
+.calculator-card{padding:20px;border-radius:20px}
+.card-heading h2{font-size:20px}
+.tool-icon{width:53px;height:53px;font-size:26px}
+.form-grid{grid-template-columns:1fr;gap:16px}
+.calculate-btn{padding:15px}
+.info-card{padding:21px;border-radius:19px}
+.result{padding:20px 14px}
+.result-details{gap:9px}
+.detail{padding:13px 7px}
+.detail strong{font-size:20px}
+.example-table{font-size:12px}
+.example-table th,.example-table td{padding:9px 7px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<header class="header">
 <div class="header-inner">
-<a class="logo" href="index.html">EasyTools</a>
-<a class="home-link" href="index.html">Home</a>
+
+<a class="brand" href="index.html">
+<img src="logo.svg" alt="EasyTools Logo">
+<span>EasyTools</span>
+</a>
+
+<div class="header-right">
+<a href="index.html" class="home-link">Home</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+</div>
+
 </div>
 </header>
 
 <main class="container">
 
-<div class="intro">
-<h1>Protein Calculator</h1>
-<p>Calculate how much protein your body needs every day.</p>
+<div class="breadcrumb">
+<a href="index.html">Home</a> / Health Calculators / Protein Calculator
 </div>
 
-<section class="calculator">
+<section class="hero">
+<span class="hero-tag">FREE HEALTH & FITNESS TOOL</span>
+<h1>Daily Protein Calculator</h1>
+<p>Find out how much protein your body may need every day based on your body weight, activity level and fitness goal. Get a daily target, suggested range and per-meal estimate instantly.</p>
+</section>
 
-<div class="grid">
+<section class="calculator-card">
+
+<div class="card-heading">
+<div class="tool-icon">🥗</div>
+<div>
+<h2>Calculate Your Protein Needs</h2>
+<p>Enter your details to estimate your daily protein target.</p>
+</div>
+</div>
+
+<div class="form-grid">
 
 <div class="field">
 <label for="age">Age (years)</label>
 <input type="number" id="age" min="15" max="100" placeholder="e.g. 25">
+<span class="hint">Enter your age between 15 and 100.</span>
 </div>
 
 <div class="field">
 <label for="weight">Weight (kg)</label>
 <input type="number" id="weight" min="20" max="300" step="0.1" placeholder="e.g. 60">
+<span class="hint">Your current body weight in kilograms.</span>
 </div>
 
 <div class="field">
 <label for="height">Height (cm)</label>
 <input type="number" id="height" min="100" max="250" placeholder="e.g. 170">
+<span class="hint">Enter your height in centimeters.</span>
 </div>
 
 <div class="field">
@@ -212,127 +621,266 @@ footer a{color:#2563eb;text-decoration:none}
 <div class="field">
 <label for="goal">Fitness Goal</label>
 <select id="goal">
-<option value="1.2">General health</option>
-<option value="1.6">Muscle gain</option>
-<option value="1.6">Fat loss (preserve muscle)</option>
-<option value="1.4">Maintain muscle</option>
+<option value="general">General health</option>
+<option value="muscle">Muscle gain</option>
+<option value="fat">Fat loss (preserve muscle)</option>
+<option value="maintain">Maintain muscle</option>
 </select>
 </div>
 
 </div>
 
-<button class="calculate" onclick="calculateProtein()">Calculate Protein</button>
+<div class="error" id="error" role="alert"></div>
 
-<div class="result" id="result">
+<button class="calculate-btn" onclick="calculateProtein()">Calculate My Protein Requirement →</button>
+
+<div class="result" id="result" aria-live="polite">
+
+<span class="result-label">YOUR ESTIMATED DAILY PROTEIN</span>
 <h2>Your Daily Protein Requirement</h2>
-<div class="protein-number"><span id="protein">0</span> g</div>
-<p>Estimated protein target per day</p>
+
+<div class="protein-number">
+<span id="protein">0</span> <small>g/day</small>
+</div>
+
+<p class="result-subtitle">Estimated protein target per day</p>
 
 <div class="result-details">
 <div class="detail">
 <strong id="perMeal">0 g</strong>
-<small>Per meal (4 meals)</small>
+<span>Estimated per meal (4 meals)</span>
 </div>
+
 <div class="detail">
 <strong id="range">0–0 g</strong>
-<small>Suggested daily range</small>
+<span>Suggested daily range</span>
 </div>
 </div>
 
-<p style="margin-top:18px;font-size:13px">
-This is an estimate, not a medical prescription.
-</p>
+<p class="result-note">This result is a general estimate, not a medical prescription. Your actual protein needs may vary.</p>
+
 </div>
 
 </section>
 
-<section class="info">
-<h2>How much protein do you need daily?</h2>
-<p>Protein is an essential nutrient that supports muscle repair, muscle growth and many important body functions.</p>
+<section class="info-card">
+
+<h2>How Much Protein Do You Need Daily?</h2>
+
+<p>Protein is an essential nutrient that helps build and repair muscles, supports tissues and contributes to many important functions in the body. Your daily protein requirement depends on factors such as body weight, activity level, age and fitness goals.</p>
+
+<p>People who exercise regularly or perform strength training may need more protein than people with a sedentary lifestyle.</p>
 
 <h2>General Protein Guidelines</h2>
+
 <ul>
-<li>General healthy adults: around 0.8–1.0 g per kg body weight.</li>
-<li>Regularly active people: around 1.2–1.6 g per kg.</li>
-<li>Strength training and muscle building: around 1.4–2.0 g per kg.</li>
-<li>Fat loss with resistance training: around 1.6–2.0 g per kg can help preserve muscle.</li>
+<li><strong>General healthy adults:</strong> Around 0.8–1.0 grams per kg of body weight.</li>
+<li><strong>Regularly active people:</strong> Around 1.2–1.6 grams per kg.</li>
+<li><strong>Strength training and muscle building:</strong> Around 1.4–2.0 grams per kg.</li>
+<li><strong>Fat loss with resistance training:</strong> Around 1.6–2.0 grams per kg may help preserve muscle.</li>
 </ul>
+
+<h2>How Does the Protein Calculator Work?</h2>
+
+<p>This calculator estimates protein needs by multiplying your body weight by a protein factor selected according to your activity level and fitness goal.</p>
+
+<div class="formula">
+Daily Protein = Body Weight (kg) × Protein Factor (g/kg)
+</div>
+
+<p>The calculator also estimates a suggested daily range and divides your daily target into four equal meal portions.</p>
+
+<h2>Protein Calculation Example</h2>
+
+<p>For example, a person weighing 60 kg with a muscle-building goal and a regular activity level may receive an estimated target of 96 grams of protein per day.</p>
+
+<table class="example-table">
+<thead>
+<tr>
+<th>Calculation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body Weight</td>
+<td>60 kg</td>
+</tr>
+<tr>
+<td>Protein Factor</td>
+<td>1.6 g/kg</td>
+</tr>
+<tr>
+<td>Daily Protein</td>
+<td>96 g</td>
+</tr>
+<tr>
+<td>Per Meal (4 meals)</td>
+<td>24 g</td>
+</tr>
+</tbody>
+</table>
 
 <h2>Protein-Rich Foods</h2>
+
+<p>You can get protein from a variety of animal-based and plant-based foods.</p>
+
 <ul>
-<li>Eggs</li>
-<li>Milk and curd</li>
-<li>Paneer</li>
-<li>Dal and beans</li>
-<li>Soya chunks</li>
-<li>Chicken and fish</li>
-<li>Whey or plant protein</li>
+<li><strong>Eggs:</strong> A convenient source of high-quality protein.</li>
+<li><strong>Milk and curd:</strong> Provide protein along with other nutrients.</li>
+<li><strong>Paneer:</strong> A popular vegetarian protein source.</li>
+<li><strong>Dal and beans:</strong> Affordable plant-based protein sources.</li>
+<li><strong>Soya chunks:</strong> A protein-rich vegetarian food.</li>
+<li><strong>Chicken and fish:</strong> Animal-based sources of protein.</li>
+<li><strong>Whey or plant protein:</strong> Convenient options when dietary protein intake is insufficient.</li>
 </ul>
 
-<h2>Important Note</h2>
-<p>This calculator provides a general estimate for healthy adults. Individual needs vary. People with kidney disease or other medical conditions should consult a qualified healthcare professional before changing protein intake. This tool is not a substitute for medical advice.</p>
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<h3>1. How much protein do I need per day?</h3>
+<p>Protein needs vary by body weight, activity and fitness goals. General healthy adults often need around 0.8–1.0 g per kg, while active people may need more.</p>
+</div>
+
+<div class="faq-item">
+<h3>2. How much protein do I need to build muscle?</h3>
+<p>People doing strength training commonly use a range of around 1.4–2.0 grams of protein per kg of body weight per day.</p>
+</div>
+
+<div class="faq-item">
+<h3>3. Can I calculate protein needs for weight loss?</h3>
+<p>Yes. Select the fat loss goal in the calculator. Its estimate uses a protein factor intended to support muscle preservation.</p>
+</div>
+
+<div class="faq-item">
+<h3>4. Is it better to divide protein across meals?</h3>
+<p>Many people find it practical to distribute protein across several meals. This calculator displays a simple four-meal estimate.</p>
+</div>
+
+<div class="faq-item">
+<h3>5. Can vegetarians meet their daily protein needs?</h3>
+<p>Yes. Foods such as dal, beans, paneer, milk, curd and soya can help vegetarians meet their protein requirements.</p>
+</div>
+
+<div class="faq-item">
+<h3>6. Is this Protein Calculator medically accurate?</h3>
+<p>It provides a general estimate using the selected inputs. It does not replace an individualized nutrition assessment or medical advice.</p>
+</div>
+
+<h2>Important Health Disclaimer</h2>
+
+<p>This calculator provides a general estimate for healthy adults and is not a substitute for professional medical or nutritional advice. Individual needs can vary. People with kidney disease or other medical conditions should consult a qualified healthcare professional before significantly changing their protein intake.</p>
+
+</section>
+
+<section class="cta">
+<h2>Explore More Free Tools</h2>
+<p>Discover useful calculators and online tools on EasyTools.</p>
+<a href="index.html">Explore EasyTools →</a>
 </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All Rights Reserved.</p>
-<p>
-<a href="about.html">About</a> |
-<a href="contact.html">Contact</a> |
-<a href="privacy-policy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a>
-</p>
+<p>© 2027 EasyTools. All Rights Reserved.</p>
+
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+</div>
 </footer>
 
 <script>
+// Theme management
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme){
+document.documentElement.setAttribute("data-theme",theme);
+themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+document.querySelector('meta[name="theme-color"]').setAttribute(
+"content",theme === "dark" ? "#080b12" : "#f5f7fc"
+);
+}
+
+const savedTheme = localStorage.getItem("easytools-theme") || "light";
+setTheme(savedTheme);
+
+themeToggle.addEventListener("click",function(){
+const currentTheme = document.documentElement.getAttribute("data-theme");
+const newTheme = currentTheme === "dark" ? "light" : "dark";
+setTheme(newTheme);
+localStorage.setItem("easytools-theme",newTheme);
+});
+
+// Protein calculator
 function calculateProtein(){
 
 const age = Number(document.getElementById("age").value);
 const weight = Number(document.getElementById("weight").value);
 const height = Number(document.getElementById("height").value);
 const activity = Number(document.getElementById("activity").value);
-const goal = Number(document.getElementById("goal").value);
+const goal = document.getElementById("goal").value;
 
-if(!age || !weight || !height ||
+const error = document.getElementById("error");
+const result = document.getElementById("result");
+
+error.style.display = "none";
+result.style.display = "none";
+
+if(
+!Number.isFinite(age) ||
+!Number.isFinite(weight) ||
+!Number.isFinite(height) ||
 age < 15 || age > 100 ||
 weight < 20 || weight > 300 ||
-height < 100 || height > 250){
-alert("Please enter valid age, weight and height.");
+height < 100 || height > 250
+){
+error.textContent = "Please enter valid age, weight and height within the allowed ranges.";
+error.style.display = "block";
 return;
 }
 
-const bmi = weight / ((height/100)*(height/100));
-
 let proteinFactor = 0.8;
 
-if(goal === 1.2){
+if(goal === "general"){
 proteinFactor = activity >= 1.4 ? 1.2 : 1.0;
 }
-else if(goal === 1.6){
+else if(goal === "muscle" || goal === "fat"){
 proteinFactor = 1.6;
 }
-else if(goal === 1.4){
+else if(goal === "maintain"){
 proteinFactor = 1.4;
 }
 
-if(activity >= 1.8 && goal !== 1.2){
+if(activity >= 1.8 && goal !== "general"){
 proteinFactor = 1.8;
 }
 
 const dailyProtein = Math.round(weight * proteinFactor);
-const lower = Math.round(weight * Math.max(0.8,proteinFactor - 0.2));
-const upper = Math.round(weight * Math.min(2.0,proteinFactor + 0.2));
+
+const lower = Math.round(
+weight * Math.max(0.8,proteinFactor - 0.2)
+);
+
+const upper = Math.round(
+weight * Math.min(2.0,proteinFactor + 0.2)
+);
+
 const perMeal = Math.round(dailyProtein / 4);
 
 document.getElementById("protein").textContent = dailyProtein;
 document.getElementById("perMeal").textContent = perMeal + " g";
 document.getElementById("range").textContent = lower + "–" + upper + " g";
 
-const result = document.getElementById("result");
 result.style.display = "block";
 
-result.scrollIntoView({behavior:"smooth",block:"nearest"});
+result.scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
 }
 </script>
 
