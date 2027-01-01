@@ -5,12 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Word Counter - Count Words and Characters Online | EasyTools</title>
-<meta name="description" content="Free online Word Counter to count words, characters, sentences and paragraphs instantly. Check reading time and writing statistics.">
+<title>Free Word Counter Online - Count Words & Characters | EasyTools</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs instantly with our free online Word Counter. Check reading time and writing statistics.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/word-counter.html">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 
-<!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -20,231 +21,1062 @@ gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
-header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
-header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
-.container{max-width:850px;margin:30px auto;padding:0 16px}
-.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
-h1{font-size:27px;margin-bottom:10px}
-.intro{color:#64748b;margin-bottom:20px}
-textarea{width:100%;min-height:230px;padding:16px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;line-height:1.6;resize:vertical;font-family:Arial,sans-serif}
-textarea:focus{outline:2px solid #93c5fd;border-color:#1769e0}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-button{flex:1;min-width:120px;padding:12px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:15px;font-weight:bold;cursor:pointer}
-button:hover{background:#1055bd}
-button.secondary{background:#64748b}
-button.secondary:hover{background:#475569}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.stat{background:#eff6ff;padding:17px 10px;border-radius:10px;text-align:center}
-.stat strong{display:block;font-size:25px;color:#1455b8}
-.stat span{font-size:13px;color:#475569}
-section{background:white;padding:22px;border-radius:13px;margin-top:20px}
-section h2{font-size:21px;margin-bottom:10px}
-section p,section li{color:#475569;margin-bottom:9px}
-section ul{padding-left:20px}
-footer{text-align:center;padding:25px 15px;color:#64748b}
-footer a{color:#1769e0;text-decoration:none;margin:0 7px}
-@media(max-width:550px){
-.card{padding:18px}
-h1{font-size:23px}
-.stats{grid-template-columns:repeat(2,1fr)}
-.actions button{min-width:100%}
+:root {
+  color-scheme:light;
+  --bg:#f5f7fc;
+  --surface:#ffffff;
+  --surface2:#f0f3fa;
+  --text:#151a30;
+  --muted:#788198;
+  --border:#e8ebf3;
+  --accent:#3867f5;
+  --accent2:#7657ee;
+  --success:#16834b;
+  --success-bg:#eaf8ef;
+  --danger:#d64b4b;
+  --shadow:0 12px 35px rgba(25,42,85,.07);
+}
+
+[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#080b12;
+  --surface:#111621;
+  --surface2:#1a2231;
+  --text:#f5f7ff;
+  --muted:#9ba5b9;
+  --border:#252e40;
+  --accent:#8caaff;
+  --accent2:#b09aff;
+  --success:#70d69a;
+  --success-bg:#153324;
+  --danger:#ff8585;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  transition:background .2s,color .2s;
+}
+
+a {text-decoration:none;color:inherit;}
+
+button,textarea {font:inherit;}
+
+button {cursor:pointer;}
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:50;
+  padding:12px 4%;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+
+.header-inner {
+  max-width:1120px;
+  margin:auto;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:7px 13px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:var(--shadow);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+
+.brand img {
+  width:46px;
+  height:46px;
+  object-fit:contain;
+}
+
+.brand-name {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:var(--text);
+}
+
+.brand-name span {
+  background:linear-gradient(110deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+}
+
+nav a:hover {color:var(--accent);}
+
+.theme-toggle {
+  width:39px;
+  height:39px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface2);
+  color:var(--text);
+  font-size:18px;
+}
+
+.container {
+  max-width:1050px;
+  width:92%;
+  margin:auto;
+}
+
+.breadcrumb {
+  padding-top:20px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.breadcrumb a:hover {color:var(--accent);}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:37px 20px 33px;
+  margin-top:17px;
+  border:1px solid var(--border);
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(118,87,238,.13),transparent 35%),
+    radial-gradient(circle at 90% 90%,rgba(56,103,245,.13),transparent 35%),
+    var(--surface);
+}
+
+.hero-tag {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:var(--surface2);
+  color:var(--accent);
+  border:1px solid var(--border);
+  padding:6px 13px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.8px;
+  margin-bottom:12px;
+}
+
+.hero-icon {
+  width:64px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 12px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#e8edff,#e8ddff);
+  font-size:34px;
+  box-shadow:0 8px 22px rgba(75,90,190,.13);
+}
+
+.hero h1 {
+  font-size:clamp(30px,5vw,43px);
+  line-height:1.15;
+  letter-spacing:-1.6px;
+  margin-bottom:11px;
+  color:var(--text);
+}
+
+.hero h1 span {
+  background:linear-gradient(110deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  max-width:610px;
+  margin:auto;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.main-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:25px;
+  margin:22px 0;
+  box-shadow:var(--shadow);
+}
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:15px;
+}
+
+.heading-icon {
+  width:42px;
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  border-radius:13px;
+  background:linear-gradient(145deg,#e8edff,#eee6ff);
+  font-size:21px;
+}
+
+.section-heading h2 {
+  font-size:17px;
+  font-weight:850;
+  color:var(--text);
+}
+
+.section-heading p {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.editor-wrap {
+  position:relative;
+}
+
+textarea {
+  display:block;
+  width:100%;
+  min-height:260px;
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--surface2);
+  color:var(--text);
+  outline:none;
+  resize:vertical;
+  font-family:inherit;
+  font-size:15px;
+  line-height:1.75;
+  transition:.2s;
+}
+
+textarea::placeholder {color:var(--muted);}
+
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(56,103,245,.12);
+}
+
+.editor-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:9px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.actions {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:17px;
+}
+
+.action-btn {
+  padding:12px 13px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--surface2);
+  color:var(--text);
+  font-size:12px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.action-btn:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.action-btn.primary {
+  border:0;
+  color:white;
+  background:linear-gradient(110deg,var(--accent),var(--accent2));
+}
+
+.action-btn.primary:hover {filter:brightness(1.08);}
+
+.status {
+  display:none;
+  margin-top:13px;
+  padding:11px 13px;
+  border-radius:11px;
+  font-size:12px;
+}
+
+.status.info {
+  display:block;
+  color:var(--accent);
+  background:rgba(56,103,245,.09);
+}
+
+.status.success {
+  display:block;
+  color:var(--success);
+  background:var(--success-bg);
+}
+
+.status.error {
+  display:block;
+  color:var(--danger);
+  background:rgba(214,75,75,.09);
+}
+
+.stats-heading {
+  margin-top:27px;
+  margin-bottom:13px;
+  font-size:15px;
+  font-weight:850;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.stat {
+  min-width:0;
+  padding:17px 10px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface2);
+  text-align:center;
+  transition:.2s;
+}
+
+.stat:hover {
+  transform:translateY(-2px);
+  border-color:var(--accent);
+}
+
+.stat-icon {
+  display:block;
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+.stat strong {
+  display:block;
+  font-size:25px;
+  line-height:1.3;
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+
+.stat span {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.reading-card {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:13px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:linear-gradient(110deg,rgba(56,103,245,.08),rgba(118,87,238,.08));
+}
+
+.reading-icon {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:var(--surface);
+  font-size:21px;
+}
+
+.reading-card strong {
+  display:block;
+  font-size:15px;
+  color:var(--text);
+}
+
+.reading-card p {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.content-section {
+  padding:22px;
+  margin-bottom:17px;
+  border:1px solid var(--border);
+  border-radius:19px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+
+.content-section h2 {
+  font-size:19px;
+  letter-spacing:-.4px;
+  margin-bottom:9px;
+  color:var(--text);
+}
+
+.content-section > p,
+.content-section li {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.content-section ul {
+  padding-left:20px;
+  margin-top:9px;
+}
+
+.content-section li {margin:6px 0;}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:15px;
+}
+
+.step {
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--surface2);
+}
+
+.step-number {
+  display:inline-flex;
+  width:29px;
+  height:29px;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  background:linear-gradient(110deg,var(--accent),var(--accent2));
+  color:white;
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+
+.step strong {
+  display:block;
+  font-size:12px;
+  color:var(--text);
+}
+
+.step p {
+  margin-top:4px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.faq-item {
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.faq-item:last-child {border:0;padding-bottom:0;}
+
+.faq-item h3 {
+  font-size:13px;
+  margin-bottom:5px;
+  color:var(--text);
+}
+
+.faq-item p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.related-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:13px;
+}
+
+.related-links a {
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface2);
+  color:var(--accent);
+  font-size:12px;
+  font-weight:750;
+}
+
+.related-links a:hover {border-color:var(--accent);}
+
+.cta {
+  padding:23px;
+  margin:22px 0;
+  text-align:center;
+  border-radius:20px;
+  background:linear-gradient(120deg,#263f9c,#6849c9);
+  color:white;
+}
+
+.cta h2 {
+  font-size:20px;
+  margin-bottom:5px;
+}
+
+.cta p {
+  color:#e0e6ff;
+  font-size:12px;
+}
+
+.cta a {
+  display:inline-block;
+  margin-top:13px;
+  padding:9px 17px;
+  border-radius:10px;
+  background:white;
+  color:#344eaf;
+  font-size:12px;
+  font-weight:850;
+}
+
+footer {
+  margin-top:35px;
+  padding:28px 5%;
+  background:#111a36;
+  color:#d5def7;
+  text-align:center;
+}
+
+.footer-brand {
+  font-size:21px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+
+.footer-brand span {color:#91aaff;}
+
+footer p {
+  font-size:11px;
+  color:#b5c1e0;
+  margin-bottom:13px;
+}
+
+.footer-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:16px;
+  font-size:11px;
+}
+
+.footer-links a:hover {color:white;}
+
+@media(max-width:650px) {
+  .site-header {padding:8px 3%;}
+
+  .header-inner {
+    padding:6px 9px;
+    gap:7px;
+  }
+
+  .brand {gap:5px;}
+  .brand img {width:38px;height:38px;}
+  .brand-name {font-size:19px;}
+
+  .header-right {gap:8px;}
+
+  nav {gap:10px;font-size:10px;}
+  nav a:nth-child(3),
+  nav a:nth-child(4) {display:none;}
+
+  .theme-toggle {
+    width:35px;
+    height:35px;
+    font-size:16px;
+  }
+
+  .container {width:93%;}
+
+  .breadcrumb {padding-top:15px;font-size:11px;}
+
+  .hero {
+    padding:28px 14px 25px;
+    margin-top:13px;
+    border-radius:20px;
+  }
+
+  .hero-icon {width:56px;height:56px;font-size:30px;}
+  .hero p {font-size:12px;}
+
+  .main-card {
+    padding:16px;
+    border-radius:19px;
+  }
+
+  textarea {
+    min-height:230px;
+    padding:13px;
+    font-size:14px;
+  }
+
+  .actions {grid-template-columns:1fr;}
+  .action-btn {width:100%;}
+
+  .stats {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .stat strong {font-size:23px;}
+
+  .steps {grid-template-columns:1fr;}
+  .content-section {padding:17px;}
+  .content-section h2 {font-size:17px;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<a href="index.html">EasyTools</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.svg" alt="EasyTools Logo">
+      <span class="brand-name">Easy<span>Tools</span></span>
+    </a>
+
+    <div class="header-right">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
 </header>
 
 <main class="container">
 
-<div class="card">
-<h1>Online Word Counter</h1>
-<p class="intro">
-Count words, characters, sentences and paragraphs instantly. Just type or paste your text below.
-</p>
-
-<textarea id="textInput" placeholder="Start typing or paste your text here..." aria-label="Enter text to count"></textarea>
-
-<div class="actions">
-<button class="secondary" onclick="copyText()">Copy Text</button>
-<button class="secondary" onclick="downloadText()">Download Text</button>
-<button onclick="clearText()">Clear Text</button>
+<div class="breadcrumb">
+  <a href="index.html">Home</a> / <a href="index.html#tools">Text Tools</a> / Word Counter
 </div>
 
-<div class="stats">
-
-<div class="stat">
-<strong id="words">0</strong>
-<span>Words</span>
-</div>
-
-<div class="stat">
-<strong id="characters">0</strong>
-<span>Characters</span>
-</div>
-
-<div class="stat">
-<strong id="noSpaces">0</strong>
-<span>Characters Without Spaces</span>
-</div>
-
-<div class="stat">
-<strong id="sentences">0</strong>
-<span>Sentences</span>
-</div>
-
-<div class="stat">
-<strong id="paragraphs">0</strong>
-<span>Paragraphs</span>
-</div>
-
-<div class="stat">
-<strong id="reading">0 min</strong>
-<span>Reading Time</span>
-</div>
-
-</div>
-</div>
-
-<section>
-<h2>What is a Word Counter?</h2>
-<p>
-A Word Counter is an online tool that counts the number of words and characters in a piece of text. It is useful for students, writers, bloggers, professionals and content creators.
-</p>
+<section class="hero">
+  <span class="hero-tag">✦ FREE ONLINE TEXT TOOL</span>
+  <div class="hero-icon">📝</div>
+  <h1>Word <span>Counter</span></h1>
+  <p>Count words, characters, sentences and paragraphs instantly. Analyze your writing, check reading time and get useful text statistics.</p>
 </section>
 
-<section>
-<h2>How to Use the Word Counter</h2>
-<ul>
-<li>Type or paste your text into the text box.</li>
-<li>Word and character counts update automatically.</li>
-<li>Check sentences, paragraphs and estimated reading time.</li>
-<li>Copy your text or download it as a text file.</li>
-</ul>
+<section class="main-card">
+
+  <div class="section-heading">
+    <div class="heading-icon">✍️</div>
+    <div>
+      <h2>Your Text</h2>
+      <p>Type or paste your content below to analyze it.</p>
+    </div>
+  </div>
+
+  <div class="editor-wrap">
+    <textarea id="textInput" placeholder="Start typing or paste your text here..." aria-label="Enter text to count"></textarea>
+  </div>
+
+  <div class="editor-footer">
+    <span>Live counting enabled</span>
+    <span id="liveCharacters">0 characters</span>
+  </div>
+
+  <div class="actions">
+    <button class="action-btn" id="copyBtn" type="button">📋 Copy Text</button>
+    <button class="action-btn" id="downloadBtn" type="button">⬇ Download Text</button>
+    <button class="action-btn primary" id="clearBtn" type="button">✕ Clear Text</button>
+  </div>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <h3 class="stats-heading">📊 Your Writing Statistics</h3>
+
+  <div class="stats">
+
+    <div class="stat">
+      <span class="stat-icon">🔤</span>
+      <strong id="words">0</strong>
+      <span>Words</span>
+    </div>
+
+    <div class="stat">
+      <span class="stat-icon">🔠</span>
+      <strong id="characters">0</strong>
+      <span>Characters</span>
+    </div>
+
+    <div class="stat">
+      <span class="stat-icon">✂️</span>
+      <strong id="noSpaces">0</strong>
+      <span>Characters Without Spaces</span>
+    </div>
+
+    <div class="stat">
+      <span class="stat-icon">💬</span>
+      <strong id="sentences">0</strong>
+      <span>Sentences</span>
+    </div>
+
+    <div class="stat">
+      <span class="stat-icon">📄</span>
+      <strong id="paragraphs">0</strong>
+      <span>Paragraphs</span>
+    </div>
+
+    <div class="stat">
+      <span class="stat-icon">📚</span>
+      <strong id="reading">0 min</strong>
+      <span>Reading Time</span>
+    </div>
+
+  </div>
+
+  <div class="reading-card">
+    <div class="reading-icon">⏱️</div>
+    <div>
+      <strong id="readingDetail">Ready to analyze your text</strong>
+      <p>Estimated reading time based on an average speed of 200 words per minute.</p>
+    </div>
+  </div>
+
 </section>
 
-<section>
-<h2>Frequently Asked Questions</h2>
+<section class="content-section">
+  <h2>What is a Word Counter?</h2>
+  <p>A Word Counter is an online tool that counts the number of words and characters in a piece of text. It also helps you check sentences, paragraphs and estimated reading time. It is useful for students, writers, bloggers, professionals and content creators.</p>
+</section>
 
-<h3>1. Is this Word Counter free?</h3>
-<p>Yes, this tool is completely free to use.</p>
+<section class="content-section">
+  <h2>How to Use the Word Counter</h2>
 
-<h3>2. Does it count characters with spaces?</h3>
-<p>Yes. It shows both total characters and characters without whitespace.</p>
+  <div class="steps">
+    <div class="step">
+      <span class="step-number">01</span>
+      <strong>Enter Your Text</strong>
+      <p>Type or paste your text into the writing area.</p>
+    </div>
+    <div class="step">
+      <span class="step-number">02</span>
+      <strong>Check Statistics</strong>
+      <p>Word and character counts update automatically as you type.</p>
+    </div>
+    <div class="step">
+      <span class="step-number">03</span>
+      <strong>Copy or Download</strong>
+      <p>Copy your text or save it as a text file.</p>
+    </div>
+  </div>
+</section>
 
-<h3>3. Can I use it for essays and articles?</h3>
-<p>Yes. It is useful for essays, articles, assignments, blogs and social media content.</p>
+<section class="content-section">
+  <h2>Why Use EasyTools Word Counter?</h2>
+  <ul>
+    <li>Count words and characters instantly.</li>
+    <li>See characters with and without spaces.</li>
+    <li>Count sentences and paragraphs.</li>
+    <li>Estimate reading time for your content.</li>
+    <li>Copy or download your text easily.</li>
+    <li>Works on supported mobile phones, tablets and computers.</li>
+    <li>Your text is processed locally in your browser.</li>
+    <li>No registration or account required.</li>
+  </ul>
+</section>
 
-<h3>4. Is my text uploaded to a server?</h3>
-<p>No. Text counting happens directly in your browser. The tool does not upload your text to our server.</p>
+<section class="content-section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>Is this Word Counter free?</h3>
+    <p>Yes. This online Word Counter is free to use without creating an account.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Does it count characters with spaces?</h3>
+    <p>Yes. It shows both total characters and characters without whitespace.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can I use it for essays and articles?</h3>
+    <p>Yes. It is useful for essays, articles, assignments, blogs, professional writing and social media content.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>How is reading time calculated?</h3>
+    <p>Estimated reading time uses an average reading speed of 200 words per minute. Actual reading time can vary between readers.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Is my text uploaded to a server?</h3>
+    <p>No. Text counting happens directly in your browser. The tool does not upload your text to our server.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can I download my text?</h3>
+    <p>Yes. Use the Download Text button to save your content as a plain text file.</p>
+  </div>
+</section>
+
+<section class="content-section">
+  <h2>Explore More Free Tools</h2>
+  <p>Discover more useful calculators and online tools from EasyTools.</p>
+  <div class="related-links">
+    <a href="image-converter.html">Image Converter →</a>
+    <a href="image-compressor.html">Image Compressor →</a>
+    <a href="percentage-calculator.html">Percentage Calculator →</a>
+    <a href="bmi-calculator.html">BMI Calculator →</a>
+    <a href="unit-converter.html">Unit Converter →</a>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>More Useful Tools, One Place</h2>
+  <p>Explore free online calculators and tools with EasyTools.</p>
+  <a href="index.html#tools">Explore All Tools →</a>
 </section>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All rights reserved.</p>
-<p>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="privacy-policy.html">Privacy</a>
-<a href="terms.html">Terms</a>
-</p>
+  <div class="footer-brand">Easy<span>Tools</span></div>
+  <p>Simple, useful and free online tools for everyone.</p>
+  <p>© 2027 EasyTools. All Rights Reserved.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms.html">Terms & Conditions</a>
+  </div>
 </footer>
 
 <script>
+/* THEME */
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("easytools-theme");
+const prefersDark = window.matchMedia &&
+  window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.style.colorScheme = theme;
+  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+
+  document.querySelector('meta[name="theme-color"]').content =
+    theme === "dark" ? "#080b12" : "#f5f7fc";
+}
+
+applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+themeToggle.addEventListener("click", function() {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+
+  applyTheme(next);
+  localStorage.setItem("easytools-theme", next);
+});
+
+/* WORD COUNTER */
 const textInput = document.getElementById("textInput");
+const statusBox = document.getElementById("status");
 
-function updateCount(){
-
-const text = textInput.value;
-
-const trimmed = text.trim();
-
-const words = trimmed === "" ? [] : trimmed.split(/\s+/u);
-
-const characters = text.length;
-
-const noSpaces = text.replace(/\s/g,"").length;
-
-const sentences = trimmed === "" ? 0 :
-(trimmed.match(/[.!?]+(?=\s|$)/g) || []).length +
-(/[.!?]$/.test(trimmed) ? 0 : 1);
-
-const paragraphs = trimmed === "" ? 0 :
-trimmed.split(/\n\s*\n/).filter(p => p.trim() !== "").length;
-
-const readingMinutes = Math.ceil(words.length / 200);
-
-document.getElementById("words").textContent =
-words.length.toLocaleString("en-IN");
-
-document.getElementById("characters").textContent =
-characters.toLocaleString("en-IN");
-
-document.getElementById("noSpaces").textContent =
-noSpaces.toLocaleString("en-IN");
-
-document.getElementById("sentences").textContent =
-sentences.toLocaleString("en-IN");
-
-document.getElementById("paragraphs").textContent =
-paragraphs.toLocaleString("en-IN");
-
-document.getElementById("reading").textContent =
-readingMinutes + " min";
+function formatNumber(number) {
+  return number.toLocaleString("en-IN");
 }
 
-function clearText(){
-textInput.value = "";
-updateCount();
-textInput.focus();
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = "status " + type;
 }
 
-function copyText(){
-if(!textInput.value){
-alert("Please enter some text first.");
-return;
+function clearStatus() {
+  statusBox.textContent = "";
+  statusBox.className = "status";
 }
 
-if(navigator.clipboard && window.isSecureContext){
-navigator.clipboard.writeText(textInput.value)
-.then(() => alert("Text copied successfully!"))
-.catch(() => alert("Unable to copy text. Please copy manually."));
-}else{
-textInput.select();
-try{
-document.execCommand("copy");
-alert("Text copied successfully!");
-}catch(error){
-alert("Unable to copy text. Please copy manually.");
-}
-}
+function updateCount() {
+  const text = textInput.value;
+  const trimmed = text.trim();
+
+  const words = trimmed === "" ? [] : trimmed.split(/\s+/u);
+
+  const characters = Array.from(text).length;
+  const noSpaces = Array.from(text.replace(/\s/gu, "")).length;
+
+  const sentenceMatches = trimmed.match(/[.!?]+(?=\s|$)/gu) || [];
+
+  const sentences = trimmed === "" ? 0 :
+    sentenceMatches.length +
+    (/[.!?]$/.test(trimmed) ? 0 : 1);
+
+  const paragraphs = trimmed === "" ? 0 :
+    trimmed.split(/\n\s*\n/u).filter(function(p) {
+      return p.trim() !== "";
+    }).length;
+
+  const readingMinutes = words.length === 0 ? 0 :
+    Math.ceil(words.length / 200);
+
+  document.getElementById("words").textContent =
+    formatNumber(words.length);
+
+  document.getElementById("characters").textContent =
+    formatNumber(characters);
+
+  document.getElementById("noSpaces").textContent =
+    formatNumber(noSpaces);
+
+  document.getElementById("sentences").textContent =
+    formatNumber(sentences);
+
+  document.getElementById("paragraphs").textContent =
+    formatNumber(paragraphs);
+
+  document.getElementById("reading").textContent =
+    readingMinutes + " min";
+
+  document.getElementById("liveCharacters").textContent =
+    formatNumber(characters) + " characters";
+
+  document.getElementById("readingDetail").textContent =
+    words.length === 0
+      ? "Ready to analyze your text"
+      : readingMinutes + (readingMinutes === 1 ? " minute" : " minutes") + " estimated reading time";
 }
 
-function downloadText(){
-if(!textInput.value){
-alert("Please enter some text first.");
-return;
+/* CLEAR TEXT */
+function clearText() {
+  textInput.value = "";
+  updateCount();
+  clearStatus();
+  textInput.focus();
 }
 
-const blob = new Blob([textInput.value],{type:"text/plain;charset=utf-8"});
-const url = URL.createObjectURL(blob);
-const link = document.createElement("a");
+/* COPY TEXT */
+async function copyText() {
+  if (!textInput.value) {
+    showStatus("Please enter some text first.", "error");
+    return;
+  }
 
-link.href = url;
-link.download = "easytools-text.txt";
-link.click();
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(textInput.value);
+    } else {
+      textInput.focus();
+      textInput.select();
 
-setTimeout(() => URL.revokeObjectURL(url),1000);
+      const copied = document.execCommand("copy");
+
+      if (!copied) {
+        throw new Error("Copy failed");
+      }
+
+      textInput.setSelectionRange(0, 0);
+    }
+
+    showStatus("Your text has been copied successfully!", "success");
+
+  } catch (error) {
+    showStatus("Unable to copy automatically. Please select and copy your text manually.", "error");
+  }
 }
 
-textInput.addEventListener("input",updateCount);
+/* DOWNLOAD TEXT */
+function downloadText() {
+  if (!textInput.value) {
+    showStatus("Please enter some text first.", "error");
+    return;
+  }
+
+  const blob = new Blob(
+    [textInput.value],
+    {type:"text/plain;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "easytools-text.txt";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(function() {
+    URL.revokeObjectURL(url);
+  }, 1000);
+
+  showStatus("Your text download has started.", "success");
+}
+
+/* EVENTS */
+textInput.addEventListener("input", function() {
+  updateCount();
+  clearStatus();
+});
+
+document.getElementById("copyBtn").addEventListener("click", copyText);
+document.getElementById("downloadBtn").addEventListener("click", downloadText);
+document.getElementById("clearBtn").addEventListener("click", clearText);
 
 updateCount();
 </script>
