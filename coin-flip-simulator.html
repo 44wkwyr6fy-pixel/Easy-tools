@@ -5,203 +5,186 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Free Coin Flip Simulator Online | EasyTools</title>
+<title>Coin Flip Simulator - Flip a Coin Online | EasyTools</title>
 <meta name="description" content="Flip a virtual coin online for free. Get random Heads or Tails results, flip multiple times and track your coin flip statistics.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/coin-flip-simulator.html">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 
-<!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
+window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-RPQXW31MB6');
+gtag('js',new Date());
+gtag('config','G-RPQXW31MB6');
 </script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#f5f7fc;--surface:#fff;--text:#151a30;--muted:#788198;
+--border:#e8ebf3;--soft:#f0f3fa;--accent:#3867f5;
+--accent2:#7657ee;--shadow:0 12px 35px rgba(30,45,90,.07);
+}
+body.dark{
+--bg:#080b12;--surface:#111621;--text:#f5f7ff;--muted:#9ba5b9;
+--border:#252e40;--soft:#1a2231;--accent:#8caaff;
+--accent2:#b09aff;--shadow:0 12px 35px rgba(0,0,0,.2);
+}
 body{
-font-family:Arial,sans-serif;
-background:#f4f7fb;
-color:#172033;
-line-height:1.6;
+font-family:Arial,sans-serif;background:var(--bg);color:var(--text);
+line-height:1.65;transition:background .25s,color .25s;
 }
-header{
-background:#142b4a;
-color:white;
-padding:22px;
-text-align:center;
-}
-header a{
-color:white;
-text-decoration:none;
-font-size:25px;
-font-weight:bold;
-}
-.container{
-max-width:720px;
-margin:30px auto;
-padding:0 16px;
-}
-.card{
-background:white;
-padding:25px;
-border-radius:15px;
-box-shadow:0 5px 20px rgba(0,0,0,.06);
-text-align:center;
-}
-h1{font-size:27px;margin-bottom:10px}
-.intro{color:#64748b;margin-bottom:25px}
-.coin-area{
-height:190px;
-display:flex;
-justify-content:center;
-align-items:center;
-perspective:800px;
-}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav{max-width:1100px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-.7px}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand span{background:linear-gradient(100deg,#3867f5,#8756e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-right a{font-size:14px;font-weight:700;color:var(--muted)}
+.theme-btn{width:42px;height:42px;border:1px solid var(--border);background:var(--soft);border-radius:13px;cursor:pointer;font-size:19px;color:var(--text)}
+.container{max-width:1050px;margin:35px auto;padding:0 18px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.breadcrumb a{color:var(--accent)}
+.hero{position:relative;overflow:hidden;padding:35px;border-radius:26px;background:linear-gradient(120deg,#eaf0ff,#f3edff);margin-bottom:25px}
+body.dark .hero{background:linear-gradient(120deg,#18233c,#29203d)}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(112,117,255,.10);right:-60px;top:-90px}
+.hero-content{position:relative;z-index:1;display:flex;align-items:center;gap:23px}
+.tool-icon{width:86px;height:86px;flex-shrink:0;border-radius:25px;display:grid;place-items:center;font-size:43px;background:linear-gradient(145deg,#fff,#dce7ff);box-shadow:0 10px 24px rgba(75,100,190,.13)}
+.hero-tag{display:inline-block;background:rgba(56,103,245,.12);color:var(--accent);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.2;letter-spacing:-1px;margin-bottom:9px}
+.gradient-text{background:linear-gradient(100deg,#3867f5,#8756e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:650px;font-size:15px}
+.main-card{background:var(--surface);border:1px solid var(--border);border-radius:25px;padding:30px;box-shadow:var(--shadow);text-align:center}
+.card-heading{display:flex;align-items:center;gap:13px;margin-bottom:15px;text-align:left}
+.card-icon{width:48px;height:48px;border-radius:15px;background:var(--soft);display:grid;place-items:center;font-size:24px}
+.card-heading h2{font-size:21px}
+.card-heading p{font-size:13px;color:var(--muted)}
+.coin-area{height:220px;display:flex;justify-content:center;align-items:center;perspective:1000px}
 .coin{
-width:145px;
-height:145px;
-border-radius:50%;
-background:linear-gradient(145deg,#ffe58a,#d99b16);
-border:7px solid #bd8412;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:24px;
-font-weight:bold;
-color:#704700;
-box-shadow:0 8px 20px rgba(0,0,0,.18);
+width:150px;height:150px;border-radius:50%;
+background:radial-gradient(circle at 35% 28%,#fff2bd 0%,#f9d66d 25%,#e8aa26 65%,#b97808 100%);
+border:8px solid #c18a1c;
+display:flex;justify-content:center;align-items:center;
+font-size:24px;font-weight:900;color:#704700;
+box-shadow:inset 0 0 0 4px rgba(255,255,255,.4),0 12px 28px rgba(0,0,0,.2);
+transform-style:preserve-3d;
 }
-.coin.flip{
-animation:flip .8s ease-in-out;
-}
+.coin.flip{animation:flip .85s ease-in-out}
 @keyframes flip{
-0%{transform:rotateY(0deg) rotateX(0deg)}
+0%{transform:rotateY(0deg) rotateX(0deg) scale(1)}
 50%{transform:rotateY(900deg) rotateX(180deg) scale(1.15)}
-100%{transform:rotateY(1800deg) rotateX(360deg)}
+100%{transform:rotateY(1800deg) rotateX(360deg) scale(1)}
 }
-.result{
-font-size:27px;
-font-weight:bold;
-margin:12px 0;
-color:#1769e0;
+.result{font-size:26px;font-weight:900;margin:10px 0 20px;color:var(--accent);min-height:40px}
+.field{max-width:430px;margin:0 auto 18px;text-align:left}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+select{width:100%;padding:14px 15px;border-radius:13px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;outline:none}
+select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,103,245,.12)}
+.primary-btn,.secondary-btn{width:100%;padding:15px;border:0;border-radius:13px;font-size:15px;font-weight:800;cursor:pointer;transition:.2s}
+.primary-btn{color:white;background:linear-gradient(100deg,#3867f5,#7657ee);box-shadow:0 7px 17px rgba(75,90,220,.2)}
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.primary-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.secondary-btn{background:var(--soft);color:var(--text);border:1px solid var(--border)}
+.secondary-btn:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stat{background:var(--soft);padding:17px 8px;border:1px solid var(--border);border-radius:15px}
+.stat strong{display:block;font-size:29px;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.history{margin-top:27px;text-align:left}
+.history-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.history-title h3{font-size:18px}
+.clear-btn{border:0;background:transparent;color:#e05252;font-weight:700;cursor:pointer;padding:7px;font-size:13px}
+.history-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--border);padding:11px 14px;border-radius:11px;margin-top:8px}
+.history-item strong{font-size:14px}
+.history-item span{font-size:12px;color:var(--muted)}
+.history-empty{font-size:14px;color:var(--muted);padding:10px 0}
+.reset-wrap{max-width:430px;margin:20px auto 0}
+.status{display:none;margin-top:17px;padding:12px 14px;border-radius:11px;font-size:14px;text-align:left}
+.status.error{display:block;background:#fff0f0;color:#c62828}
+.status.success{display:block;background:#eaf9f0;color:#187644}
+body.dark .status.error{background:#351d24;color:#ffaaaa}
+body.dark .status.success{background:#173528;color:#9ce4b8}
+.content-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:25px;margin-top:20px}
+.content-card h2{font-size:20px;margin-bottom:12px}
+.content-card h3{font-size:16px;margin:17px 0 5px}
+.content-card p,.content-card li{color:var(--muted);font-size:14px;margin-bottom:9px}
+.content-card ul{padding-left:21px}
+.cta{margin-top:25px;padding:27px;border-radius:21px;background:linear-gradient(110deg,#3867f5,#7657ee);color:white}
+.cta h2{font-size:22px;margin-bottom:7px}
+.cta p{font-size:14px;opacity:.9}
+footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}
+footer p{margin:7px 0}
+footer a{margin:0 7px;color:var(--accent)}
+@media(max-width:650px){
+.nav{padding:11px 14px}.brand{font-size:20px}.brand img{width:37px;height:37px}
+.nav-right{gap:12px}.nav-right a{font-size:12px}
+.container{margin:22px auto;padding:0 13px}
+.hero{padding:24px 19px;border-radius:20px}
+.hero-content{align-items:flex-start;gap:15px}
+.tool-icon{width:65px;height:65px;font-size:33px;border-radius:19px}
+.main-card{padding:21px 16px;border-radius:20px}
+.coin-area{height:195px}.coin{width:135px;height:135px;font-size:21px}
+.stats{gap:7px}.stat{padding:13px 4px}.stat strong{font-size:23px}
+.content-card{padding:21px 18px}
 }
-label{
-display:block;
-font-weight:bold;
-margin:15px 0 7px;
-text-align:left;
-}
-select{
-width:100%;
-padding:13px;
-border:1px solid #cbd5e1;
-border-radius:9px;
-font-size:16px;
-background:white;
-}
-button{
-width:100%;
-padding:14px;
-margin-top:16px;
-border:0;
-border-radius:9px;
-background:#1769e0;
-color:white;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
-}
-button:hover{background:#1055bd}
-button:disabled{opacity:.6;cursor:not-allowed}
-.secondary{background:#64748b}
-.stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin-top:25px;
-}
-.stat{
-background:#eff6ff;
-padding:15px 8px;
-border-radius:10px;
-}
-.stat strong{
-display:block;
-font-size:25px;
-color:#1769e0;
-}
-.stat span{
-font-size:13px;
-color:#64748b;
-}
-.history{
-margin-top:22px;
-text-align:left;
-}
-.history-item{
-background:#f4f7fb;
-padding:10px;
-border-radius:8px;
-margin-top:8px;
-}
-section{
-background:white;
-padding:22px;
-border-radius:13px;
-margin-top:20px;
-}
-section h2{font-size:21px;margin-bottom:10px}
-section p,section li{color:#475569;margin-bottom:9px}
-section ul{padding-left:20px}
-footer{
-text-align:center;
-padding:25px 15px;
-color:#64748b;
-}
-footer a{
-color:#1769e0;
-text-decoration:none;
-margin:0 7px;
-}
-@media(max-width:500px){
-.card{padding:18px}
-h1{font-size:23px}
-.stats{gap:6px}
-.stat{padding:12px 5px}
-.stat strong{font-size:21px}
-}
+@media(max-width:390px){.nav-right{gap:8px}.nav-right a{font-size:11px}.stat span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 
 <body>
 
 <header>
-<a href="index.html">EasyTools</a>
+<nav class="nav">
+<a href="index.html" class="brand">
+<img src="logo.svg" alt="EasyTools Logo">
+<span>EasyTools</span>
+</a>
+<div class="nav-right">
+<a href="index.html">Home</a>
+<a href="index.html#tools">Tools</a>
+<a href="about.html">About</a>
+<button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+</div>
+</nav>
 </header>
 
 <main class="container">
 
-<div class="card">
+<div class="breadcrumb"><a href="index.html">Home</a> / Tools / Coin Flip Simulator</div>
 
-<h1>Free Coin Flip Simulator</h1>
+<section class="hero">
+<div class="hero-content">
+<div class="tool-icon">🪙</div>
+<div>
+<span class="hero-tag">FREE ONLINE TOOL</span>
+<h1><span class="gradient-text">Coin Flip</span> Simulator</h1>
+<p>Flip a virtual coin and get random Heads or Tails results. Track your results and statistics instantly.</p>
+</div>
+</div>
+</section>
 
-<p class="intro">
-Flip a virtual coin and get a random Heads or Tails result instantly.
-</p>
+<div class="main-card">
+
+<div class="card-heading">
+<div class="card-icon">🪙</div>
+<div>
+<h2>Flip Your Coin</h2>
+<p>Choose the number of flips and let the coin decide.</p>
+</div>
+</div>
 
 <div class="coin-area">
 <div class="coin" id="coin">COIN</div>
 </div>
 
-<div class="result" id="result" aria-live="polite">
-Ready to Flip!
-</div>
+<div class="result" id="result" aria-live="polite">Ready to Flip!</div>
 
+<div class="field">
 <label for="flipCount">Number of Coin Flips</label>
-
 <select id="flipCount">
 <option value="1">1 Flip</option>
 <option value="2">2 Flips</option>
@@ -209,85 +192,78 @@ Ready to Flip!
 <option value="5">5 Flips</option>
 <option value="10">10 Flips</option>
 </select>
+</div>
 
-<button type="button" id="flipButton" onclick="flipCoins()">
-Flip Coin
-</button>
+<button type="button" class="primary-btn" id="flipButton">🪙 Flip Coin</button>
+
+<div class="status" id="status" role="status" aria-live="polite"></div>
 
 <div class="stats">
-<div class="stat">
-<strong id="headsCount">0</strong>
-<span>Heads</span>
-</div>
-
-<div class="stat">
-<strong id="tailsCount">0</strong>
-<span>Tails</span>
-</div>
-
-<div class="stat">
-<strong id="totalCount">0</strong>
-<span>Total Flips</span>
-</div>
+<div class="stat"><strong id="headsCount">0</strong><span>Heads</span></div>
+<div class="stat"><strong id="tailsCount">0</strong><span>Tails</span></div>
+<div class="stat"><strong id="totalCount">0</strong><span>Total Flips</span></div>
 </div>
 
 <div class="history">
-<h2>Recent Results</h2>
-<div id="history">
-<p style="color:#64748b;margin-top:10px">No flips yet.</p>
+<div class="history-title">
+<h3>🕘 Recent Results</h3>
+<button type="button" class="clear-btn" id="clearHistoryBtn">Clear History</button>
 </div>
-</div>
-
-<button type="button" class="secondary" onclick="resetGame()">
-Reset Statistics
-</button>
-
+<div id="history"><p class="history-empty">No flips yet.</p></div>
 </div>
 
-<section>
+<div class="reset-wrap">
+<button type="button" class="secondary-btn" id="resetButton">↻ Reset Statistics</button>
+</div>
+
+</div>
+
+<section class="content-card">
 <h2>What is a Coin Flip Simulator?</h2>
-<p>
-A coin flip simulator is an online tool that randomly selects Heads or Tails, just like tossing a real coin. It can be used for simple decisions, games and classroom activities.
-</p>
+<p>A coin flip simulator is an online tool that randomly selects Heads or Tails, just like tossing a real coin. It can be used for simple decisions, games, classroom activities and probability experiments.</p>
+<p>EasyTools uses your browser's cryptographic random number generator to select each result.</p>
 </section>
 
-<section>
+<section class="content-card">
 <h2>How to Use the Coin Flip Tool</h2>
 <ul>
 <li>Select how many times you want to flip the coin.</li>
 <li>Click the Flip Coin button.</li>
 <li>Watch the coin animation.</li>
-<li>View your Heads and Tails results.</li>
-<li>Check your flip statistics and recent history.</li>
+<li>View the Heads and Tails results.</li>
+<li>Check your statistics and recent history.</li>
+<li>Use Reset Statistics to start again.</li>
 </ul>
 </section>
 
-<section>
+<section class="content-card">
 <h2>Frequently Asked Questions</h2>
-
-<h3>1. Is this Coin Flip Simulator free?</h3>
-<p>Yes, it is free to use.</p>
-
-<h3>2. Can I flip a coin multiple times?</h3>
-<p>Yes, you can flip the coin up to 10 times in one turn.</p>
-
-<h3>3. Are the results random?</h3>
+<h3>Is this Coin Flip Simulator free?</h3>
+<p>Yes, this tool is free to use without registration.</p>
+<h3>Can I flip a coin multiple times?</h3>
+<p>Yes, you can flip the coin 1, 2, 3, 5 or 10 times in one turn.</p>
+<h3>Are the results random?</h3>
 <p>The tool uses your browser's cryptographic random number generator to select Heads or Tails.</p>
-
-<h3>4. Can I reset the statistics?</h3>
-<p>Yes, click Reset Statistics to start again.</p>
-
+<h3>Can I reset the statistics?</h3>
+<p>Yes, click Reset Statistics to clear the current counts and recent history.</p>
+<h3>Are my results saved online?</h3>
+<p>No. Your statistics and recent results remain temporarily in the current browser page and are not uploaded to EasyTools.</p>
 </section>
+
+<div class="cta">
+<h2>Discover More Free Tools</h2>
+<p>Explore EasyTools for calculators, converters and useful everyday online tools.</p>
+</div>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All rights reserved.</p>
+<p>© 2027 EasyTools. All rights reserved.</p>
 <p>
 <a href="index.html">Home</a>
-<a href="about.html">About</a>
+<a href="about.html">About Us</a>
 <a href="contact.html">Contact</a>
-<a href="privacy-policy.html">Privacy</a>
+<a href="privacy-policy.html">Privacy Policy</a>
 <a href="terms.html">Terms</a>
 </p>
 </footer>
@@ -301,12 +277,7 @@ let busy=false;
 
 function randomCoin(){
 const array=new Uint32Array(1);
-const limit=4294967296-(4294967296%2);
-
-do{
 crypto.getRandomValues(array);
-}while(array[0]>=limit);
-
 return array[0]%2===0?"Heads":"Tails";
 }
 
@@ -315,23 +286,25 @@ async function flipCoins(){
 if(busy)return;
 
 if(!window.crypto||!window.crypto.getRandomValues){
-document.getElementById("result").textContent=
-"Your browser does not support secure random results.";
+showStatus("Your browser does not support secure random results.","error");
 return;
 }
+
+const count=Number(document.getElementById("flipCount").value);
+if(![1,2,3,5,10].includes(count))return;
 
 busy=true;
 
 const button=document.getElementById("flipButton");
 const coin=document.getElementById("coin");
 const result=document.getElementById("result");
-const count=Number(document.getElementById("flipCount").value);
 
 button.disabled=true;
 button.textContent="Flipping...";
+hideStatus();
 
+try{
 const outcomes=[];
-
 for(let i=0;i<count;i++){
 outcomes.push(randomCoin());
 }
@@ -345,13 +318,10 @@ await new Promise(resolve=>setTimeout(resolve,850));
 coin.classList.remove("flip");
 
 outcomes.forEach(outcome=>{
-if(outcome==="Heads"){
-heads++;
-}else{
-tails++;
-}
-total++;
+if(outcome==="Heads")heads++;
+else tails++;
 
+total++;
 historyItems.unshift(outcome);
 });
 
@@ -363,16 +333,21 @@ result.textContent="Result: "+outcomes[0];
 }else{
 const headResults=outcomes.filter(x=>x==="Heads").length;
 const tailResults=count-headResults;
-
 coin.textContent="DONE";
 result.textContent="Heads: "+headResults+" | Tails: "+tailResults;
 }
 
 updateStats();
+showStatus("Coin flip completed successfully!","success");
 
+}catch(error){
+coin.classList.remove("flip");
+showStatus("Something went wrong. Please try again.","error");
+}finally{
 button.disabled=false;
-button.textContent="Flip Coin Again";
+button.textContent="🪙 Flip Coin Again";
 busy=false;
+}
 }
 
 function updateStats(){
@@ -385,14 +360,25 @@ const history=document.getElementById("history");
 history.innerHTML="";
 
 if(historyItems.length===0){
-history.innerHTML='<p style="color:#64748b">No flips yet.</p>';
+const empty=document.createElement("p");
+empty.className="history-empty";
+empty.textContent="No flips yet.";
+history.appendChild(empty);
 return;
 }
 
 historyItems.forEach((item,index)=>{
 const div=document.createElement("div");
 div.className="history-item";
-div.textContent="Flip "+(total-index)+": "+item;
+
+const name=document.createElement("strong");
+name.textContent=item;
+
+const number=document.createElement("span");
+number.textContent="Flip "+(total-index);
+
+div.appendChild(name);
+div.appendChild(number);
 history.appendChild(div);
 });
 }
@@ -408,10 +394,49 @@ historyItems=[];
 
 document.getElementById("coin").textContent="COIN";
 document.getElementById("result").textContent="Ready to Flip!";
-document.getElementById("flipButton").textContent="Flip Coin";
-
+document.getElementById("flipButton").textContent="🪙 Flip Coin";
+hideStatus();
 updateStats();
 }
+
+function showStatus(message,type){
+const box=document.getElementById("status");
+box.textContent=message;
+box.className="status "+type;
+}
+
+function hideStatus(){
+const box=document.getElementById("status");
+box.textContent="";
+box.className="status";
+}
+
+document.getElementById("flipButton").addEventListener("click",flipCoins);
+document.getElementById("resetButton").addEventListener("click",resetGame);
+document.getElementById("clearHistoryBtn").addEventListener("click",()=>{
+if(busy)return;
+historyItems=[];
+updateStats();
+showStatus("Recent results cleared. Statistics are unchanged.","success");
+});
+
+const themeToggle=document.getElementById("themeToggle");
+
+function applyTheme(theme){
+document.body.classList.toggle("dark",theme==="dark");
+themeToggle.textContent=theme==="dark"?"☀️":"🌙";
+document.querySelector('meta[name="theme-color"]').content=theme==="dark"?"#080b12":"#f5f7fc";
+}
+
+let savedTheme="light";
+try{savedTheme=localStorage.getItem("easytools-theme")||"light"}catch(e){}
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click",()=>{
+const next=document.body.classList.contains("dark")?"light":"dark";
+applyTheme(next);
+try{localStorage.setItem("easytools-theme",next)}catch(e){}
+});
 </script>
 
 </body>
