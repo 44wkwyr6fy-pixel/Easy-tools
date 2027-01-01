@@ -5,12 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Random Number Generator Online Free | EasyTools</title>
-<meta name="description" content="Generate random numbers online for free. Choose minimum and maximum values, generate multiple random numbers and copy results instantly.">
+<title>Random Number Generator - Generate Random Numbers | EasyTools</title>
+<meta name="description" content="Generate random numbers online for free. Choose a number range, generate up to 50 random numbers, prevent duplicates and copy results instantly.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/random-number-generator.html">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 
-<!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -21,63 +22,238 @@ gtag('config', 'G-RPQXW31MB6');
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
-header{background:#142b4a;color:white;padding:22px;text-align:center}
-header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
-.container{max-width:720px;margin:30px auto;padding:0 16px}
-.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
-h1{font-size:27px;margin-bottom:10px}
-.intro{color:#64748b;margin-bottom:20px}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button:hover{background:#1055bd}
-.copy-btn{background:#15945a}
-.copy-btn:hover{background:#087743}
-.secondary{background:#64748b}
-.result{display:none;margin-top:25px;padding:20px;background:#eff6ff;border-radius:12px;text-align:center}
-.result-number{font-size:38px;font-weight:bold;color:#1769e0;overflow-wrap:anywhere;margin:12px 0}
-.results-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.number-item{background:white;padding:13px;border-radius:9px;font-size:21px;font-weight:bold;overflow-wrap:anywhere}
-.history{margin-top:20px}
-.history-item{padding:10px;background:#f4f7fb;border-radius:8px;margin-top:8px;overflow-wrap:anywhere}
-.error{color:#dc2626;margin-top:10px;font-size:14px}
-section{background:white;padding:22px;border-radius:13px;margin-top:20px}
-section h2{font-size:21px;margin-bottom:10px}
-section p,section li{color:#475569;margin-bottom:9px}
-section ul{padding-left:20px}
-footer{text-align:center;padding:25px 15px;color:#64748b}
-footer a{color:#1769e0;text-decoration:none;margin:0 7px}
-@media(max-width:500px){.card{padding:18px}h1{font-size:23px}.row{grid-template-columns:1fr}.results-list{grid-template-columns:repeat(2,1fr)}}
+:root{
+--bg:#f5f7fc;--surface:#fff;--text:#151a30;--muted:#788198;
+--border:#e8ebf3;--soft:#f0f3fa;--accent:#3867f5;
+--accent2:#7657ee;--shadow:0 12px 35px rgba(30,45,90,.07);
+}
+body.dark{
+--bg:#080b12;--surface:#111621;--text:#f5f7ff;--muted:#9ba5b9;
+--border:#252e40;--soft:#1a2231;--accent:#8caaff;
+--accent2:#b09aff;--shadow:0 12px 35px rgba(0,0,0,.2);
+}
+body{
+font-family:Arial,sans-serif;background:var(--bg);color:var(--text);
+line-height:1.65;transition:background .25s,color .25s;
+}
+a{color:inherit;text-decoration:none}
+header{
+position:sticky;top:0;z-index:10;background:var(--surface);
+border-bottom:1px solid var(--border);
+}
+.nav{
+max-width:1100px;margin:auto;padding:13px 20px;
+display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-.7px}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand span{
+background:linear-gradient(100deg,#3867f5,#8756e9);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-right a{font-size:14px;font-weight:700;color:var(--muted)}
+.theme-btn{
+width:42px;height:42px;border:1px solid var(--border);
+background:var(--soft);border-radius:13px;cursor:pointer;
+font-size:19px;color:var(--text);
+}
+.container{max-width:1050px;margin:35px auto;padding:0 18px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.breadcrumb a{color:var(--accent)}
+.hero{
+position:relative;overflow:hidden;padding:35px;border-radius:26px;
+background:linear-gradient(120deg,#eaf0ff,#f3edff);
+margin-bottom:25px;
+}
+body.dark .hero{background:linear-gradient(120deg,#18233c,#29203d)}
+.hero:after{
+content:"";position:absolute;width:220px;height:220px;
+border-radius:50%;background:rgba(112,117,255,.10);
+right:-60px;top:-90px;
+}
+.hero-content{position:relative;z-index:1;display:flex;align-items:center;gap:23px}
+.tool-icon{
+width:86px;height:86px;flex-shrink:0;border-radius:25px;
+display:grid;place-items:center;font-size:43px;
+background:linear-gradient(145deg,#fff,#dce7ff);
+box-shadow:0 10px 24px rgba(75,100,190,.13);
+}
+.hero-tag{
+display:inline-block;background:rgba(56,103,245,.12);
+color:var(--accent);padding:5px 12px;border-radius:20px;
+font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:8px;
+}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.2;letter-spacing:-1px;margin-bottom:9px}
+.gradient-text{
+background:linear-gradient(100deg,#3867f5,#8756e9);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);max-width:650px;font-size:15px}
+.main-card{
+background:var(--surface);border:1px solid var(--border);
+border-radius:25px;padding:30px;box-shadow:var(--shadow);
+}
+.card-heading{display:flex;align-items:center;gap:13px;margin-bottom:24px}
+.card-icon{
+width:48px;height:48px;border-radius:15px;background:var(--soft);
+display:grid;place-items:center;font-size:24px;
+}
+.card-heading h2{font-size:21px}
+.card-heading p{font-size:13px;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:19px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+input[type=number],select{
+width:100%;padding:14px 15px;border-radius:13px;
+border:1px solid var(--border);background:var(--bg);
+color:var(--text);font-size:16px;outline:none;
+}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,103,245,.12)}
+.option-box{
+display:flex;align-items:center;gap:11px;padding:15px;
+background:var(--soft);border:1px solid var(--border);
+border-radius:13px;margin-bottom:20px;
+}
+.option-box input{width:19px;height:19px;accent-color:var(--accent)}
+.option-box label{margin:0;cursor:pointer}
+.primary-btn,.secondary-btn{
+width:100%;padding:15px;border:0;border-radius:13px;
+font-size:15px;font-weight:800;cursor:pointer;transition:.2s;
+}
+.primary-btn{
+color:white;background:linear-gradient(100deg,#3867f5,#7657ee);
+box-shadow:0 7px 17px rgba(75,90,220,.2);
+}
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.secondary-btn{background:var(--soft);color:var(--text);border:1px solid var(--border)}
+.secondary-btn:hover{border-color:var(--accent)}
+.status{
+display:none;margin-top:17px;padding:12px 14px;
+border-radius:11px;font-size:14px;
+}
+.status.error{display:block;background:#fff0f0;color:#c62828}
+.status.success{display:block;background:#eaf9f0;color:#187644}
+body.dark .status.error{background:#351d24;color:#ffaaaa}
+body.dark .status.success{background:#173528;color:#9ce4b8}
+.result{
+display:none;margin-top:25px;padding:22px;
+border-radius:18px;background:var(--soft);border:1px solid var(--border);
+}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.result h3{font-size:18px}
+.result-number{
+font-size:clamp(35px,7vw,52px);font-weight:900;
+color:var(--accent);text-align:center;padding:20px 5px;
+overflow-wrap:anywhere;
+}
+.results-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.number-item{
+background:var(--surface);border:1px solid var(--border);
+border-radius:12px;padding:13px 7px;text-align:center;
+font-size:21px;font-weight:800;overflow-wrap:anywhere;
+}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.history{display:none;margin-top:25px}
+.history-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.history-title h3{font-size:18px}
+.clear-btn{
+border:0;background:transparent;color:#e05252;font-weight:700;
+cursor:pointer;padding:7px;font-size:13px;
+}
+.history-item{
+background:var(--soft);border:1px solid var(--border);
+border-radius:11px;padding:12px 14px;margin-top:9px;
+font-size:13px;overflow-wrap:anywhere;
+}
+.content-card{
+background:var(--surface);border:1px solid var(--border);
+border-radius:20px;padding:25px;margin-top:20px;
+}
+.content-card h2{font-size:20px;margin-bottom:12px}
+.content-card h3{font-size:16px;margin:17px 0 5px}
+.content-card p,.content-card li{color:var(--muted);font-size:14px;margin-bottom:9px}
+.content-card ul{padding-left:21px}
+.cta{
+margin-top:25px;padding:27px;border-radius:21px;
+background:linear-gradient(110deg,#3867f5,#7657ee);color:white;
+}
+.cta h2{font-size:22px;margin-bottom:7px}
+.cta p{font-size:14px;opacity:.9}
+footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}
+footer p{margin:7px 0}
+footer a{margin:0 7px;color:var(--accent)}
+@media(max-width:650px){
+.nav{padding:11px 14px}.brand{font-size:20px}.brand img{width:37px;height:37px}
+.nav-right{gap:12px}.nav-right a{font-size:12px}
+.container{margin:22px auto;padding:0 13px}
+.hero{padding:24px 19px;border-radius:20px}
+.hero-content{align-items:flex-start;gap:15px}
+.tool-icon{width:65px;height:65px;font-size:33px;border-radius:19px}
+.main-card{padding:21px 17px;border-radius:20px}
+.row{gap:0;grid-template-columns:1fr}
+.results-list{grid-template-columns:repeat(3,1fr)}
+.result-actions{grid-template-columns:1fr}
+.content-card{padding:21px 18px}
+}
+@media(max-width:390px){.nav-right{gap:8px}.nav-right a{font-size:11px}.results-list{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 
 <body>
 
 <header>
-<a href="index.html">EasyTools</a>
+<nav class="nav">
+<a href="index.html" class="brand">
+<img src="logo.svg" alt="EasyTools Logo">
+<span>EasyTools</span>
+</a>
+<div class="nav-right">
+<a href="index.html">Home</a>
+<a href="index.html#tools">Tools</a>
+<a href="about.html">About</a>
+<button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+</div>
+</nav>
 </header>
 
 <main class="container">
 
-<div class="card">
+<div class="breadcrumb"><a href="index.html">Home</a> / Tools / Random Number Generator</div>
 
-<h1>Free Random Number Generator</h1>
-<p class="intro">Generate random numbers instantly. Set your number range and choose how many numbers you need.</p>
+<section class="hero">
+<div class="hero-content">
+<div class="tool-icon">🎲</div>
+<div>
+<span class="hero-tag">FREE ONLINE TOOL</span>
+<h1><span class="gradient-text">Random Number</span> Generator</h1>
+<p>Generate truly unpredictable random numbers within your chosen range. Perfect for games, activities, learning and everyday decisions.</p>
+</div>
+</div>
+</section>
+
+<div class="main-card">
+<div class="card-heading">
+<div class="card-icon">🔢</div>
+<div>
+<h2>Generate Random Numbers</h2>
+<p>Choose your range and customize your results.</p>
+</div>
+</div>
 
 <div class="row">
-<div>
+<div class="field">
 <label for="min">Minimum Number</label>
-<input type="number" id="min" value="1" step="1">
+<input type="number" id="min" value="1" step="1" inputmode="numeric">
 </div>
-
-<div>
+<div class="field">
 <label for="max">Maximum Number</label>
-<input type="number" id="max" value="100" step="1">
+<input type="number" id="max" value="100" step="1" inputmode="numeric">
 </div>
 </div>
 
+<div class="field">
 <label for="count">How Many Numbers?</label>
 <select id="count">
 <option value="1">1 Number</option>
@@ -86,73 +262,85 @@ footer a{color:#1769e0;text-decoration:none;margin:0 7px}
 <option value="20">20 Numbers</option>
 <option value="50">50 Numbers</option>
 </select>
+</div>
 
-<label class="option">
-<input type="checkbox" id="unique" checked style="width:auto;margin-right:7px">
-Do not repeat numbers
-</label>
+<div class="option-box">
+<input type="checkbox" id="unique" checked>
+<label for="unique">Do not repeat numbers (unique results)</label>
+</div>
 
-<button type="button" onclick="generateNumbers()">Generate Random Number</button>
+<button type="button" class="primary-btn" id="generateBtn">🎲 Generate Random Numbers</button>
 
-<div class="error" id="error" role="alert"></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
 
-<div class="result" id="result">
-<h2>Your Random Number</h2>
+<div class="result" id="result" aria-live="polite">
+<div class="result-top">
+<h3>Your Random Results</h3>
+<span id="resultCount" style="font-size:12px;color:var(--muted)"></span>
+</div>
 <div id="singleResult" class="result-number"></div>
 <div id="multipleResults" class="results-list"></div>
-
-<button type="button" class="copy-btn" onclick="copyResults()">Copy Results</button>
+<div class="result-actions">
+<button type="button" class="primary-btn" id="copyBtn">📋 Copy Results</button>
+<button type="button" class="secondary-btn" id="againBtn">↻ Generate Again</button>
+</div>
 </div>
 
-<div class="history" id="historySection" style="display:none">
-<h2>Recent History</h2>
+<div class="history" id="historySection">
+<div class="history-title">
+<h3>🕘 Recent History</h3>
+<button type="button" class="clear-btn" id="clearHistoryBtn">Clear History</button>
+</div>
 <div id="history"></div>
-<button type="button" class="secondary" onclick="clearHistory()">Clear History</button>
+</div>
 </div>
 
-</div>
-
-<section>
+<section class="content-card">
 <h2>What is a Random Number Generator?</h2>
-<p>A random number generator creates numbers within a range selected by the user. It can be useful for games, classroom activities, simple experiments and everyday decisions.</p>
+<p>A random number generator is a tool that selects numbers within a range specified by the user. It can help with games, classroom activities, raffles, simple experiments and everyday decisions.</p>
+<p>EasyTools uses your browser's cryptographic random number generator to produce random results.</p>
 </section>
 
-<section>
-<h2>How to Use</h2>
+<section class="content-card">
+<h2>How to Use the Random Number Generator</h2>
 <ul>
 <li>Enter your minimum number.</li>
 <li>Enter your maximum number.</li>
-<li>Choose how many random numbers you want.</li>
-<li>Select whether repeated numbers are allowed.</li>
-<li>Click Generate Random Number.</li>
-<li>Copy your results if needed.</li>
+<li>Choose how many random numbers you need.</li>
+<li>Enable or disable the option to prevent repeated numbers.</li>
+<li>Click Generate Random Numbers.</li>
+<li>Copy your results or view your recent history.</li>
 </ul>
 </section>
 
-<section>
+<section class="content-card">
 <h2>Frequently Asked Questions</h2>
-<h3>Is this tool free?</h3>
-<p>Yes, this random number generator is free to use.</p>
-
-<h3>Can I generate multiple numbers?</h3>
-<p>Yes, you can generate up to 50 numbers at once.</p>
-
-<h3>Can numbers repeat?</h3>
-<p>You can choose whether to allow repeated numbers using the checkbox.</p>
-
-<h3>Are the results predictable?</h3>
-<p>The tool uses your browser's cryptographic random number generator to select numbers.</p>
+<h3>Is this random number generator free?</h3>
+<p>Yes. You can generate random numbers for free without creating an account.</p>
+<h3>How many numbers can I generate at once?</h3>
+<p>You can generate 1, 5, 10, 20 or 50 numbers in one operation.</p>
+<h3>Can I prevent duplicate numbers?</h3>
+<p>Yes. Keep the unique results option enabled to prevent repeated numbers in a single generation.</p>
+<h3>Are the random results secure?</h3>
+<p>The tool uses the browser's cryptographic random number generator. It is suitable for ordinary random selection, but should not be treated as a certified lottery or security auditing system.</p>
+<h3>Does this tool save my numbers?</h3>
+<p>Recent results are kept temporarily in the current browser page. They are not uploaded to EasyTools or saved to an online account.</p>
 </section>
+
+<div class="cta">
+<h2>Discover More Free Tools</h2>
+<p>Explore EasyTools for calculators, converters and useful everyday online tools.</p>
+</div>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All rights reserved.</p>
+<p>© 2027 EasyTools. All rights reserved.</p>
 <p>
 <a href="index.html">Home</a>
-<a href="about.html">About</a>
+<a href="about.html">About Us</a>
 <a href="contact.html">Contact</a>
-<a href="privacy-policy.html">Privacy</a>
+<a href="privacy-policy.html">Privacy Policy</a>
 <a href="terms.html">Terms</a>
 </p>
 </footer>
@@ -160,6 +348,17 @@ Do not repeat numbers
 <script>
 let currentResults=[];
 let historyItems=[];
+
+const minInput=document.getElementById("min");
+const maxInput=document.getElementById("max");
+const countInput=document.getElementById("count");
+const uniqueInput=document.getElementById("unique");
+const statusBox=document.getElementById("status");
+
+function showStatus(message,type){
+statusBox.textContent=message;
+statusBox.className="status "+type;
+}
 
 function secureRandomInt(min,max){
 const range=max-min+1;
@@ -177,48 +376,54 @@ return min+(value%range);
 
 function generateNumbers(){
 
-const min=Number(document.getElementById("min").value);
-const max=Number(document.getElementById("max").value);
-const count=Number(document.getElementById("count").value);
-const unique=document.getElementById("unique").checked;
-const error=document.getElementById("error");
+const min=Number(minInput.value);
+const max=Number(maxInput.value);
+const count=Number(countInput.value);
+const unique=uniqueInput.checked;
 
-error.textContent="";
-currentResults=[];
+statusBox.className="status";
+statusBox.textContent="";
 
-if(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)){
-error.textContent="Please enter valid whole numbers.";
+if(minInput.value.trim()===""||maxInput.value.trim()===""||
+!Number.isSafeInteger(min)||!Number.isSafeInteger(max)){
+showStatus("Please enter valid whole numbers for both limits.","error");
 return;
 }
 
 if(min>max){
-error.textContent="Minimum number cannot be greater than maximum number.";
+showStatus("Minimum number cannot be greater than maximum number.","error");
 return;
 }
 
 const range=max-min+1;
 
 if(!Number.isSafeInteger(range)||range>4294967296){
-error.textContent="Please choose a smaller number range.";
+showStatus("Please choose a smaller number range.","error");
+return;
+}
+
+if(![1,5,10,20,50].includes(count)){
+showStatus("Please select a valid number of results.","error");
 return;
 }
 
 if(unique&&count>range){
-error.textContent="Not enough numbers in this range for unique results. Increase the range or allow repeated numbers.";
+showStatus("Not enough numbers in this range for unique results. Increase the range or allow repeated numbers.","error");
 return;
 }
 
 if(!window.crypto||!window.crypto.getRandomValues){
-error.textContent="Your browser does not support secure random number generation.";
+showStatus("Your browser does not support secure random number generation.","error");
 return;
 }
+
+currentResults=[];
 
 if(unique){
 const pool=[];
 for(let i=0;i<range;i++){
 pool.push(min+i);
 }
-
 for(let i=0;i<count;i++){
 const j=i+secureRandomInt(0,pool.length-i-1);
 [pool[i],pool[j]]=[pool[j],pool[i]];
@@ -232,15 +437,16 @@ currentResults.push(secureRandomInt(min,max));
 
 displayResults();
 addHistory();
+showStatus("Random numbers generated successfully!","success");
 }
 
 function displayResults(){
 
-const result=document.getElementById("result");
+document.getElementById("result").style.display="block";
+document.getElementById("resultCount").textContent=currentResults.length+" result(s)";
+
 const single=document.getElementById("singleResult");
 const multiple=document.getElementById("multipleResults");
-
-result.style.display="block";
 
 if(currentResults.length===1){
 single.style.display="block";
@@ -267,16 +473,23 @@ if(currentResults.length===0)return;
 const text=currentResults.join(", ");
 
 try{
+if(navigator.clipboard&&window.isSecureContext){
 await navigator.clipboard.writeText(text);
-alert("Results copied successfully!");
+}else{
+throw new Error("Clipboard unavailable");
+}
+showStatus("Results copied successfully!","success");
 }catch(e){
 const textarea=document.createElement("textarea");
 textarea.value=text;
+textarea.style.position="fixed";
+textarea.style.opacity="0";
 document.body.appendChild(textarea);
 textarea.select();
-const copied=document.execCommand("copy");
+let copied=false;
+try{copied=document.execCommand("copy")}catch(err){}
 textarea.remove();
-alert(copied?"Results copied successfully!":"Please copy the results manually.");
+showStatus(copied?"Results copied successfully!":"Copy was unavailable. Please select and copy the results manually.","success");
 }
 }
 
@@ -303,7 +516,31 @@ function clearHistory(){
 historyItems=[];
 document.getElementById("history").innerHTML="";
 document.getElementById("historySection").style.display="none";
+showStatus("Recent history cleared.","success");
 }
+
+document.getElementById("generateBtn").addEventListener("click",generateNumbers);
+document.getElementById("copyBtn").addEventListener("click",copyResults);
+document.getElementById("againBtn").addEventListener("click",generateNumbers);
+document.getElementById("clearHistoryBtn").addEventListener("click",clearHistory);
+
+const themeToggle=document.getElementById("themeToggle");
+
+function applyTheme(theme){
+document.body.classList.toggle("dark",theme==="dark");
+themeToggle.textContent=theme==="dark"?"☀️":"🌙";
+document.querySelector('meta[name="theme-color"]').content=theme==="dark"?"#080b12":"#f5f7fc";
+}
+
+let savedTheme="light";
+try{savedTheme=localStorage.getItem("easytools-theme")||"light"}catch(e){}
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click",()=>{
+const next=document.body.classList.contains("dark")?"light":"dark";
+applyTheme(next);
+try{localStorage.setItem("easytools-theme",next)}catch(e){}
+});
 </script>
 
 </body>
