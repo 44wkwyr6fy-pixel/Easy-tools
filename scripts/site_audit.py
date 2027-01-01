@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Lightweight checks for EasyTools static-site pages and local references."""
+"""Lightweight checks for EasyTools static-site pages, local references, and JS syntax."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,6 +16,10 @@ class PageAudit(HTMLParser):
         self.in_title = False
         self.viewport_seen = False
         self.references = []
+        self.inline_scripts = []
+        self.in_script = False
+        self.current_script = []
+        self.skip_script = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -21,6 +27,12 @@ class PageAudit(HTMLParser):
             self.in_title = True
         if tag == "meta" and attrs.get("name", "").lower() == "viewport":
             self.viewport_seen = True
+        if tag == "script":
+            self.in_script = True
+            self.current_script = []
+            self.skip_script = bool(attrs.get("src")) or attrs.get("type", "").lower() in (
+                "application/ld+json", "application/json", "importmap"
+            )
         for key in ("href", "src"):
             value = attrs.get(key)
             if value:
@@ -29,10 +41,19 @@ class PageAudit(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "script" and self.in_script:
+            source = "".join(self.current_script).strip()
+            if not self.skip_script and source:
+                self.inline_scripts.append(source)
+            self.in_script = False
+            self.current_script = []
+            self.skip_script = False
 
     def handle_data(self, data):
         if self.in_title and data.strip():
             self.title_seen = True
+        if self.in_script:
+            self.current_script.append(data)
 
 def local_target(page, reference):
     parsed = urlsplit(reference.strip())
@@ -41,7 +62,6 @@ def local_target(page, reference):
     path = unquote(parsed.path)
     if path.startswith("/"):
         path = path.lstrip("/")
-        # Support root-relative URLs written with the GitHub Pages project prefix.
         prefix = "Easy-tools/"
         if path.startswith(prefix):
             path = path[len(prefix):]
@@ -61,6 +81,7 @@ def main():
     pages = sorted(ROOT.rglob("*.html"))
     errors = []
     checked_refs = 0
+    checked_scripts = 0
     for page in pages:
         parser = PageAudit()
         try:
@@ -73,6 +94,16 @@ def main():
             errors.append(f"{rel}: missing or empty <title>")
         if not parser.viewport_seen:
             errors.append(f"{rel}: missing responsive viewport meta")
+        for script in parser.inline_scripts:
+            checked_scripts += 1
+            with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as temp:
+                temp.write(script)
+                temp.flush()
+                result = subprocess.run(["node", "--check", temp.name], capture_output=True, text=True)
+            if result.returncode:
+                detail = (result.stderr or result.stdout).strip().splitlines()
+                message = detail[-1] if detail else "node --check failed"
+                errors.append(f"{rel}: inline JavaScript syntax error: {message}")
         for reference in parser.references:
             target = local_target(page, reference)
             if target is None:
@@ -81,11 +112,11 @@ def main():
             if not target.exists():
                 errors.append(f"{rel}: broken local reference '{reference}'")
 
-    print(f"Audited {len(pages)} HTML pages and {checked_refs} local references.")
+    print(f"Audited {len(pages)} HTML pages, {checked_refs} local references, and {checked_scripts} inline JavaScript blocks.")
     if errors:
         print("\n".join(f"ERROR: {item}" for item in errors))
         return 1
-    print("PASS: titles, viewport metadata, and local references are valid.")
+    print("PASS: titles, viewport metadata, local references, and inline JavaScript syntax are valid.")
     return 0
 
 if __name__ == "__main__":
