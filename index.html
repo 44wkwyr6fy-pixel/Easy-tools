@@ -486,6 +486,15 @@ body.dark .cat-icon{
 
 .search-box button:hover{transform:scale(1.04)}
 
+.search-box .search-clear{
+ background:var(--soft);
+ color:var(--muted);
+ padding:10px 13px;
+ margin-right:5px;
+}
+.search-box .search-clear:hover{background:var(--border);transform:none}
+.search-box .search-clear[hidden]{display:none}
+
 .search-info{
  display:flex;
  justify-content:space-between;
@@ -1014,12 +1023,13 @@ button{touch-action:manipulation}
 
 <div class="search-box">
  <span class="search-symbol">⌕</span>
- <input type="search" id="toolSearch" placeholder="Search PDF tools, calculators and more..." aria-label="Search tools">
+ <input type="search" id="toolSearch" placeholder="Search PDF tools, calculators and more..." aria-label="Search tools" autocomplete="off">
+ <button type="button" id="clearSearch" class="search-clear" hidden aria-label="Clear search">Clear</button>
  <button type="button" id="searchButton">Search</button>
 </div>
 
-<div class="search-info">
- <span id="toolCount">38 tools available</span>
+<div class="search-info" role="status" aria-live="polite" aria-atomic="true">
+ <span id="toolCount">Loading tools…</span>
  <span id="searchStatus">Explore all tools</span>
 </div>
 
@@ -1259,6 +1269,7 @@ darkButton.addEventListener("click",function(){
 
 const searchInput = document.getElementById("toolSearch");
 const searchButton = document.getElementById("searchButton");
+const clearSearchButton = document.getElementById("clearSearch");
 const toolCards = document.querySelectorAll(".tool-card");
 const sections = document.querySelectorAll(".section");
 const noResults = document.getElementById("noResults");
@@ -1270,6 +1281,7 @@ const totalTools = toolCards.length;
 function searchTools(){
 
  const value = searchInput.value.toLowerCase().trim();
+ clearSearchButton.hidden = value.length === 0;
  let visibleCount = 0;
 
  toolCards.forEach(function(card){
@@ -1316,11 +1328,20 @@ searchButton.addEventListener("click",function(){
  searchInput.focus();
 });
 
+clearSearchButton.addEventListener("click",function(){
+ searchInput.value = "";
+ searchTools();
+ searchInput.focus();
+});
+
 searchInput.addEventListener("keydown",function(event){
  if(event.key === "Enter"){
   event.preventDefault();
   searchTools();
   searchInput.blur();
+ }else if(event.key === "Escape" && searchInput.value){
+  searchInput.value = "";
+  searchTools();
  }
 });
 
