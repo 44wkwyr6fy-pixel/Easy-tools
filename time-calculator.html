@@ -6,11 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Time Calculator - Add and Subtract Time | EasyTools</title>
-<meta name="description" content="Use our free Time Calculator to add or subtract hours, minutes and seconds. Calculate total time quickly and easily.">
+<meta name="description" content="Use our free Time Calculator to add or subtract hours, minutes and seconds. Calculate total time, hours, minutes and seconds instantly.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://44wkwyr6fy-pixel.github.io/Easy-tools/time-calculator.html">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 
-<!-- Google Analytics 4 - EasyTools -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -20,86 +21,558 @@ gtag('config', 'G-RPQXW31MB6');
 </script>
 
 <style>
+:root{
+--bg:#f5f7fc;
+--surface:#ffffff;
+--text:#151a30;
+--muted:#788198;
+--border:#e8ebf3;
+--soft:#f0f3fa;
+--accent:#3867f5;
+--accent2:#7657ee;
+--shadow:0 12px 35px rgba(28,43,85,.07);
+}
+
+body.dark{
+--bg:#080b12;
+--surface:#111621;
+--text:#f5f7ff;
+--muted:#9ba5b9;
+--border:#252e40;
+--soft:#1a2231;
+--accent:#8caaff;
+--accent2:#b09aff;
+--shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
-header{background:#142b4a;color:white;padding:22px 16px;text-align:center}
-header a{color:white;text-decoration:none;font-size:25px;font-weight:bold}
-.container{max-width:760px;margin:30px auto;padding:0 16px}
-.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
-h1{font-size:27px;margin-bottom:10px}
-.intro{color:#64748b;margin-bottom:22px}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
-button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:9px;background:#1769e0;color:white;font-size:17px;font-weight:bold;cursor:pointer}
-button:hover{background:#1055bd}
-.result{display:none;margin-top:25px;padding:20px;background:#eff6ff;border-radius:12px}
-.result h2{font-size:21px;margin-bottom:15px}
-.main-result{background:#dbeafe;padding:18px;border-radius:10px;text-align:center;margin-bottom:15px}
-.main-result span{display:block;color:#475569;font-size:14px}
-.main-result strong{font-size:30px;color:#1455b8}
-.result-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #d5e2f2}
+html{scroll-behavior:smooth}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.65;
+transition:background .25s,color .25s;
+}
+
+a{color:inherit;text-decoration:none}
+
+.header{
+position:sticky;
+top:10px;
+z-index:100;
+max-width:1100px;
+margin:10px auto 0;
+padding:11px 18px;
+width:calc(100% - 28px);
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:18px;
+box-shadow:var(--shadow);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:21px;
+font-weight:800;
+letter-spacing:-.7px;
+color:var(--accent);
+}
+
+.brand img{
+width:48px;
+height:48px;
+object-fit:contain;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.home-link{
+font-size:14px;
+font-weight:700;
+color:var(--muted);
+}
+
+.theme-btn{
+width:42px;
+height:42px;
+border:1px solid var(--border);
+border-radius:13px;
+background:var(--soft);
+color:var(--text);
+font-size:19px;
+cursor:pointer;
+}
+
+.container{
+max-width:1050px;
+margin:30px auto 55px;
+padding:0 18px;
+}
+
+.breadcrumb{
+font-size:13px;
+color:var(--muted);
+margin-bottom:17px;
+}
+
+.breadcrumb a{color:var(--accent)}
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:38px 30px;
+border-radius:25px;
+background:
+radial-gradient(circle at 90% 10%,rgba(118,87,238,.18),transparent 35%),
+radial-gradient(circle at 5% 100%,rgba(56,103,245,.13),transparent 40%),
+var(--surface);
+border:1px solid var(--border);
+box-shadow:var(--shadow);
+margin-bottom:25px;
+}
+
+.hero-tag{
+display:inline-flex;
+align-items:center;
+gap:7px;
+background:var(--soft);
+color:var(--accent);
+padding:6px 12px;
+border-radius:30px;
+font-size:12px;
+font-weight:800;
+letter-spacing:.5px;
+margin-bottom:14px;
+}
+
+.hero h1{
+font-size:clamp(29px,5vw,43px);
+line-height:1.2;
+letter-spacing:-1.3px;
+margin-bottom:13px;
+background:linear-gradient(100deg,#3867f5,#7657ee);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hero p{
+color:var(--muted);
+max-width:690px;
+font-size:16px;
+}
+
+.calculator-card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:25px;
+padding:30px;
+box-shadow:var(--shadow);
+}
+
+.calculator-heading{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:23px;
+}
+
+.tool-icon{
+width:62px;
+height:62px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border-radius:19px;
+background:linear-gradient(135deg,#e1eaff,#eee5ff);
+font-size:31px;
+}
+
+body.dark .tool-icon{
+background:linear-gradient(135deg,#26385f,#3b2d61);
+}
+
+.calculator-heading h2{
+font-size:22px;
+letter-spacing:-.5px;
+}
+
+.calculator-heading p{
+color:var(--muted);
+font-size:13px;
+}
+
+.field{margin-bottom:17px}
+
+label{
+display:block;
+font-size:14px;
+font-weight:700;
+margin-bottom:7px;
+}
+
+input,select{
+width:100%;
+padding:14px 13px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--soft);
+color:var(--text);
+font-size:15px;
+font-family:inherit;
+outline:none;
+transition:border .2s,box-shadow .2s;
+}
+
+input:focus,select:focus{
+border-color:var(--accent);
+box-shadow:0 0 0 3px rgba(56,103,245,.13);
+}
+
+input::placeholder{color:var(--muted)}
+
+.section-title{
+font-size:16px;
+font-weight:800;
+margin:12px 0 13px;
+display:flex;
+align-items:center;
+gap:9px;
+}
+
+.section-title span{
+width:27px;
+height:27px;
+display:grid;
+place-items:center;
+border-radius:9px;
+background:var(--soft);
+color:var(--accent);
+font-size:13px;
+}
+
+.time-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+}
+
+.time-grid .field{min-width:0}
+
+.hint{
+font-size:11px;
+color:var(--muted);
+margin-top:5px;
+}
+
+.calculate-btn{
+width:100%;
+padding:16px;
+margin-top:7px;
+border:0;
+border-radius:13px;
+background:linear-gradient(100deg,#3867f5,#7657ee);
+color:white;
+font-size:16px;
+font-weight:800;
+cursor:pointer;
+box-shadow:0 7px 18px rgba(56,103,245,.22);
+transition:transform .2s,opacity .2s;
+}
+
+.calculate-btn:hover{
+transform:translateY(-2px);
+opacity:.94;
+}
+
+.error{
+display:none;
+margin-top:15px;
+padding:12px 15px;
+border-radius:11px;
+background:#fff0f0;
+color:#c62828;
+font-size:13px;
+}
+
+body.dark .error{
+background:#3b2025;
+color:#ffaaaa;
+}
+
+.result{
+display:none;
+margin-top:25px;
+padding:22px;
+border-radius:18px;
+background:var(--soft);
+border:1px solid var(--border);
+}
+
+.result h3{
+font-size:19px;
+margin-bottom:16px;
+}
+
+.main-result{
+padding:23px 15px;
+border-radius:15px;
+text-align:center;
+background:linear-gradient(120deg,rgba(56,103,245,.12),rgba(118,87,238,.13));
+margin-bottom:15px;
+}
+
+.main-result span{
+display:block;
+font-size:13px;
+font-weight:700;
+color:var(--muted);
+}
+
+.main-result strong{
+display:block;
+font-size:clamp(30px,6vw,39px);
+line-height:1.4;
+margin-top:5px;
+color:var(--accent);
+font-variant-numeric:tabular-nums;
+overflow-wrap:anywhere;
+}
+
+.result-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:12px 2px;
+border-bottom:1px solid var(--border);
+font-size:14px;
+}
+
 .result-row:last-child{border-bottom:0}
-.result-row strong{text-align:right}
-.note{font-size:13px;color:#64748b;margin-top:15px}
-section{background:white;padding:22px;border-radius:13px;margin-top:20px}
-section h2{font-size:21px;margin-bottom:10px}
-section p,section li{color:#475569;margin-bottom:9px}
-section ul{padding-left:20px}
-footer{text-align:center;padding:25px 15px;color:#64748b}
-footer a{color:#1769e0;text-decoration:none;margin:0 7px}
-@media(max-width:500px){.card{padding:18px}h1{font-size:23px}.result-row{font-size:14px}}
+.result-row span{color:var(--muted)}
+.result-row strong{text-align:right;overflow-wrap:anywhere}
+
+.result-note{
+font-size:12px;
+color:var(--muted);
+margin-top:13px;
+}
+
+.content-card{
+margin-top:20px;
+padding:25px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:20px;
+box-shadow:var(--shadow);
+}
+
+.content-card h2{
+font-size:21px;
+letter-spacing:-.4px;
+margin-bottom:12px;
+}
+
+.content-card h3{
+font-size:16px;
+margin:17px 0 5px;
+}
+
+.content-card p,.content-card li{
+font-size:14px;
+color:var(--muted);
+margin-bottom:9px;
+}
+
+.content-card ul{padding-left:21px}
+
+.formula{
+padding:13px 15px;
+border-radius:11px;
+background:var(--soft);
+color:var(--accent);
+font-weight:700;
+font-size:14px;
+margin:10px 0;
+}
+
+.cta{
+margin-top:25px;
+padding:27px;
+border-radius:21px;
+background:linear-gradient(115deg,#3867f5,#7657ee);
+color:white;
+text-align:center;
+}
+
+.cta h2{font-size:22px;margin-bottom:7px}
+.cta p{font-size:14px;opacity:.9;margin-bottom:16px}
+
+.cta a{
+display:inline-block;
+padding:11px 22px;
+border-radius:11px;
+background:white;
+color:#3867f5;
+font-weight:800;
+font-size:14px;
+}
+
+footer{
+text-align:center;
+padding:25px 15px 35px;
+color:var(--muted);
+font-size:13px;
+}
+
+.footer-links{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin-top:12px;
+}
+
+.footer-links a{color:var(--accent)}
+
+@media(max-width:650px){
+.container{margin-top:22px;padding:0 13px}
+.hero{padding:27px 20px;border-radius:20px}
+.hero p{font-size:14px}
+.calculator-card{padding:21px 16px;border-radius:20px}
+.calculator-heading h2{font-size:19px}
+.tool-icon{width:54px;height:54px;font-size:27px}
+.content-card{padding:21px 18px}
+.result{padding:17px}
+.header{top:6px;margin-top:6px}
+.brand{font-size:19px}
+.brand img{width:43px;height:43px}
+}
+
+@media(max-width:390px){
+.time-grid{gap:8px}
+.time-grid input{padding:12px 8px;font-size:14px}
+.time-grid label{font-size:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto!important;transition:none!important}
+}
 </style>
 </head>
 
 <body>
 
-<header>
-<a href="index.html">EasyTools</a>
+<header class="header">
+<a class="brand" href="index.html">
+<img src="logo.svg" alt="EasyTools Logo">
+<span>EasyTools</span>
+</a>
+
+<div class="header-right">
+<a href="index.html" class="home-link">⌂ Home</a>
+<button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+</div>
 </header>
 
 <main class="container">
 
-<div class="card">
-<h1>Time Calculator</h1>
-<p class="intro">
-Add or subtract hours, minutes and seconds with our free Time Calculator.
-</p>
+<div class="breadcrumb">
+<a href="index.html">Home</a> / Time Calculator
+</div>
 
+<section class="hero">
+<div class="hero-tag">⏱️ FREE TIME TOOL</div>
+<h1>Time Calculator</h1>
+<p>
+Add or subtract hours, minutes and seconds instantly. Calculate total time for work, study, travel, daily schedules and other activities.
+</p>
+</section>
+
+<section class="calculator-card">
+
+<div class="calculator-heading">
+<div class="tool-icon">⏰</div>
+<div>
+<h2>Calculate Time</h2>
+<p>Enter two time durations to get your result.</p>
+</div>
+</div>
+
+<div class="field">
 <label for="operation">Calculation Type</label>
 <select id="operation">
-<option value="add">Add Time</option>
-<option value="subtract">Subtract Time</option>
+<option value="add">➕ Add Time</option>
+<option value="subtract">➖ Subtract Time</option>
 </select>
+</div>
 
-<h2 style="margin-top:22px">First Time</h2>
+<div class="section-title">
+<span>1</span> First Time Duration
+</div>
 
+<div class="time-grid">
+<div class="field">
 <label for="h1">Hours</label>
-<input type="number" id="h1" placeholder="Enter hours" min="0" step="1" value="0">
+<input type="number" id="h1" placeholder="Hours" min="0" step="1" value="0">
+</div>
 
+<div class="field">
 <label for="m1">Minutes</label>
-<input type="number" id="m1" placeholder="Enter minutes" min="0" max="59" step="1" value="0">
+<input type="number" id="m1" placeholder="Minutes" min="0" max="59" step="1" value="0">
+</div>
 
+<div class="field">
 <label for="s1">Seconds</label>
-<input type="number" id="s1" placeholder="Enter seconds" min="0" max="59" step="1" value="0">
+<input type="number" id="s1" placeholder="Seconds" min="0" max="59" step="1" value="0">
+</div>
+</div>
 
-<h2 style="margin-top:22px">Second Time</h2>
+<div class="section-title">
+<span>2</span> Second Time Duration
+</div>
 
+<div class="time-grid">
+<div class="field">
 <label for="h2">Hours</label>
-<input type="number" id="h2" placeholder="Enter hours" min="0" step="1" value="0">
+<input type="number" id="h2" placeholder="Hours" min="0" step="1" value="0">
+</div>
 
+<div class="field">
 <label for="m2">Minutes</label>
-<input type="number" id="m2" placeholder="Enter minutes" min="0" max="59" step="1" value="0">
+<input type="number" id="m2" placeholder="Minutes" min="0" max="59" step="1" value="0">
+</div>
 
+<div class="field">
 <label for="s2">Seconds</label>
-<input type="number" id="s2" placeholder="Enter seconds" min="0" max="59" step="1" value="0">
+<input type="number" id="s2" placeholder="Seconds" min="0" max="59" step="1" value="0">
+</div>
+</div>
 
-<button onclick="calculateTime()">Calculate Time</button>
+<button class="calculate-btn" id="calculateBtn" type="button">
+Calculate Time →
+</button>
 
-<div class="result" id="result">
-<h2>Calculation Result</h2>
+<div class="error" id="error" role="alert"></div>
+
+<div class="result" id="result" aria-live="polite">
+<h3>📊 Calculation Result</h3>
 
 <div class="main-result">
-<span>Result</span>
+<span>Final Time</span>
 <strong id="formatted">00:00:00</strong>
 </div>
 
@@ -118,68 +591,86 @@ Add or subtract hours, minutes and seconds with our free Time Calculator.
 <strong id="totalSeconds">0</strong>
 </div>
 
-<p class="note" id="note"></p>
-</div>
+<p class="result-note" id="note"></p>
 </div>
 
-<section>
+</section>
+
+<section class="content-card">
 <h2>What is a Time Calculator?</h2>
 <p>
-A Time Calculator helps you add or subtract different time durations. It is useful for work hours, study schedules, travel planning and everyday calculations.
+A Time Calculator helps you add or subtract different time durations. It is useful for calculating work hours, study schedules, travel durations, exercise sessions and everyday time differences.
+</p>
+<p>
+You can enter hours, minutes and seconds separately and get the result in a clear format.
 </p>
 </section>
 
-<section>
+<section class="content-card">
 <h2>How to Use the Time Calculator</h2>
 <ul>
 <li>Select Add Time or Subtract Time.</li>
-<li>Enter the first time in hours, minutes and seconds.</li>
-<li>Enter the second time.</li>
+<li>Enter the first duration in hours, minutes and seconds.</li>
+<li>Enter the second duration.</li>
 <li>Click Calculate Time.</li>
-<li>View the result in hours, minutes and seconds.</li>
+<li>View the final result and total hours, minutes and seconds.</li>
 </ul>
 </section>
 
-<section>
+<section class="content-card">
 <h2>Time Calculation Rules</h2>
-<p>
-1 hour = 60 minutes
-</p>
-<p>
-1 minute = 60 seconds
-</p>
-<p>
-1 hour = 3,600 seconds
-</p>
+<div class="formula">1 hour = 60 minutes</div>
+<div class="formula">1 minute = 60 seconds</div>
+<div class="formula">1 hour = 3,600 seconds</div>
+
+<h3>Example: Adding Time</h3>
+<p>Suppose you want to add 2 hours 45 minutes 30 seconds and 1 hour 20 minutes 40 seconds.</p>
+<div class="formula">02:45:30 + 01:20:40 = 04:06:10</div>
+
+<h3>Example: Subtracting Time</h3>
+<p>Suppose you subtract 1 hour 15 minutes from 3 hours 30 minutes.</p>
+<div class="formula">03:30:00 − 01:15:00 = 02:15:00</div>
 </section>
 
-<section>
+<section class="content-card">
 <h2>Frequently Asked Questions</h2>
 
 <h3>1. Is this Time Calculator free?</h3>
-<p>Yes, it is completely free to use.</p>
+<p>Yes, it is completely free to use without registration.</p>
 
 <h3>2. Can I subtract time?</h3>
-<p>Yes, choose Subtract Time to calculate the difference between two durations.</p>
+<p>Yes. Choose Subtract Time to calculate the difference between two durations.</p>
 
 <h3>3. Can the result exceed 24 hours?</h3>
 <p>Yes. The calculator displays total hours without limiting the result to a 24-hour clock.</p>
 
 <h3>4. Does it support seconds?</h3>
-<p>Yes, you can calculate hours, minutes and seconds.</p>
+<p>Yes. You can calculate hours, minutes and seconds.</p>
+
+<h3>5. Can the result be negative?</h3>
+<p>Yes. If the second duration is greater than the first duration during subtraction, the calculator displays a negative result.</p>
+
+<h3>6. Can I use it to calculate work hours?</h3>
+<p>Yes. You can use it to add or subtract work durations, study sessions and other time periods.</p>
 </section>
+
+<div class="cta">
+<h2>Explore More Free Tools</h2>
+<p>Discover useful calculators and online tools on EasyTools.</p>
+<a href="index.html">Explore EasyTools →</a>
+</div>
 
 </main>
 
 <footer>
-<p>© 2026 EasyTools. All rights reserved.</p>
-<p>
+<p>© 2027 EasyTools. All rights reserved.</p>
+<div class="footer-links">
 <a href="index.html">Home</a>
-<a href="about.html">About</a>
+<a href="about.html">About Us</a>
 <a href="contact.html">Contact</a>
-<a href="privacy-policy.html">Privacy</a>
+<a href="privacy-policy.html">Privacy Policy</a>
 <a href="terms.html">Terms</a>
-</p>
+</div>
 </footer>
 
 <script>
@@ -188,20 +679,29 @@ function calculateTime(){
 const ids = ["h1","m1","s1","h2","m2","s2"];
 const values = {};
 
+document.getElementById("error").style.display = "none";
+
 for(const id of ids){
+
 const field = document.getElementById(id);
 const value = Number(field.value);
 
-if(field.value.trim() === "" || !Number.isFinite(value) || value < 0 || !Number.isInteger(value)){
-alert("Please enter valid non-negative whole numbers.");
+if(field.value.trim() === "" ||
+!Number.isFinite(value) ||
+value < 0 ||
+!Number.isInteger(value)){
+
+showError("Please enter valid non-negative whole numbers in all time fields.");
 return;
 }
 
 values[id] = value;
 }
 
-if(values.m1 > 59 || values.m2 > 59 || values.s1 > 59 || values.s2 > 59){
-alert("Minutes and seconds must be between 0 and 59.");
+if(values.m1 > 59 || values.m2 > 59 ||
+values.s1 > 59 || values.s2 > 59){
+
+showError("Minutes and seconds must be between 0 and 59.");
 return;
 }
 
@@ -221,6 +721,11 @@ result = firstTotal + secondTotal;
 result = firstTotal - secondTotal;
 }
 
+if(!Number.isSafeInteger(result)){
+showError("The entered time is too large to calculate accurately.");
+return;
+}
+
 const sign = result < 0 ? "-" : "";
 const absolute = Math.abs(result);
 
@@ -235,18 +740,70 @@ String(minutes).padStart(2,"0") + ":" +
 String(seconds).padStart(2,"0");
 
 document.getElementById("formatted").textContent = formatted;
+
 document.getElementById("totalHours").textContent =
 sign + (absolute / 3600).toFixed(4);
+
 document.getElementById("totalMinutes").textContent =
 sign + (absolute / 60).toFixed(2);
+
 document.getElementById("totalSeconds").textContent =
 result.toLocaleString("en-IN");
 
 document.getElementById("note").textContent =
-result < 0 ? "The result is negative because the second duration is greater than the first." : "Calculation completed successfully.";
+result < 0
+? "The result is negative because the second duration is greater than the first."
+: "Calculation completed successfully.";
 
 document.getElementById("result").style.display = "block";
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
 }
+
+function showError(message){
+const error = document.getElementById("error");
+error.textContent = message;
+error.style.display = "block";
+document.getElementById("result").style.display = "none";
+}
+
+document.getElementById("calculateBtn").addEventListener("click",calculateTime);
+
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme){
+
+document.body.classList.toggle("dark",theme === "dark");
+
+themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+
+document.querySelector('meta[name="theme-color"]').setAttribute(
+"content",
+theme === "dark" ? "#080b12" : "#f5f7fc"
+);
+}
+
+let savedTheme = null;
+
+try{
+savedTheme = localStorage.getItem("easytools-theme");
+}catch(e){}
+
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+themeToggle.addEventListener("click",function(){
+
+const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+
+applyTheme(newTheme);
+
+try{
+localStorage.setItem("easytools-theme",newTheme);
+}catch(e){}
+});
 </script>
 
 </body>
