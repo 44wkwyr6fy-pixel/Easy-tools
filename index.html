@@ -37,12 +37,27 @@
 }
 </script>
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6"></script>
+<!-- Google Analytics 4: defer loading until the page has finished its initial load -->
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-RPQXW31MB6');
+function loadEasyToolsAnalytics(){
+  if(window.easyToolsAnalyticsLoaded) return;
+  window.easyToolsAnalyticsLoaded = true;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RPQXW31MB6';
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-RPQXW31MB6');
+}
+if(document.readyState === 'complete'){
+  setTimeout(loadEasyToolsAnalytics, 1500);
+}else{
+  window.addEventListener('load', function(){
+    setTimeout(loadEasyToolsAnalytics, 1500);
+  }, {once:true});
+}
 </script>
 
 <style>
