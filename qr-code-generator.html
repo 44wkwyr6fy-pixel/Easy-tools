@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Free QR Code Generator Online - Create & Download QR Codes | EasyTools</title>
-<meta name="description" content="Create free QR codes for website URLs, text, phone numbers and email addresses. Customize QR code colors and sizes, then download as PNG.">
+<title>QR Code Studio - Free Custom, Audio & Image QR Generator | EasyTools</title>
+<meta name="description" content="Create free custom QR codes for websites, text, phone numbers, email and public MP3 audio links. Personalize colors, add a logo, and create image-backed QR designs.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://easytoolsweb.co.in/qr-code-generator.html">
 <meta name="theme-color" content="#f5f7fc">
@@ -221,6 +221,14 @@ footer{padding:27px 16px;text-align:center;color:var(--muted);font-size:13px}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
+/* ADVANCED QR STUDIO */
+.design-panel{margin-top:22px;padding:18px;border:1px solid var(--border);border-radius:17px;background:var(--soft)}
+.design-panel h3{font-size:17px;margin-bottom:5px}.design-panel>p{font-size:13px;color:var(--muted);margin-bottom:13px}
+.design-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.file-input{padding:10px;font-size:13px}
+.preset-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+.preset{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:10px 5px;border-radius:12px;font-size:12px;font-weight:750;cursor:pointer}
+.preset.active{border:2px solid var(--accent);background:rgba(56,103,245,.08)}
+@media(max-width:500px){.design-grid{grid-template-columns:1fr}.preset-row{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 
@@ -251,10 +259,9 @@ footer{padding:27px 16px;text-align:center;color:var(--muted);font-size:13px}
 
 <section class="hero">
 <div class="hero-tag">✦ Free Online Tool</div>
-<h1>Free <span class="gradient-text">QR Code Generator</span></h1>
+<h1>Free <span class="gradient-text">QR Code Studio</span></h1>
 <p>
-Create QR codes for websites, text, phone numbers and email addresses.
-Customize your QR code colors and size, then download it as a PNG image.
+Create custom QR codes for websites, text, phone numbers, email addresses and public MP3 audio links. Add a logo, choose a design preset and create image-backed QR artwork.
 </p>
 </section>
 
@@ -273,6 +280,7 @@ Customize your QR code colors and size, then download it as a PNG image.
 <option value="text">Text or Website URL</option>
 <option value="phone">Phone Number</option>
 <option value="email">Email Address</option>
+<option value="audio">MP3 / Audio URL</option>
 </select>
 </div>
 
@@ -304,6 +312,13 @@ Customize your QR code colors and size, then download it as a PNG image.
 </select>
 </div>
 
+<div class="design-panel">
+<h3>✨ Choose a QR design</h3><p>Pick a ready-made colour style or customize your own QR code.</p>
+<div class="preset-row" role="group" aria-label="QR design presets">
+<button class="preset active" type="button" data-preset="classic">Classic</button><button class="preset" type="button" data-preset="berry">Berry</button><button class="preset" type="button" data-preset="ocean">Ocean</button><button class="preset" type="button" data-preset="sunset">Sunset</button><button class="preset" type="button" data-preset="forest">Forest</button><button class="preset" type="button" data-preset="midnight">Midnight</button></div>
+<div class="design-grid"><div class="field"><label for="qrLogo">Add your logo (optional)</label><input class="file-input" type="file" id="qrLogo" accept="image/png,image/jpeg,image/webp"><p class="color-hint">A small logo is placed in a white centre tile.</p></div>
+<div class="field"><label for="qrBackdrop">Image QR / QR Art background (optional)</label><input class="file-input" type="file" id="qrBackdrop" accept="image/png,image/jpeg,image/webp"><p class="color-hint">Adds your image as an artwork frame behind the QR tile.</p></div></div>
+<p class="color-hint">Tip: use dark QR patterns on a light background. Always scan-test a customized code before sharing.</p></div>
 <button class="btn btn-primary generate-btn" id="generateBtn" type="button">✦ Generate QR Code</button>
 
 <div class="status" id="statusMessage" role="status" aria-live="polite"></div>
@@ -379,8 +394,10 @@ People can scan the generated code using a smartphone camera or QR scanner to ac
 </div>
 
 <div class="faq-item">
-<h3>6. Is my information uploaded online?</h3>
-<p>Your QR code is generated in your browser. The information you enter is not uploaded to the EasyTools server. The QR code library is loaded from a third-party CDN.</p>
+<h3>6. Can I upload an MP3 file here?</h3>
+<p>EasyTools does not host audio files. Upload your MP3 to a trusted service that provides a public, shareable audio URL, then paste that URL into the MP3 / Audio URL option. The QR code itself is generated in your browser.</p>
+</div>
+<div class="faq-item"><h3>7. Will a logo or image-backed design always scan?</h3><p>Not necessarily. Keep strong contrast and a clear quiet zone. Test the downloaded QR code with more than one phone before printing or sharing.</p>
 </div>
 </section>
 
@@ -406,159 +423,35 @@ People can scan the generated code using a smartphone camera or QR scanner to ac
 </footer>
 
 <script>
-const qrType = document.getElementById("qrType");
-const qrInput = document.getElementById("qrInput");
-const inputLabel = document.getElementById("inputLabel");
-const qrBox = document.getElementById("qrcode");
-const result = document.getElementById("result");
-const statusMessage = document.getElementById("statusMessage");
-const generateBtn = document.getElementById("generateBtn");
-
-let generatedContent = "";
-
-function showStatus(message, type=""){
-    statusMessage.textContent = message;
-    statusMessage.className = "status show " + type;
+const qrType=document.getElementById("qrType"),qrInput=document.getElementById("qrInput"),inputLabel=document.getElementById("inputLabel"),qrBox=document.getElementById("qrcode"),result=document.getElementById("result"),statusMessage=document.getElementById("statusMessage"),generateBtn=document.getElementById("generateBtn"),foregroundInput=document.getElementById("foreground"),backgroundInput=document.getElementById("background"),logoInput=document.getElementById("qrLogo"),backdropInput=document.getElementById("qrBackdrop");
+let generatedContent="",finalCanvas=null;
+const presets={classic:["#000000","#ffffff"],berry:["#d62970","#fff7fb"],ocean:["#073b68","#f1fbff"],sunset:["#b83b22","#fff4e9"],forest:["#075b48","#f1fff8"],midnight:["#ffffff","#17213d"]};
+function showStatus(message,type=""){statusMessage.textContent=message;statusMessage.className="status show "+type;}
+function clearStatus(){statusMessage.textContent="";statusMessage.className="status";}
+qrType.addEventListener("change",function(){if(this.value==="phone"){inputLabel.textContent="Enter Phone Number";qrInput.placeholder="Example: +919876543210";}else if(this.value==="email"){inputLabel.textContent="Enter Email Address";qrInput.placeholder="Example: hello@example.com";}else if(this.value==="audio"){inputLabel.textContent="Paste a public MP3 / audio URL";qrInput.placeholder="https://example.com/your-audio.mp3";}else{inputLabel.textContent="Enter Text or Website URL";qrInput.placeholder="Enter your text or website URL here...";}clearStatus();});
+document.querySelectorAll("[data-preset]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-preset]").forEach(b=>b.classList.toggle("active",b===button));const pair=presets[button.dataset.preset];foregroundInput.value=pair[0];backgroundInput.value=pair[1];}));
+function loadLocalImage(file){return new Promise((resolve,reject)=>{if(!file){resolve(null);return;}if(!/^image\/(png|jpeg|webp)$/.test(file.type)){reject(new Error("Please choose a PNG, JPG or WebP image."));return;}if(file.size>3*1024*1024){reject(new Error("Please use an image smaller than 3 MB."));return;}const reader=new FileReader();reader.onload=()=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error("Could not read the selected image."));image.src=reader.result;};reader.onerror=()=>reject(new Error("Could not read the selected image."));reader.readAsDataURL(file);});}
+function roundedRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y);ctx.closePath();}
+async function generateQR(){
+const value=qrInput.value.trim(),type=qrType.value;clearStatus();if(!value){showStatus("Please enter some information first.","error");qrInput.focus();return;}let content=value;
+if(type==="phone"){const phone=value.replace(/[\s()-]/g,"");if(!/^\+?[0-9]{7,15}$/.test(phone)){showStatus("Please enter a valid phone number (7–15 digits).","error");return;}content="tel:"+phone;}
+else if(type==="email"){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){showStatus("Please enter a valid email address.","error");return;}content="mailto:"+value;}
+else if(type==="audio"){let audioUrl;try{audioUrl=new URL(value);}catch(e){showStatus("Please paste a valid public audio URL beginning with https://.","error");return;}if(!["http:","https:"].includes(audioUrl.protocol)){showStatus("Please use an HTTP or HTTPS audio link.","error");return;}content=audioUrl.href;}
+if(content.length>1500){showStatus("Please enter shorter text (maximum 1,500 characters).","error");return;}if(typeof QRCode==="undefined"){showStatus("QR library could not load. Check your connection and refresh.","error");return;}
+generateBtn.disabled=true;generateBtn.textContent="Generating...";
+try{const logo=await loadLocalImage(logoInput.files[0]),backdrop=await loadLocalImage(backdropInput.files[0]),size=Number(document.getElementById("size").value);qrBox.innerHTML="";
+new QRCode(qrBox,{text:content,width:size,height:size,colorDark:foregroundInput.value,colorLight:backgroundInput.value,correctLevel:QRCode.CorrectLevel.H});
+const source=qrBox.querySelector("canvas");if(!source)throw new Error("QR image could not be created. Please try again.");
+const pad=backdrop?22:14,output=document.createElement("canvas");output.width=size+pad*2;output.height=size+pad*2;const ctx=output.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,output.width,output.height);
+if(backdrop){ctx.save();roundedRect(ctx,0,0,output.width,output.height,20);ctx.clip();const scale=Math.max(output.width/backdrop.width,output.height/backdrop.height),bw=backdrop.width*scale,bh=backdrop.height*scale;ctx.globalAlpha=.95;ctx.drawImage(backdrop,(output.width-bw)/2,(output.height-bh)/2,bw,bh);ctx.restore();ctx.fillStyle="#ffffff";roundedRect(ctx,8,8,size+28,size+28,16);ctx.fill();}
+ctx.drawImage(source,pad,pad,size,size);
+if(logo){const box=Math.round(size*.18),x=(output.width-box)/2,y=(output.height-box)/2;ctx.fillStyle="#ffffff";roundedRect(ctx,x-7,y-7,box+14,box+14,12);ctx.fill();const scale=Math.min(box/logo.width,box/logo.height),w=logo.width*scale,h=logo.height*scale;ctx.drawImage(logo,x+(box-w)/2,y+(box-h)/2,w,h);}
+finalCanvas=output;qrBox.innerHTML="";qrBox.appendChild(output);output.style.maxWidth="100%";output.style.height="auto";generatedContent=content;result.style.display="block";showStatus("✓ Your custom QR code is ready. Scan-test it before sharing.","success");result.scrollIntoView({behavior:"smooth",block:"nearest"});
+}catch(error){finalCanvas=null;generatedContent="";showStatus(error.message||"Unable to generate QR code. Please try again.","error");}
+finally{generateBtn.disabled=false;generateBtn.textContent="✦ Generate QR Code";}
 }
-
-function clearStatus(){
-    statusMessage.textContent = "";
-    statusMessage.className = "status";
-}
-
-qrType.addEventListener("change", function(){
-    if(this.value === "phone"){
-        inputLabel.textContent = "Enter Phone Number";
-        qrInput.placeholder = "Example: +919876543210";
-    }else if(this.value === "email"){
-        inputLabel.textContent = "Enter Email Address";
-        qrInput.placeholder = "Example: hello@example.com";
-    }else{
-        inputLabel.textContent = "Enter Text or Website URL";
-        qrInput.placeholder = "Enter your text or website URL here...";
-    }
-    clearStatus();
-});
-
-function generateQR(){
-    const value = qrInput.value.trim();
-    const type = qrType.value;
-
-    clearStatus();
-
-    if(!value){
-        result.style.display = "none";
-        showStatus("Please enter some information first.", "error");
-        qrInput.focus();
-        return;
-    }
-
-    let content = value;
-
-    if(type === "phone"){
-        const phone = value.replace(/[\s()-]/g, "");
-
-        if(!/^\+?[0-9]{7,15}$/.test(phone)){
-            result.style.display = "none";
-            showStatus("Please enter a valid phone number (7–15 digits).", "error");
-            qrInput.focus();
-            return;
-        }
-
-        content = "tel:" + phone;
-    }
-
-    if(type === "email"){
-        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){
-            result.style.display = "none";
-            showStatus("Please enter a valid email address.", "error");
-            qrInput.focus();
-            return;
-        }
-
-        content = "mailto:" + value;
-    }
-
-    if(content.length > 1500){
-        result.style.display = "none";
-        showStatus("Please enter shorter text (maximum 1,500 characters).", "error");
-        return;
-    }
-
-    if(typeof QRCode === "undefined"){
-        result.style.display = "none";
-        showStatus("QR library could not load. Check your internet connection and refresh the page.", "error");
-        return;
-    }
-
-    const size = Number(document.getElementById("size").value);
-    const foreground = document.getElementById("foreground").value;
-    const background = document.getElementById("background").value;
-
-    generateBtn.disabled = true;
-    generateBtn.textContent = "Generating...";
-
-    try{
-        qrBox.innerHTML = "";
-
-        new QRCode(qrBox,{
-            text: content,
-            width: size,
-            height: size,
-            colorDark: foreground,
-            colorLight: background,
-            correctLevel: QRCode.CorrectLevel.H
-        });
-
-        generatedContent = content;
-        result.style.display = "block";
-
-        showStatus("✓ QR code generated successfully!", "success");
-        result.scrollIntoView({behavior:"smooth",block:"nearest"});
-
-    }catch(error){
-        qrBox.innerHTML = "";
-        result.style.display = "none";
-        generatedContent = "";
-        showStatus("Unable to generate QR code. Please try again.", "error");
-    }finally{
-        generateBtn.disabled = false;
-        generateBtn.textContent = "✦ Generate QR Code";
-    }
-}
-
-function downloadQR(){
-    if(!generatedContent){
-        showStatus("Please generate a QR code first.", "error");
-        return;
-    }
-
-    const canvas = qrBox.querySelector("canvas");
-    const img = qrBox.querySelector("img");
-
-    let dataURL = "";
-
-    if(canvas){
-        dataURL = canvas.toDataURL("image/png");
-    }else if(img && img.src){
-        dataURL = img.src;
-    }else{
-        showStatus("QR code is not ready yet. Please generate it again.", "error");
-        return;
-    }
-
-    const link = document.createElement("a");
-    link.href = dataURL;
-    link.download = "easytools-qr-code.png";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    showStatus("✓ Your QR code PNG download has started.", "success");
-}
-
-generateBtn.addEventListener("click", generateQR);
-document.getElementById("downloadBtn").addEventListener("click", downloadQR);
+function downloadQR(){if(!generatedContent||!finalCanvas){showStatus("Please generate a QR code first.","error");return;}const link=document.createElement("a");link.href=finalCanvas.toDataURL("image/png");link.download="easytools-custom-qr.png";document.body.appendChild(link);link.click();link.remove();showStatus("✓ Your custom QR code PNG download has started.","success");}
+generateBtn.addEventListener("click",generateQR);document.getElementById("downloadBtn").addEventListener("click",downloadQR);
 
 // Theme toggle
 const themeToggle = document.getElementById("themeToggle");
