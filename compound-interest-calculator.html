@@ -348,6 +348,7 @@ footer p {
             <span>Compounding Frequency</span>
             <strong id="frequencyResult"></strong>
         </div>
+        <p class="result-note" id="resultExplanation" aria-live="polite"></p>
     </div>
 </section>
 
@@ -386,7 +387,7 @@ footer p {
     <p>Interest is calculated only on the original principal amount.</p>
     <h3>Compound Interest</h3>
     <p>Interest is calculated on the principal amount and previously accumulated interest.</p>
-    <p>For the same positive rate and time, compounding more frequently generally produces a higher final amount.</p>
+    <p>For the same positive rate and time, compounding more frequently generally produces a higher final amount. This calculator assumes a fixed annual rate and no additional deposits or withdrawals; actual investment returns may differ because of changing rates, taxes and fees.</p>
 </section>
 
 <section class="card">
@@ -477,11 +478,11 @@ function calculateCompoundInterest() {
         !Number.isFinite(time) ||
         principal <= 0 ||
         rate < 0 ||
-        time <= 0 ||
+        time < 0 ||
         rate > 10000 ||
         time > 10000
     ) {
-        error.textContent = "Please enter a valid principal amount, interest rate and time. Principal and time must be greater than zero.";
+        error.textContent = "Please enter a valid principal amount, interest rate and time. Principal must be greater than zero and time cannot be negative.";
         error.style.display = "block";
         return;
     }
@@ -510,6 +511,7 @@ function calculateCompoundInterest() {
     document.getElementById("ciResult").textContent = formatMoney(interest);
     document.getElementById("totalResult").textContent = formatMoney(total);
     document.getElementById("frequencyResult").textContent = frequencies[frequency];
+    document.getElementById("resultExplanation").textContent = "Estimated using a fixed annual rate with "+frequencies[frequency].toLowerCase()+" compounding. This estimate does not include extra deposits, withdrawals, taxes, fees or changing rates.";
 
     result.style.display = "block";
 }
