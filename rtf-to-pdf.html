@@ -1,3 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RTF to PDF Converter - EasyTools</title><meta name="description" content="Convert basic RTF rich text documents into PDF files in your browser.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTF to PDF Converter - EasyTools</title>
+<meta name="description" content="Convert basic RTF rich text documents into PDF files in your browser.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://easytoolsweb.co.in/rtf-to-pdf.html"><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><style>body{font-family:Arial;background:#f4f6fb;color:#172033;padding:22px}.wrap{max-width:720px;margin:30px auto;background:white;padding:26px;border-radius:16px}h1{color:#315fe8}button,input{padding:11px;margin:8px 0;border:1px solid #ccd3e2;border-radius:8px}button{background:#3867f5;color:white;border:0}</style></head><body><main class="wrap"><a href="index.html">← Home</a><h1>📄 RTF to PDF</h1><p>Convert basic RTF text into a PDF. This simple converter preserves readable text and paragraphs, but not advanced formatting, tables or images.</p><input id="f" type="file" accept=".rtf,application/rtf,text/rtf"><br><button id="go">Convert & Download PDF</button><p id="s"></p></main><script>function decode(s){return s.replace(/\\'[0-9a-fA-F]{2}/g,m=>String.fromCharCode(parseInt(m.slice(2),16))).replace(/\\u(-?\d+)\??/g,(_,n)=>String.fromCharCode((+n+65536)%65536)).replace(/\\par[d]?\b/g,"\n").replace(/\\line\b/g,"\n").replace(/\\tab\b/g,"\t").replace(/\\'[0-9a-fA-F]{2}/g," ").replace(/\\[a-zA-Z]+-?\d* ?/g,"").replace(/[{}]/g,"").replace(/\\\\/g,"\\").trim()}document.getElementById("go").onclick=async()=>{let f=document.getElementById("f").files[0],s=document.getElementById("s");if(!f){s.textContent="Select an RTF file first.";return}if(!/\.rtf$/i.test(f.name)||!f.size||f.size>10*1024*1024){s.textContent=!f.size?"The selected file is empty.":f.size>10*1024*1024?"File is too large. Maximum supported size is 10 MB.":"Please select a valid .rtf file.";return}try{let raw=await f.text(),txt=decode(raw),{jsPDF}=window.jspdf,p=new jsPDF(),lines=p.splitTextToSize(txt,180),y=18;for(let line of lines){if(y>280){p.addPage();y=18}p.text(line,15,y);y+=7}p.save("converted-document.pdf");s.textContent="Conversion complete."}catch(e){s.textContent="Could not convert this RTF file."}}</script></body></html>
+<link rel="canonical" href="https://easytoolsweb.co.in/rtf-to-pdf.html">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f4f6fb;color:#172033;padding:18px;line-height:1.6;margin:0}.wrap{width:100%;max-width:760px;margin:24px auto;background:#fff;padding:clamp(18px,4vw,30px);border-radius:16px;box-shadow:0 10px 30px #17203312}h1{color:#315fe8;font-size:clamp(1.6rem,5vw,2.2rem)}p{color:#46536a}input{display:block;width:100%;max-width:100%;padding:12px;margin:14px 0;border:1px solid #ccd3e2;border-radius:8px}button{padding:12px 18px;border:0;border-radius:8px;background:#3867f5;color:white;font-weight:700;cursor:pointer;max-width:100%}button:disabled{opacity:.6;cursor:wait}#s{min-height:1.5em}a{color:#315fe8}ul{padding-left:22px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">← Home</a>
+<h1>📄 RTF to PDF Converter</h1>
+<p>Turn a basic RTF document into a downloadable PDF. This lightweight converter extracts readable text and paragraph breaks; it does not reproduce advanced RTF styling, tables, images, columns, headers or footers.</p>
+<label for="f"><strong>Select an RTF file (up to 10 MB)</strong></label>
+<input id="f" type="file" accept=".rtf,application/rtf,text/rtf">
+<button id="go" type="button">Convert &amp; Download PDF</button>
+<p id="s" role="status" aria-live="polite"></p>
+<section>
+<h2>How to convert RTF to PDF</h2>
+<ol><li>Select an .rtf file from your device.</li><li>Tap Convert and wait for the text to be prepared.</li><li>Download the PDF and check its page breaks and text before sharing.</li></ol>
+<h2>Important limitations</h2>
+<ul><li>Only basic text and paragraph breaks are retained; advanced formatting, tables and images are not supported.</li><li>Some character encodings and unusual RTF control features may not display exactly as in the original.</li><li>Files are processed in your browser; the jsPDF library is loaded from a third-party CDN.</li></ul>
+</section>
+</main>
+<script>
+function decode(s){return s.replace(/\\'[0-9a-fA-F]{2}/g,m=>String.fromCharCode(parseInt(m.slice(2),16))).replace(/\\u(-?\\d+)\\??/g,(_,n)=>String.fromCharCode((+n+65536)%65536)).replace(/\\par[d]?\\b/g,"\\n").replace(/\\line\\b/g,"\\n").replace(/\\tab\\b/g,"\\t").replace(/\\'[0-9a-fA-F]{2}/g," ").replace(/\\\\([{}\\\\])/g,"$1").replace(/\\[a-zA-Z]+-?\\d* ?/g,"").replace(/[{}]/g,"").trim()}
+const fileInput=document.getElementById("f"),button=document.getElementById("go"),status=document.getElementById("s");
+button.addEventListener("click",()=>{
+ const f=fileInput.files&&fileInput.files[0];
+ if(!f){status.textContent="Select an RTF file first.";return}
+ if(!/\\.rtf$/i.test(f.name)||!f.size||f.size>10*1024*1024){status.textContent=!f.size?"The selected file is empty.":f.size>10*1024*1024?"Maximum supported file size is 10 MB.":"Please select a valid .rtf file.";return}
+ if(!window.jspdf||!window.jspdf.jsPDF){status.textContent="The PDF library did not load. Check your connection and refresh the page.";return}
+ button.disabled=true;status.textContent="Preparing your PDF…";
+ try{
+  const raw=decodeURIComponent(escape(atob(btoa(unescape(encodeURIComponent("")))))) ;
+  const reader=new FileReader();
+  reader.onerror=()=>{status.textContent="Could not read this file. Please try another RTF document.";button.disabled=false};
+  reader.onload=()=>{
+   try{const txt=decode(String(reader.result||""));if(!txt){throw Error("No readable text was found in this RTF file.")}
+    const {jsPDF}=window.jspdf,p=new jsPDF(),lines=p.splitTextToSize(txt,180);let y=18;
+    for(const line of lines){if(y>280){p.addPage();y=18}p.text(line,15,y);y+=7}
+    p.save(f.name.replace(/\\.rtf$/i,"")+".pdf");status.textContent="Conversion complete. Review the PDF to confirm the text and page breaks."; 
+   }catch(e){status.textContent=e.message||"Could not convert this RTF file."}finally{button.disabled=false}
+  };
+  reader.readAsText(f);
+ }catch(e){status.textContent="Could not convert this RTF file.";button.disabled=false}
+});
+</script>
+</body>
+</html>
