@@ -101,4 +101,9 @@
   <url><loc>https://easytoolsweb.co.in/concrete-cube-test-calculator.html</loc></url>
   <url><loc>https://easytoolsweb.co.in/plaster-calculator.html</loc></url>
   <url><loc>https://easytoolsweb.co.in/shuttering-area-calculator.html</loc></url>
+  <url><loc>https://easytoolsweb.co.in/civil-engineering.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://easytoolsweb.co.in/gis-surveying.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://easytoolsweb.co.in/software-engineering.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://easytoolsweb.co.in/mechanical-engineering.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://easytoolsweb.co.in/electrical-engineering.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
