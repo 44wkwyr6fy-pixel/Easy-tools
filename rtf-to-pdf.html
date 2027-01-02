@@ -28,27 +28,28 @@
 </section>
 </main>
 <script>
-function decode(s){return s.replace(/\\'[0-9a-fA-F]{2}/g,m=>String.fromCharCode(parseInt(m.slice(2),16))).replace(/\\u(-?\\d+)\\??/g,(_,n)=>String.fromCharCode((+n+65536)%65536)).replace(/\\par[d]?\\b/g,"\\n").replace(/\\line\\b/g,"\\n").replace(/\\tab\\b/g,"\\t").replace(/\\'[0-9a-fA-F]{2}/g," ").replace(/\\\\([{}\\\\])/g,"$1").replace(/\\[a-zA-Z]+-?\\d* ?/g,"").replace(/[{}]/g,"").trim()}
+function decode(s){return s.replace(/\\'([0-9a-fA-F]{2})/g,(_,h)=>String.fromCharCode(parseInt(h,16))).replace(/\\u(-?\d+)\??/g,(_,n)=>String.fromCharCode((+n+65536)%65536)).replace(/\\par[d]?\b/g,"\n").replace(/\\line\b/g,"\n").replace(/\\tab\b/g,"\t").replace(/\\([{}\\])/g,"$1").replace(/\\[a-zA-Z]+-?\d* ?/g,"").replace(/[{}]/g,"").trim()}
 const fileInput=document.getElementById("f"),button=document.getElementById("go"),status=document.getElementById("s");
 button.addEventListener("click",()=>{
  const f=fileInput.files&&fileInput.files[0];
  if(!f){status.textContent="Select an RTF file first.";return}
- if(!/\\.rtf$/i.test(f.name)||!f.size||f.size>10*1024*1024){status.textContent=!f.size?"The selected file is empty.":f.size>10*1024*1024?"Maximum supported file size is 10 MB.":"Please select a valid .rtf file.";return}
+ if(!f.name.toLowerCase().endsWith(".rtf")||!f.size||f.size>10*1024*1024){status.textContent=!f.size?"The selected file is empty.":f.size>10*1024*1024?"Maximum supported file size is 10 MB.":"Please select a valid .rtf file.";return}
  if(!window.jspdf||!window.jspdf.jsPDF){status.textContent="The PDF library did not load. Check your connection and refresh the page.";return}
  button.disabled=true;status.textContent="Preparing your PDF…";
- try{
-  const raw=decodeURIComponent(escape(atob(btoa(unescape(encodeURIComponent("")))))) ;
-  const reader=new FileReader();
-  reader.onerror=()=>{status.textContent="Could not read this file. Please try another RTF document.";button.disabled=false};
-  reader.onload=()=>{
-   try{const txt=decode(String(reader.result||""));if(!txt){throw Error("No readable text was found in this RTF file.")}
-    const {jsPDF}=window.jspdf,p=new jsPDF(),lines=p.splitTextToSize(txt,180);let y=18;
-    for(const line of lines){if(y>280){p.addPage();y=18}p.text(line,15,y);y+=7}
-    p.save(f.name.replace(/\\.rtf$/i,"")+".pdf");status.textContent="Conversion complete. Review the PDF to confirm the text and page breaks."; 
-   }catch(e){status.textContent=e.message||"Could not convert this RTF file."}finally{button.disabled=false}
-  };
-  reader.readAsText(f);
- }catch(e){status.textContent="Could not convert this RTF file.";button.disabled=false}
+ const reader=new FileReader();
+ reader.onerror=()=>{status.textContent="Could not read this file. Please try another RTF document.";button.disabled=false};
+ reader.onload=()=>{
+  try{
+   const txt=decode(String(reader.result||""));
+   if(!txt)throw Error("No readable text was found in this RTF file.");
+   const {jsPDF}=window.jspdf,p=new jsPDF(),lines=p.splitTextToSize(txt,180);let y=18;
+   for(const line of lines){if(y>280){p.addPage();y=18}p.text(line,15,y);y+=7}
+   p.save(f.name.replace(/\.rtf$/i,"")+".pdf");
+   status.textContent="Conversion complete. Review the PDF to confirm the text and page breaks.";
+  }catch(e){status.textContent=e.message||"Could not convert this RTF file."}
+  finally{button.disabled=false}
+ };
+ reader.readAsText(f);
 });
 </script>
 </body>
