@@ -14,6 +14,7 @@
 <meta name="description" content="Use free online PDF tools, calculators, image and text utilities at EasyTools. Merge, split, compress, convert and organize PDF files with simple online tools.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://easytoolsweb.co.in/">
+<link rel="preload" as="image" href="home-hero-fixed.png" fetchpriority="high">
 <meta name="theme-color" content="#ffffff">
 
 <meta property="og:title" content="EasyTools - Free PDF Tools, Calculators and Online Utilities">
@@ -209,10 +210,10 @@ nav a:hover{color:var(--accent);transform:translateY(-1px)}
 
 /* CINEMATIC ANIME HOMEPAGE BANNER */
 .home-hero{margin:20px 0 16px;overflow:hidden;border-radius:28px;background:#171044;box-shadow:var(--shadow)}
-.home-hero-banner{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.home-hero-banner{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
 .home-hero-actions{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(110deg,#171044,#302064)}
 .home-hero-actions .hero-secondary{background:#fff;color:#282052;border:0}
-@media(max-width:650px){.home-hero{margin:12px 0;border-radius:17px}.home-hero-banner{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}.home-hero-actions{padding:10px;gap:8px}.home-hero-actions .explore-btn,.home-hero-actions .hero-secondary{font-size:10px;padding:9px 12px}}
+@media(max-width:650px){.home-hero{margin:12px 0;border-radius:17px}.home-hero-banner{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}.home-hero-actions{padding:10px;gap:8px}.home-hero-actions .explore-btn,.home-hero-actions .hero-secondary{font-size:10px;padding:9px 12px}}
 
 /* PAGE */
 
@@ -980,7 +981,7 @@ button{touch-action:manipulation}
 
 <section class="home-hero" aria-label="Welcome to EasyTools">
  <h1 class="sr-only">Free Online PDF Tools, Calculators and Utilities</h1>
- <img class="home-hero-banner" src="home-hero-fixed.png" alt="EasyTools — convert, edit, compress and use free online tools">
+ <img class="home-hero-banner" src="home-hero-fixed.png" alt="EasyTools — convert, edit, compress and use free online tools" fetchpriority="high" decoding="async">
  <div class="home-hero-actions">
   <a href="#tools" class="explore-btn">Explore All Tools <span>➜</span></a>
   <a href="#pdf-tools" class="hero-secondary">Explore PDF Tools</a>
