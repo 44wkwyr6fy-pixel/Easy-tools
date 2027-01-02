@@ -1,3 +1,54 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDF to RTF Converter - EasyTools</title><meta name="description" content="Extract selectable text from PDF files and export it as an RTF rich text document.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF to RTF Converter - EasyTools</title>
+<meta name="description" content="Extract selectable text from PDF files and export it as an editable RTF rich text document in your browser.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://easytoolsweb.co.in/pdf-to-rtf.html"><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><style>body{font-family:Arial;background:#f4f6fb;color:#172033;padding:22px}.wrap{max-width:720px;margin:30px auto;background:white;padding:26px;border-radius:16px}h1{color:#315fe8}button,input{padding:11px;margin:8px 0;border:1px solid #ccd3e2;border-radius:8px}button{background:#3867f5;color:white;border:0}</style></head><body><main class="wrap"><a href="index.html">← Home</a><h1>📝 PDF to RTF</h1><p>Extract selectable text and export it as an RTF file. Scanned pages need OCR first; complex layouts and images are not preserved.</p><input id="f" type="file" accept="application/pdf"><br><button id="go">Convert & Download RTF</button><p id="s"></p></main><script>pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";function esc(t){return t.replace(/\\/g,"\\\\").replace(/[{}]/g,"\\$&").replace(/[^\x00-\x7F]/g,c=>"\\u"+c.charCodeAt(0)+"?")}document.getElementById("go").onclick=async()=>{let f=document.getElementById("f").files[0],s=document.getElementById("s");if(!f){s.textContent="Select a PDF first.";return}if((f.type!=="application/pdf"&&!/\.pdf$/i.test(f.name))||!f.size||f.size>20*1024*1024){s.textContent=!f.size?"The selected file is empty.":f.size>20*1024*1024?"File is too large. Maximum supported size is 20 MB.":"Please select a valid PDF file.";return}try{let d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,parts=[];for(let n=1;n<=d.numPages;n++){s.textContent="Extracting page "+n+" of "+d.numPages+"…";let c=await (await d.getPage(n)).getTextContent();parts.push(c.items.map(x=>x.str).join(" "))}let r="{\\rtf1\\ansi\\deff0 "+parts.map((x,i)=>esc(x)+(i<parts.length-1?"\\par\\page ":"")).join("\\par ")+"}";let a=document.createElement("a"),u=URL.createObjectURL(new Blob([r],{type:"application/rtf"}));a.href=u;a.download="converted-document.rtf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);s.textContent="Conversion complete. Selectable text exported."}catch(e){s.textContent="Could not convert this PDF."}}</script></body></html>
+<link rel="canonical" href="https://easytoolsweb.co.in/pdf-to-rtf.html">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f4f6fb;color:#172033;padding:18px;line-height:1.6;margin:0}.wrap{width:100%;max-width:760px;margin:24px auto;background:#fff;padding:clamp(18px,4vw,30px);border-radius:16px;box-shadow:0 10px 30px #17203312}h1{color:#315fe8;font-size:clamp(1.6rem,5vw,2.2rem)}p{color:#46536a}input{display:block;width:100%;max-width:100%;padding:12px;margin:14px 0;border:1px solid #ccd3e2;border-radius:8px}button{padding:12px 18px;border:0;border-radius:8px;background:#3867f5;color:white;font-weight:700;cursor:pointer;max-width:100%}button:disabled{opacity:.6;cursor:wait}#s{min-height:1.5em}a{color:#315fe8}ul{padding-left:22px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">← Home</a>
+<h1>📝 PDF to RTF Converter</h1>
+<p>Extract selectable text from a PDF and export it as an RTF document that can be opened in many word processors. This browser tool focuses on text extraction: it does not preserve the original page design, columns, tables, fonts, images or exact spacing. Scanned PDFs need OCR before conversion.</p>
+<label for="f"><strong>Select a PDF file (up to 20 MB and 50 pages)</strong></label>
+<input id="f" type="file" accept="application/pdf,.pdf">
+<button id="go" type="button">Convert &amp; Download RTF</button>
+<p id="s" role="status" aria-live="polite"></p>
+<section>
+<h2>How to convert PDF to RTF</h2>
+<ol><li>Choose a PDF saved on your device.</li><li>Tap Convert and wait while each page's selectable text is extracted.</li><li>Download the RTF file and open it in a word processor such as Microsoft Word or LibreOffice.</li></ol>
+<h2>What to expect</h2>
+<ul><li>Text is exported in page order; page breaks separate the extracted pages.</li><li>Scanned pages without a text layer may produce blank sections. Run OCR first if needed.</li><li>Complex layouts, images, tables and original formatting are not recreated.</li><li>Files are processed in your browser; the PDF.js library is loaded from a third-party CDN.</li></ul>
+</section>
+</main>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function esc(t){return t.replace(/\\/g,"\\\\").replace(/[{}]/g,"\\$&").replace(/[^\\x00-\\x7F]/g,c=>"\\u"+c.charCodeAt(0)+"?")}
+const fileInput=document.getElementById("f"),button=document.getElementById("go"),status=document.getElementById("s");
+button.addEventListener("click",async()=>{
+ const f=fileInput.files&&fileInput.files[0];
+ if(!f){status.textContent="Select a PDF first.";return}
+ if((f.type!=="application/pdf"&&!/\\.pdf$/i.test(f.name))||!f.size||f.size>20*1024*1024){status.textContent=!f.size?"The selected file is empty.":f.size>20*1024*1024?"Maximum supported file size is 20 MB.":"Please select a valid PDF file.";return}
+ if(!window.pdfjsLib){status.textContent="The PDF library did not load. Check your connection and refresh the page.";return}
+ button.disabled=true;status.textContent="Opening PDF…";let doc=null;
+ try{
+  doc=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+  if(doc.numPages>50)throw Error("This tool supports up to 50 pages. Your PDF has "+doc.numPages+" pages.");
+  const parts=[];
+  for(let n=1;n<=doc.numPages;n++){status.textContent="Extracting page "+n+" of "+doc.numPages+"…";const page=await doc.getPage(n);const content=await page.getTextContent();parts.push(content.items.map(x=>x.str).join(" "));page.cleanup()}
+  if(!parts.some(x=>x.trim()))throw Error("No selectable text was found. This may be a scanned PDF; run OCR first.");
+  const r="{\\rtf1\\ansi\\deff0 "+parts.map((x,i)=>esc(x)+(i<parts.length-1?"\\par\\page ":"")).join("\\par ")+"}";
+  const url=URL.createObjectURL(new Blob([r],{type:"application/rtf"}));const a=document.createElement("a");a.href=url;a.download=f.name.replace(/\\.pdf$/i,"")+".rtf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  status.textContent="Conversion complete. Your RTF download has started.";
+ }catch(e){status.textContent=e.message||"Could not convert this PDF. Try another file."}
+ finally{if(doc){try{await doc.destroy()}catch(e){}}button.disabled=false}
+});
+</script>
+</body>
+</html>
