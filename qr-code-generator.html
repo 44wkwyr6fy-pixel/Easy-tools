@@ -23,6 +23,7 @@ gtag('config', 'G-RPQXW31MB6');
 
 <!-- QR Code Library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
 <style>
 :root{
@@ -242,7 +243,7 @@ footer{padding:27px 16px;text-align:center;color:var(--muted);font-size:13px}
 .anime-feature strong,.anime-feature small{display:block}.anime-feature strong{font-size:14px}.anime-feature small{font-size:11px;color:#bfc2e5;margin-top:2px}
 @media(max-width:700px){.anime-hero{grid-template-columns:1fr;padding:25px 21px;gap:17px}.anime-visual{min-height:190px;order:2}.anime-feature-strip{grid-template-columns:1fr;gap:9px}.anime-feature{padding:12px}.anime-hero h1{font-size:32px}}
 
-</style>
+.qr-reader{width:100%;max-width:520px;margin:18px auto;border-radius:16px;overflow:hidden;background:#10102b}.scan-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}.scan-actions button:disabled{opacity:.45;cursor:not-allowed}.audio-playback{margin-top:18px;padding:18px;border-radius:16px;border:1px solid var(--border);background:var(--soft)}.audio-playback h3{margin-bottom:8px}.audio-playback audio{display:block;width:100%;margin:14px 0}.audio-playback[hidden]{display:none}@media(max-width:520px){.scan-actions{flex-direction:column}.scan-actions button{width:100%}}</style>
 </head>
 
 <body>
@@ -352,6 +353,14 @@ footer{padding:27px 16px;text-align:center;color:var(--muted);font-size:13px}
 </div>
 </section>
 
+<section class="content-card audio-scan-card" id="qrAudioScanner">
+<div class="tool-heading"><div class="tool-icon">🎧</div><div><h2>Scan QR & Play Audio</h2><p>Scan an audio QR code with your camera or upload a QR image to open and play its audio link.</p></div></div>
+<div id="qrReader" class="qr-reader" aria-label="QR code camera scanner"></div>
+<div class="scan-actions"><button class="btn btn-primary" id="startScanBtn" type="button">📷 Start Camera Scanner</button><button class="btn btn-download" id="stopScanBtn" type="button" disabled>Stop Scanner</button></div>
+<div class="field"><label for="qrScanFile">Or upload a QR code image</label><input class="file-input" type="file" id="qrScanFile" accept="image/*"><p class="color-hint">Choose a clear PNG or JPG QR image from your phone.</p></div>
+<div class="status" id="scanStatus" role="status" aria-live="polite"></div>
+<div class="audio-playback" id="audioPlayback" hidden><h3>🎵 Audio link found</h3><p id="audioLinkText" class="color-hint"></p><audio id="scannedAudioPlayer" controls preload="none"></audio><a id="openAudioLink" class="btn btn-download" href="#" target="_blank" rel="noopener noreferrer">Open audio link</a><p class="color-hint">If the audio does not play here, use Open audio link. Some services open their own hosted player.</p></div>
+</section>
 <section class="content-card">
 <h2>What Is a QR Code Generator?</h2>
 <p>
@@ -472,6 +481,16 @@ finally{generateBtn.disabled=false;generateBtn.textContent="✦ Generate QR Code
 }
 function downloadQR(){if(!generatedContent||!finalCanvas){showStatus("Please generate a QR code first.","error");return;}const link=document.createElement("a");link.href=finalCanvas.toDataURL("image/png");link.download="easytools-custom-qr.png";document.body.appendChild(link);link.click();link.remove();showStatus("✓ Your custom QR code PNG download has started.","success");}
 generateBtn.addEventListener("click",generateQR);document.getElementById("downloadBtn").addEventListener("click",downloadQR);
+
+/* SCAN A QR CODE AND PLAY ITS AUDIO URL */
+const scanStatus=document.getElementById("scanStatus"),audioPlayback=document.getElementById("audioPlayback"),scannedAudioPlayer=document.getElementById("scannedAudioPlayer"),audioLinkText=document.getElementById("audioLinkText"),openAudioLink=document.getElementById("openAudioLink"),startScanBtn=document.getElementById("startScanBtn"),stopScanBtn=document.getElementById("stopScanBtn"),qrScanFile=document.getElementById("qrScanFile");
+let qrScanner=null,scannerRunning=false;
+function scanMessage(message,type=""){scanStatus.textContent=message;scanStatus.className="status show "+type;}
+function showScannedAudio(decoded){let url;try{url=new URL(decoded.trim());}catch(e){audioPlayback.hidden=true;scanMessage("This QR code does not contain a web audio link. Scan a QR code that points to an MP3 or hosted audio player.","error");return;}if(!["http:","https:"].includes(url.protocol)){audioPlayback.hidden=true;scanMessage("This QR code is not an HTTP or HTTPS audio link.","error");return;}scannedAudioPlayer.pause();scannedAudioPlayer.removeAttribute("src");scannedAudioPlayer.load();scannedAudioPlayer.src=url.href;audioLinkText.textContent=url.href;openAudioLink.href=url.href;audioPlayback.hidden=false;scanMessage("✓ QR link found. Press Play to listen, or open the hosted audio page.","success");audioPlayback.scrollIntoView({behavior:"smooth",block:"nearest"});}
+async function stopQrScanner(){if(qrScanner&&scannerRunning){try{await qrScanner.stop();}catch(e){}scannerRunning=false;}stopScanBtn.disabled=true;startScanBtn.disabled=false;}
+startScanBtn.addEventListener("click",async()=>{if(typeof Html5Qrcode==="undefined"){scanMessage("Scanner library could not load. Check your internet connection and refresh.","error");return;}startScanBtn.disabled=true;scanMessage("Requesting camera access...");try{if(!qrScanner)qrScanner=new Html5Qrcode("qrReader");await qrScanner.start({facingMode:"environment"},{fps:10,qrbox:{width:240,height:240}},async text=>{await stopQrScanner();showScannedAudio(text);},()=>{});scannerRunning=true;stopScanBtn.disabled=false;scanMessage("Camera is active. Point it at an audio QR code.");}catch(error){scannerRunning=false;startScanBtn.disabled=false;stopScanBtn.disabled=true;scanMessage("Camera could not start. Allow camera permission or upload a QR image instead.","error");}});
+stopScanBtn.addEventListener("click",async()=>{await stopQrScanner();scanMessage("Scanner stopped.");});
+qrScanFile.addEventListener("change",async()=>{const file=qrScanFile.files&&qrScanFile.files[0];if(!file)return;if(typeof Html5Qrcode==="undefined"){scanMessage("Scanner library could not load. Check your internet connection and refresh.","error");return;}try{if(scannerRunning)await stopQrScanner();if(!qrScanner)qrScanner=new Html5Qrcode("qrReader");const text=await qrScanner.scanFile(file,true);showScannedAudio(text);}catch(error){scanMessage("Could not read a QR code from that image. Try a sharper, well-lit image.","error");}finally{qrScanFile.value="";}});
 
 // Theme toggle
 const themeToggle = document.getElementById("themeToggle");
