@@ -229,6 +229,19 @@ footer{padding:27px 16px;text-align:center;color:var(--muted);font-size:13px}
 .preset{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:10px 5px;border-radius:12px;font-size:12px;font-weight:750;cursor:pointer}
 .preset.active{border:2px solid var(--accent);background:rgba(56,103,245,.08)}
 @media(max-width:500px){.design-grid{grid-template-columns:1fr}.preset-row{grid-template-columns:1fr 1fr}}
+/* ANIME CGI INSPIRED QR STUDIO THEME */
+.anime-hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;min-height:300px;padding:34px 30px;background:radial-gradient(circle at 78% 28%,rgba(126,72,255,.35),transparent 35%),linear-gradient(125deg,#080d25 0%,#15123b 52%,#28124b 100%);border:1px solid #35306d;color:#fff;box-shadow:0 18px 45px rgba(27,17,74,.22)}
+.anime-copy{position:relative;z-index:2}.anime-hero .hero-tag{background:rgba(151,121,255,.17);color:#c9b8ff;border:1px solid rgba(193,173,255,.25)}
+.anime-hero h1{font-size:clamp(29px,4.5vw,45px);max-width:560px}.anime-hero .gradient-text{background:linear-gradient(100deg,#65e7ff,#b99aff,#ff8edb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.anime-hero p{color:#d1d2f0;max-width:520px}.anime-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.anime-pills span{padding:7px 11px;border:1px solid rgba(179,161,255,.32);border-radius:30px;background:rgba(255,255,255,.07);font-size:12px;font-weight:750;color:#e5ddff}
+.anime-visual{min-height:235px;border-radius:20px;background-image:linear-gradient(90deg,rgba(14,13,49,.1),rgba(14,13,49,.03)),url("engineer-hero.jpg");background-size:cover;background-position:center 43%;border:1px solid rgba(201,184,255,.35);box-shadow:0 0 32px rgba(120,89,255,.24);position:relative;overflow:hidden}
+.anime-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,12,46,.36),transparent 55%);pointer-events:none}
+.anime-feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 23px}
+.anime-feature{display:flex;align-items:center;gap:12px;padding:15px;border-radius:17px;background:linear-gradient(130deg,#10152f,#211647);border:1px solid #36305f;color:#fff;box-shadow:0 8px 22px rgba(30,20,70,.12)}
+.feature-symbol{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#4a65f5,#a44ce8);font-size:22px;color:#fff;box-shadow:0 0 18px rgba(127,93,255,.3)}
+.anime-feature strong,.anime-feature small{display:block}.anime-feature strong{font-size:14px}.anime-feature small{font-size:11px;color:#bfc2e5;margin-top:2px}
+@media(max-width:700px){.anime-hero{grid-template-columns:1fr;padding:25px 21px;gap:17px}.anime-visual{min-height:190px;order:2}.anime-feature-strip{grid-template-columns:1fr;gap:9px}.anime-feature{padding:12px}.anime-hero h1{font-size:32px}}
+
 </style>
 </head>
 
@@ -257,12 +270,19 @@ footer{padding:27px 16px;text-align:center;color:var(--muted);font-size:13px}
 <a href="index.html">Home</a> / <a href="index.html#tools">Tools</a> / QR Code Generator
 </div>
 
-<section class="hero">
-<div class="hero-tag">✦ Free Online Tool</div>
-<h1>Free <span class="gradient-text">QR Code Studio</span></h1>
-<p>
-Create custom QR codes for websites, text, phone numbers, email addresses and public MP3 audio links. Add a logo, choose a design preset and create image-backed QR artwork.
-</p>
+<section class="hero anime-hero">
+<div class="anime-copy">
+<div class="hero-tag">✦ EasyTools Anime Tech Studio</div>
+<h1>Design Beyond <span class="gradient-text">The Ordinary</span></h1>
+<p>Create custom QR codes, audio QR links and image-inspired designs in one futuristic creative workspace.</p>
+<div class="anime-pills"><span>✦ Custom QR</span><span>♫ Audio QR</span><span>◈ Image QR</span></div>
+</div>
+<div class="anime-visual" role="img" aria-label="Anime-style engineer hero artwork from EasyTools Engineer Zone"></div>
+</section>
+<section class="anime-feature-strip" aria-label="QR Studio features">
+<div class="anime-feature"><span class="feature-symbol">▦</span><div><strong>Custom QR</strong><small>Colour & logo styles</small></div></div>
+<div class="anime-feature"><span class="feature-symbol">♫</span><div><strong>Audio QR</strong><small>Share public MP3 links</small></div></div>
+<div class="anime-feature"><span class="feature-symbol">✧</span><div><strong>Image QR</strong><small>Artwork-inspired designs</small></div></div>
 </section>
 
 <section class="tool-card">
