@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://44wkwyr6fy-pixel.github.io/Easy-tools/sitemap.xml
+Sitemap: https://easytoolsweb.co.in/sitemap.xml
