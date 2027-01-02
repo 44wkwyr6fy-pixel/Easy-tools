@@ -28,13 +28,13 @@
 </section>
 </main>
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-function esc(t){return t.replace(/\\/g,"\\\\").replace(/[{}]/g,"\\$&").replace(/[^\\x00-\\x7F]/g,c=>"\\u"+c.charCodeAt(0)+"?")}
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function esc(t){return t.replace(/\\/g,"\\\\").replace(/[{}]/g,"\\$&").replace(/[^\x00-\x7F]/g,c=>"\\u"+c.charCodeAt(0)+"?")}
 const fileInput=document.getElementById("f"),button=document.getElementById("go"),status=document.getElementById("s");
 button.addEventListener("click",async()=>{
  const f=fileInput.files&&fileInput.files[0];
  if(!f){status.textContent="Select a PDF first.";return}
- if((f.type!=="application/pdf"&&!/\\.pdf$/i.test(f.name))||!f.size||f.size>20*1024*1024){status.textContent=!f.size?"The selected file is empty.":f.size>20*1024*1024?"Maximum supported file size is 20 MB.":"Please select a valid PDF file.";return}
+ if((f.type!=="application/pdf"&&!f.name.toLowerCase().endsWith(".pdf"))||!f.size||f.size>20*1024*1024){status.textContent=!f.size?"The selected file is empty.":f.size>20*1024*1024?"Maximum supported file size is 20 MB.":"Please select a valid PDF file.";return}
  if(!window.pdfjsLib){status.textContent="The PDF library did not load. Check your connection and refresh the page.";return}
  button.disabled=true;status.textContent="Opening PDF…";let doc=null;
  try{
@@ -44,7 +44,7 @@ button.addEventListener("click",async()=>{
   for(let n=1;n<=doc.numPages;n++){status.textContent="Extracting page "+n+" of "+doc.numPages+"…";const page=await doc.getPage(n);const content=await page.getTextContent();parts.push(content.items.map(x=>x.str).join(" "));page.cleanup()}
   if(!parts.some(x=>x.trim()))throw Error("No selectable text was found. This may be a scanned PDF; run OCR first.");
   const r="{\\rtf1\\ansi\\deff0 "+parts.map((x,i)=>esc(x)+(i<parts.length-1?"\\par\\page ":"")).join("\\par ")+"}";
-  const url=URL.createObjectURL(new Blob([r],{type:"application/rtf"}));const a=document.createElement("a");a.href=url;a.download=f.name.replace(/\\.pdf$/i,"")+".rtf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  const url=URL.createObjectURL(new Blob([r],{type:"application/rtf"}));const a=document.createElement("a");a.href=url;a.download=f.name.replace(/\.pdf$/i,"")+".rtf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   status.textContent="Conversion complete. Your RTF download has started.";
  }catch(e){status.textContent=e.message||"Could not convert this PDF. Try another file."}
  finally{if(doc){try{await doc.destroy()}catch(e){}}button.disabled=false}
