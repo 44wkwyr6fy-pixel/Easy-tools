@@ -243,7 +243,8 @@ footer{padding:27px 16px;text-align:center;color:var(--muted);font-size:13px}
 .anime-feature strong,.anime-feature small{display:block}.anime-feature strong{font-size:14px}.anime-feature small{font-size:11px;color:#bfc2e5;margin-top:2px}
 @media(max-width:700px){.anime-hero{grid-template-columns:1fr;padding:25px 21px;gap:17px}.anime-visual{min-height:190px;order:2}.anime-feature-strip{grid-template-columns:1fr;gap:9px}.anime-feature{padding:12px}.anime-hero h1{font-size:32px}}
 
-.qr-reader{width:100%;max-width:520px;margin:18px auto;border-radius:16px;overflow:hidden;background:#10102b}.scan-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}.scan-actions button:disabled{opacity:.45;cursor:not-allowed}.audio-playback{margin-top:18px;padding:18px;border-radius:16px;border:1px solid var(--border);background:var(--soft)}.audio-playback h3{margin-bottom:8px}.audio-playback audio{display:block;width:100%;margin:14px 0}.audio-playback[hidden]{display:none}@media(max-width:520px){.scan-actions{flex-direction:column}.scan-actions button{width:100%}}</style>
+.qr-reader{width:100%;max-width:520px;margin:18px auto;border-radius:16px;overflow:hidden;background:#10102b}.scan-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}.scan-actions button:disabled{opacity:.45;cursor:not-allowed}.audio-playback{margin-top:18px;padding:18px;border-radius:16px;border:1px solid var(--border);background:var(--soft)}.audio-playback h3{margin-bottom:8px}.audio-playback audio{display:block;width:100%;margin:14px 0}.audio-playback[hidden]{display:none}@media(max-width:520px){.scan-actions{flex-direction:column}.scan-actions button{width:100%}}.feature-action{width:100%;text-align:left;font:inherit;cursor:pointer;position:relative;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}.feature-action:hover,.feature-action:focus-visible{transform:translateY(-3px);border-color:#a78bfa;box-shadow:0 12px 28px rgba(117,80,255,.22);outline:none}.feature-action:focus-visible{outline:3px solid #facc15;outline-offset:3px}.feature-action .feature-copy{display:flex;flex-direction:column;min-width:0}.feature-action .feature-arrow{margin-left:auto;opacity:.7;font-size:20px;transition:transform .2s ease,opacity .2s ease}.feature-action:hover .feature-arrow{transform:translate(3px,-3px);opacity:1}.feature-action:active{transform:scale(.985)}
+</style>
 </head>
 
 <body>
@@ -281,9 +282,9 @@ footer{padding:27px 16px;text-align:center;color:var(--muted);font-size:13px}
 <div class="anime-visual"><img src="qr-studio-classroom-hero.jpg?v=4" alt="EasyTools QR Code Studio bright classroom anime artwork with the official E logo" width="1279" height="853" fetchpriority="high"></div>
 </section>
 <section class="anime-feature-strip" aria-label="QR Studio features">
-<div class="anime-feature"><span class="feature-symbol">▦</span><div><strong>Custom QR</strong><small>Colour & logo styles</small></div></div>
-<div class="anime-feature"><span class="feature-symbol">♫</span><div><strong>Audio QR</strong><small>Share public MP3 links</small></div></div>
-<div class="anime-feature"><span class="feature-symbol">✧</span><div><strong>Image QR</strong><small>Artwork-inspired designs</small></div></div>
+<button class="anime-feature feature-action" type="button" data-feature-action="custom" aria-label="Create a custom QR code"><span class="feature-symbol">▦</span><span class="feature-copy"><strong>Custom QR</strong><small>Colour & logo styles</small></span><span class="feature-arrow" aria-hidden="true">↗</span></button>
+<button class="anime-feature feature-action" type="button" data-feature-action="audio" aria-label="Create an audio QR code"><span class="feature-symbol">♫</span><span class="feature-copy"><strong>Audio QR</strong><small>Share public MP3 links</small></span><span class="feature-arrow" aria-hidden="true">↗</span></button>
+<button class="anime-feature feature-action" type="button" data-feature-action="image" aria-label="Create an image QR code"><span class="feature-symbol">✧</span><span class="feature-copy"><strong>Image QR</strong><small>Artwork-inspired designs</small></span><span class="feature-arrow" aria-hidden="true">↗</span></button>
 </section>
 
 <section class="tool-card">
@@ -491,6 +492,33 @@ async function stopQrScanner(){if(qrScanner&&scannerRunning){try{await qrScanner
 startScanBtn.addEventListener("click",async()=>{if(typeof Html5Qrcode==="undefined"){scanMessage("Scanner library could not load. Check your internet connection and refresh.","error");return;}startScanBtn.disabled=true;scanMessage("Requesting camera access...");try{if(!qrScanner)qrScanner=new Html5Qrcode("qrReader");await qrScanner.start({facingMode:"environment"},{fps:10,qrbox:{width:240,height:240}},async text=>{await stopQrScanner();showScannedAudio(text);},()=>{});scannerRunning=true;stopScanBtn.disabled=false;scanMessage("Camera is active. Point it at an audio QR code.");}catch(error){scannerRunning=false;startScanBtn.disabled=false;stopScanBtn.disabled=true;scanMessage("Camera could not start. Allow camera permission or upload a QR image instead.","error");}});
 stopScanBtn.addEventListener("click",async()=>{await stopQrScanner();scanMessage("Scanner stopped.");});
 qrScanFile.addEventListener("change",async()=>{const file=qrScanFile.files&&qrScanFile.files[0];if(!file)return;if(typeof Html5Qrcode==="undefined"){scanMessage("Scanner library could not load. Check your internet connection and refresh.","error");return;}try{if(scannerRunning)await stopQrScanner();if(!qrScanner)qrScanner=new Html5Qrcode("qrReader");const text=await qrScanner.scanFile(file,true);showScannedAudio(text);}catch(error){scanMessage("Could not read a QR code from that image. Try a sharper, well-lit image.","error");}finally{qrScanFile.value="";}});
+
+
+// Make the three QR Studio feature cards functional shortcuts.
+document.querySelectorAll("[data-feature-action]").forEach(card=>{
+ card.addEventListener("click",()=>{
+  const action=card.dataset.featureAction;
+  const form=document.querySelector(".tool-card");
+  if(!form)return;
+  if(action==="audio"){
+   qrType.value="audio";
+   qrType.dispatchEvent(new Event("change",{bubbles:true}));
+   form.scrollIntoView({behavior:"smooth",block:"start"});
+   window.setTimeout(()=>qrInput.focus({preventScroll:true}),450);
+  }else if(action==="image"){
+   form.scrollIntoView({behavior:"smooth",block:"start"});
+   window.setTimeout(()=>{
+    const imageInput=document.getElementById("qrBackdrop");
+    if(imageInput){imageInput.focus({preventScroll:true});imageInput.click();}
+   },450);
+  }else{
+   qrType.value="text";
+   qrType.dispatchEvent(new Event("change",{bubbles:true}));
+   form.scrollIntoView({behavior:"smooth",block:"start"});
+   window.setTimeout(()=>qrInput.focus({preventScroll:true}),450);
+  }
+ });
+});
 
 // Theme toggle
 const themeToggle = document.getElementById("themeToggle");
